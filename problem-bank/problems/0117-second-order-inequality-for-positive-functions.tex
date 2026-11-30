@@ -1,0 +1,35 @@
+% title:          Second order inequality for positive functions
+% area:           differential-inequalities, convex-functions
+% methods:        substitution, mean-value-theorem
+% difficulty:     easy
+% difficulty-ai:  easy
+% status:
+% review:         human
+% --- history: all optional, leave EMPTY if unknown ---
+% origin:         imc
+% origin-date:    2020-07-27
+% origin-number:  Day 2, Problem 5
+% also-in:
+% references:     Earliest known appearance (to the best of our knowledge): IMC 2020 (online), Day 2, 27 July 2020, Problem 5 - https://www.imc-math.org.uk/archive/problems/2020/IMC_2020_Day_2_Questions.pdf; official solution - https://www.imc-math.org.uk/archive/problems/2020/IMC_2020_Day_2_Solutions.pdf
+% history:        ai
+\begin{problem}
+    Compute
+    \[
+        S := \left\{ f \in D^2\left(\mathbb{R},\mathbb{R}_{>0}\right) \,\middle|\, f''f \geq 2\left(f'\right)^2 \right\},
+    \]
+    where \( D^2\left(\mathbb{R},\mathbb{R}_{>0}\right) \) is the set of twice differentiable functions from \( \mathbb{R} \) to \( \mathbb{R}_{>0} \).
+\end{problem}
+\begin{solution}
+    Let \( f \in S \). Then, as \( \operatorname{ran}\left(f\right) \subset \mathbb{R}_{>0} \), \( g := \frac{1}{f} \) is well defined, and \( g \in D^2\left(\mathbb{R},\mathbb{R}_{>0}\right) \) (as a quotient of twice differentiable functions whose denominator does not vanish), with
+    \[
+        \left(\frac{1}{f}\right)'' = \left(\frac{-f'}{f^2}\right)' = -\left(\frac{f''f^2-f'\left(f^2\right)'}{f^4}\right)
+    \]
+    \[
+        = -\left(\frac{f''f^2-2\left(f'\right)^2f}{f^4}\right) = \frac{2\left(f'\right)^2-f''f}{f^3} \leq \mathrm{cte}_0,
+    \]
+    by hypothesis and since \( f > \mathrm{cte}_0 \). Hence, \( g' \) is decreasing, by the mean value theorem applied to \( g' \), so that \( g \) is concave, by item \ref{appendix:convex-tangent-inequality:corollary-concave} of Corollary \ref{appendix:convex-tangent-inequality:derivatives} [\appendixref{convex-tangent-inequality}] (the concave form of the last claim of its item \ref{appendix:convex-tangent-inequality:corollary-convex}). As \( g \) is also bounded below, by \( 0 \) (since \( \operatorname{ran}\left(g\right) \subset \mathbb{R}_{>0} \)), item \ref{appendix:convex-functions-bounded-above:bounded-concave} of Corollary \ref{appendix:convex-functions-bounded-above:bounded} [\appendixref{convex-functions-bounded-above}], in the case \ref{appendix:convex-functions-bounded-above:bounded-affine} with \( C := \mathbb{R} \), which contains the line through any two of its points, shows that \( g \) is constant: there exists \( c \in \mathbb{R}_{>0} \) with \( g = \mathrm{cte}_c \), i.e., \( f = \mathrm{cte}_{\frac{1}{c}} \). Hence, \( S \subset \left\{ \mathrm{cte}_c \,\middle|\, c \in \mathbb{R}_{>0} \right\} \), and the converse inclusion \( \supseteq \) is trivial, as, for all \( c \in \mathbb{R}_{>0} \),
+    \[
+        \mathrm{cte}_c''\,\mathrm{cte}_c = \mathrm{cte}_0 \geq \mathrm{cte}_0 = 2\left(\mathrm{cte}_c'\right)^2.
+    \]
+    Therefore, \( S = \left\{ \mathrm{cte}_c \,\middle|\, c \in \mathbb{R}_{>0} \right\} \).
+\end{solution}

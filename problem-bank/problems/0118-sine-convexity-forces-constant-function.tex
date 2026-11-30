@@ -1,0 +1,37 @@
+% title:          Sine-convexity forces constant function
+% area:           differential-inequalities, convex-functions
+% methods:        mean-value-theorem, intermediate-value-theorem
+% difficulty:     medium
+% difficulty-ai:  medium
+% status:
+% review:         human
+% --- history: all optional, leave EMPTY if unknown ---
+% origin:         jarnik
+% origin-date:    2019-03-29
+% origin-number:  Category II, Problem 2
+% also-in:
+% references:     Earliest known appearance (to the best of our knowledge): VJIMC 2019 (29th Vojtech Jarnik competition), Ostrava, 29 March 2019, Category II, Problem 2 - https://vjimc.osu.cz/storage/uploads/j29problems2.pdf
+% history:        ai
+\begin{problem}
+    Compute
+    \[
+        S := \left\{ f \in D^2\left(\mathbb{R},\mathbb{R}\right) \,\middle|\, f'' \cdot \left(\cos \circ f\right) \geq \left(f'\right)^2 \cdot \left(\sin \circ f\right) \right\},
+    \]
+    where \( D^2\left(\mathbb{R},\mathbb{R}\right) \) is the set of twice differentiable functions from \( \mathbb{R} \) to \( \mathbb{R} \).
+\end{problem}
+\begin{solution}
+    Let \( f \in S \). Then \( \sin \circ f \in D^2\left(\mathbb{R},\mathbb{R}\right) \) (as a composition of twice differentiable functions), with
+    \[
+        \left(\sin \circ f\right)'' = \left(\left(\cos \circ f\right) \cdot f'\right)' = \left(\cos \circ f\right)' \cdot f' + \left(\cos \circ f\right) \cdot f''
+    \]
+    \[
+        = -\left(\sin \circ f\right) \cdot \left(f'\right)^2 + \left(\cos \circ f\right) \cdot f'' \geq \mathrm{cte}_0,
+    \]
+    since \( f \in S \). Hence, \( \left(\sin \circ f\right)' \) is increasing, by the mean value theorem applied to \( \left(\sin \circ f\right)' \), so that \( \sin \circ f \) is convex, by the last claim of item \ref{appendix:convex-tangent-inequality:corollary-convex} of Corollary \ref{appendix:convex-tangent-inequality:derivatives} [\appendixref{convex-tangent-inequality}]. As \( \sin \circ f \) is also bounded above, by \( 1 \) (since \( \operatorname{ran}\left(\sin\right) \subset \left[-1;1\right] \)), \ref{appendix:convex-functions-bounded-above:bounded-affine} of Corollary \ref{appendix:convex-functions-bounded-above:bounded} [\appendixref{convex-functions-bounded-above}], with \( C := \mathbb{R} \), which contains the line through any two of its points, shows that \( \sin \circ f \) is constant, i.e., \( \sin \circ f = \mathrm{cte}_c \) with \( c := \sin\left(f\left(0\right)\right) \in \left[-1;1\right] \). Hence, \( \operatorname{ran}\left(f\right) \subset \sin^{-1}\left[\left\{c\right\}\right] = \left(\arcsin\left(c\right)+2\pi\mathbb{Z}\right) \cup \left(\pi-\arcsin\left(c\right)+2\pi\mathbb{Z}\right) \), which is countable. As \( f \) is continuous, \( \operatorname{ran}\left(f\right) \) is also an interval, by the intermediate value theorem, and a countable interval has at most one point (an interval with two points is uncountable), so that there exists \( d \in \mathbb{R} \) with \( f = \mathrm{cte}_d \).
+    \\\\
+    Hence, \( S \subset \left\{ \mathrm{cte}_d \,\middle|\, d \in \mathbb{R} \right\} \), and the converse inclusion \( \supseteq \) is trivial, as, for all \( d \in \mathbb{R} \),
+    \[
+        \mathrm{cte}_d'' \cdot \left(\cos \circ \mathrm{cte}_d\right) = \mathrm{cte}_0 \geq \mathrm{cte}_0 = \left(\mathrm{cte}_d'\right)^2 \cdot \left(\sin \circ \mathrm{cte}_d\right).
+    \]
+    Therefore, \( S = \left\{ \mathrm{cte}_d \,\middle|\, d \in \mathbb{R} \right\} \).
+\end{solution}

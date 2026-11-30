@@ -1,0 +1,74 @@
+% title:          Weighted integral under a derivative bound
+% area:           differential-inequalities, convex-functions
+% methods:        monotonicity, integration-tricks
+% difficulty:     medium
+% difficulty-ai:  medium
+% status:
+% review:         human
+% --- history: all optional, leave EMPTY if unknown ---
+% origin:         imc
+% origin-date:    2019-07-30
+% origin-number:  Day 1, Problem 3
+% also-in:
+% references:     Earliest known appearance (to the best of our knowledge): IMC 2019, Blagoevgrad, Day 1, 30 July 2019, Problem 3 (the IMC's f is defined on (-1,1) only; here f is also continuous on [-1,1], so that the integral is proper) - https://www.imc-math.org.uk/archive/problems/2019/IMC_2019_Day_1_Questions.pdf
+% history:        ai
+\begin{problem}
+    Let \( f \colon \left[-1;1\right] \longrightarrow \mathbb{R} \) be continuous, twice differentiable on \( \left]-1;1\right[ \), with \( 2f'+\mathrm{Id}\cdot f'' \geq \mathrm{cte}_1 \) on \( \left]-1;1\right[ \). Show that
+    \[
+        \int_{-1}^{1} \left(\mathrm{Id}\cdot f\right)\left(x\right) \,\mathrm{d}x \geq \frac{1}{3}.
+    \]
+\end{problem}
+\begin{solution}
+    \textit{Solution 1.}
+    \\\\
+    Notice that, on \( \left]-1;1\right[ \),
+    \[
+        \left(\mathrm{Id}\cdot f\right)'' = \left(f+\mathrm{Id}\cdot f'\right)' = f'+f'+\mathrm{Id}\cdot f'' = 2f'+\mathrm{Id}\cdot f'' \geq \mathrm{cte}_1.
+    \]
+    Hence, the map \( \left(\mathrm{Id}\cdot f\right)'-\mathrm{Id} \) is differentiable on \( \left]-1;1\right[ \), with derivative \( \left(\mathrm{Id}\cdot f\right)''-\mathrm{cte}_1 \geq \mathrm{cte}_0 \), so that it is increasing on \( \left]-1;1\right[ \), by the mean value theorem. Moreover, its value at \( 0 \) is
+    \[
+        \left(\mathrm{Id}\cdot f\right)'\left(0\right)-0 = f\left(0\right)+0 \cdot f'\left(0\right) = f\left(0\right).
+    \]
+    Thus, comparing its value at \( x \) with its value at \( 0 \), we get that, for all \( x \in \left]0;1\right[ \), \( \left(\mathrm{Id}\cdot f\right)'\left(x\right)-x \geq f\left(0\right) \), i.e., \( \left(\mathrm{Id}\cdot f\right)'\left(x\right) \geq x+f\left(0\right) \), and, likewise, for all \( x \in \left]-1;0\right[ \), \( \left(\mathrm{Id}\cdot f\right)'\left(x\right) \leq x+f\left(0\right) \).
+    \\\\
+    This implies, by the fundamental theorem of calculus (which applies, as \( \left(\mathrm{Id}\cdot f\right)' = f+\mathrm{Id}\cdot f' \) is differentiable, hence continuous, on \( \left]-1;1\right[ \)), that, for all \( x \in \left]0;1\right[ \),
+    \[
+        \frac{1}{2}x^2+f\left(0\right)x = \int_0^x \left(t+f\left(0\right)\right) \,\mathrm{d}t \leq \int_0^x \left(\mathrm{Id}\cdot f\right)'\left(t\right) \,\mathrm{d}t
+    \]
+    \[
+        = \left(\mathrm{Id}\cdot f\right)\left(x\right)-\left(\mathrm{Id}\cdot f\right)\left(0\right) = \left(\mathrm{Id}\cdot f\right)\left(x\right)
+    \]
+    and
+    \[
+        \frac{1}{2}\left(-x\right)^2+f\left(0\right)\left(-x\right) = -\int_{-x}^{0} \left(t+f\left(0\right)\right) \,\mathrm{d}t \leq -\int_{-x}^{0} \left(\mathrm{Id}\cdot f\right)'\left(t\right) \,\mathrm{d}t
+    \]
+    \[
+        = -\left(\left(\mathrm{Id}\cdot f\right)\left(0\right)-\left(\mathrm{Id}\cdot f\right)\left(-x\right)\right) = \left(\mathrm{Id}\cdot f\right)\left(-x\right),
+    \]
+    where the two inequalities follow from the two bounds above, as \( x > 0 \) and \( -x < 0 \) respectively.
+    \\\\
+    In total, for all \( x \in \left]-1;1\right[ \) (trivial for \( x = 0 \), with equality), \( \left(\mathrm{Id}\cdot f\right)\left(x\right) \geq \frac{1}{2}x^2+f\left(0\right)x \), and this also holds for \( x \in \left\{-1, 1\right\} \), letting \( x \) tend to \( -1 \) and to \( 1 \), as both sides are continuous on \( \left[-1;1\right] \). Thus, integrating this inequality between continuous functions over \( \left[-1;1\right] \), by the fundamental theorem of calculus, and since \( x \longmapsto f\left(0\right)x \) is odd and \( \left[-1;1\right] \) is a symmetric interval around \( 0 \), we get
+    \[
+        \int_{-1}^{1} \left(\mathrm{Id}\cdot f\right)\left(x\right) \,\mathrm{d}x \geq \int_{-1}^{1} \left(\frac{1}{2}x^2+f\left(0\right)x\right) \,\mathrm{d}x = \frac{1}{2}\left(\left.\frac{1}{3}x^3\right|_{-1}^{1}\right) = \frac{1}{6}\left(1^3-\left(-1\right)^3\right) = \frac{2}{6} = \frac{1}{3},
+    \]
+    as desired.
+    \\\\
+    \textit{Solution 2.}
+    \\\\
+    The idea is that the hypothesis says that \( \mathrm{Id}\cdot f-\frac{1}{2}\mathrm{Id}^2 \) is convex, so that it lies above its tangent at \( 0 \). Let \( g := \mathrm{Id}\cdot f-\frac{1}{2}\mathrm{Id}^2 \colon \left[-1;1\right] \longrightarrow \mathbb{R} \), which is continuous, and twice differentiable on \( \left]-1;1\right[ \), with, on \( \left]-1;1\right[ \),
+    \[
+        g'' = \left(\mathrm{Id}\cdot f\right)''-\mathrm{cte}_1 = 2f'+\mathrm{Id}\cdot f''-\mathrm{cte}_1 \geq \mathrm{cte}_0,
+    \]
+    by hypothesis (the second derivative of \( \mathrm{Id}\cdot f \) is computed at the start of Solution 1). Hence, \( g' \) is increasing on \( \left]-1;1\right[ \), by the mean value theorem applied to \( g' \). As \( g \) is also continuous on \( \left[-1;1\right] \), it is convex on \( \left[-1;1\right] \), by the last claim of item \ref{appendix:convex-tangent-inequality:corollary-convex} of Corollary \ref{appendix:convex-tangent-inequality:derivatives} [\appendixref{convex-tangent-inequality}], so that \eqref{appendix:convex-tangent-inequality:differentiable} of Theorem \ref{appendix:convex-tangent-inequality:theorem}, at the interior point \( 0 \) of \( \left[-1;1\right] \), gives, for all \( x \in \left[-1;1\right] \),
+    \[
+        g\left(x\right) \geq g\left(0\right)+g'\left(0\right)x = f\left(0\right)x,
+    \]
+    as \( g\left(0\right) = 0 \) and \( g'\left(0\right) = \left(f+\mathrm{Id}\cdot f'-\mathrm{Id}\right)\left(0\right) = f\left(0\right) \). That is, for all \( x \in \left[-1;1\right] \), \( \left(\mathrm{Id}\cdot f\right)\left(x\right) \geq \frac{1}{2}x^2+f\left(0\right)x \). Integrating this inequality between continuous functions over \( \left[-1;1\right] \) gives
+    \[
+        \int_{-1}^{1} \left(\mathrm{Id}\cdot f\right)\left(x\right) \,\mathrm{d}x \geq \int_{-1}^{1} \left(\frac{1}{2}x^2+f\left(0\right)x\right) \,\mathrm{d}x = \frac{1}{2}\left(\left.\frac{1}{3}x^3\right|_{-1}^{1}\right)+f\left(0\right)\left(\left.\frac{1}{2}x^2\right|_{-1}^{1}\right)
+    \]
+    \[
+        = \frac{1}{2} \cdot \frac{2}{3}+f\left(0\right) \cdot 0 = \frac{1}{3},
+    \]
+    as desired.
+\end{solution}
