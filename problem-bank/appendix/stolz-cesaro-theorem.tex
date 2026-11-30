@@ -33,7 +33,7 @@
         \begin{equation}
             a_q-a_n = \sum_{k=n+1}^{q} \left(a_k-a_{k-1}\right) < M\sum_{k=n+1}^{q} \left(b_k-b_{k-1}\right) = M\left(b_q-b_n\right). \label{eq:stolz-cesaro-sum}
         \end{equation}
-        Now, it suffices to show, in each of the two cases for \( b \), that \( \limsup_{n \to +\infty} \frac{a_n}{b_n} \leq M \). In the first case, \eqref{eq:stolz-cesaro-sum} with \( n = p \) gives \( a_q < M b_q+\left(a_p-M b_p\right) \) for all \( q \in \mathbb{N}_{\geq p+1} \). As \( b_q \overset{q \to +\infty}{\longrightarrow} +\infty \), there exists \( q_0 \in \mathbb{N}_{\geq p+1} \) with \( b_q > 0 \) for all \( q \in \mathbb{N}_{\geq q_0} \), so that, dividing by \( b_q > 0 \), we have, for all \( q \in \mathbb{N}_{\geq q_0} \),
+        Now, it suffices to show, in each of the two cases for \( b \), that \( \limsup_{n \to +\infty} \frac{a_n}{b_n} \leq M \). In the first case, \eqref{eq:stolz-cesaro-sum} with \( n := p \) gives \( a_q < M b_q+\left(a_p-M b_p\right) \) for all \( q \in \mathbb{N}_{\geq p+1} \). As \( b_q \overset{q \to +\infty}{\longrightarrow} +\infty \), there exists \( q_0 \in \mathbb{N}_{\geq p+1} \) with \( b_q > 0 \) for all \( q \in \mathbb{N}_{\geq q_0} \), so that, dividing by \( b_q > 0 \), we have, for all \( q \in \mathbb{N}_{\geq q_0} \),
         \[
             \frac{a_q}{b_q} < M+\frac{a_p-M b_p}{b_q},
         \]

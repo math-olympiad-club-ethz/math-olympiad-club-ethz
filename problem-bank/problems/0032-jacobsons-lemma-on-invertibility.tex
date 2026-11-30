@@ -19,7 +19,7 @@
 \begin{solution}
     \textit{Solution 1.}
     \\\\
-    Since \( I_n - AB \) is a square matrix, it suffices to show that its kernel is trivial. So let \( x \in \mathbb{R}^n \) with \( \left(I_n - AB\right)x = 0 \), i.e.\ \( x = ABx \). Put \( y = Bx \). Then
+    Since \( I_n - AB \) is a square matrix, it suffices to show that its kernel is trivial. So let \( x \in \mathbb{R}^n \) with \( \left(I_n - AB\right)x = 0 \), i.e.\ \( x = ABx \). Put \( y := Bx \). Then
     \[
         \left(I_n - BA\right)y = Bx - BABx = B\left(x - ABx\right) = 0.
     \]
@@ -31,7 +31,7 @@
     \[
         1_R - \textcolor{blue}{b}\textcolor{red}{a} \in R^{\times} \leftrightarrow 1_R - \textcolor{red}{a}\textcolor{blue}{b} \in R^{\times}.
     \]
-    By symmetry in \( \textcolor{red}{a}, \textcolor{blue}{b} \in R \), we only need to prove one direction of the equivalence. So suppose \( 1_R - \textcolor{blue}{b}\textcolor{red}{a} \in R^{\times} \) and put \( u = \left( 1_R - \textcolor{blue}{b}\textcolor{red}{a} \right)^{-1} \). We claim that \( 1_R + \textcolor{red}{a}u\textcolor{blue}{b} \) is the inverse of \( 1_R - \textcolor{red}{a}\textcolor{blue}{b} \). Using \( \textcolor{red}{a} - \textcolor{red}{a}\textcolor{blue}{b}\textcolor{red}{a} = \textcolor{red}{a}\left( 1_R - \textcolor{blue}{b}\textcolor{red}{a} \right) \) and \( \textcolor{blue}{b} - \textcolor{blue}{b}\textcolor{red}{a}\textcolor{blue}{b} = \left( 1_R - \textcolor{blue}{b}\textcolor{red}{a} \right)\textcolor{blue}{b} \), we get
+    By symmetry in \( \textcolor{red}{a}, \textcolor{blue}{b} \in R \), we only need to prove one direction of the equivalence. So suppose \( 1_R - \textcolor{blue}{b}\textcolor{red}{a} \in R^{\times} \) and put \( u := \left( 1_R - \textcolor{blue}{b}\textcolor{red}{a} \right)^{-1} \). We claim that \( 1_R + \textcolor{red}{a}u\textcolor{blue}{b} \) is the inverse of \( 1_R - \textcolor{red}{a}\textcolor{blue}{b} \). Using \( \textcolor{red}{a} - \textcolor{red}{a}\textcolor{blue}{b}\textcolor{red}{a} = \textcolor{red}{a}\left( 1_R - \textcolor{blue}{b}\textcolor{red}{a} \right) \) and \( \textcolor{blue}{b} - \textcolor{blue}{b}\textcolor{red}{a}\textcolor{blue}{b} = \left( 1_R - \textcolor{blue}{b}\textcolor{red}{a} \right)\textcolor{blue}{b} \), we get
     \[
         \begin{aligned}
             \left( 1_R - \textcolor{red}{a}\textcolor{blue}{b} \right)\left( 1_R + \textcolor{red}{a}u\textcolor{blue}{b} \right)

@@ -33,7 +33,7 @@
         \\\\
         To show that a general set of powers \( S \subset \mathbb{N}_{>0} \) of size equal to the dimension of the matrix does not suffice:
         \\\\
-        Let \( r=3 \) and consider the field \( \mathbb{C} \). Let \( \omega = e^{2\pi i / 3} \) be a primitive third root of unity, and define the diagonal matrix:
+        Let \( r := 3 \) and consider the field \( \mathbb{C} \). Let \( \omega := e^{2\pi i / 3} \) be a primitive third root of unity, and define the diagonal matrix:
         \[
             M = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \omega & 0 \\ 0 & 0 & \omega^2 \end{pmatrix}
         \]
@@ -47,7 +47,7 @@
         \\\\
         To show that the characteristic must be \( 0 \) or strictly greater than \( r \):
         \\\\
-        Let \( p \) be a prime and consider the field \( \mathbb{F}_p \). Now take \( r=p \) and take the identity matrix \( I_r \). Then \( I_r \) is not nilpotent since \( I_r^k = I_r \neq \mathbf{0}_{r \times r} \). However, \( \operatorname{tr}\left(I_r^k\right) = \operatorname{tr}\left(I_r\right) = \sum_{i\in r}1_{\mathbb{F}_p} = 0_{\mathbb{F}_p} \) (because \( r=p \) and we are in characteristic \( p \)).
+        Let \( p \) be a prime and consider the field \( \mathbb{F}_p \). Now take \( r := p \) and take the identity matrix \( I_r \). Then \( I_r \) is not nilpotent since \( I_r^k = I_r \neq \mathbf{0}_{r \times r} \). However, \( \operatorname{tr}\left(I_r^k\right) = \operatorname{tr}\left(I_r\right) = \sum_{i\in r}1_{\mathbb{F}_p} = 0_{\mathbb{F}_p} \) (because \( r=p \) and we are in characteristic \( p \)).
     \end{proof}
     \begin{remark}
         Although one cannot use any set of \( r \) distinct powers for which the trace is \( 0_{\mathbb{F}} \), one can still apply this theorem in certain other special cases. One example is that for any \( l \in \mathbb{N}_{>0} \) and \( t\in\mathbb{N} \), the \( r \) distinct powers \( \left\{ l\cdot \left(t+k\right) \,\middle|\, k \in \llbracket 1;r \rrbracket \right\} \) suffice: simply apply the theorem to \( M^l \) to deduce that \( M^l \) is nilpotent and hence \( M \) is nilpotent.
