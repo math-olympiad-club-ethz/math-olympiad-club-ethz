@@ -258,8 +258,6 @@ Mistakes found in the statements and solutions of `problems/`, and in the shared
   - **Proposal:** Say that the constant term is $(-1)^{[L:K]}N_{L/K}(\alpha)$, then apply Vieta's formulas.
 - **capelli-lemma** — (review of 2026-11-30) 'let theta be a root of g(X) - alpha' and '(since everything is finite and positive)': the proof assumes deg g >= 1 and P != 0 without stating either (it takes a root, divides by deg g, uses deg P(g) = deg P deg g). For a constant g the equivalence still holds (both sides are false).
   - **Proposal:** Assume $P\neq 0$ and $\deg g\geq 1$, or treat a constant $g$ in one line.
-- **darboux-theorem** — (review of 2026-11-30) 'has a limit l in R ..., denoted by phi'(x)': the footnote itself says the limit is unique only when I has at least two points, yet the theorem is stated for every interval, one-point intervals included, where f' is not well defined (the conclusion holds trivially there).
-  - **Proposal:** Require $I$ to have at least two points, in the definition and in the theorem.
 - **double-orthogonal-complement** — (review of 2026-11-30) 'Thus, <v_j*> generates Q°': only the inclusion of Q° in span{v_j*} is shown; the other one, v_j* in Q° (as v_j*(w_i) = 0 for all i), is never stated.
   - **Proposal:** Add that line.
 
