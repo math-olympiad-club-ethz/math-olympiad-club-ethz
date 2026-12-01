@@ -7,7 +7,8 @@
 //   - a staged problem of the seminar repository (problem-bank/topics-in-competition-seminar/<group>/<sheet>/<name>.tex,
 //     local only).
 // The PDF appears next to the .tex (git-ignored). Open that PDF once from the Explorer: it refreshes after every save,
-// and Cmd-click in it jumps to the source.
+// and Cmd-click in it jumps to the source. Only the PDF of the file saved last is kept: saving another file deletes the
+// previous preview, and saving a file again brings its preview back.
 // These files have no \documentclass, so LaTeX Workshop finds no "root file" for them and its recipes never run:
 // the build is the external command .vscode/bank-preview.sh, which compiles the .tex saved last (any other .tex,
 // e.g. statutes.tex or preamble.tex, is left alone).

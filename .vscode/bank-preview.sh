@@ -8,6 +8,8 @@
 # (problem-bank/topics-in-competition-seminar/<group>/<sheet>/<name>.tex), through problem-bank/problems/_preview.tex
 # (the shared preamble). The PDF is written next to the .tex (git-ignored): open it once from the Explorer, it
 # refreshes after every save. Any other .tex (statutes.tex, preamble.tex, templates, ...) is left alone.
+# Only the preview of the file saved last is kept: after each build, the previews of the other files are deleted (see
+# the end of this script), so that PDFs do not pile up next to the sources. Saving a file brings its preview back.
 PATH="/Library/TeX/texbin:/usr/local/bin:/opt/homebrew/bin:$PATH"
 WS=$(pwd)
 
@@ -51,4 +53,21 @@ status=$?
 for ext in aux bbl bcf blg fdb_latexmk fls log out run.xml toc; do
     rm -f "$dir/$name.$ext"
 done
+# keep only this preview: delete the .pdf and .synctex.gz of every other file of the four kinds above. A preview is
+# recognised by its three files side by side, <name>.tex, <name>.pdf and <name>.synctex.gz, so that a PDF of any other
+# origin (a seminar sheet PDF, a scan, a downloaded paper) is never touched.
+python3 - "$WS/problem-bank" "$dir/$name" <<'EOF'
+import glob, os, re, sys
+pb, keep = sys.argv[1], sys.argv[2]
+kinds = [("problems", r"(\d{4}|new)-.*"), ("appendix", r"[a-z0-9].*"),
+         ("seminar_antoine_problems_solutions/*", r"[a-z0-9].*"), ("topics-in-competition-seminar/*/*", r"[a-z0-9].*")]
+for folder, pattern in kinds:
+    for synctex in glob.glob(os.path.join(pb, folder, "*.synctex.gz")):
+        stem = synctex[: -len(".synctex.gz")]
+        if stem == keep or not re.fullmatch(pattern, os.path.basename(stem)) or not os.path.isfile(stem + ".tex"):
+            continue
+        for path in (stem + ".pdf", synctex):
+            if os.path.isfile(path):
+                os.remove(path)
+EOF
 exit $status
