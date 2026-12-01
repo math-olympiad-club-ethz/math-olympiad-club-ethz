@@ -1,0 +1,38 @@
+% title:          Exponential growth from a differential inequality
+% area:           differential-inequalities
+% methods:        mean-value-theorem, monotonicity
+% difficulty:     easy
+% difficulty-ai:  easy
+% status:
+% review:         human
+% origin:         icmc
+% origin-date:    2022-11-27
+% origin-number:  Round 1, Problem 2
+% also-in:
+% references:     Earliest known appearance (to the best of our knowledge): ICMC 6 (2022-2023), Round 1, Problem 2 - https://icmathscomp.org/files/2022-2023/ICMC_6.1_paper.pdf
+% history:        ai
+\begin{problem}
+    Let \( f \colon \mathbb{R} \longrightarrow \mathbb{R} \) be differentiable such that
+    \[
+        f' > f > \mathrm{cte}_0.
+    \]
+    Show that \( f\left(8\right) > 2027 f\left(0\right) \).
+\end{problem}
+\begin{solution}
+    \textit{Solution 1.}
+    \\\\
+    One gets \( \operatorname{ran}\left(f\right) \subset \mathbb{R}_{>0} \), so \( \log \circ f \colon \mathbb{R} \longrightarrow \mathbb{R} \) is well defined and differentiable, with \( \left(\log \circ f\right)' = \frac{f'}{f} > \mathrm{cte}_1 \) (by hypothesis). For all \( x \in \mathbb{R}^{\times} \), one can apply the mean value theorem to \( \log \circ f \) on the interval \( \left[0;x\right] \cup \left[x;0\right] \) (as \( \log \circ f \) is differentiable, hence continuous): there exists \( c_x \in \left]0;x\right[ \cup \left]x;0\right[ \) with
+    \[
+        \frac{\log\left(\frac{f\left(x\right)}{f\left(0\right)}\right)}{x} = \frac{\left(\log \circ f\right)\left(x\right)-\left(\log \circ f\right)\left(0\right)}{x-0} = \left(\log \circ f\right)'\left(c_x\right) > 1.
+    \]
+    If \( x \in \mathbb{R}_{>0} \), then \( \log\left(\frac{f\left(x\right)}{f\left(0\right)}\right) > x \), so that (as \( \exp \) is strictly increasing) \( \frac{f\left(x\right)}{f\left(0\right)} > \exp\left(x\right) \), and hence (as \( f\left(0\right) > 0 \)), \( f\left(x\right) > f\left(0\right)\exp\left(x\right) \). So, for all \( y \in \mathbb{R}_{>0} \), \( f\left(y\right) > \exp\left(y\right)f\left(0\right) \). Therefore, \( f\left(8\right) > \exp\left(8\right)f\left(0\right) > 2980 f\left(0\right) > 2027 f\left(0\right) \).
+    \\\\
+    % Solution 2 is not in the notebook: written by AI on 2026-12-01 at Antoine's request; he chose to keep both solutions.
+    \textit{Solution 2.}
+    \\\\
+    The map \( g := \frac{f}{\exp} \) is well defined and differentiable on \( \mathbb{R} \), as a quotient of differentiable maps whose denominator does not vanish, with
+    \[
+        g' = \frac{f'\exp-f\exp}{\exp^2} = \frac{f'-f}{\exp} > \mathrm{cte}_0
+    \]
+    (by hypothesis, and as \( \exp > \mathrm{cte}_0 \)). Hence, \( g \) is strictly increasing, so that \( g\left(8\right) > g\left(0\right) \), that is, \( \frac{f\left(8\right)}{\exp\left(8\right)} > f\left(0\right) \). Multiplying by \( \exp\left(8\right) > 0 \) gives \( f\left(8\right) > \exp\left(8\right)f\left(0\right) \), and we conclude as in Solution 1.
+\end{solution}

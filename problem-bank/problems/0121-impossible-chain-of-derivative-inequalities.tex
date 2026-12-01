@@ -1,0 +1,86 @@
+% title:          Impossible chain of derivative inequalities
+% area:           differential-inequalities
+% methods:        contradiction, monotonicity, substitution, mean-value-theorem
+% difficulty:     medium
+% difficulty-ai:  medium
+% status:
+% review:         human
+% origin:         icmc
+% origin-date:    2025-11-23
+% origin-number:  Round 1, Problem 5
+% also-in:
+% references:     Earliest known appearance (to the best of our knowledge): ICMC 9 (Imperial College Mathematics Competition), Round One, London, 23 November 2025, Problem 5 - https://icmathscomp.org/files/2025-2026/ICMC_9.1_paper.pdf
+% history:        ai
+\begin{problem}
+    Compute
+    \[
+        S := \left\{ f \in D^2\left(\mathbb{R},\mathbb{R}\right) \,\middle|\, f'' > f > f' > \mathrm{cte}_0 \right\},
+    \]
+    where \( D^2\left(\mathbb{R},\mathbb{R}\right) \) is the set of twice differentiable functions from \( \mathbb{R} \) to \( \mathbb{R} \) and \( \mathrm{cte}_0 \) is the constant function with value \( 0 \).
+\end{problem}
+\begin{solution}
+    \textit{Solution 1.}
+    \\\\
+    If there exists \( f \in S \), then, as \( \operatorname{ran}\left(f\right) \subset \mathbb{R}_{>0} \), \( \log \circ f \) is well defined and belongs to \( D^2\left(\mathbb{R},\mathbb{R}\right) \). Moreover, \( \left(\log \circ f\right)' = \frac{f'}{f} \) satisfies \( \operatorname{ran}\left(\left(\log \circ f\right)'\right) \subset \left]0;1\right[ \) (as \( \mathrm{cte}_0 < f' < f \)), so that \( h := \log \circ f \in D^2\left(\mathbb{R},\mathbb{R}\right) \) satisfies
+    \[
+        \mathrm{cte}_0 < h' < \mathrm{cte}_1 \quad \text{and} \quad h'' = \frac{f''f-\left(f'\right)^2}{f^2} = \frac{f''}{f}-\left(\frac{f'}{f}\right)^2 = \frac{f''}{f}-\left(h'\right)^2,
+    \]
+    and hence
+    \[
+        h''+\left(h'\right)^2 = \frac{f''}{f} > \mathrm{cte}_1,
+    \]
+    as \( f'' > f > \mathrm{cte}_0 \).
+    \\\\
+    Since \( \mathrm{cte}_0 < h' < \mathrm{cte}_1 \), one has \( h' > \left(h'\right)^2 \), and thus \( h''+h' > h''+\left(h'\right)^2 > \mathrm{cte}_1 \). Computing
+    \[
+        \left({\exp} \cdot \left(h'-\mathrm{cte}_1\right)\right)' = {\exp} \cdot \left(h'-\mathrm{cte}_1\right)+{\exp} \cdot h'' = {\exp} \cdot \left(h''+h'-\mathrm{cte}_1\right) > {\exp} \cdot \mathrm{cte}_0 = \mathrm{cte}_0,
+    \]
+    where the inequality holds since \( h''+h'-\mathrm{cte}_1 > \mathrm{cte}_0 \) and \( \exp > \mathrm{cte}_0 \), we get that \( {\exp} \cdot \left(h'-\mathrm{cte}_1\right) \) is strictly increasing.
+    \\\\
+    This means that, for all \( x \in \mathbb{R}_{<0} \),
+    \[
+        \exp\left(x\right)\left(h'\left(x\right)-1\right) < \exp\left(0\right)\left(h'\left(0\right)-1\right) = h'\left(0\right)-1,
+    \]
+    so that, multiplying by \( \exp\left(-x\right) > 0 \) and using \( h' > \mathrm{cte}_0 \),
+    \[
+        0 < h'\left(x\right) < \left(h'\left(0\right)-1\right)\exp\left(-x\right)+1.
+    \]
+    Now, since \( \mathrm{cte}_0 < h' < \mathrm{cte}_1 \), one has \( h'\left(0\right)-1 \in \left]-1;0\right[ \), so that letting \( x \) tend to \( -\infty \) makes the right-hand side tend to \( -\infty \), which contradicts \( h'\left(x\right) > 0 \). For a precise point, one can pick \( x := -\log\left(\frac{-1}{h'\left(0\right)-1}\right) \), which lies in \( \mathbb{R}_{<0} \), as \( \frac{-1}{h'\left(0\right)-1} \in \mathbb{R}_{>1} \): we must then have
+    \[
+        0 < \left(h'\left(0\right)-1\right) \exp\left(\log\left(\frac{-1}{h'\left(0\right)-1}\right)\right)+1 = \left(h'\left(0\right)-1\right)\left(\frac{-1}{h'\left(0\right)-1}\right)+1 = 0,
+    \]
+    which is a contradiction. Hence, there is no \( f \in S \), i.e., \( S = \emptyset \).
+    \\\\
+    \textit{Solution 2.}
+    \\\\
+    Let \( f \in S \). The idea is that \( f'' > f \) makes \( {\exp} \cdot \left(f'-f\right) \) strictly increasing, so that \( f-f' \) grows like \( \exp\left(-x\right) \) as \( x \to -\infty \) (recall that \( f-f' > \mathrm{cte}_0 \)), which a positive increasing function cannot do. Indeed,
+    \[
+        \left({\exp} \cdot \left(f'-f\right)\right)' = {\exp} \cdot \left(f'-f\right)+{\exp} \cdot \left(f''-f'\right) = {\exp} \cdot \left(f''-f\right) > \mathrm{cte}_0,
+    \]
+    as \( f'' > f \) and \( \exp > \mathrm{cte}_0 \), so that \( {\exp} \cdot \left(f'-f\right) \) is strictly increasing. Hence, for all \( x \in \mathbb{R}_{<0} \),
+    \[
+        \exp\left(x\right)\left(f'\left(x\right)-f\left(x\right)\right) < \exp\left(0\right)\left(f'\left(0\right)-f\left(0\right)\right) = f'\left(0\right)-f\left(0\right),
+    \]
+    i.e., multiplying by \( \exp\left(-x\right) > 0 \), \( f\left(x\right)-f'\left(x\right) > \left(f\left(0\right)-f'\left(0\right)\right)\exp\left(-x\right) \). As \( f' > \mathrm{cte}_0 \), this gives, for all \( x \in \mathbb{R}_{<0} \),
+    \[
+        f\left(x\right) > f\left(x\right)-f'\left(x\right) > \left(f\left(0\right)-f'\left(0\right)\right)\exp\left(-x\right),
+    \]
+    where \( f\left(0\right)-f'\left(0\right) > 0 \) (as \( f > f' \)), so that \( f\left(x\right) \to +\infty \) as \( x \to -\infty \) (as \( \exp\left(-x\right) \to +\infty \)). However, \( f' > \mathrm{cte}_0 \), so \( f \) is strictly increasing, and \( f\left(x\right) < f\left(0\right) \) for all \( x \in \mathbb{R}_{<0} \), which is a contradiction. For a precise point, one can pick \( x := -\log\left(\frac{f\left(0\right)}{f\left(0\right)-f'\left(0\right)}\right) \), which lies in \( \mathbb{R}_{<0} \), as \( \frac{f\left(0\right)}{f\left(0\right)-f'\left(0\right)} \in \mathbb{R}_{>1} \) (since \( 0 < f\left(0\right)-f'\left(0\right) < f\left(0\right) \), as \( f > f' > \mathrm{cte}_0 \)): we must then have
+    \[
+        f\left(0\right) > f\left(x\right) > \left(f\left(0\right)-f'\left(0\right)\right)\exp\left(\log\left(\frac{f\left(0\right)}{f\left(0\right)-f'\left(0\right)}\right)\right) = f\left(0\right),
+    \]
+    which is a contradiction. Hence, \( S = \emptyset \).
+    \\\\
+    % Solution 3 is not in the notebook: written by AI on 2026-12-01 at Antoine's request; he chose to keep it with the two others.
+    \textit{Solution 3.}
+    \\\\
+    Let \( f \in S \), and let \( c := f\left(0\right)-f'\left(0\right) \), which is positive as \( f > f' \). As \( f \in D^2\left(\mathbb{R},\mathbb{R}\right) \), the map \( f-f' \) is differentiable, with \( \left(f-f'\right)' = f'-f'' < \mathrm{cte}_0 \) (as \( f'' > f > f' \)), so that \( f-f' \) is strictly decreasing. Hence, for all \( x \in \mathbb{R}_{\leq 0} \), \( f\left(x\right)-f'\left(x\right) \geq c \), and thus, as \( f'' > f \) and \( f' > \mathrm{cte}_0 \),
+    \[
+        f''\left(x\right) > f\left(x\right) > f\left(x\right)-f'\left(x\right) \geq c.
+    \]
+    Now, for all \( x \in \mathbb{R}_{<0} \), the mean value theorem, applied to \( f' \) (differentiable, hence continuous) on \( \left[x;0\right] \), gives \( \xi \in \left]x;0\right[ \) with
+    \[
+        f'\left(0\right)-f'\left(x\right) = f''\left(\xi\right)\left(0-x\right) > -cx,
+    \]
+    as \( \xi \in \mathbb{R}_{\leq 0} \), so that \( f''\left(\xi\right) > c \) (seen above), and \( -x > 0 \). That is, \( f'\left(x\right) < f'\left(0\right)+cx \) for all \( x \in \mathbb{R}_{<0} \). In particular, for \( x := -\frac{f'\left(0\right)}{c} \), which lies in \( \mathbb{R}_{<0} \) as \( f'\left(0\right) > 0 \) and \( c > 0 \), this gives \( f'\left(x\right) < f'\left(0\right)+cx = 0 \), while \( f' > \mathrm{cte}_0 \), which is a contradiction. Hence, \( S = \emptyset \).
+\end{solution}
