@@ -278,18 +278,19 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 /* ===================== home page ===================== */
 .sec + .sec { margin-top: calc(var(--u) * 6); }
 .prose { max-width: 33em; margin-top: calc(var(--u) * 3); }
-.prose p { text-wrap: pretty; }
+/* No text-wrap: pretty on the site: Safari lays a pinched page out again (site.js) and drops it there, so the lines changed under the fingers. */
 .prose p + p { margin-top: var(--u); }
 .prose a { white-space: nowrap; }
 /* the text, and the way to the group chat on its right: a capsule of the header's glass (under the text when there is no room) */
 .intro { display: grid; grid-template-columns: minmax(0, 33em) minmax(0, 1fr); column-gap: 32px; align-items: start; }
 .intro .prose { max-width: none; }
 .chat {
-  justify-self: end; margin-top: calc(var(--u) * 3); display: inline-flex; align-items: center; column-gap: 10px; min-height: var(--logo); padding: 0 16px 0 12px;
+  position: relative; justify-self: end; margin-top: calc(var(--u) * 3); display: inline-flex; align-items: center; column-gap: 10px; min-height: var(--logo); padding: 0 16px 0 12px;
   font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink); text-decoration-color: transparent; white-space: nowrap;
 }
 @media (hover: hover) { .chat:hover { color: var(--ink); text-decoration-color: var(--accent); } }
 .chat-logo { flex: none; width: 18px; height: 18px; }
+.chat::after { content: ""; position: absolute; inset: calc((var(--logo) - 44px) / 2) 0; }   /* drawn smaller than the 44 px that a finger gets, as in the header */
 @media (max-width: 64rem) {
   .intro { grid-template-columns: minmax(0, 33em); }
   .chat { justify-self: start; margin-top: calc(var(--u) * 2); }
@@ -446,7 +447,7 @@ input[type="checkbox"]:indeterminate::before { width: 10px; height: 0; border-le
 /* ===================== Problems page ===================== */
 .bank-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
 .bank-head h1 { font-size: var(--fs-tool); line-height: 1.2; --node-lh: calc(var(--fs-tool) * 1.2); }
-.bank-lede { color: var(--ink-dim); max-width: 33em; margin: calc(var(--u) / 2) 0 var(--u); text-wrap: pretty; }
+.bank-lede { color: var(--ink-dim); max-width: 33em; margin: calc(var(--u) / 2) 0 var(--u); }
 .bank { position: relative; }
 html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link that shows a list: the footer waits below the screen for it (site.js) */
 
@@ -574,7 +575,7 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 .tip {
   position: fixed; z-index: 40; left: 0; top: 0; transform: translate(var(--x, 0), var(--y, 0));
   width: max-content; max-width: min(24rem, calc(100vw - 16px)); padding: 9px 13px;
-  font-size: var(--fs-note); line-height: var(--lh-note); text-wrap: pretty;
+  font-size: var(--fs-note); line-height: var(--lh-note);
   color: var(--ink); background: var(--surface); border: 1px solid var(--chip-line); border-left: 2px solid var(--accent);
 }
 /* origin-year slider: two range inputs on one track; only their handles take the pointer */
@@ -634,7 +635,7 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
    (bank-ui.js sourceLine).  It starts where the statement's lines start (the drawing keeps 2 pt on its left) and is never
    bigger than them: --k is how much smaller than the page's text a phone draws a wide statement (bank-ui.js).  A long
    citation is several lines: their underline stays faint until the pointer is on it. */
-.bank-source { --k: 1; margin: 8px 0 0 3px; max-width: 42em; font-size: min(var(--fs-note), calc(var(--fs) * var(--k))); line-height: 1.5625; color: var(--ink-dim); overflow-wrap: anywhere; text-wrap: pretty; }
+.bank-source { --k: 1; margin: 8px 0 0 3px; max-width: 42em; font-size: min(var(--fs-note), calc(var(--fs) * var(--k))); line-height: 1.5625; color: var(--ink-dim); overflow-wrap: anywhere; }
 .bank-source-range { white-space: nowrap; }
 .bank-source a { text-decoration-color: var(--accent-dim); }
 @media (hover: hover) { .bank-source a:hover { text-decoration-color: var(--accent); } }
