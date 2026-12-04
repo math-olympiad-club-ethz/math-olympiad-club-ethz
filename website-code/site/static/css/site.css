@@ -131,7 +131,7 @@ body {
   font-kerning: normal; font-variant-ligatures: common-ligatures; font-synthesis: none;
 }
 /* the typewriter: whatever is a label rather than a sentence (always at weight 400: a page then never downloads its bold) */
-.site-head, .site-foot, .btn, .form-label, .form-check-label, .kv dt, .team dt, .pp-add, .pp-saved, .pp-details > summary, .pp-choice, .tt-add-btn, .pp-help-h,
+.site-head, .site-foot, .chat, .btn, .form-label, .form-check-label, .kv dt, .team dt, .pp-add, .pp-saved, .pp-details > summary, .pp-choice, .tt-add-btn, .pp-help-h,
 .bank-searchbox, .bank-tools, .bank-status, .bank-listbox, .bank-results-head, .bank-empty, .bank-topicline, .bank-chip, .bank-marker, .bank-review, .bank-order-pos, code, pre, .pp-tex {
   font-family: var(--mono); letter-spacing: .012em; font-variant-ligatures: none;
 }
@@ -156,7 +156,7 @@ strong { font-weight: 700; }
 
 a { color: inherit; text-decoration: underline solid var(--accent) 1px; text-underline-offset: .2em; }
 @media (hover: hover) { a:hover { color: var(--accent-text); } }
-a[target="_blank"]:not(.btn)::after { content: "\2197"; content: "\2197" / ""; display: inline-block; margin-left: .3ch; font-size: .8em; color: var(--ink-dim); text-decoration: none; }
+a[target="_blank"]:not(.btn, .chat)::after { content: "\2197"; content: "\2197" / ""; display: inline-block; margin-left: .3ch; font-size: .8em; color: var(--ink-dim); text-decoration: none; }
 
 h1, h2, .h5 { font-weight: 700; color: var(--ink); text-wrap: balance; }
 h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 400; letter-spacing: -.015em; --node-lh: var(--lh-h1); }
@@ -209,7 +209,7 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 6px;
   padding-top: var(--head-top); padding-bottom: var(--head-top);
 }
-.brand, .site-nav a, .theme {
+.brand, .site-nav a, .theme, .chat {
   pointer-events: auto; border-radius: 999px; background: var(--glass); box-shadow: var(--glass-rim);
   -webkit-backdrop-filter: var(--glass-fx); backdrop-filter: var(--glass-fx);
 }
@@ -277,11 +277,23 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 
 /* ===================== home page ===================== */
 .sec + .sec { margin-top: calc(var(--u) * 6); }
-h1 .l { display: block; }
 .prose { max-width: 33em; margin-top: calc(var(--u) * 3); }
 .prose p { text-wrap: pretty; }
 .prose p + p { margin-top: var(--u); }
 .prose a { white-space: nowrap; }
+/* the text, and the way to the group chat on its right: a capsule of the header's glass (under the text when there is no room) */
+.intro { display: grid; grid-template-columns: minmax(0, 33em) minmax(0, 1fr); column-gap: 32px; align-items: start; }
+.intro .prose { max-width: none; }
+.chat {
+  justify-self: end; margin-top: calc(var(--u) * 3); display: inline-flex; align-items: center; column-gap: 10px; min-height: var(--logo); padding: 0 16px 0 12px;
+  font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink); text-decoration-color: transparent; white-space: nowrap;
+}
+@media (hover: hover) { .chat:hover { color: var(--ink); text-decoration-color: var(--accent); } }
+.chat-logo { flex: none; width: 18px; height: 18px; }
+@media (max-width: 64rem) {
+  .intro { grid-template-columns: minmax(0, 33em); }
+  .chat { justify-self: start; margin-top: calc(var(--u) * 2); }
+}
 
 /* A section opens on a rule that branches off the line, with its dot where they meet. */
 .ruled { position: relative; padding-top: calc(var(--u) * 2); }
