@@ -142,7 +142,7 @@ try {
   check(await page.locator(nm('real-analysis')).count() === 0, 'its round button folds a topic');
   await page.click(tg('analysis'));
   check(await page.locator(nm('real-analysis')).count() === 1 && await page.locator(nm('series')).count() === 0, 'unfolded again, one level shows: folding closed every branch under it');
-  check((await page.textContent('#pp-about-sum')) === 'Primes, Divisibility & gcd', `the line says what is chosen (${await page.textContent('#pp-about-sum')})`);
+  check(await page.locator('#pp-add-about .pp-add-sum').count() === 0 && (await page.textContent('#pp-add-about')) === 'What is it about?', 'the line is its words alone, nothing after them');
   const addHere = under => `#pp-tree .tt-add[data-under="${under}"] .tt-add-btn`;
   await page.click(addHere('number-theory'));                     // (Number theory is open since its topics were chosen)
   await page.keyboard.type('Zig-zag sums');
@@ -189,7 +189,7 @@ try {
   // why the proposer likes it
   await page.click('#pp-add-note');
   await page.fill('#pp-note', 'A cute identity hides behind it.');
-  check((await page.textContent('#pp-note-sum')) === 'A cute identity hides behind it.' && !/cute identity/.test(await page.evaluate(() => window.propose.P.problemFile(window.propose.readDraft()))),
+  check((await page.evaluate(() => window.propose.readDraft().note)) === 'A cute identity hides behind it.' && !/cute identity/.test(await page.evaluate(() => window.propose.P.problemFile(window.propose.readDraft()))),
     '"Why do you like it?" keeps a note for the club, not in the file');
   // More details
   await page.click('#pp-details > summary');
@@ -347,8 +347,8 @@ try {
   await page.waitForFunction(() => document.documentElement.hasAttribute('data-ready'));
   const restored = await page.evaluate(() => window.propose.readDraft());
   check(restored.title === 'Sum of two cubes' && restored.area.join() === 'primes,divisibility' && restored.from === 'Putnam 1989, A3' && /sp|own2020/.test(restored.bibtex), 'reloading restores the draft');
-  check(await page.locator('#pp-solution').isVisible() && await page.locator('#pp-note').isVisible() && (await page.textContent('#pp-from-sum')) === 'Putnam 1989, A3' && (await page.textContent('#pp-about-sum')) === 'Primes, Divisibility & gcd'
-    && (await page.inputValue('#pp-note')) === 'A cute identity hides behind it.', 'with its solution and its note open, and its lines saying what they hold');
+  check(await page.locator('#pp-solution').isVisible() && await page.locator('#pp-note').isVisible() && await page.locator('#pp-from').isVisible() && await page.locator('#pp-tree').isVisible()
+    && (await page.inputValue('#pp-from')) === 'Putnam 1989, A3' && (await page.inputValue('#pp-note')) === 'A cute identity hides behind it.', 'with every part that holds something open: topics, solution, origin, note');
   check(/Sent already\?/.test(await page.textContent('#pp-saved')), `and a word that it may have been sent (${await page.textContent('#pp-saved')})`);
   check(JSON.stringify(await page.evaluate(() => { const d = window.propose.readDraft(); return [d.methods, d.newMethods, d.newMethodsUnder, d.difficulty]; })) === '[["induction"],["Zig-zag pairing"],{"Zig-zag pairing":"Proof strategies"},"medium"]',
     'methods, a new one in its group, and the difficulty come back too');
