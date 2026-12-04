@@ -806,14 +806,13 @@ textarea.pp-grow { resize: none; overflow-y: hidden; }          /* it grows with
 textarea.pp-grow.is-full { overflow-y: auto; }
 .pp-field-error { margin-top: 8px; padding: 6px 0 6px 12px; border-left: 2px solid var(--danger); color: var(--danger); font-size: var(--fs-note); line-height: var(--lh-note); overflow-wrap: anywhere; }
 .pp-field-error code { color: var(--ink); white-space: pre-wrap; }
-/* the four lines that open in place: + and the words, what they hold after them */
+/* the four lines that open in place: + and the words */
 .pp-part { margin-top: 10px; }
 .pp-field-error + .pp-part { margin-top: 14px; }          /* the first line under the statement */
 .pp-add { display: flex; align-items: baseline; width: 100%; padding: 5px 0; border: 0; background: none; color: var(--ink); font-size: var(--fs-sm); line-height: var(--lh-sm); text-align: left; cursor: pointer; }
 .pp-add::before, .pp-details > summary::before { content: "+"; content: "+" / ""; flex: none; width: 2ch; color: var(--accent-text); }   /* the face's own sign, not read out */
 .pp-add[aria-expanded="true"]::before, .pp-details[open] > summary::before { content: "\2212"; content: "\2212" / ""; }
 .pp-add-label, .pp-details > summary > span:first-child { flex: none; text-decoration: underline solid var(--accent) 1px; text-underline-offset: .2em; }
-.pp-add-sum { min-width: 0; margin-left: 1.4ch; overflow: hidden; color: var(--ink-dim); white-space: nowrap; text-overflow: ellipsis; }
 .pp-add.is-invalid .pp-add-label { color: var(--danger); text-decoration-color: var(--danger); }
 @media (hover: hover) { .pp-add:hover, .pp-details > summary:hover { color: var(--accent-text); } }
 .pp-part-box { padding: 6px 0 6px 2ch; }
@@ -832,7 +831,6 @@ textarea.pp-grow.is-full { overflow-y: auto; }
 }
 .pp-from-list { position: absolute; left: 0; right: 0; top: 100%; }
 .pp-from-list .bank-option-label { flex: none; }
-.pp-add-sum.is-wanted { color: var(--accent-text); }            /* "choose one": what is still needed */
 .pp-tree .tt-name[aria-pressed="true"] { background: var(--wash-strong); background: color-mix(in srgb, var(--c) 30%, transparent); }
 .pp-tree { margin: 2px 0 12px; }
 .pp-tree:focus { outline: none; }

@@ -133,7 +133,6 @@ function choiceTree(root, { nodes, kids, find, path, word, onChange }) {
       for (const a of added) if (a.under) { open.add(a.under); for (const k of path(a.under)) open.add(k); }
       render();
     },
-    names: () => [...chosen.map(s => find(s, true)), ...added.map(a => a.name)],
   };
 }
 
@@ -220,7 +219,8 @@ function togglePart(name) {
   }
 }
 
-/* What each closed line holds, said on the line itself. */
+/* The solution's line says whether there is one; the line under "Where is it from?" says how it is read.  The other lines
+   are their words alone: a draft brought back opens the ones that hold something (setDraft). */
 /* Words written only when they change: Safari drops a click on a line whose words were just written again (leaving a
    field writes them), and a screen reader would say them again. */
 const say = (e, text) => { if (e.textContent !== text) e.textContent = text; };
@@ -229,13 +229,8 @@ function renderSummaries(d) {
   const from = String(d.from || '').trim(), r = P.parseOrigin(from, cat);
   const read = r.known ? P.originLabel(cat, r.origin, r.originDate, r.originNumber) : from;
   const t = r.known && cat.byType.origin.get(r.origin), bare = t && !r.originDate && !r.originNumber && !OWN_KINDS.has(t.kind);
-  say($('pp-from-sum'), read);
   say($('pp-from-read'), !from ? '' : bare ? `Then the year and the problem, as in ${usualForm(t)}.` : r.known ? `Read as ${read}.`
     : 'Not a competition we know: kept as written, as a reference.');
-  const about = topics.names();
-  say($('pp-about-sum'), about.length ? about.join(', ') : 'choose one');
-  $('pp-about-sum').classList.toggle('is-wanted', !about.length);
-  say($('pp-note-sum'), String(d.note || '').replace(/\s+/g, ' ').trim());
 }
 
 /* ------------------------------------------------------------------ "Where is it from?": the competitions the bank knows */
@@ -350,7 +345,9 @@ function setDraft(d) {
   topics.setNew((d.newArea || []).map(name => ({ name, under: (d.newAreaUnder || {})[name] || null })));
   methods.set(d.methods);
   methods.setNew((d.newMethods || []).map(name => ({ name, under: (d.newMethodsUnder || {})[name] ? `g:${d.newMethodsUnder[name]}` : null })));
+  if ((d.area || []).length || (d.newArea || []).length) openPart('about');
   if (String(d.solution || '').trim()) openPart('solution');
+  if (String(d.from || '').trim()) openPart('from');
   if (String(d.note || '').trim()) openPart('note');
   autosizeAll();
   onDraftChange({ save: false });
