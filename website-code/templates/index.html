@@ -1,50 +1,129 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="sec">
-    <h1 class="node lit">Math Olympiad Club at ETHZ</h1>
-    <div class="intro">
-        <div class="prose">
-            <p>We are a group of passionate mathematicians dedicated to solving challenging problems and exploring the beauty of mathematics. Our club focuses on preparing for and participating in mathematical competitions.</p>
-            <p>Our mission is to encourage problem-solving skills, and provide a space for students to meet and challenge themselves with Olympiad-style problems. Whether you’re a beginner or an experienced problem-solver, we hope you’ll find something in our meetings to inspire you.</p>
+<section class="sec hero">
+    <div>
+        <h1 class="node lit">Math Olympiad Club at ETHZ</h1>
+        <div class="item goals">
+            <h2>Our goals</h2>
+            <ul class="dash">
+                <li>Develop <span class="nb">problem-solving</span> skills</li>
+                <li>Prepare for math competitions</li>
+                <li>Encourage collaboration and learning</li>
+            </ul>
         </div>
-        <a class="chat" href="https://chat.whatsapp.com/Lb3YqmnlctwBltOA1r1PLO" target="_blank" rel="noopener noreferrer"><svg class="chat-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>Join our WhatsApp group chat</span></a>
+        <a class="chat" href="{{ club_chat }}" target="_blank" rel="noopener noreferrer"><svg class="chat-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>Join our WhatsApp group chat</span></a>
+    </div>
+    <!-- the club's seal, with our sponsor in the place of its sigma: the logo in front, whole, and each line of the seal goes on
+         until it nearly touches the logo, then stops (the hole of static/images/seal-hole.svg, which site.css lays over all the
+         lines: the logo's own shape, a little larger). The seal is drawn line by line on arrival, then set in motion (site.css). What moves
+         is a picture of its own, turned as it is by the browser, never drawn again: the two small circles go round the hexagon,
+         and the triangle and the square turn on themselves, each around its centre: (-147.22, 15) and (131.94, 36) in the units
+         of the seal, which is 644 across. "Exclusive sponsor" is written inside the circle, along its bottom, as on a seal (its
+         caption below says it to a screen reader). -->
+    <figure class="seal">
+        <div class="seal-art">
+            <div class="seal-lines">
+                <svg class="seal-still" viewBox="-322 -322 644 644" aria-hidden="true" focusable="false">
+                    <g class="seal-ring"><circle pathLength="1" r="318" transform="rotate(-90)"/></g>
+                    <g class="seal-hex"><polygon pathLength="1" points="0,-180 155.88,-90 155.88,90 0,180 -155.88,90 -155.88,-90"/></g>
+                    <g class="seal-frame"><line pathLength="1" x1="-155.88" y1="-90" x2="155.88" y2="-90"/><line pathLength="1" x1="155.88" y1="90" x2="-155.88" y2="90"/><line pathLength="1" x1="0" y1="-180" x2="0" y2="180"/></g>
+                    <defs><path id="seal-arc" d="M-296 0A296 296 0 0 0 296 0"/></defs>
+                    <text class="seal-word"><textPath href="#seal-arc" startOffset="50%" text-anchor="middle">Exclusive sponsor</textPath></text>
+                    <g class="seal-web"><line pathLength="1" x1="-155.88" y1="-90" x2="0" y2="90"/><line pathLength="1" x1="155.88" y1="-90" x2="0" y2="90"/><line pathLength="1" x1="-155.88" y1="90" x2="0" y2="-90"/><line pathLength="1" x1="155.88" y1="90" x2="0" y2="-90"/><line pathLength="1" x1="0" y1="-180" x2="-77.94" y2="0"/><line pathLength="1" x1="0" y1="-180" x2="77.94" y2="0"/><line pathLength="1" x1="0" y1="180" x2="-77.94" y2="0"/><line pathLength="1" x1="0" y1="180" x2="77.94" y2="0"/><line pathLength="1" x1="-155.88" y1="-90" x2="0" y2="-54"/><line pathLength="1" x1="155.88" y1="-90" x2="0" y2="-54"/><line pathLength="1" x1="-155.88" y1="90" x2="0" y2="54"/><line pathLength="1" x1="155.88" y1="90" x2="0" y2="54"/><polygon pathLength="1" points="-77.94,0 0,-54 77.94,0 0,54"/></g>
+                </svg>
+                <svg class="seal-orbit" viewBox="-194 -194 388 388" aria-hidden="true" focusable="false"><circle pathLength="1" cy="-154" r="39" transform="rotate(-90 0 -154)"/><circle pathLength="1" cy="154" r="39" transform="rotate(90 0 154)"/></svg>
+                <svg class="seal-tri" viewBox="-92 -92 184 184" aria-hidden="true" focusable="false"><polygon pathLength="1" points="0,-90 77.94,45 -77.94,45"/><polyline pathLength="1" points="47.22,45 47.22,21 64.08,21"/></svg>
+                <svg class="seal-sq" viewBox="-78 -78 156 156" aria-hidden="true" focusable="false"><rect pathLength="1" x="-54" y="-54" width="108" height="108"/></svg>
+            </div>
+            {% include "sponsor-logo.svg" %}
+        </div>
+        <figcaption class="vh">Exclusive sponsor</figcaption>
+    </figure>
+</section>
+
+<section class="sec ruled about" aria-label="About the club">
+    <p class="sessions"><strong>Weekly sessions</strong> <span>Wednesdays, 18:00–20:00</span> <span>HG F 26.5</span> <span class="when">16 Sep – 16 Dec 2026</span></p>
+    <!-- what we are: its first sentence, the rest one click away (as the riddle's answer): the page shows the
+         essentials and keeps the rest folded -->
+    <div class="prose">
+        <p>We are a group of passionate mathematicians dedicated to solving challenging problems and exploring the beauty of mathematics.</p>
+        <details class="more fold">
+            <summary><span class="when-closed">More about us</span><span class="when-open">Less</span></summary>
+            <p>Our club focuses on preparing for and participating in mathematical competitions.</p>
+            <p>Our mission is to encourage problem-solving skills, and provide a space for students to meet and challenge themselves with Olympiad-style problems. Whether you’re a beginner or an experienced problem-solver, we hope you’ll find something in our meetings to inspire you.</p>
+        </details>
     </div>
 </section>
 
-<section class="sec ruled trio" aria-label="Sessions, sponsor and goals">
-    <div class="item">
-        <h2>Weekly sessions</h2>
-        <p class="when">HS26, 16 Sep – 16 Dec 2026</p>
-        <dl class="kv">
-            <dt>When</dt><dd>Wednesdays, 18:00–20:00</dd>
-            <dt>Where</dt><dd>HG F 26.5</dd>
-        </dl>
-    </div>
-    <div class="item">
-        <h2>Exclusive sponsor</h2>
-        <p>We are proudly supported by</p>
-        <span class="sponsor-logo" role="img" aria-label="Jane Street"></span>
-    </div>
-    <div class="item">
-        <h2>Our goals</h2>
-        <ul class="dash">
-            <li>Develop <span class="nb">problem-solving</span> skills</li>
-            <li>Prepare for math competitions</li>
-            <li>Encourage collaboration and learning</li>
-        </ul>
+{%- if riddle_count %}
+
+<section class="sec ruled lone">
+    <!-- Miscellaneous: the riddle of the day, to be done in one's head. One of the riddles of problem-bank/miscellaneous/ (bank/riddles.py),
+         the same for every visitor on a given day: static/js/riddle.js works out which from the date and fetches that one alone.
+         Its title is the only way to riddles.html, which lists them all: a link that does not look like one, for the curious. -->
+    <div class="item riddle" id="riddle" data-count="{{ riddle_count }}" data-from="{{ url_for('static', filename='riddles/') }}">
+        <h2><a href="{{ url_for('riddles') }}">Miscellaneous</a></h2>
+        <p class="when"><span class="nb">If done in your head,</span> <span class="nb">a riddle a day</span> <span class="nb">keeps the doctor away.</span></p>
+        <p class="riddle-text"></p>
+        <div class="riddle-fig" hidden></div>
+        <details class="riddle-answer fold" hidden>
+            <summary><span class="when-closed">Show the answer</span><span class="when-open">Hide the answer</span></summary>
+            <p><span class="riddle-said"></span><span class="riddle-why"></span></p>
+        </details>
     </div>
 </section>
+{%- endif %}
 
 <section class="sec ruled">
     <h2 class="sec-title">Executive Committee</h2>
-    <dl class="team">
+    <!-- First the posts that one person holds, in large, so that who leads the club is seen at once. Then the two teams,
+         one click away: a figure where there is room for it (site.css); a narrow screen and a screen reader get the list under it, which says
+         the same: change both. A team is a circle through its members: the six Training Coordinators are the corners of a
+         regular hexagon, the four Problem Finders those of a square, and the two share the side from Antoine to Spas, who
+         are in both. The three Reviewers, Antoine, Spas and Ana, are three corners in a row of the hexagon: their triangle
+         is shaded inside it (a circle of their own cannot be: through Antoine and Spas and Ana there is only the hexagon's). first circle, centre (300, 200), radius 150, a corner every 60 degrees from 0; second circle, centre
+         (477.45, 302.45), radius 75 x sqrt 2, a corner every 90 degrees from 15. -->
+    <dl class="officers">
         <div><dt>Co-founder &amp; President</dt><dd>Antoine du Fresne</dd></div>
         <div><dt>Treasurer</dt><dd>Spas Dimitrov</dd></div>
-        <div><dt>Training Coordinator</dt><dd><span class="nm">Antoine du Fresne</span>, <span class="nm">Spas Dimitrov</span>, <span class="nm">Ana Cirjea</span>, <span class="nm">Thomas Kollar-Munteanu</span>, <span class="nm">Evelyn Ebneter</span></dd></div>
         <div><dt>Competitions Coordinator</dt><dd>Georg Anegg</dd></div>
         <div><dt>Event Organiser / Communication</dt><dd>David Schindler</dd></div>
-        <div><dt>Problem Finder</dt><dd><span class="nm">Antoine du Fresne</span>, <span class="nm">Spas Dimitrov</span>, <span class="nm">Arnav Naidu</span>, <span class="nm">David Schindler</span></dd></div>
     </dl>
+    <details class="teams fold">
+        <summary><span class="when-closed">Show the teams</span><span class="when-open">Hide the teams</span></summary>
+        {#- on(): somebody on a circle whose centre is the origin. The angle (anticlockwise, from the right), the radius, the name,
+            then where the name is written from the dot: the side its text grows from, x, y. -#}
+        {%- macro on(angle, radius, name, anchor='start', x=12, y=5) %}
+                <g transform="rotate({{ -angle }}) translate({{ radius }})"><circle class="team-dot" r="3.2"/><g transform="rotate({{ angle }})" text-anchor="{{ anchor }}"><text class="team-name" x="{{ x }}" y="{{ y }}">{{ name|e }}</text></g></g>
+        {%- endmacro %}
+        <svg class="team-fig" viewBox="52 46 680 382" aria-hidden="true" focusable="false">
+            <g transform="translate(300 200)">
+                <circle class="team-ring" r="150"/>
+                <polygon class="team-poly" points="150,0 75,-129.9 -75,-129.9 -150,0 -75,129.9 75,129.9"/>
+                <text class="team-post" text-anchor="middle" y="4">Training Coordinator</text>
+                <g><polygon class="team-poly team-shade" points="150,0 75,129.9 -75,129.9"/><text class="team-post" text-anchor="middle" x="20" y="116">Reviewer</text></g>
+                {{- on(0, 150, 'Antoine du Fresne', 'start', 12, -12) }}
+                {{- on(60, 150, 'Thomas Kollar-Munteanu', 'start', 10, -8) }}
+                {{- on(120, 150, 'Evelyn Ebneter', 'end', -10, -8) }}
+                {{- on(180, 150, 'Adam Bekkar', 'end', -12, 5) }}
+                {{- on(240, 150, 'Ana Cirjea', 'end', -10, 18) }}
+                {{- on(300, 150, 'Spas Dimitrov', 'end', -12, 40) }}
+            </g>
+            <g transform="translate(477.45 302.45)">
+                <circle class="team-ring" r="106.07"/>
+                <polyline class="team-poly" points="-27.45,-102.45 102.45,-27.45 27.45,102.45 -102.45,27.45"/>
+                <text class="team-post" text-anchor="middle" y="4">Problem Finder</text>
+                {{- on(15, 106.07, 'David Schindler') }}
+                {{- on(285, 106.07, 'Arnav Naidu', 'start', 12, 14) }}
+            </g>
+        </svg>
+        <dl class="team">
+            <div><dt>Training Coordinator</dt><dd><span class="nm">Antoine du Fresne</span>, <span class="nm">Spas Dimitrov</span>, <span class="nm">Ana Cirjea</span>, <span class="nm">Thomas Kollar-Munteanu</span>, <span class="nm">Evelyn Ebneter</span>, <span class="nm">Adam Bekkar</span></dd></div>
+            <div><dt>Reviewer</dt><dd><span class="nm">Antoine du Fresne</span>, <span class="nm">Spas Dimitrov</span>, <span class="nm">Ana Cirjea</span></dd></div>
+            <div><dt>Problem Finder</dt><dd><span class="nm">Antoine du Fresne</span>, <span class="nm">Spas Dimitrov</span>, <span class="nm">Arnav Naidu</span>, <span class="nm">David Schindler</span></dd></div>
+        </dl>
+    </details>
 </section>
-{% endblock %}
+{% if riddle_count %}<script type="module" src="{{ url_for('static', filename='js/riddle.js') }}{{ v }}"></script>
+{% endif %}{% endblock %}

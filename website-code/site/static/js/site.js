@@ -4,6 +4,7 @@
      A page restored by Back/Forward, and the other open tabs, follow a choice made elsewhere.
    - The web fonts: their style sheet (fonts.css) put to use once the page has been painted.
    - The footer year (the build writes it too; this keeps it right in a new year).
+   - The way home: between the home page and another, its big seal folds into the header's small one, or comes out of it.
    - A pinch keeps the header on screen: on a trackpad it magnifies only the page, and on a touch screen the header follows it.
    - A page whose script fails to load (a network error, a partial deploy, a browser too old) shows its
      [data-load-error] message instead of staying empty.  The page's module sets <html data-ready> when it has started;
@@ -57,15 +58,13 @@
   } catch (e) { /* old browser */ }
   window.addEventListener('storage', function (e) { if (e.key === 'color-mode' && e.newValue) apply(e.newValue); });
 
-  // the other theme's logos (backgrounds in site.css, so not fetched yet) start downloading as soon as the button is
-  // pointed at, pressed or focused: they would otherwise arrive during the fade
+  // the other theme's seal (a background in site.css, so not fetched yet) starts downloading as soon as the button is
+  // pointed at, pressed or focused: it would otherwise arrive during the fade
   var warmed = false;
   function warmOtherTheme(e) {
     if (warmed || !staticBase || !e.target.closest || !e.target.closest('#theme-toggle')) return;
     warmed = true;
-    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', files = ['images/club_logo_' + t + '_176.webp?v=2'];
-    if (document.querySelector('.sponsor-logo')) files.push('images/janestreet_logo_' + t + '_512.webp');
-    files.forEach(function (f) { new Image().src = staticBase + f; });
+    new Image().src = staticBase + 'images/club_logo_' + (root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark') + '_176.webp?v=2';
   }
   ['pointerover', 'pointerdown', 'focusin'].forEach(function (ev) { document.addEventListener(ev, warmOtherTheme, true); });
 
@@ -99,6 +98,51 @@
     var done = function () { if (fading === fade) { fading = null; root.classList.remove('theme-switching'); } };
     fade.ready.catch(function () { /* skipped by a second click: the colours have still changed */ });
     fade.finished.then(done, done);
+  });
+
+  // The way home, with no word for it: leaving the home page by a link, its big seal folds into the small one of the
+  // header, and a click on the small one unfolds it again (site.css: the classes below name what the browser moves).
+  // It runs only where it shows what it means: between the home page and another, by a link (not Back, Forward or a
+  // reload), the big seal on screen when it leaves. Any other change of page skips the browser's transition: at once,
+  // as always. A browser that does not say where it goes (no Navigation API) is told by the link last clicked.
+  var homePath = staticBase ? new URL(staticBase + '../', location.href).pathname : '/';
+  function isHome(url) {
+    var p;
+    try { p = new URL(url, location.href).pathname; } catch (e) { return false; }
+    return p === homePath || p === homePath + 'index.html';
+  }
+  var followed = null, followedAt = 0;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    followed = a ? a.href : null;
+    followedAt = Date.now();
+  }, true);
+  function onScreen(el) {     // at least a third of it
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    var w = Math.min(r.right, innerWidth) - Math.max(r.left, 0), h = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+    return w > 0 && h > 0 && w * h >= r.width * r.height / 3;
+  }
+  function settle() { root.classList.remove('vt-seal', 'vt-hero', 'vt-brand'); }
+  window.addEventListener('pageswap', function (e) {      // the page left, before its picture is taken
+    var t = e.viewTransition, act = e.activation;
+    settle();
+    if (!t) return;
+    var to = act && act.entry ? act.entry.url : (Date.now() - followedAt < 10000 ? followed : null);
+    var home = root.getAttribute('data-page') === 'home';
+    if ((act && act.navigationType !== 'push') || !to || home === isHome(to) || (home && !onScreen(document.querySelector('.seal-lines')))) { t.skipTransition(); return; }
+    root.classList.add('vt-seal', home ? 'vt-hero' : 'vt-brand');
+  });
+  window.addEventListener('pagereveal', function (e) {    // the page arrived at, before it is first painted
+    var t = e.viewTransition, act = window.navigation && window.navigation.activation;
+    settle();
+    if (!t) return;
+    var from = act ? act.from && act.from.url : document.referrer;
+    var home = root.getAttribute('data-page') === 'home';
+    if ((act && act.navigationType !== 'push') || !from || home === isHome(from)) { t.skipTransition(); return; }
+    root.classList.add('vt-seal', home ? 'vt-hero' : 'vt-brand');
+    if (home) root.classList.add('seal-whole');
+    t.finished.then(settle, settle);
   });
 
   // A pinch on a touch screen is the browser's own: it moves the "visual viewport" inside the page, and a fixed element

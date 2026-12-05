@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="sec">
+    <h1 class="node lit">Events</h1>
+    <div class="prose">
+        <p>No event is announced yet.</p>
+    </div>
+</section>
+
+<!-- The competitions we prepare for, one at a time (static/js/carousel.js; without it the row still slides by hand), each
+     with its own logo, taken from the competition's own documents on 5 December 2026 (static/images/logos/): the IMC's
+     from its 2026 poster, rebuilt as lines from the poster's own (sharp at any zoom); the ICMC's from its paper of round
+     one 2026 and the SMMC's from its 2025 paper, pictures at three times their size, their white taken away, and a copy
+     with white letters for the dark theme (site.css shows the one of the theme). Their dates: the competitions' sites. -->
+<section class="sec ruled" aria-labelledby="competitions">
+    <h2 class="sec-title" id="competitions">Competitions</h2>
+    <div class="carousel" aria-roledescription="carousel" aria-labelledby="competitions">
+        <div class="carousel-track" tabindex="0">
+            <figure class="slide" aria-roledescription="slide" aria-label="1 of 3">
+                <div class="slide-art"><img class="slide-logo logo-imc" src="{{ url_for('static', filename='images/logos/imc.svg') }}" width="260" height="310" alt="The logo of the IMC"></div>
+                <figcaption><a class="slide-name" href="https://www.imc-math.org.uk/" target="_blank" rel="noopener noreferrer">IMC</a><span class="slide-line">International Mathematics Competition for University Students: we go to Bulgaria for two days of five problems, with students from all over the world.</span><span class="slide-when">2–9 August 2027</span></figcaption>
+            </figure>
+            <figure class="slide" aria-roledescription="slide" aria-label="2 of 3">
+                <div class="slide-art"><img class="slide-logo logo-icmc theme-light" src="{{ url_for('static', filename='images/logos/icmc-light.webp') }}" width="1100" height="381" loading="lazy" alt="The logo of the ICMC"><img class="slide-logo logo-icmc theme-dark" src="{{ url_for('static', filename='images/logos/icmc-dark.webp') }}" width="1100" height="381" loading="lazy" alt="The logo of the ICMC"></div>
+                <figcaption><a class="slide-name" href="https://icmathscomp.org/" target="_blank" rel="noopener noreferrer">ICMC</a><span class="slide-line">Imperial–Cambridge Mathematics Competition: a first round in November, here at ETHZ, then a second round and a team competition.</span><span class="slide-when">Round 2: 28 February 2027</span></figcaption>
+            </figure>
+            <figure class="slide" aria-roledescription="slide" aria-label="3 of 3">
+                <div class="slide-art"><img class="slide-logo logo-smmc theme-light" src="{{ url_for('static', filename='images/logos/smmc-light.webp') }}" width="1280" height="260" loading="lazy" alt="The logo of the SMMC"><img class="slide-logo logo-smmc theme-dark" src="{{ url_for('static', filename='images/logos/smmc-dark.webp') }}" width="1280" height="260" loading="lazy" alt="The logo of the SMMC"></div>
+                <figcaption><a class="slide-name" href="https://www.simonmarais.org/" target="_blank" rel="noopener noreferrer">SMMC</a><span class="slide-line">Simon Marais Mathematics Competition: two papers of three hours, here at ETHZ, alone or in pairs.</span><span class="slide-when">Every October</span></figcaption>
+            </figure>
+        </div>
+        <div class="carousel-arrows">
+            <button class="carousel-btn carousel-prev" type="button" aria-label="Previous competition"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="14.5,6 8.5,12 14.5,18"/></svg></button>
+            <button class="carousel-btn carousel-next" type="button" aria-label="Next competition"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9.5,6 15.5,12 9.5,18"/></svg></button>
+        </div>
+    </div>
+</section>
+<script type="module" src="{{ url_for('static', filename='js/carousel.js') }}{{ v }}"></script>
+{% endblock %}

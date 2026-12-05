@@ -63,14 +63,15 @@ association-documents/      ← statutes.tex + statutes.pdf, signed founding min
 problem-bank/
   problems/                 ← one .tex per problem; _template.tex; _preview.tex (VS Code)
   appendix/                 ← shared results (theorem + proof), cited from solutions with \appendixref{name}
+  miscellaneous/            ← the riddles of the website's Miscellaneous corner (a riddle a day on the home page)
   tags.yml, preamble.tex, references.bib
   work-in-progress/         ← problems still in construction (magic problems), git-ignored, local only
   known-errors.md           ← mistakes in statements/solutions still to fix (temporary)
   history-review.md         ← AI history pass results to review (temporary)
 website-code/
   build.py                  ← validates, compiles, writes site data + engine bundle, renders templates/ into site/
-  bank/                     ← Python library: paths, tags, problem parser/validator, shared results, stitch, data
-  templates/                ← Jinja2 templates (base, index, problems, propose)
+  bank/                     ← Python library: paths, tags, problem parser/validator, shared results, stitch, data, riddles
+  templates/                ← Jinja2 templates (base, index, events, riddles, problems, propose; sponsor-logo.svg is a part of index)
   site/                     ← the site as served (GitHub Pages); site/static/js/bank-*.js is the page's code
   tools/                    ← busytex_bundle.py (in-browser TeX engine bundle)
   tests/                    ← unit (node:test), python (unittest), e2e (Playwright)

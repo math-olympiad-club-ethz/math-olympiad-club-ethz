@@ -21,7 +21,7 @@ if (!existsSync(join(SITE, 'problems.html'))) { console.log('site/problems.html 
 // stricter layout shift (the site's own: nothing jumps), and the bytes of today with about a third to spare.
 // Interactions: 200 ms, the "good" INP.
 const LOAD = { fcp: 1800, lcp: 2500, cls: 0.02, blocking: 200 };
-const BYTES = { 'index.html': 200e3, 'problems.html': 230e3, 'propose.html': 270e3 };
+const BYTES = { 'index.html': 200e3, 'events.html': 300e3, 'riddles.html': 300e3, 'problems.html': 230e3, 'propose.html': 270e3 };
 const INTERACTION = 200;
 const STATEMENT = 6000;           // a first statement on slow 4G: the drawing code (PDF.js) and, alongside it, one PDF of the build's previews
 const STATEMENT_READ = 3000;      // the same once the list has been read a moment: the drawing code came meanwhile
@@ -101,7 +101,7 @@ const overLoad = (m, page) => m.fcp > LOAD.fcp || m.lcp > LOAD.lcp || m.cls > LO
 
 try {
   console.log('\n1. arrival on a phone, slow 4G');
-  for (const page of ['index.html', 'problems.html', 'propose.html']) {
+  for (const page of ['index.html', 'events.html', 'riddles.html', 'problems.html', 'propose.html']) {
     let m = await arrival(page);
     if (overLoad(m, page)) m = best(m, await arrival(page));        // measured again before it counts as slow
     console.log(` ${page}`);

@@ -1,6 +1,7 @@
 // End-to-end test of what the sticky header and row of filters, the bubbles and a phone ask of the site, in headless Chromium (mobile
 // emulation for the phone): no download the visitor did not ask for, nothing hidden under what is stuck, no stray bubble,
-// no page wider than a phone, a theme fade that swallows no click.  (The trackpad pinch: pinch.mjs.)
+// no page wider than a phone, a theme fade that swallows no click, and the home page: its seal that moves and folds into the
+// header's on the way out, its committee as a figure, its riddle of the day.  (The trackpad pinch: pinch.mjs.)
 // Needs a built site (python3 build.py --preview) and the engine bundle in site/static/busytex/.
 //   node tests/e2e/phone-and-chrome.mjs            exit 0 = pass
 import { chromium, devices } from 'playwright';
@@ -203,7 +204,7 @@ try {
     check(sizes.length === 0, `no field under 16 px, which would make an iPhone zoom${sizes.length ? ': ' + sizes.join(', ') : ''}`);
     await c.close();
 
-    for (const width of [345, 359, 360, 390]) {
+    for (const width of [345, 374, 375, 390]) {
       const n = await browser.newContext({ ...devices['iPhone 14'], viewport: { width, height: 700 } });
       const q = watch(await n.newPage());
       await q.goto(`${base}/index.html`);
@@ -217,7 +218,7 @@ try {
   }
 
   console.log('4b. nothing jumps on arrival');
-  for (const [path, most] of [['problems.html', 0.02], ['problems.html?a=analysis', 0.05], ['index.html', 0.02], ['propose.html', 0.02]]) {
+  for (const [path, most] of [['problems.html', 0.02], ['problems.html?a=analysis', 0.05], ['index.html', 0.02], ['events.html', 0.02], ['riddles.html', 0.02], ['propose.html', 0.02]]) {
     const c = await phone();
     const p = watch(await c.newPage());
     // each shift with what moved (its id, class or tag, and from where to where), so that a failure names the element
@@ -275,6 +276,234 @@ try {
     const html = readFileSync(join(SITE, '404.html'), 'utf8');
     const local = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m => m[1]).filter(u => !/^(https?:|mailto:|#|data:|blob:)/.test(u));
     check(local.length > 0 && local.every(u => u.startsWith('/')), `its links are absolute, so they work at any depth${local.find(u => !u.startsWith('/')) ? ': ' + local.find(u => !u.startsWith('/')) : ''}`);
+  }
+
+  console.log('8. the home page: the seal and the committee');
+  {
+    const MOVING = ['.seal-orbit', '.seal-tri', '.seal-sq'];
+    const seal = p => p.evaluate(sel => {
+      const logo = document.querySelector('.sponsor-logo'), art = document.querySelector('.seal-art').getBoundingClientRect();
+      return {
+        turned: sel.map(s => getComputedStyle(document.querySelector(s)).transform),
+        undrawn: [...document.querySelectorAll('.seal-art [pathLength]')].filter(e => parseFloat(getComputedStyle(e).strokeDashoffset) > 0).length,
+        // lines, not a picture: sharp at any zoom; and after the lines of the seal in the page, so in front of them
+        drawn: logo.matches('svg') && !!logo.querySelector('path') && !getComputedStyle(logo).backgroundImage.includes('url'),
+        front: !!(document.querySelector('.seal-lines').compareDocumentPosition(logo) & Node.DOCUMENT_POSITION_FOLLOWING),
+        sized: [...document.querySelectorAll('.seal-art svg')].every(s => { const r = s.getBoundingClientRect(); return r.width > 0 && r.left >= art.left - 1 && r.right <= art.right + 1 && r.top >= art.top - 1 && r.bottom <= art.bottom + 1; }),
+        // the seal's upright line where it comes down onto the logo (it meets the n of "Jane"): a strip 5 px wide around it,
+        // from 40 units of the seal above the middle (the seal is 644 across) down to the middle
+        strip: { x: Math.round(art.left + art.width / 2) - 2, y: Math.floor(art.top + art.height / 2 - 40 * art.width / 644), width: 5, height: Math.ceil(40 * art.width / 644) },
+        unit: art.width / 644,
+      };
+    }, MOVING);
+    const SHARP = 3;                                  // device pixels for a px: the gap looked for is under 2 px
+    const open = async options => {
+      const c = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: SHARP, ...options });
+      const p = watch(await c.newPage());
+      await p.goto(`${base}/index.html`);
+      return { c, p };
+    };
+    // Down a strip of the page: the last row that has the amber of the seal's lines before the first row that has the
+    // black of the logo, and how many rows of bare paper lie between the two (device pixels).
+    const reader = await (await browser.newContext()).newPage();
+    const reach = async (p, strip) => reader.evaluate(async shot => {
+      const i = new Image(); i.src = 'data:image/png;base64,' + shot; await i.decode();
+      const c = document.createElement('canvas'); c.width = i.width; c.height = i.height;
+      const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+      const d = g.getImageData(0, 0, c.width, c.height).data;
+      let line = -1, logo = -1;
+      for (let y = 0; y < c.height && logo < 0; y++) for (let x = 0; x < c.width; x++) {
+        const k = (y * c.width + x) * 4, [r, gr, b] = [d[k], d[k + 1], d[k + 2]];
+        if (r < 90 && gr < 90 && b < 90) { logo = y; break; }
+        if (r > 100 && r - b > 70) line = y;
+      }
+      return { line, logo, gap: logo - line - 1 };
+    }, (await p.screenshot({ clip: strip })).toString('base64'));
+    const { c, p } = await open({});
+    await p.waitForTimeout(3200);                    // drawn in 2.75 s
+    const a = await seal(p);
+    await p.waitForTimeout(500);
+    const b = await seal(p);
+    check(a.undrawn === 0 && MOVING.every((_, i) => a.turned[i] !== 'none' && a.turned[i] !== b.turned[i]), `the seal is drawn, then moves: the circles go round, the triangle and the square turn (${a.undrawn} lines not drawn)`);
+    check(a.drawn && a.front, 'the sponsor\'s logo is drawn in lines, so sharp however far the page is magnified, and it is in front of the seal');
+    const met = await reach(p, a.strip), clear = met.gap / SHARP / a.unit;      // in units of the seal
+    check(met.line >= 0 && met.logo > met.line && clear >= 1 && clear <= 6, `a line of the seal goes on until it nearly touches the logo, and stops: ${clear.toFixed(1)} units of bare paper between the upright line and the letter under it (1 to 6)`);
+    check(a.sized, 'each picture of the seal has its place inside the seal (one with no place of its own would be drawn at the browser\'s size)');
+    const word = await p.evaluate(() => {
+      const box = s => document.querySelector(s).getBoundingClientRect(), ring = box('.seal-ring circle'), t = box('.seal-word'), hex = box('.seal-hex polygon');
+      return { text: document.querySelector('.seal-word').textContent, inside: t.top > hex.bottom && t.bottom < ring.bottom && t.left > ring.left && t.right < ring.right,
+        said: document.querySelector('.seal figcaption').textContent, mark: document.querySelector('.brand').getAttribute('aria-current') };
+    });
+    check(word.text === 'Exclusive sponsor' && word.inside && word.said === 'Exclusive sponsor', '"Exclusive sponsor" is written inside the circle, under the hexagon, as on a seal (and a screen reader is told it)');
+    check(word.mark === 'page', 'on the home page the header\'s seal is marked as the page you are on, as a word of the header is on its own page');
+
+    // the committee: wide, the figure; the list out of sight says the same
+    const team = () => p.evaluate(() => {
+      const box = e => e.getBoundingClientRect(), mid = r => [r.left + r.width / 2, r.top + r.height / 2];
+      const fig = document.querySelector('.team-fig'), posts = {};
+      const people = [...fig.querySelectorAll('.team-dot')].map(d => ({ at: mid(box(d)), name: d.parentNode.querySelector('.team-name').textContent, alone: d.parentNode.querySelector('.team-post')?.textContent }));
+      for (const ring of fig.querySelectorAll('.team-ring')) {            // whoever is on a circle holds its post
+        const r = box(ring), [x, y] = mid(r);
+        posts[ring.parentNode.querySelector(':scope > .team-post').textContent] = people.filter(q => Math.abs(Math.hypot(q.at[0] - x, q.at[1] - y) - r.width / 2) < 0.75).map(q => q.name).sort();
+      }
+      for (const shade of fig.querySelectorAll('.team-shade')) {          // whoever is at a corner of a shaded triangle holds its post
+        const m = shade.getScreenCTM(), corners = [...shade.points].map(pt => [m.a * pt.x + m.c * pt.y + m.e, m.b * pt.x + m.d * pt.y + m.f]);
+        posts[shade.parentNode.querySelector('.team-post').textContent] = people.filter(q => corners.some(([x, y]) => Math.hypot(q.at[0] - x, q.at[1] - y) < 0.75)).map(q => q.name).sort();
+      }
+      for (const q of people) if (q.alone) posts[q.alone] = [q.name];
+      const list = {};
+      for (const d of document.querySelectorAll('.team > div')) { const names = [...d.querySelectorAll('.nm')].map(n => n.textContent); list[d.querySelector('dt').textContent] = (names.length ? names : [d.querySelector('dd').textContent]).sort(); }
+      const sorted = o => JSON.stringify(Object.keys(o).sort().map(k => [k, o[k]]));
+      return { same: sorted(posts) === sorted(list), posts: sorted(posts), list: sorted(list), fig: box(fig).width, listWidth: box(document.querySelector('.team')).width, wide: document.documentElement.scrollWidth - innerWidth };
+    });
+    // the page shows the essentials: one sentence of what we are and the four posts; the rest of the text and the teams
+    // are each one click away
+    const folded = await p.evaluate(() => ({ more: document.querySelector('details.more').open, teams: document.querySelector('details.teams').open,
+      shown: document.querySelector('.about .prose > p').textContent, hidden: !document.querySelector('details.more > p').checkVisibility() && !document.querySelector('.team-fig').checkVisibility() }));
+    check(!folded.more && !folded.teams && folded.hidden && folded.shown.startsWith('We are a group'), 'the home page shows the essentials: one sentence of what we are, the four posts; the rest of the text and the teams wait behind a click');
+    await p.click('details.teams > summary');
+    const wide = await team();
+    check(wide.same, 'the figure of the committee says what the list says: who is on a circle holds its post, and the two who hold both are where the circles meet' + (wide.same ? '' : ` [figure ${wide.posts} | list ${wide.list}]`));
+    check(wide.fig > 700 && wide.listWidth <= 1 && wide.wide <= 0, `on a wide screen the figure is shown (${Math.round(wide.fig)} px) and the list is left to screen readers`);
+    await p.setViewportSize({ width: 390, height: 800 });
+    const narrow = await team();
+    check(narrow.fig === 0 && narrow.listWidth > 200 && narrow.wide <= 0, `on a phone the list is shown (${Math.round(narrow.listWidth)} px wide), not the figure`);
+    // the posts that one person holds, in large above the teams, on every screen: who leads is seen at once
+    const lead = async () => p.evaluate(() => [...document.querySelectorAll('.officers > div')].filter(d => d.checkVisibility()).map(d => d.querySelector('dt').textContent + ': ' + d.querySelector('dd').textContent));
+    const leadNarrow = await lead();
+    await p.setViewportSize({ width: 1280, height: 800 });
+    const leadWide = await lead();
+    check(leadWide.length === 4 && leadNarrow.length === 4 && leadWide[0] === 'Co-founder & President: Antoine du Fresne' && leadWide[1] === 'Treasurer: Spas Dimitrov',
+      `the four posts of one person each are shown first, in large, wide and on a phone (${leadWide.join('; ')})`);
+    await c.close();
+
+    const still = await open({ reducedMotion: 'reduce' });
+    await still.p.waitForTimeout(300);
+    const s = await seal(still.p);
+    check(s.undrawn === 0 && s.turned.every(t => t === 'none'), 'for a visitor who asked for less motion the seal is whole at once, and still');
+    await still.c.close();
+
+    // The way home: leaving the home page by a link, its seal folds into the header's; the header's seal unfolds it again.
+    // What the page arrived at says of its transition: none, skipped, or the pictures the browser moved.
+    const way = async options => {
+      const c = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...options });
+      await c.addInitScript(() => addEventListener('pagereveal', e => {
+        if (!e.viewTransition) { window.__moved = 'none'; return; }
+        window.__moved = 'pending';
+        e.viewTransition.ready.then(() => { window.__moved = [...new Set(document.getAnimations().map(a => a.effect && a.effect.pseudoElement).filter(Boolean))].sort().join(' '); },
+          () => { window.__moved = 'skipped'; });
+      }));
+      return { c, p: watch(await c.newPage()) };
+    };
+    const moved = async q => { await q.waitForTimeout(900); return q.evaluate(() => window.__moved); };
+    const SEAL = '::view-transition-group(home-seal) ::view-transition-new(home-seal) ::view-transition-old(home-seal)';
+    const w = await way({});
+    await w.p.goto(`${base}/index.html`);
+    await w.p.waitForTimeout(3200);
+    await w.p.click('.site-nav a[href$="problems.html"]');
+    const fold = await moved(w.p);
+    await w.p.click('.brand');
+    await w.p.waitForFunction(() => window.__moved);       // the home page is shown: what it shows of its seal at once
+    const whole = await w.p.evaluate(() => [...document.querySelectorAll('.seal-art [pathLength]')].filter(e => parseFloat(getComputedStyle(e).strokeDashoffset) > 0).length);
+    const unfold = await moved(w.p);
+    check(fold === SEAL && unfold === SEAL, `leaving the home page by a link, its seal folds into the header's, and the header's seal unfolds it again; nothing else moves [${fold} | ${unfold}]`);
+    check(whole === 0, `coming home that way, the seal arrives whole, not drawn again (${whole} lines not drawn)`);
+    await w.p.click('.site-nav a[href$="events.html"]');
+    await moved(w.p);
+    await w.p.click('.site-nav a[href$="problems.html"]');
+    const between = await moved(w.p);
+    await w.p.goBack();
+    const back = await moved(w.p);
+    await w.p.goto(`${base}/index.html`);
+    await w.p.waitForTimeout(1000);
+    await w.p.evaluate(() => scrollTo(0, 1400));
+    await w.p.click('.site-nav a[href$="problems.html"]');
+    const away = await moved(w.p);
+    check(between === 'none' && back === 'none' && away === 'none', `any other change of page is at once: between two other pages (${between}), Back (${back}), the home page's seal off screen (${away})`);
+    await w.c.close();
+    const calm = await way({ reducedMotion: 'reduce' });
+    await calm.p.goto(`${base}/index.html`);
+    await calm.p.click('.site-nav a[href$="problems.html"]');
+    const quiet = await moved(calm.p);
+    check(quiet === 'none', `for a visitor who asked for less motion, pages change at once (${quiet})`);
+    await calm.c.close();
+  }
+
+  console.log('9. Miscellaneous: the riddle of the day, and all of them');
+  {
+    // a visitor somewhere: what the home page's block shows once the day's riddle has arrived, and what was fetched for it
+    const visit = async timezoneId => {
+      const c = await browser.newContext({ viewport: { width: 1280, height: 800 }, timezoneId });
+      const p = watch(await c.newPage());
+      const asked = [];
+      p.on('request', r => { if (/\/static\/riddles\//.test(r.url())) asked.push(r.url().replace(/.*\/static\/riddles\//, '')); });
+      await p.goto(`${base}/index.html`);
+      await p.waitForFunction(() => document.getElementById('riddle')?.dataset.riddle, null, { timeout: 5000 }).catch(() => {});
+      const seen = await p.evaluate(() => {
+        const box = document.getElementById('riddle'), answer = box.querySelector('.riddle-answer');
+        return { id: box.dataset.riddle || '', count: +box.dataset.count, title: box.querySelector('h2').textContent, text: box.querySelector('.riddle-text').textContent.trim(),
+          // there, its line to click in sight, and what it says not drawn (a closed <details> keeps its content out of sight)
+          closed: !answer.open && !answer.hidden && answer.querySelector('summary').checkVisibility() && !answer.querySelector('.riddle-said').checkVisibility(),
+          // the way to all the riddles: the block's title, a link that does not look like one
+          door: box.querySelector('h2 a')?.getAttribute('href'), plain: box.querySelector('h2 a') && getComputedStyle(box.querySelector('h2 a')).textDecorationLine === 'none' && !box.querySelector('a:not(h2 a)'),
+          inHeader: document.querySelectorAll('#site-nav a[href="riddles.html"]').length };
+      });
+      return { c, p, asked, seen };
+    };
+    const { dayOf, placeOf } = await import('../../site/static/js/riddle.js');
+    const here = await visit('Europe/Zurich');
+    const today = placeOf(dayOf(new Date()), here.seen.count);
+    check(here.seen.title === 'Miscellaneous' && here.seen.text.length > 20 && /^\d{4}-\d\d-(\d\d|d\d)$/.test(here.seen.id), `the home page shows a riddle under "Miscellaneous" (${here.seen.id}: "${here.seen.text.slice(0, 40)}…")`);
+    check(here.asked.length === 1 && here.asked[0] === `${today}.json`, `it fetched that riddle alone, the one of today: ${here.asked.join(', ')} of ${here.seen.count}`);
+    check(here.seen.closed, 'its answer is not shown until it is asked for');
+    await here.p.click('#riddle .riddle-answer summary');
+    const said = await here.p.evaluate(() => { const a = document.querySelector('#riddle .riddle-answer'), s = a.querySelector('.riddle-said'); return a.open && s.checkVisibility() ? s.textContent.trim() : ''; });
+    check(said.length > 0, `a click on "Show the answer" shows it ("${said.slice(0, 30)}")`);
+    const far = await visit('Pacific/Auckland'), west = await visit('America/Los_Angeles');
+    check(far.seen.id === here.seen.id && west.seen.id === here.seen.id, 'a visitor in Auckland and one in Los Angeles have the same riddle at the same moment as one in Zurich');
+    check(here.seen.door === 'riddles.html' && here.seen.plain && here.seen.inHeader === 0, 'all the riddles are behind the title of the block, a link that does not look like one, and nowhere else (not in the header)');
+    await here.p.click('#riddle h2 a');
+    await here.p.waitForURL(/riddles\.html/, { timeout: 3000 }).catch(() => {});
+    await here.p.waitForTimeout(300);
+    const shown = () => here.p.evaluate(() => [...document.querySelectorAll('.riddle-month')].filter(m => m.checkVisibility()).map(m => m.id));
+    // it arrives light: every month folded and no riddle fetched yet; each month's riddles come when it is opened
+    const first = await here.p.evaluate(() => ({ loaded: document.querySelectorAll('.riddles > li').length, months: [...document.querySelectorAll('.riddle-month')].map(m => m.id),
+      wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+    const folded = await shown();
+    let total = 0, opened = 0;
+    for (const id of first.months) {
+      await here.p.click(`.riddle-months a[href="#${id}"]`);
+      await here.p.waitForFunction(id => document.querySelector(`#${id} .riddles`).dataset.loaded === 'yes', id, { timeout: 5000 });
+      const n = await here.p.evaluate(id => ({ li: document.querySelectorAll(`#${id} .riddles > li`).length, open: document.querySelectorAll(`#${id} .riddle-answer[open]`).length }), id);
+      total += n.li; opened += n.open;
+    }
+    await here.p.click(`.riddle-months a[href="#${first.months.at(-1)}"]`);        // the last one closed again: all folded
+    check(first.loaded === 0 && folded.length === 0 && total === here.seen.count && opened === 0 && first.wide <= 0,
+      `that page arrives with every month folded and no riddle fetched; opened one by one, its ${first.months.length} months hold them all (${total}), every answer closed`);
+    await here.p.click('.riddle-months a[href="#april"]');
+    await here.p.waitForTimeout(200);
+    const one = await shown(), still = await here.p.evaluate(() => ({ y: scrollY, hash: location.hash }));
+    await here.p.click('.riddle-months a[href="#april"]');
+    await here.p.waitForTimeout(200);
+    const none = await shown();
+    check(one.length === 1 && one[0] === 'april' && still.y === 0 && still.hash === '#april' && none.length === 0, `a month's name opens that month alone under the row, the page staying where it is, and closes it again (${one.join(', ')}; at ${still.y} px)`);
+    for (const v of [here, far, west]) await v.c.close();
+  }
+
+  console.log('10. the Events page: the competitions, one at a time');
+  {
+    const c = await browser.newContext({ ...devices['iPhone 14'], reducedMotion: 'reduce' });
+    const p = watch(await c.newPage());
+    await p.goto(`${base}/events.html`);
+    const place = () => p.evaluate(() => { const t = document.querySelector('.carousel-track'); return Math.round(t.scrollLeft / t.clientWidth); });
+    const seen = [await place()];
+    for (let k = 0; k < 3; k++) { await p.click('.carousel-next'); await p.waitForTimeout(150); seen.push(await place()); }
+    await p.click('.carousel-prev'); await p.waitForTimeout(150); seen.push(await place());
+    const m = await p.evaluate(() => ({ slides: document.querySelectorAll('.slide').length, links: [...document.querySelectorAll('.slide-name')].map(a => a.textContent),
+      wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+    check(m.slides === 3 && m.links.join() === 'IMC,ICMC,SMMC' && seen.join() === '0,1,2,0,2' && m.wide <= 0,
+      `three competitions, one at a time: the arrows go on and back round, and the page stays as wide as a phone (places ${seen.join(', ')})`);
+    await c.close();
   }
 
   const real = errors.filter(e => !/Failed to load resource|net::ERR/.test(e));

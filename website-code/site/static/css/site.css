@@ -115,7 +115,7 @@
   }
 }
 /* the narrowest phones: the header's words go under the seal (see .site-nav) */
-@media (max-width: 22.4375rem) {
+@media (max-width: 23.375rem) {
   :root { --head-h: calc(var(--head-top) * 2 + var(--seal) + var(--logo) + 4px); }
 }
 
@@ -131,7 +131,7 @@ body {
   font-kerning: normal; font-variant-ligatures: common-ligatures; font-synthesis: none;
 }
 /* the typewriter: whatever is a label rather than a sentence (always at weight 400: a page then never downloads its bold) */
-.site-head, .site-foot, .chat, .btn, .form-label, .form-check-label, .kv dt, .team dt, .pp-add, .pp-saved, .pp-details > summary, .pp-choice, .tt-add-btn, .pp-help-h,
+.site-head, .site-foot, .chat, .fold > summary, .riddle-months, .btn, .form-label, .form-check-label, .team dt, .officers dt, .pp-add, .pp-saved, .pp-details > summary, .pp-choice, .tt-add-btn, .pp-help-h,
 .bank-searchbox, .bank-tools, .bank-status, .bank-listbox, .bank-results-head, .bank-empty, .bank-topicline, .bank-chip, .bank-marker, .bank-review, .bank-order-pos, code, pre, .pp-tex {
   font-family: var(--mono); letter-spacing: .012em; font-variant-ligatures: none;
 }
@@ -163,6 +163,7 @@ h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 400; lette
 h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); --node-lh: var(--lh-h2); }
 .h5 { font-size: var(--fs-h3); line-height: var(--lh-h3); --node-lh: var(--lh-h3); }
 .nb { white-space: nowrap; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }     /* for a screen reader only */
 
 code { font-size: .86em; color: var(--accent-text); overflow-wrap: anywhere; }
 
@@ -209,7 +210,7 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 6px;
   padding-top: var(--head-top); padding-bottom: var(--head-top);
 }
-.brand, .site-nav a, .theme, .chat {
+.brand, .site-nav a, .theme, .chat, .carousel-btn {
   pointer-events: auto; border-radius: 999px; background: var(--glass); box-shadow: var(--glass-rim);
   -webkit-backdrop-filter: var(--glass-fx); backdrop-filter: var(--glass-fx);
 }
@@ -230,6 +231,7 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
   color: var(--ink); text-decoration-color: transparent;
 }
 .site-nav a[aria-current="page"] { text-decoration-color: var(--accent); }
+.brand[aria-current="page"] { box-shadow: var(--glass-rim), 0 0 0 1.5px var(--accent); }     /* the home page: its seal is marked as Problems is on its page */
 @media (hover: hover) { .site-nav a:hover { text-decoration-color: var(--accent); } }
 .site-nav .nav-cta { box-shadow: var(--glass-rim), inset 0 0 0 1px var(--chip-line); }   /* the way to the bank, from anywhere */
 /* the capsules are drawn smaller than the 44 px that a finger gets */
@@ -255,11 +257,11 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
   }
   .site-nav a, .site-nav .nav-cta { padding: 0 7px; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-@media (max-width: 23.75rem) {
+@media (max-width: 24.6875rem) {
   .site-nav a, .site-nav .nav-cta { padding: 0 4px; }
 }
-/* the narrowest phones: the words go under the seal (--head-h says so too): one row needs 359 px */
-@media (max-width: 22.4375rem) {
+/* the narrowest phones: the words go under the seal (--head-h says so too): one row needs 375 px */
+@media (max-width: 23.375rem) {
   .site-head .frame { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
   .brand { justify-self: start; }
   .site-nav { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
@@ -281,19 +283,109 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 /* No text-wrap: pretty on the site: Safari lays a pinched page out again (site.js) and drops it there, so the lines changed under the fingers. */
 .prose p + p { margin-top: var(--u); }
 .prose a { white-space: nowrap; }
-/* the text, and the way to the group chat on its right: a capsule of the header's glass (under the text when there is no room) */
-.intro { display: grid; grid-template-columns: minmax(0, 33em) minmax(0, 1fr); column-gap: 32px; align-items: start; }
-.intro .prose { max-width: none; }
+.ruled > .prose { margin-top: 0; }
+/* the weekly sessions in a line (on a phone, in two or three), then what we are, across the page */
+.sessions { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2.5ch; margin-bottom: calc(var(--u) * 2); }
+.sessions strong::after { content: ""; display: inline-block; width: 1px; height: 1em; margin-left: 2.5ch; vertical-align: -.15em; background: var(--accent); }   /* a stroke after the title */
+.sessions .when { color: var(--ink-dim); }
+@media (max-width: 56rem) { .sessions strong { flex-basis: 100%; } .sessions strong::after { content: none; } }     /* less room: the title on a line of its own */
+.about .prose { max-width: none; }
+.more { margin-top: 4px; }                                  /* the rest of what we are, one click away */
+.more > p { margin-top: var(--u); }
+.teams { margin-top: calc(var(--u) * -1); }                 /* the teams, one click away under the four posts */
+.teams[open] > summary { margin-bottom: calc(var(--u) * 2); }
+/* the club's name, our goals and the way to the group chat (a capsule of the header's glass), and the seal on their
+   right (under them when there is no room); what we are comes after, in a section of its own */
+.hero { display: grid; grid-template-columns: minmax(0, 33em) minmax(20rem, 1fr); column-gap: 32px; align-items: center; }
+.goals { margin-top: calc(var(--u) * 3); }
 .chat {
-  position: relative; justify-self: end; margin-top: calc(var(--u) * 3); display: inline-flex; align-items: center; column-gap: 10px; min-height: var(--logo); padding: 0 16px 0 12px;
+  position: relative; display: flex; width: fit-content; margin-top: calc(var(--u) * 2); align-items: center; column-gap: 10px; min-height: var(--logo); padding: 0 16px 0 12px;
   font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink); text-decoration-color: transparent; white-space: nowrap;
 }
 @media (hover: hover) { .chat:hover { color: var(--ink); text-decoration-color: var(--accent); } }
 .chat-logo { flex: none; width: 18px; height: 18px; }
 .chat::after { content: ""; position: absolute; inset: calc((var(--logo) - 44px) / 2) 0; }   /* drawn smaller than the 44 px that a finger gets, as in the header */
-@media (max-width: 64rem) {
-  .intro { grid-template-columns: minmax(0, 33em); }
-  .chat { justify-self: start; margin-top: calc(var(--u) * 2); }
+/* The club's seal, its lines alone (redrawn from association-documents/logo/: a regular hexagon and what the seal builds
+   on it), and our sponsor in the place of its sigma: the logo in front, whole, and no line of the seal on it. The lines
+   are all in one box, and that box is seen through a sheet with a hole (images/seal-hole.svg): what comes under the hole
+   is not drawn, whether it stays or moves. The hole is the logo itself, a little larger, so a line goes on until it
+   nearly touches a letter: the round mark as a whole disc, each letter by its outline, all of it 12 px of the logo's
+   1238 larger (the stroke of 24 in that file, which also says where the logo sits in the seal: change the two together
+   with the logo's place below). The logo is drawn in lines too (templates/sponsor-logo.svg), in its own black, white
+   on the dark page. */
+.seal { margin: 0; justify-self: center; width: min(100%, 23rem); }
+.seal-art { position: relative; aspect-ratio: 1; }
+.seal-lines { position: absolute; inset: 0; -webkit-mask: url("../images/seal-hole.svg") center / 100% 100% no-repeat; mask: url("../images/seal-hole.svg") center / 100% 100% no-repeat; }
+.seal-lines svg { position: absolute; display: block; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 1.8; }
+.seal-still { top: 0; left: 0; width: 100%; height: 100%; }
+/* What turns: each in a square around its centre, as far as it reaches when it turns (388, 184 and 156 units of the
+   seal's 644) and no further: a picture that turns takes the room of its corners, and a picture as large as the seal
+   made the page of a phone wider than its screen. */
+.seal-orbit { left: 19.876%; top: 19.876%; width: 60.248%; height: 60.248%; }
+.seal-tri { left: 12.854%; top: 38.043%; width: 28.571%; height: 28.571%; }
+.seal-sq { left: 58.376%; top: 43.478%; width: 24.224%; height: 24.224%; }
+.sponsor-logo { position: absolute; left: 27.5%; top: 50%; width: 45%; height: auto; transform: translateY(-50%); fill: #231f20; }
+[data-theme="dark"] .sponsor-logo { fill: #fff; }
+/* "Exclusive sponsor", inside the circle along its bottom as on a seal, in the typewriter of the captions: 25 of the
+   seal's 644 units, 14 px when it is 368 px across. It comes once the lines are drawn. */
+.seal-word { fill: var(--ink-dim); stroke: none; font-family: var(--mono); font-size: 25px; letter-spacing: .05em; animation: seal-word .8s ease 2.2s both; }
+@keyframes seal-word { from { opacity: 0; } }
+/* drawn once on arrival, as with a compass and a ruler: the circle, the hexagon, its frame, the lines inside, the small
+   circles, then the triangle and the square (each line is one unit long: pathLength) */
+.seal-art [pathLength] { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: seal-draw 1s cubic-bezier(.45, 0, .25, 1) forwards; }
+.seal .seal-ring > * { animation-duration: 1.6s; }
+.seal .seal-hex > * { animation-delay: .35s; animation-duration: 1.3s; }
+.seal .seal-frame > * { animation-delay: .9s; }
+.seal .seal-web > * { animation-delay: 1.15s; }
+.seal .seal-web > :nth-child(3n+2) { animation-delay: 1.3s; }
+.seal .seal-web > :nth-child(3n) { animation-delay: 1.45s; }
+.seal .seal-orbit > * { animation-delay: 1.5s; }
+.seal .seal-tri > *, .seal .seal-sq > * { animation-delay: 1.75s; }
+@keyframes seal-draw { to { stroke-dashoffset: 0; } }
+/* And it moves, slowly, for as long as the page is open: the hexagon and its lines stay, the two small circles go round it
+   (a turn in two minutes), and the triangle and the square turn on themselves, one against the other. The speeds go
+   together: every 20 s the circles are on two corners of the hexagon with the triangle and the square as the seal has
+   them, and every minute the seal is whole again. They are already under way when the page arrives (the delay below
+   zero): each is drawn while it moves, so nothing is seen to start, and they come to their places in the seal at 2.75 s,
+   as its last line is drawn.
+   One animation for each picture, of its transform alone: the browser's compositor turns the picture, nothing is drawn or
+   computed again (measured in Chrome: with a second animation on the same element, one to set off gently and one to go
+   on, the styles were computed again at every frame). */
+.seal-orbit, .seal-tri, .seal-sq { animation: seal-turn 120s linear -57.25s infinite; }
+.seal-tri { animation-duration: 60s; animation-direction: reverse; }
+.seal-sq { animation-duration: 80s; }
+@keyframes seal-turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  .seal-art [pathLength] { animation: none; stroke-dashoffset: 0; }
+  .seal-word { animation: none; }
+  .seal-orbit, .seal-tri, .seal-sq { animation: none; }
+}
+/* Leaving the home page, its seal folds into the small one of the header; a click on that one unfolds it again (site.js
+   says when: between the home page and another, the seal on screen, by a link). So the way home is seen once, and needs
+   no word. Only the seal moves: the rest of the page changes at once, as before (the page itself is not pictured,
+   .vt-seal). Coming home that way, the seal arrives whole, not drawn again (.seal-whole). Where a browser cannot do it,
+   or a visitor asked for less motion, pages change as they always have. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+.vt-seal { view-transition-name: none; }
+.vt-hero .seal-lines, .vt-brand .brand { view-transition-name: home-seal; }
+::view-transition-group(home-seal) { animation-duration: .6s; animation-timing-function: cubic-bezier(.3, .7, .1, 1); }
+::view-transition-old(home-seal), ::view-transition-new(home-seal) { animation-duration: .6s; animation-timing-function: linear; }
+/* the small seal is a picture of 40 px, blurred once enlarged: folding, it comes only at the end, where it is small;
+   unfolding, it goes at once, and the lines come */
+.vt-brand::view-transition-old(home-seal) { animation-name: vt-seal-late-out; }
+.vt-brand::view-transition-new(home-seal) { animation-name: vt-seal-late-in; }
+.vt-hero::view-transition-old(home-seal) { animation-name: vt-seal-soon-out; }
+.vt-hero::view-transition-new(home-seal) { animation-name: vt-seal-soon-in; }
+@keyframes vt-seal-late-out { 50% { opacity: 1; } to { opacity: 0; } }
+@keyframes vt-seal-late-in { from, 50% { opacity: 0; } }
+@keyframes vt-seal-soon-out { 35%, to { opacity: 0; } }
+@keyframes vt-seal-soon-in { from { opacity: 0; } 35% { opacity: 1; } }
+/* (not [pathLength] here: set after the page is styled, a class above an attribute with a capital letter restyled nothing
+   in Chrome, and the lines went on drawing) */
+.seal-whole .seal-lines svg * { animation: none; stroke-dashoffset: 0; }
+@media (max-width: 56rem) {
+  .hero { grid-template-columns: minmax(0, 33em); }
+  .seal { justify-self: start; margin-top: calc(var(--u) * 3); }
 }
 
 /* A section opens on a rule that branches off the line, with its dot where they meet. */
@@ -305,45 +397,129 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 }
 .sec-title { margin-bottom: calc(var(--u) * 1.5); }
 
-/* three items side by side, each opening with a short amber tick on the section's rule */
-.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; padding-top: 0; }
+/* an item opens with a short amber tick; alone in a section (the riddle of the day), the tick is on the section's rule */
+.lone { padding-top: 0; }
 .item { position: relative; padding-top: calc(var(--u) * 2); }
-.item::before, .team > div::before { content: ""; position: absolute; top: 0; left: 0; width: 2rem; border-top: 1px solid var(--accent); }
+.item::before, .team > div::before, .officers > div::before { content: ""; position: absolute; top: 0; left: 0; width: 2rem; border-top: 1px solid var(--accent); }
 .item h2 { font-size: var(--fs); line-height: var(--lh); margin-bottom: var(--u); }
 .item .when { color: var(--ink-dim); margin-bottom: 4px; }
-.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 2ch; align-items: baseline; }
-.kv dt { font-size: var(--fs-sm); color: var(--ink-dim); }
 .dash { list-style: none; }
 .dash li { position: relative; padding-left: 1.1em; text-wrap: balance; }
 .dash li + li { margin-top: calc(var(--u) / 2); }
 .dash li::before { content: ""; position: absolute; left: 0; top: .62em; width: .4em; height: .4em; background: var(--accent); }
-.sponsor-logo { display: block; margin-top: var(--u); width: 168px; max-width: 100%; aspect-ratio: 1238 / 322;
-  background: url("../images/janestreet_logo_light_512.webp") left center / contain no-repeat; }
-[data-theme="dark"] .sponsor-logo { background-image: url("../images/janestreet_logo_dark_512.webp"); }
-/* the team, set like the author block of a paper */
-.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 2) 32px; }
-.team > div { position: relative; padding-top: var(--u); border-top: 1px solid var(--edge); }
-.team > div::before { top: -1px; }
-.team dt { margin-bottom: 4px; font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink-dim); }
+/* The committee. First the posts that one person holds, in large: who leads is seen at once, on every screen. */
+.officers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 2) 32px; margin-bottom: calc(var(--u) * 3); }
+.officers dd { font-size: var(--fs-h3); line-height: var(--lh-h3); color: var(--ink); }
+@media (max-width: 56rem) { .officers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .officers { grid-template-columns: minmax(0, 1fr); } }     /* a phone: one under the other, each name on its line */
+/* Then the teams. Where there is room, a figure as on an olympiad sheet (index.html says how it is built): its sizes are in the
+   units of the drawing, which is shown between 1 and 1.15 times its size: 15.5 to 18 px for a name, 12.5 to 14 for a post. Under 56 rem the
+   names would not fit around the circles: the list alone, set like the author block of a paper. Wide, the list is still
+   there for a screen reader, out of sight. */
+.team-fig { display: none; }
+.team-ring, .team-poly { fill: none; stroke: var(--accent); stroke-width: 1; }
+.team-poly { stroke: var(--accent-dim); }
+.team-shade { fill: var(--accent); fill-opacity: .1; }          /* a team of three corners of the hexagon: its triangle, shaded */
+.team-dot { fill: var(--accent); }
+.team-name { font-size: 15.5px; fill: var(--ink); }
+.team-post { font-family: var(--mono); font-size: 12.5px; letter-spacing: .012em; fill: var(--ink-dim); }
+.team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 2) 32px; }
+.team > div, .officers > div { position: relative; padding-top: var(--u); border-top: 1px solid var(--edge); }
+.team > div::before, .officers > div::before { top: -1px; }
+.team dt, .officers dt { margin-bottom: 4px; font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink-dim); }
 .team .nm { white-space: nowrap; }
-@media (max-width: 64rem) {
-  .trio { grid-template-columns: minmax(0, 1fr); }
-  .item + .item { margin-top: calc(var(--u) * 2); border-top: 1px solid var(--edge); }
-  .item + .item::before { top: -1px; }
-  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 56.0625rem) {
+  .team-fig { display: block; width: 100%; max-width: 46rem; height: auto; overflow: visible; }
+  .team { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
-@media (max-width: 40rem) {
-  .team { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 40rem) { .team { grid-template-columns: minmax(0, 1fr); } }
+
+/* Miscellaneous: the riddle of the day on the home page (riddle.js fills it in) and, on riddles.html, all of them, month
+   by month, each after the square of a list. A figure is plain shapes in the colour of the text (bank/riddles.py lets nothing else in);
+   what the calendar shaded is .shade, and .shade2 where it used a second colour. The answer waits behind its line. */
+.riddle-text { max-width: 33em; }
+.riddle .riddle-text { min-height: calc(var(--lh) * 3); }     /* room kept while the day's riddle arrives: what is under it moves less */
+.riddle-fig { margin-top: var(--u); color: var(--ink); }
+.riddle-fig svg { display: block; width: min(100%, 15rem); height: auto; overflow: visible; }
+.riddle-fig .shade { fill: var(--accent-dim); }
+.riddle-fig .shade2 { fill: var(--wash-strong); }
+/* What waits behind a line of its own, opened and closed by a click (a riddle's answer, the rest of what we are, the
+   teams): a + that turns into a −, and the line's words, which say what it opens and then that it closes it. */
+.riddle-answer { margin-top: 4px; }
+.fold > summary { display: flex; align-items: baseline; width: max-content; max-width: 100%; padding: 5px 0; cursor: pointer; list-style: none; font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+"; content: "+" / ""; flex: none; width: 2ch; color: var(--accent-text); }   /* as on the Propose page */
+.fold[open] > summary::before { content: "\2212"; content: "\2212" / ""; }
+.fold > summary > span { text-decoration: underline solid var(--accent) 1px; text-underline-offset: .2em; }
+.fold:not([open]) .when-open, .fold[open] .when-closed { display: none; }
+@media (hover: hover) { .fold > summary:hover { color: var(--accent-text); } }
+.riddle-answer > p { max-width: 33em; padding: 2px 0 4px 2ch; }
+.riddle-why { display: block; color: var(--ink-dim); }
+.riddle sup, .riddle sub, .riddles sup, .riddles sub { font-size: .72em; line-height: 0; }     /* an exponent does not push its line down */
+/* On a computer the answer takes the room on the right of its riddle: the line that shows it level with the riddle's
+   text, and the answer under it (on the home page and on riddles.html). The last row takes what a long answer adds, so
+   the riddle's own rows keep together. */
+@media (min-width: 64.01rem) {
+  .riddle, .riddles > li { display: grid; grid-template-columns: minmax(0, 33em) minmax(0, 1fr); column-gap: 32px; align-content: start; }
+  .riddle { grid-template-rows: repeat(4, auto) 1fr; }
+  .riddles > li { grid-template-rows: auto auto 1fr; }
+  .riddle > *, .riddles > li > * { grid-column: 1; }
+  .riddle > .riddle-answer { grid-column: 2; grid-row: 3 / -1; align-self: start; margin-top: 0; }
+  .riddles > li > .riddle-answer { grid-column: 2; grid-row: 1 / -1; align-self: start; margin-top: 0; }
 }
+/* the way to all the riddles: the block's title, which does not look like a link (the hover shows it to the curious) */
+.riddle h2 a { color: inherit; text-decoration: none; }
+/* riddles.html: the months in a grid like a year's calendar; a month's name opens its riddles under it, one month at a
+   time, and closes them again (riddle.js, which marks the open one). Without the script, a month's link opens it
+   (:target), and a link to a riddle opens its month. */
+.riddle-months { display: grid; grid-template-columns: repeat(6, max-content); gap: 6px 3ch; margin-top: calc(var(--u) * 2); font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.riddle-months a { color: var(--ink-dim); text-decoration-color: var(--ink-faint); }
+.riddle-months a[aria-expanded="true"] { color: var(--ink); text-decoration-color: var(--accent); }
+@media (max-width: 40rem) { .riddle-months { grid-template-columns: repeat(4, max-content); column-gap: 2ch; } }
+@media (max-width: 21rem) { .riddle-months { grid-template-columns: repeat(3, max-content); } }      /* the narrowest phones: twelve months in four rows */
+.riddle-month { display: none; }
+.riddle-month:target, .riddle-month:has(:target) { display: block; }
+.months-js .riddle-month:not(.is-open) { display: none; }
+.months-js .riddle-month.is-open { display: block; }
+
+/* ===================== events page ===================== */
+/* The competitions we prepare for, one at a time: a row that slides and stops on each (a finger, a trackpad, the
+   keyboard), and two round buttons of the header's glass over the picture (carousel.js). Each competition's own logo, on
+   the squared paper, in a frame of the page's hairline, clear of the buttons; the ICMC's and the SMMC's have a copy with
+   white letters, shown in the dark theme. */
+.carousel { position: relative; --art-h: clamp(11rem, 24vw, 15rem); }
+.carousel-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track:focus-visible { outline-offset: 4px; }
+.slide { min-width: 0; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.slide-art, .carousel-arrows { height: var(--art-h); }
+.slide-art { display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--edge); }
+.slide-logo { display: block; width: auto; max-width: calc(100% - 2 * (var(--logo) + 28px)); object-fit: contain; }
+.logo-imc { height: calc(var(--art-h) * .72); }
+.logo-icmc { height: calc(var(--art-h) * .5); }
+.logo-smmc { height: calc(var(--art-h) * .34); }
+[data-theme="dark"] .slide-logo.theme-light, [data-theme="light"] .slide-logo.theme-dark { display: none; }
+.slide figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 1.5ch; margin-top: var(--u); }
+.slide-name { font-weight: 700; color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: .2em; }
+.slide-line { flex: 1 1 22em; }
+.slide-when { margin-left: auto; font-family: var(--mono); font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink-dim); white-space: nowrap; }
+.carousel-arrows { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; pointer-events: none; }
+.carousel-btn { display: grid; place-items: center; width: var(--logo); height: var(--logo); padding: 0; border: 0; color: var(--ink); cursor: pointer; }
+.carousel-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .carousel-btn:hover { color: var(--accent-text); } }
+@media (max-width: 40rem) { .carousel-arrows { padding: 0 8px; } }
+@media (prefers-reduced-motion: reduce) { .carousel-track { scroll-behavior: auto; } }
+.riddles { display: grid; gap: calc(var(--u) * 2); list-style: none; }
+.riddles > li { position: relative; padding-left: 1.1em; }
+.riddles > li::before { content: ""; position: absolute; left: 0; top: .62em; width: .4em; height: .4em; background: var(--accent); }     /* as in .dash */
 
 /* ===================== small layout helpers (also used by the scripts) ===================== */
 .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important;
   overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; font-weight: 400; }   /* (a hidden heading's bold would download a face for nothing) */
 .small { font-size: var(--fs-note); line-height: var(--lh-note); }
 .text-muted { color: var(--ink-dim) !important; }
-.text-danger, .text-danger-emphasis { color: var(--danger) !important; }
-.text-success, .text-success-emphasis { color: var(--ok) !important; }
-.text-warning { color: var(--accent-text) !important; }
+.text-danger-emphasis { color: var(--danger) !important; }
+.text-success-emphasis { color: var(--ok) !important; }
 .d-flex { display: flex; }
 .d-block { display: block; }
 .flex-wrap { flex-wrap: wrap; }
@@ -351,7 +527,6 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 .align-items-center { align-items: center; }
 .align-self-center { align-self: center; }
 .gap-2 { gap: 8px 10px; }
-.m-0 { margin: 0 !important; }
 .mb-0 { margin-bottom: 0 !important; }
 .mb-1 { margin-bottom: 4px !important; }
 .mb-2 { margin-bottom: 8px !important; }
@@ -961,10 +1136,13 @@ a, button, input, label, summary, .bank-option, .bank-chip-clickable { touch-act
   .bank-right { position: static; }
   .tt-panel { position: static; max-height: none; overflow: visible; padding: 0; }
   .site-head { position: absolute; }
-  .club-logo, .sponsor-logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  [data-theme="dark"] .sponsor-logo { background-image: url("../images/janestreet_logo_light_512.webp"); }
+  .club-logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  [data-theme="dark"] .sponsor-logo { fill: #231f20; }
   [data-theme="dark"] .club-logo { background-image: url("../images/club_logo_light_176.webp?v=2"); }
-  .item, .team > div, .bank-row { break-inside: avoid; }
+  .item, .team > div, .bank-row, .slide { break-inside: avoid; }
+  .carousel-track { display: block; overflow: visible; }     /* on paper, the competitions one under the other */
+  .slide + .slide { margin-top: calc(var(--u) * 2); }
+  .carousel-arrows, .months-js .riddle-month:not(.is-open) { display: none; }
   .bank-row { content-visibility: visible; margin-left: 0; padding-left: 0; background: none; border-bottom: 1px solid var(--edge); }
   [data-theme="dark"] :is(.bank-sheet, .pp-pages) canvas { filter: none; opacity: 1; }   /* the pages as drawn: inverted, they would print white on white */
 }

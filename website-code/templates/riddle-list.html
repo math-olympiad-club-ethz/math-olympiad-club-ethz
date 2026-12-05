@@ -1,0 +1,14 @@
+{#- The riddles of one month of riddles.html: the build writes them to static/riddles/months/MM.html, and the page
+    fetches that file when the month is opened (static/js/riddle.js). -#}
+{%- for r in riddles %}
+<li id="r{{ r.id }}">
+    <p class="riddle-text">{{ r.text }}</p>
+    {%- if r.figure %}
+    <div class="riddle-fig"{% if r.alt %} role="img" aria-label="{{ r.alt|e }}"{% endif %}>{{ r.figure }}</div>
+    {%- endif %}
+    <details class="riddle-answer fold">
+        <summary><span class="when-closed">Show the answer</span><span class="when-open">Hide the answer</span></summary>
+        <p><span class="riddle-said">{{ r.answer }}</span>{% if r.why %}<span class="riddle-why">{{ r.why }}</span>{% endif %}</p>
+    </details>
+</li>
+{%- endfor %}

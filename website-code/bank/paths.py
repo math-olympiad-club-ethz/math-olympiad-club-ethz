@@ -2,7 +2,7 @@
 
     <repo>/
       association-documents/  club documents (statutes, founding minutes)
-      problem-bank/           problems/, appendix/, tags.yml, preamble.tex, references.bib, work-in-progress/, inspiration/
+      problem-bank/           problems/, appendix/, miscellaneous/, tags.yml, preamble.tex, references.bib, work-in-progress/, inspiration/
       website-code/           build.py, bank/ (this package), templates/, tools/, tests/, site/ (the site as served)
 """
 import os
@@ -15,9 +15,11 @@ APPENDIX_DIR = os.path.join(BANK_DIR, "appendix")      # shared results, cited w
 TAGS_FILE = os.path.join(BANK_DIR, "tags.yml")
 PREAMBLE_FILE = os.path.join(BANK_DIR, "preamble.tex")
 BIB_FILE = os.path.join(BANK_DIR, "references.bib")
+RIDDLES_DIR = os.path.join(BANK_DIR, "miscellaneous")       # the riddles of the Miscellaneous corner: calendar-YYYY/MM.yml (bank/riddles.py)
 SITE_DIR = os.path.join(WEBSITE, "site")
 STATIC_DIR = os.path.join(SITE_DIR, "static")
 BANK_DATA_DIR = os.path.join(STATIC_DIR, "bank")
+RIDDLES_DATA_DIR = os.path.join(STATIC_DIR, "riddles")                    # written by the build: a riddle per file
 BUSYTEX_DIR = os.path.join(STATIC_DIR, "busytex")
 TEMPLATES_DIR = os.path.join(WEBSITE, "templates")
 CACHE_DIR = os.path.join(WEBSITE, ".cache")

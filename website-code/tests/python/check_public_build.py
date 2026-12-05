@@ -144,7 +144,7 @@ def check(site_dir, problems, items=()):
     for name in ("preamble.tex", "references.bib"):
         if not os.path.isfile(os.path.join(bank, name)):
             errors.append(f"static/bank/{name} is missing")
-    for page in ("index.html", "problems.html", "propose.html"):
+    for page in ("index.html", "events.html", "riddles.html", "problems.html", "propose.html"):
         if not os.path.isfile(os.path.join(site_dir, page)):
             errors.append(f"{page} is missing")
     engine = os.path.join(site_dir, "static", "busytex")

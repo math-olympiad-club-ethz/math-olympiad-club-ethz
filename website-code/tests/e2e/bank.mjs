@@ -1533,7 +1533,7 @@ try {
     const name = await p3.evaluate(() => { const b = document.getElementById('theme-toggle'); return { label: b.getAttribute('aria-label'), text: b.innerText.trim() }; });
     check(name.label === null && name.text.toLowerCase() === (scheme === 'dark' ? 'light' : 'dark'), `the theme button is named by what it shows ("${name.text}")`);
     check(logos.length === 1 && logos[0].includes(scheme === 'dark' ? 'dark' : 'light'), `only the ${scheme} logo is downloaded (${logos.join(', ')})`);
-    for (const pg of ['index.html', 'propose.html']) {
+    for (const pg of ['index.html', 'events.html', 'riddles.html', 'propose.html']) {
       await p3.goto(`${base}/${pg}`);
       await p3.waitForLoadState('load');
       const sw = await p3.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);

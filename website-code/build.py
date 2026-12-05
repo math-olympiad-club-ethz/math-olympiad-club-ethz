@@ -19,7 +19,7 @@ Steps (any failure stops the build — nothing deploys):
      everything that goes in, so an unchanged problem is not compiled again).
   4. site data (every numbered problem, the unreviewed ones marked proposed, see bank/data.py; or all with --preview,
      where new-title.tex files appear under their provisional number, see bank/number.py): the index and the tag
-     catalogue, which the pages carry inline (step 7), and site/static/bank/{bodies.json,figures/}, with copies of
+     catalogue, which the pages carry inline (step 8), and site/static/bank/{bodies.json,figures/}, with copies of
      preamble.tex and references.bib.  bodies.json carries the CI-side transforms (namespaced labels, externalised
      TikZ figures, pre-resolved citations) and the shared results those problems cite ("appendix").  Then every
      statement typeset in advance for the Problems page's previews, site/static/bank/previews/ (bank/stitch.py::
@@ -30,8 +30,10 @@ Steps (any failure stops the build — nothing deploys):
      tools/busytex-assets.sha256 first.
   6. PDF.js (the npm package pdfjs-dist) into site/static/pdfjs/: it draws the Problems page's previews and the
      Propose page's sheet.
-  7. the HTML pages from templates/ into site/.
-Everything this script writes (site/static/bank/, site/static/busytex/, site/static/pdfjs/, site/*.html) is a build
+  7. the riddles of the Miscellaneous corner (problem-bank/miscellaneous/, bank/riddles.py) are checked, and each one
+     that is shown is written to site/static/riddles/: the home page fetches the one of the day.
+  8. the HTML pages from templates/ into site/.
+Everything this script writes (site/static/bank/, site/static/riddles/, site/static/busytex/, site/static/pdfjs/, site/*.html) is a build
 output and git-ignored: CI runs the build and deploys its own copies. Only the sources are committed.
 On main, CI first runs bank/leave_out.py, which deletes broken problem files from its own checkout (the run still
 ends red), so one broken file no longer stops the deploy; this script itself stays strict.
@@ -54,6 +56,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bank import appendix as A  # noqa: E402
 from bank import paths  # noqa: E402
 from bank import problems as P  # noqa: E402
+from bank import riddles as R  # noqa: E402
 from bank import sources  # noqa: E402
 from bank import stitch  # noqa: E402
 from bank.number import assign_provisional_ids, read_last_id  # noqa: E402
@@ -226,6 +229,8 @@ def engine_download_mb():
 
 # The club's address: the foot of every page, and where the Propose page sends a proposal
 CLUB_EMAIL = "olympiadclub@math.ethz.ch"
+# The club's WhatsApp group chat: the home page and the Events page
+CLUB_CHAT = "https://chat.whatsapp.com/Lb3YqmnlctwBltOA1r1PLO"
 # Where the site is served (GitHub Pages of the repository): the social preview's image needs a whole address
 SITE_URL = "https://{}.github.io/{}/".format(*paths.GITHUB_REPO.split("/"))
 
@@ -342,7 +347,22 @@ def check_fonts(catalogue, index, pages=()):
               f"{'it' if len(none) == 1 else 'them'} in another font.")
 
 
-def render_pages(index, catalogue, build=None, items=(), pdfjs=None, forms=None, previews=None):
+def write_riddles():
+    """The riddles of the Miscellaneous corner (bank/riddles.py): checked, then each one shown written to
+    site/static/riddles/.  Returns them all."""
+    try:
+        riddles, _ = R.load()
+    except ValueError as e:
+        fail(str(e))
+    wrong = R.errors(riddles)
+    if wrong:
+        fail("riddles (problem-bank/miscellaneous/):\n" + "\n".join(wrong))
+    count = R.write_site(riddles)
+    print(f"{count} riddles → site/static/riddles/" + (f" ({len(riddles) - count} on hold)" if count < len(riddles) else ""))
+    return riddles
+
+
+def render_pages(index, catalogue, build=None, items=(), pdfjs=None, forms=None, previews=None, riddles=()):
     env = Environment(loader=FileSystemLoader(TEMPLATES_DIR), autoescape=False)
 
     def url_for(endpoint, **kw):
@@ -369,7 +389,10 @@ def render_pages(index, catalogue, build=None, items=(), pdfjs=None, forms=None,
     propose_tags = {"area": slim(catalogue["area"], {"description", "aliases"}), "methods": slim(catalogue["methods"], {"description", "aliases"}),
                     "difficulty": catalogue["difficulty"], "origin": slim(catalogue["origin"], {"description"})}
     propose_data = inline_json({"tags": propose_tags, "appendix": results, "pdfjs": pdfjs, "originForms": forms or {}})
-    pages = [("index.html", {"page": "home"}),
+    # the home page shows the riddle of the day: it needs to know how many there are (site/static/js/riddle.js)
+    pages = [("index.html", {"page": "home", "riddle_count": len(R.shown(riddles))}),
+             ("events.html", {"page": "events", "page_title": "Events"}),
+             ("riddles.html", {"page": "riddles", "page_title": "Miscellaneous", "riddle_months": R.by_month(riddles)}),
              ("problems.html", {"page": "problems", "page_title": "Problems", "bank_data_json": bank_data, **tree_top(index)}),
              ("propose.html", {"page": "propose", "page_title": "Propose a problem", "propose_data_json": propose_data,
                                "appendix_results": results, "engine_mb": engine_download_mb()})]
@@ -378,11 +401,20 @@ def render_pages(index, catalogue, build=None, items=(), pdfjs=None, forms=None,
         if name.endswith(".html"):
             os.remove(os.path.join(OUTPUT_DIR, name))
     for template_name, context in pages:
-        html = env.get_template(template_name).render(url_for=url_for, asset_version=version, club_email=CLUB_EMAIL, site_url=SITE_URL,
+        html = env.get_template(template_name).render(url_for=url_for, asset_version=version, club_email=CLUB_EMAIL, club_chat=CLUB_CHAT, site_url=SITE_URL,
                                                       year=datetime.date.today().year, **context)   # site.js updates the year
         with open(os.path.join(OUTPUT_DIR, template_name), "w", encoding="utf-8") as f:
             f.write(html)
         print(f"built site/{template_name}")
+    # riddles.html: each month's riddles in a file of their own, fetched when the month is opened (riddle.js)
+    months_dir = os.path.join(paths.RIDDLES_DATA_DIR, "months")
+    os.makedirs(months_dir, exist_ok=True)
+    for name in os.listdir(months_dir):
+        if re.fullmatch(r"\d\d\.html", name):
+            os.remove(os.path.join(months_dir, name))
+    for month in R.by_month(riddles):
+        with open(os.path.join(months_dir, f"{month['number']:02d}.html"), "w", encoding="utf-8") as f:
+            f.write(env.get_template("riddle-list.html").render(riddles=month["riddles"]))
     # GitHub Pages serves this for a wrong address, at any depth: so its links are absolute (and the CSP has base-uri 'none')
     root = "/" + paths.GITHUB_REPO.split("/")[1] + "/"
     html = env.get_template("404.html").render(url_for=lambda endpoint, **kw: root + url_for(endpoint, **kw), asset_version=version,
@@ -431,9 +463,13 @@ def main(argv=None):
     pdfjs = copy_pdfjs()
     print(f"pdfjs-dist {pdfjs} → site/static/pdfjs/")
 
+    step("riddles")
+    riddles = write_riddles()
+
     step("HTML pages")
-    render_pages(index, catalogue, build, items, pdfjs, origin_forms(probs), previews)
-    check_fonts(catalogue, index, ("index.html", "problems.html", "propose.html", "404.html"))
+    render_pages(index, catalogue, build, items, pdfjs, origin_forms(probs), previews, riddles)
+    month_files = sorted(os.path.relpath(f, OUTPUT_DIR) for f in glob.glob(os.path.join(paths.RIDDLES_DATA_DIR, "months", "*.html")))
+    check_fonts(catalogue, index, ("index.html", "events.html", "riddles.html", "problems.html", "propose.html", "404.html", *month_files))
     print(f"\n🎉 Site built in 'website-code/site/'{' (preview)' if a.preview else ''}. Serve it from website-code/ with: python3 -m http.server 8000 --directory site")
 
 

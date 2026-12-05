@@ -6,8 +6,9 @@ import { extname, join, normalize } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
-  '.gz': 'application/gzip', '.pdf': 'application/pdf', '.png': 'image/png', '.txt': 'text/plain', '.tex': 'text/plain', '.woff2': 'font/woff2', '.webp': 'image/webp' };
-const TEXT = new Set(['.html', '.js', '.mjs', '.css', '.json', '.txt', '.tex']);
+  '.gz': 'application/gzip', '.pdf': 'application/pdf', '.png': 'image/png', '.txt': 'text/plain', '.tex': 'text/plain', '.woff2': 'font/woff2', '.webp': 'image/webp',
+  '.svg': 'image/svg+xml' };      // without its type a browser draws no .svg: the squared paper and the hole of the home page's seal
+const TEXT = new Set(['.html', '.js', '.mjs', '.css', '.json', '.txt', '.tex', '.svg']);
 
 export function startServer(root, port = 0, { gzip = false } = {}) {
   const zipped = new Map();          // file -> its gzip, made once

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Miscellaneous: every riddle of problem-bank/miscellaneous/ (bank/riddles.py), month by month, in the calendar's order,
+     with no numbers: the calendar skipped the weekends, the riddle of the day never stops. A hidden page: no link in the
+     header leads here, only the title of the Miscellaneous block on the home page, which does not look like a link. The
+     months are folded: a month's name opens it under the row of months, and closes it again (static/js/riddle.js). A
+     month's riddles come only when it is opened: the build writes each month to static/riddles/months/MM.html
+     (templates/riddle-list.html), and the page fetches it then. On a computer each answer has the room on the right of
+     its riddle. -->
+<section class="sec">
+    <h1 class="node lit">Miscellaneous</h1>
+    <div class="prose">
+        <p>You found the hidden page: well done for digging this far. Your reward is every riddle of the day.</p>
+    </div>
+    <nav class="riddle-months" aria-label="Months">
+        {%- for month in riddle_months %}
+        <a href="#{{ month.name|lower }}" aria-controls="{{ month.name|lower }}">{{ month.name }}</a>
+        {%- endfor %}
+    </nav>
+    <noscript><p class="when">The riddles are shown by a script, which this browser does not run.</p></noscript>
+</section>
+{% for month in riddle_months %}
+
+<section class="sec ruled riddle-month" id="{{ month.name|lower }}" data-month="{{ month.number }}">
+    <h2 class="sec-title">{{ month.name }}</h2>
+    <ul class="riddles" data-src="{{ url_for('static', filename='riddles/months/%02d.html'|format(month.number)) }}"></ul>
+</section>
+{% endfor %}
+<script type="module" src="{{ url_for('static', filename='js/riddle.js') }}{{ v }}"></script>
+{% endblock %}

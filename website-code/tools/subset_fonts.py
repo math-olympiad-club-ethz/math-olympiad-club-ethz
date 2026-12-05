@@ -30,14 +30,14 @@ from fontTools.ttLib import TTFont
 
 RANGES = {
     # Basic Latin, Latin-1, ı, Œ œ, general punctuation, euro, trademark, arrows, minus, f-ligatures, and what the site's
-    # own text shows besides: ă ț (Romanian), ě (Jarník's competition), σ τ φ (a topic's name)
-    "": "U+0020-007E,U+00A0-00FF,U+0103,U+011B,U+0131,U+0152-0153,U+021B,U+03C3-03C4,U+03C6,U+2000-206F,U+20AC,U+2122,"
-        "U+2190-2199,U+2212,U+FB00-FB06",
+    # own text shows besides: ă ț (Romanian), ě (Jarník's competition), σ τ φ (a topic's name), α β γ π (the riddles)
+    "": "U+0020-007E,U+00A0-00FF,U+0103,U+011B,U+0131,U+0152-0153,U+021B,U+03B1-03B3,U+03C0,U+03C3-03C4,U+03C6,U+2000-206F,"
+        "U+20AC,U+2122,U+2190-2199,U+2212,U+FB00-FB06",
     # the rest of Latin Extended-A, the Romanian comma letters, spacing and combining accents, Greek
     "-ext": "U+0100-0102,U+0104-011A,U+011C-0130,U+0132-0151,U+0154-017F,U+0218-021A,U+02BC,U+02C6-02C7,U+02D8-02DD,"
-            "U+0300-030C,U+0326-0328,U+0370-03C2,U+03C5,U+03C7-03FF",
+            "U+0300-030C,U+0326-0328,U+0370-03B0,U+03B4-03BF,U+03C1-03C2,U+03C5,U+03C7-03FF",
 }
-VERSION = 2
+VERSION = 3
 FACES = [  # CMU file, family, style, output file stem
     ("cmu-serif-500-roman", "MOC Serif", "Regular", "moc-serif-400"),
     ("cmu-serif-700-roman", "MOC Serif", "Bold", "moc-serif-700"),

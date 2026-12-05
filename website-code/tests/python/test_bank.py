@@ -1107,7 +1107,7 @@ class PublicBuildCheck(unittest.TestCase):
             write(site, "static/bank/bodies.json", {"build": "b1", "problems": {"0001": {"figures": {"fig0001-1.pdf": {}}},
                                                                              "0002": {"figures": {}, "note": "proposed, not reviewed yet"}}})
             write(site, "static/bank/figures/fig0001-1.pdf", "%PDF")
-            for f in ("static/bank/preamble.tex", "static/bank/references.bib", "index.html"):
+            for f in ("static/bank/preamble.tex", "static/bank/references.bib", "index.html", "events.html", "riddles.html"):
                 write(site, f, "{}")
             carry(site, "propose.html", "propose-data", {"tags": CATALOGUE})
             page = lambda index=build_index([good, other]), **more: carry(site, "problems.html", "bank-data",
@@ -1164,7 +1164,7 @@ class PublicBuildCheck(unittest.TestCase):
 
             def bodies(appendix):
                 write(site, "static/bank/bodies.json", {"build": "b1", "problems": {"0001": {"figures": {}}}, "appendix": appendix})
-            for f in ("static/bank/preamble.tex", "static/bank/references.bib", "index.html"):
+            for f in ("static/bank/preamble.tex", "static/bank/references.bib", "index.html", "events.html", "riddles.html"):
                 write(site, f, "{}")
             carry(site, "problems.html", "bank-data", {"tags": CATALOGUE, "index": build_index([good]), "build": "b1", "engine": "e1"})
             carry(site, "propose.html", "propose-data", {"tags": CATALOGUE})
