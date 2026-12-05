@@ -1,0 +1,407 @@
+# September 2020 of the Calendrier mathématique 2020: the month's text, then a riddle for each weekday.
+# fr and official: as printed (official: the answer on the calendar's own page of answers).  en, answer, why and the figures:
+# written by AI on 2026-12-05 from photos of the calendar, each answer compared with the printed one;
+# no person has checked them yet.  note: where the English departs from the print, and why.  hold: keeps a riddle
+# off the website (bank/riddles.py).
+month: 9
+title:
+  fr: "YICHA NINEEZ AGAANSTSIIN AAK’EE*"
+  en: "YICHA NINEEZ AGAANSTSIIN AAK’EE*"
+text:
+  fr: >-
+    Depuis sans doute aussi longtemps qu’on sait écrire, on chiffre des messages pour éviter que n’importe qui puisse
+    les lire. On a retrouvé en Irak un document avec une recette chiffrée de poterie qui date du XVIe siècle avant
+    J.-C. Aujourd’hui, les communications électroniques peuvent être chiffrées pour protéger leur confidentialité
+    comme, par exemple, dans les services Signal ou WhatsApp. Avec le protocole “https” les pages Web sont également
+    chiffrées pour éviter qu’elles puissent être lues depuis les serveurs par lesquels elles transitent, ainsi que
+    pour garantir leur provenance.
+
+    Le principe du “chiffrement asymétrique” permet d’éviter d’avoir à partager une clé secrète commune avant de
+    communiquer. Pour un tel chiffrement, je dispose de deux clés, une publique que je publie sur Internet et une
+    privée que je ne donne à personne. Si vous voulez m’écrire, vous chiffrez votre message avec la clé publique. Je
+    pourrais le lire, mais quelqu’un ne disposant pas de la clé privée sera incapable de le décrypter.
+
+    Le principe de chiffrement asymétrique a été proposé en 1976. Deux ans plus tard, Ronald Rivest, Adi Shamir et
+    Leonard Adleman, inventaient le chiffrement RSA (pour les premières lettres des trois noms).
+
+    Reprenons l’exemple de Wikipédia. Nous vous cacherons par manque de place comment Alice a obtenu ses deux clés :
+    sa clé publique (33, 3) et sa clé privée (33, 7). Bob veut transmettre le message “4” à Alice. Il le chiffre avec
+    la clé publique : 4^{3} mod 33, soit 31. Alice calcule 31^{7} mod 33, c’est-à-dire “4”. Elle a bien récupéré le
+    message.
+
+    Il est important de savoir que n (ici 33) est le produit de deux nombres premiers, dont l’un est le secret (ici 3
+    car 33 = 11 x 3). Pour qu’un ennemi puisse décrypter ce message, il lui suffirait de décomposer 33 en un produit
+    de deux nombres premiers. Facile ! Mais, en pratique, la clé de chiffrement n est le produit de deux nombres
+    premiers très grands et, pour trouver sa décomposition, c’est une tout autre histoire. Cela nécessite une énorme
+    quantité de calculs. Nos communications et notre commerce électronique sont en réalité protégés par l’immensité du
+    temps de calcul nécessaire à les décrypter.
+
+    À l’avenir, peut-être sera-t-il possible de réaliser rapidement une telle factorisation avec des ordinateurs
+    quantiques. Heureusement, personne ne sait réaliser de telles machines. En attendant, les cryptologues travaillent
+    sur des algorithmes qui résisteraient même aux machines quantiques.
+
+    * Langue navajo, qui a servi de code pendant la Seconde Guerre mondiale.
+  en: >-
+    For probably as long as people have known how to write, messages have been encrypted to stop just anyone from
+    reading them. A document has been found in Iraq with an encrypted pottery recipe that dates from the 16th century
+    BC. Today, electronic communications can be encrypted to protect their confidentiality, as, for example, in the
+    Signal or WhatsApp services. With the “https” protocol, web pages are encrypted too, so that they cannot be read
+    from the servers through which they pass, and to guarantee where they come from.
+
+    The principle of “asymmetric encryption” avoids having to share a common secret key before communicating. For such
+    encryption, I have two keys: a public one, which I publish on the Internet, and a private one, which I give to
+    nobody. If you want to write to me, you encrypt your message with the public key. I would be able to read it, but
+    someone who does not have the private key will be unable to decrypt it.
+
+    The principle of asymmetric encryption was put forward in 1976. Two years later, Ronald Rivest, Adi Shamir and
+    Leonard Adleman invented RSA encryption (after the first letters of the three names).
+
+    Let us take Wikipedia’s example. For lack of space, we will not tell you how Alice obtained her two keys: her
+    public key (33, 3) and her private key (33, 7). Bob wants to send the message “4” to Alice. He encrypts it with
+    the public key: 4^{3} mod 33, which is 31. Alice computes 31^{7} mod 33, that is, “4”. She has indeed recovered
+    the message.
+
+    It is important to know that n (here 33) is the product of two prime numbers, one of which is the secret (here 3,
+    since 33 = 11 × 3). For an enemy to be able to decrypt this message, it would be enough to break 33 down into a
+    product of two prime numbers. Easy! But in practice the encryption key n is the product of two very large prime
+    numbers, and finding its decomposition is quite another story. It takes an enormous amount of computation. Our
+    communications and our electronic commerce are in reality protected by the immensity of the computing time needed
+    to decrypt them.
+
+    In the future, it may become possible to carry out such a factorisation quickly with quantum computers.
+    Fortunately, nobody knows how to build such machines. In the meantime, cryptologists are working on algorithms
+    that would resist even quantum machines.
+
+    * Navajo language, which served as a code during the Second World War.
+riddles:
+  - day: 1
+    fr: >-
+      Un nombre entier positif m est dit féroce s’il existe un nombre entier positif N tel que la somme des chiffres
+      de N soit égale à m et tel que N soit divisible par m + 2020. Trouver un nombre féroce plus petit que 100.
+    en: >-
+      A positive integer m is called fierce if there is a positive integer N such that the sum of the digits of N is
+      equal to m and N is divisible by m + 2020. Find a fierce number less than 100.
+    answer: "For example 10 (the calendar’s own example is 28)."
+    why: >-
+      2 × 2030 = 4060 has digit sum 10; likewise 29 × 2048 = 59392 has digit sum 28. A number m with m + 2020
+      divisible by 3 (m = 2, 5, 8, ...) can never work: N would be a multiple of 3 while its digit sum m is not.
+    official: "28 est une possibilité."
+  - day: 2
+    fr: >-
+      Considérons tous les nombres à trois chiffres distincts formés avec les chiffres 0, 1, 2, 3 et 5. Combien de ces
+      nombres sont multiples de 6 ?
+    en: >-
+      Consider all the numbers with three distinct digits formed with the digits 0, 1, 2, 3 and 5. How many of these
+      numbers are multiples of 6?
+    answer: "7"
+    why: >-
+      A multiple of 6 is even and has a digit sum divisible by 3. The digit sets {0, 1, 2}, {0, 1, 5} and {1, 2, 3}
+      give 102, 120, 210, 150, 510, 132 and 312; the set {1, 3, 5} has no even digit.
+    official: "Sept nombres."
+  - day: 3
+    fr: >-
+      Remplissez le carré en utilisant les chiffres de 0 à 5 de telle sorte qu’il n’y ait jamais deux fois le même
+      chiffre sur une même colonne ni sur une même ligne et que l’arrangement soit symétrique par rapport à la
+      diagonale marquée.
+    en: >-
+      Fill in the square using the digits from 0 to 5 so that the same digit never appears twice in the same column or
+      in the same row, and so that the arrangement is symmetric with respect to the marked diagonal.
+    answer: >-
+      For example, in row i and column j (both numbered from 0 to 5) write the remainder of i + j on division by 6.
+      The rows are then 012345, 123450, 234501, 345012, 450123, 501234.
+    why: >-
+      Each row and each column is a cyclic shift of 0, 1, ..., 5, so no digit is repeated, and the entry depends only
+      on i + j, so the table is symmetric about the diagonal from top left to bottom right.
+    official: >-
+      0 1 2 3 4 5 / 1 0 3 4 5 2 / 2 3 0 5 1 4 / 3 4 5 0 2 1 / 4 5 1 2 0 3 / 5 2 4 1 3 0 est une possibilité.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="10" y="10" width="180" height="180"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M40 10V190M70 10V190M100 10V190M130 10V190M160
+      10V190M10 40H190M10 70H190M10 100H190M10 130H190M10 160H190" stroke="currentColor" fill="none"
+      stroke-width="1"/><line x1="10" y1="10" x2="190" y2="190" stroke="currentColor" stroke-width="3"/></svg>
+    figure-alt: >-
+      An empty square grid of 6 × 6 cells drawn in thin red lines, with no digit filled in. A thicker red line marks
+      the diagonal from the top left corner to the bottom right corner.
+  - day: 4
+    fr: >-
+      Si les surfaces des triangles colorés sont 18 et 32 cm^{2}, combien mesure la surface du trapèze ?
+    en: >-
+      If the areas of the coloured triangles are 18 and 32 cm^{2}, what is the area of the trapezium?
+    answer: "98 cm^{2}"
+    why: >-
+      The two coloured triangles are similar with areas in the ratio 9 : 16, so the parallel sides are in the ratio 3
+      : 4. Each of the two other triangles shares a height with a coloured one, so its area is 18 × 4/3 = 24. In all
+      18 + 32 + 24 + 24 = 98.
+    official: "98 cm^{2}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 135"><polygon class="shade" points="30,15 165,15
+      98.57,60"/><polygon class="shade" points="10,120 190,120 98.57,60"/><polygon points="30,15 165,15 190,120
+      10,120" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="15" x2="190" y2="120"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="165" y1="15" x2="10" y2="120"
+      stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+    figure-alt: >-
+      A trapezium with horizontal parallel sides, the shorter one on top, and its two diagonals. The diagonals cut it
+      into four triangles: the top one (on the short side) and the bottom one (on the long side) are coloured
+      orange-brown, the left and right ones are left white. No labels and no numbers. In the print the top side is
+      about half as long as the bottom one and the trapezium leans slightly to the left (not to scale); the redrawing
+      uses the ratio 3 : 4 that the data give.
+  - day: 7
+    fr: >-
+      Combien existe-t-il de triplets, constitués de trois nombres entiers distincts compris entre 1 et 13 inclus,
+      tels que la somme de ces trois nombres soit divisible par 3 ?
+    en: >-
+      How many triples are there, made up of three distinct integers between 1 and 13 inclusive, such that the sum of
+      these three numbers is divisible by 3?
+    answer: "98"
+    why: >-
+      From 1 to 13 there are 4 multiples of 3, 5 numbers with remainder 1 and 4 with remainder 2. The sum is divisible
+      by 3 when the three remainders are equal (4 + 10 + 4 = 18 choices) or all different (4 × 5 × 4 = 80 choices).
+    official: "98 triplets."
+  - day: 8
+    fr: "Combien de diviseurs possède le nombre N = 23^{5} − 23 ?"
+    en: "How many divisors does the number N = 23^{5} − 23 have?"
+    answer: "192"
+    why: >-
+      N = 23(23^{2} − 1)(23^{2} + 1) = 23 × 22 × 24 × 530 = 2^{5} × 3 × 5 × 11 × 23 × 53, which has 6 × 2 × 2 × 2 × 2
+      × 2 = 192 divisors.
+    official: "192 diviseurs."
+  - day: 9
+    fr: >-
+      Si a et b sont des entiers positifs tels que a^{3} − b^{3} = 485, combien vaut a^{3} + b^{3} ?
+    en: "If a and b are positive integers such that a^{3} − b^{3} = 485, what is a^{3} + b^{3}?"
+    answer: "539"
+    why: >-
+      (a − b)(a^{2} + ab + b^{2}) = 485 = 5 × 97 and the first factor is the smaller one. a − b = 1 would give 3b^{2}
+      + 3b = 484, impossible; a − b = 5 gives b = 3 and a = 8. Then 512 + 27 = 539.
+    official: "a^{3} + b^{3} = 539."
+  - day: 10
+    fr: >-
+      Si nous prenons 50 nombres distincts dans l’ensemble {1, 2, ..., 100} dont la somme vaut 3000, quelle est la
+      quantité minimale de nombres pairs que nous aurons pris ?
+    en: >-
+      If we take 50 distinct numbers from the set {1, 2, ..., 100} whose sum is 3000, what is the smallest number of
+      even numbers that we can have taken?
+    answer: "6"
+    why: >-
+      With k even numbers the sum is at most (100 + 98 + ...) + (99 + 97 + ...) = 2500 + 101k − 2k^{2}, which is 2955
+      for k = 5 and 3034 for k = 6, so at least 6 are needed. Six are enough: 90, 92, 94, 96, 98, 100 together with
+      the odd numbers 1, 3, 7 and 19 to 99 add up to 3000.
+    official: "6."
+  - day: 11
+    fr: >-
+      Combien existe-t-il de nombres à quatre chiffres dont la somme des chiffres est un multiple de 10 ?
+    en: "How many four-digit numbers are there whose sum of digits is a multiple of 10?"
+    answer: "900"
+    why: >-
+      For each of the 900 choices of the first three digits (100 to 999), exactly one last digit makes the digit sum a
+      multiple of 10.
+    official: "900 nombres."
+  - day: 14
+    fr: >-
+      Soient G et F les milieux respectifs de [CA] et [CB]. Si la surface de DEFG mesure 20 cm^{2}, quelle est l’aire
+      de ABC ?
+    en: >-
+      Let G and F be the midpoints of [CA] and [CB] respectively. If the area of DEFG is 20 cm^{2}, what is the area
+      of ABC?
+    answer: "40 cm^{2}"
+    why: >-
+      [GF] joins two midpoints, so GF = AB/2 and the rectangle’s height is half the height h of the triangle from C.
+      Hence 20 = (AB/2)(h/2) = AB × h/4, and the area of the triangle, AB × h/2, is 40.
+    official: "40 cm^{2}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 185"><polygon points="20,160 170,160 69,10"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="44.5" y="85" width="75" height="75"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M44.5 92H51.5V85M119.5 92H112.5V85M44.5
+      153H51.5V160M119.5 153H112.5V160" stroke="currentColor" fill="none" stroke-width="1"/><text x="55" y="14"
+      font-size="12" fill="currentColor" stroke="none">C</text><text x="28" y="88" font-size="12" fill="currentColor"
+      stroke="none">G</text><text x="124" y="84" font-size="12" fill="currentColor" stroke="none">F</text><text x="8"
+      y="174" font-size="12" fill="currentColor" stroke="none">A</text><text x="40" y="176" font-size="12"
+      fill="currentColor" stroke="none">D</text><text x="115" y="176" font-size="12" fill="currentColor"
+      stroke="none">E</text><text x="174" y="174" font-size="12" fill="currentColor" stroke="none">B</text></svg>
+    figure-alt: >-
+      Triangle ABC with the side [AB] horizontal at the bottom (A on the left, B on the right) and C at the top, a
+      little to the left of the middle. G is on [CA] and F on [CB], both at mid-height; D and E are on [AB], D
+      straight below G and E straight below F. DEFG is a rectangle, with a small right-angle mark inside each of its
+      four corners (in the print it looks like a square: the triangle is drawn about as high as it is wide). Labels: C
+      at the top left of the apex, G to the left of its point, F to the right of its point, and A, D, E, B under the
+      base.
+  - day: 15
+    fr: >-
+      Claudine possède un coupon avec une remise de 20 % dans un magasin de vêtements. Elle souhaite acheter une robe
+      dont le prix est déjà soldé avec une baisse de 30 %. En utilisant son bon de réduction, quelle sera la réduction
+      totale qu’elle obtiendra sur le prix de cette robe ?
+    en: >-
+      Claudine has a coupon for a 20 % discount in a clothes shop. She wants to buy a dress whose price has already
+      been reduced by 30 % in the sales. Using her discount coupon, what total reduction will she get on the price of
+      this dress?
+    answer: "44 %"
+    why: "She pays 0.8 × 0.7 = 0.56 of the original price, a total reduction of 44 %."
+    official: "44 %."
+  - day: 16
+    fr: >-
+      Trois cercles égaux et tangents entre eux sont tangents aux côtés d’un triangle équilatéral dont le côté mesure
+      a mètres. Quelle est la longueur du rayon de ces cercles ?
+    en: >-
+      Three equal circles, tangent to one another, are tangent to the sides of an equilateral triangle whose side
+      measures a metres. What is the length of the radius of these circles?
+    answer: "(√(3) − 1)a/4 metres, about 0.183a"
+    why: >-
+      Look along one side: the centre of a circle is r√(3) away from the nearest vertex (the half-angle there is 30°)
+      and the two centres above that side are 2r apart. So a = 2r√(3) + 2r, and r = a/(2(√(3) + 1)) = (√(3) − 1)a/4.
+    official: "(√(3) − 1)a/4 m."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 175"><polygon points="20,150 180,150 100,11.44"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="70.72" cy="120.72" r="29.28"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="129.28" cy="120.72" r="29.28"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="100" cy="70" r="29.28" stroke="currentColor"
+      fill="none" stroke-width="1.5"/><text x="100" y="168" text-anchor="middle" font-size="12" fill="currentColor"
+      stroke="none">a</text></svg>
+    figure-alt: >-
+      An equilateral triangle with a horizontal base, the letter a under the middle of the base. Inside it three equal
+      circles, one in each corner (one at the top, two at the bottom): each circle touches the two sides of its corner
+      and the two other circles.
+  - day: 17
+    fr: >-
+      Existe-t-il deux nombres entiers consécutifs tels que le quadruple de la différence de leurs carrés soit égal à
+      2020 ?
+    en: >-
+      Are there two consecutive integers such that four times the difference of their squares is equal to 2020?
+    answer: "Yes: 252 and 253."
+    why: >-
+      (n + 1)^{2} − n^{2} = 2n + 1, and 4(2n + 1) = 2020 gives 2n + 1 = 505, so n = 252. (−253 and −252 work as well,
+      the difference being taken the other way round.)
+    official: "Oui, 252 et 253."
+  - day: 18
+    fr: >-
+      Combien de mots (un mot est une suite de lettres) de dix lettres commençant par une voyelle et finissant par une
+      consonne peut-on écrire avec les lettres du mot “algorithme” ?
+    en: >-
+      How many words (a word is a sequence of letters) of ten letters, beginning with a vowel and ending with a
+      consonant, can be written with the letters of the French word “algorithme”?
+    answer: "967680"
+    why: >-
+      The ten letters of “algorithme” are all different: 4 vowels (a, o, i, e) and 6 consonants. Choose the first
+      letter (4 ways), the last (6 ways) and the order of the other eight (8! = 40320 ways): 4 × 6 × 40320 = 967680.
+    official: "967 680 mots."
+  - day: 21
+    fr: >-
+      Une expédition au sommet de l’Everest découvre un papier où est écrit : si 3x^{2} − 25x − 66 = 0 alors x = 4 ou
+      x = 9. Dans quelle base est écrite cette équation pour que les solutions données soient les bonnes ?
+    en: >-
+      An expedition to the summit of Everest discovers a piece of paper on which is written: if 3x^{2} − 25x + 66 = 0
+      then x = 4 or x = 9. In which base is this equation written for the given solutions to be the right ones?
+    answer: "Base 17"
+    why: >-
+      With roots 4 and 9 the equation is 3(x − 4)(x − 9) = 3x^{2} − 39x + 108 = 0 in base ten. So “25” must mean 39
+      and “66” must mean 108: 2b + 5 = 39 and 6b + 6 = 108 both give b = 17.
+    official: "En base 17."
+    note: >-
+      The calendar prints − 66, a misprint: no base works with it (the product of the roots 4 and 9 is positive). With
+      + 66 its answer, base 17, holds, and the English has + 66.
+  - day: 22
+    fr: >-
+      Trois des six points sont utilisés pour former un triangle non degéneré (ayant des sommets non alignés). Combien
+      de triangles distincts non dégénérés peut-on former ?
+    en: >-
+      Three of the six points are used to form a non-degenerate triangle (one whose vertices are not collinear). How
+      many distinct non-degenerate triangles can be formed?
+    answer: "19"
+    why: >-
+      There are 20 ways to choose three of the six points, and only one of them, A, B, C, gives three collinear
+      points.
+    official: "19 triangles."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 165"><line x1="10" y1="80" x2="190" y2="80"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="40" cy="80" r="2.5" fill="currentColor"
+      stroke="none"/><circle cx="100" cy="80" r="2.5" fill="currentColor" stroke="none"/><circle cx="160" cy="80"
+      r="2.5" fill="currentColor" stroke="none"/><circle cx="70" cy="20" r="2.5" fill="currentColor"
+      stroke="none"/><circle cx="130" cy="20" r="2.5" fill="currentColor" stroke="none"/><circle cx="100" cy="140"
+      r="2.5" fill="currentColor" stroke="none"/><text x="70" y="13" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">D</text><text x="130" y="13" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">E</text><text x="40" y="98" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">A</text><text x="100" y="98" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">B</text><text x="160" y="98" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">C</text><text x="100" y="158" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">F</text></svg>
+    figure-alt: >-
+      Six points drawn as small dots, each with its letter. A horizontal line carries three equally spaced points A,
+      B, C from left to right, their letters under the line; the line runs a little beyond A and beyond C. Two points
+      are above the line, with their letters above them: D above the midpoint of [AB] and E above the midpoint of
+      [BC], both at a height about equal to the distance AB. One point F is below the line, straight under B at about
+      the same distance, its letter under it. No three of the points are collinear except A, B, C.
+  - day: 23
+    fr: >-
+      Nous dirons qu’un nombre entier positif n est parent du nombre à deux chiffres ab si son chiffre des unités est
+      b et si ses autres chiffres sont différents de 0 et que leur somme est a. Par exemple, les parents de 31 sont
+      31, 121, 211 et 1111. Combien de nombres à deux chiffres sont diviseurs de tous leurs parents ?
+    en: >-
+      We say that a positive integer n is a parent of the two-digit number ab if its units digit is b and if its other
+      digits are different from 0 and add up to a. For example, the parents of 31 are 31, 121, 211 and 1111. How many
+      two-digit numbers are divisors of all their parents?
+    answer: "13"
+    why: >-
+      If a = 1 the only parent is the number itself, so 10 to 19 all qualify. If a ≥ 2, the number with digits 1, a −
+      1, b is a parent and exceeds ab by 90, so ab must divide 90: that leaves 30, 45 and 90, and each does divide all
+      its parents (their last digit and digit sum force divisibility by 10 and 3, by 5 and 9, by 10 and 9).
+    official: "13 nombres."
+  - day: 24
+    fr: >-
+      La moyenne de six nombres est 4. Lorsque l’on rajoute un septième nombre, la moyenne passe alors à 5. Quel est
+      le nombre rajouté ?
+    en: >-
+      The mean of six numbers is 4. When a seventh number is added, the mean becomes 5. What is the number that was
+      added?
+    answer: "11"
+    why: >-
+      The six numbers add up to 24 and the seven numbers to 35, so the new number is 35 − 24 = 11.
+    official: "11."
+  - day: 25
+    fr: >-
+      Le rapport des longueurs des diagonales d’un losange est de 3/4. Si la somme de ces longueurs est 56 m, quel est
+      le périmètre de ce losange ?
+    en: >-
+      The ratio of the lengths of the diagonals of a rhombus is 3/4. If the sum of these lengths is 56 m, what is the
+      perimeter of this rhombus?
+    answer: "80 m"
+    why: >-
+      The diagonals measure 24 m and 32 m. They cross at right angles at their midpoints, so a side is √(12^{2} +
+      16^{2}) = 20 m and the perimeter is 80 m.
+    official: "80 m."
+  - day: 28
+    fr: >-
+      Considérons la suite t_{1} = 1, t_{2} = 1, et t_{n} = ((n − 3)/(n − 1)) t_{n−2} où n ≥ 3. Quelle est la valeur
+      de t_{2020} ?
+    en: >-
+      Consider the sequence t_{1} = 1, t_{2} = 1, and t_{n} = ((n − 3)/(n − 1)) t_{n−2} for n ≥ 3. What is the value
+      of t_{2020}?
+    answer: "1/2019"
+    why: >-
+      For even indices t_{4} = 1/3, t_{6} = (3/5)(1/3) = 1/5, t_{8} = (5/7)(1/5) = 1/7: the product telescopes to
+      t_{2k} = 1/(2k − 1), so t_{2020} = 1/2019. (The odd terms are all 0 from t_{3} on.)
+    official: "t_{2020} = 1/2019."
+  - day: 29
+    fr: >-
+      On cherche à recouvrir complètement un carré de 23 × 23 cm par des carrés de 1 × 1, 2 × 2 et 3 × 3 cm. Quel est
+      le nombre minimal de carrés de 1 × 1 cm qu’il faut utiliser ?
+    en: >-
+      We want to cover a 23 × 23 cm square completely with squares of 1 × 1, 2 × 2 and 3 × 3 cm. What is the smallest
+      number of 1 × 1 cm squares that must be used?
+    answer: "1"
+    why: >-
+      Colour the rows alternately black and white: there are 23 more black cells than white ones. A 2 × 2 square
+      covers as many of each and a 3 × 3 square 3 more of one colour, and 23 is not a multiple of 3, so at least one 1
+      × 1 square is needed. One is enough: put it in the centre and surround it with four 11 × 12 rectangles arranged
+      in a pinwheel, each cut into a 2 × 12 strip of 2 × 2 squares and a 9 × 12 block of 3 × 3 squares.
+    official: "Un carré."
+  - day: 30
+    fr: >-
+      Sachant que le polynôme P(x) = x^{3} + ax^{2} + bx + c où a ≠ 0 possède trois racines et que la somme de deux de
+      ces racines est égale à 0, trouver la valeur de ab − c.
+    en: >-
+      Given that the polynomial P(x) = x^{3} + ax^{2} + bx + c, where a ≠ 0, has three roots and that the sum of two
+      of these roots is equal to 0, find the value of ab − c.
+    answer: "0"
+    why: >-
+      The three roots add up to −a; if two of them cancel, the third one is −a. Then P(−a) = −a^{3} + a^{3} − ab + c =
+      0, that is ab − c = 0.
+    official: "ab − c = 0."

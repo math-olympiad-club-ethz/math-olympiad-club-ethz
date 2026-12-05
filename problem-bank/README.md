@@ -10,6 +10,8 @@ problems/_template.tex          ← copy this to add a problem
 problems/_preview.tex           ← wrapper used by VS Code to compile a single problem (or a shared result)
 appendix/<name>.tex             ← a shared result (theorem + proof), cited from solutions with \appendixref{<name>}
 appendix/_template.tex          ← copy this to add a shared result
+miscellaneous/calendar-YYYY/    ← the riddles of the website's Miscellaneous corner, a file per month (see below)
+miscellaneous/notes-from-the-math-calendar.txt  ← the calendar's texts that open each month, all in one file
 tags.yml                        ← the ONLY list of allowed tags (areas as a tree, methods, difficulty, origins)
 preamble.tex                    ← shared preamble (author/CI mode with TikZ + biblatex; stitched browser mode)
 references.bib                  ← shared bibliography for \cite
@@ -73,6 +75,26 @@ A result that several solutions use (a theorem with its proof: Cauchy's theorem,
   - What the website shows of them: under a statement and in a PDF heading, the source by name, as a link to where it can be read (`../website-code/bank/sources.py`). The `references` line itself is never shown: it is our research record, with answers, working remarks and every page opened. The site reads two things in it:
     - **The link**: the first address of the line. Write the source first, then ` - ` and the page where it can be read (the official paper, the DOI, a scan). Copies of books put online without their publisher are not linked (`NOT_LINKED` in `sources.py`).
     - **The name**, only for a paper, a journal, a book or a historical text (the origins `paper`, `journal`, `book`, `historical`, whose tag names a kind of source, not a source): the line starts with the source as one would cite it, `L. E. Baum, M. M. Sweet, Continued Fractions of Algebraic Power Series in Characteristic 2, Ann. of Math. (2) 103 (1976), no. 3, 593-610, remark following Theorem 2, p. 598`, and the name stops at the first remark: a parenthesis that explains, a colon before a quotation, ` - `, a semicolon, a DOI. Put remarks there, after the citation. A next source starts after a semicolon with a capital letter, and its links are not the first source's. When the line does not start with a citation, the heading keeps "Research paper 1976" and the build says so (`ℹ️  sources: …`).
+
+## The riddles (Miscellaneous)
+
+The home page shows a riddle a day, to be done in one's head; the block's title, which does not look like a link, leads to a hidden page that lists them all. They are the riddles of a wall calendar, the *Calendrier mathématique*: all of 2020, the months of 2019 and 2021 that the publisher shows online, and, for 2014 to 2021, the challenge of each week that Images des Mathématiques published with the authors' solution (`miscellaneous/calendar-YYYY/defis.yml`: no day of its own, a `month` and its rank `n` in the month instead, otherwise written as below). One file per month in `miscellaneous/calendar-YYYY/` (`MM.yml`), with the month's text (`title`, `text`, kept for a later page) and one riddle for each weekday:
+
+```yaml
+  - day: 7
+    fr: the statement as printed
+    en: the statement in English (what the website shows)
+    answer: the answer, short
+    why: a sentence or two that justify it        # optional
+    official: the answer as the calendar prints it # optional, for checking
+    figure: <svg ...>...</svg>                     # optional: the drawing the statement needs
+    figure-alt: what the drawing shows, in words   # optional: read out to a visitor who cannot see it
+    hold: why it is not shown yet                  # optional: a riddle on hold stays here, off the website
+```
+
+- Text is plain, with `^{...}` for an exponent and `_{...}` for an index. A figure is one `<svg>` of plain shapes, `stroke="currentColor"`, with no style or colour of its own (`class="shade"` for what the calendar shades): the website colours it in both themes.
+- A riddle is shown as soon as it has no `hold:`. To check the files: `python3 -m bank.riddles` in `website-code/` (the build runs the same check and stops on an error).
+- Which riddle a day gets is not chosen by anyone: the build mixes them once and for all, and the page takes the one whose turn it is (`website-code/bank/riddles.py`, `site/static/js/riddle.js`).
 
 ## Rules
 

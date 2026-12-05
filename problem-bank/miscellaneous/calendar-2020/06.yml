@@ -1,0 +1,369 @@
+# June 2020 of the Calendrier mathématique 2020: the month's text, then a riddle for each weekday.
+# fr and official: as printed (official: the answer on the calendar's own page of answers).  en, answer, why and the figures:
+# written by AI on 2026-12-05 from photos of the calendar, each answer compared with the printed one;
+# no person has checked them yet.  note: where the English departs from the print, and why.  hold: keeps a riddle
+# off the website (bank/riddles.py).
+month: 6
+title:
+  fr: "ÉTERNELLE CADETTE"
+  en: "Forever the younger sister"
+text:
+  fr: >-
+    Si vous avez, disons, une grande sœur de deux ans votre aînée, lorsque vous étiez enfant vous avez probablement eu
+    des pensées du genre : je n’ai que quatre ans alors que ma sœur en a six, mais un jour j’aurai sept ans et je la
+    dépasserai ! Et pourquoi pas, après tout ? C’est logique : chaque année, vous gagnez un an, vous aurez donc
+    forcément sept ans un jour ou l’autre. Certes, votre sœur aussi gagne parfois un an, c’est compliqué, etc. Bien
+    sûr, une fois adulte, vous vous rendez compte que cette ambition est vouée à l’échec.
+
+    En informatique, les propriétés (comme “être plus vieille”) qui sont toujours vraies pendant l’exécution d’un
+    programme, s’appellent des “invariants”. Peut-on démontrer qu’il y a un invariant comme “être la plus vieille”
+    pour un programme qui prendrait en entrée un entier n (l’année pour laquelle on fait le calcul) et calculerait vos
+    deux âges cette année-là le jour de votre anniversaire ? La difficulté est que, dans ce programme, les deux âges
+    ne seraient sans doute pas directement reliés par un calcul. Il n’est donc pas immédiatement évident que votre âge
+    reste inférieur à celui de votre sœur. On pourrait laisser tourner le programme, et vérifier à chaque fois. Si on
+    ne met pas de borne, la vérification ne s’arrêtera jamais. Mais, dans de nombreux programmes, il est impossible
+    d’établir de telles bornes.
+
+    On peut aussi faire un raisonnement inductif : la propriété est vraie l’année de votre naissance, votre sœur est
+    plus vieille. Si elle est vraie une année quelconque, l’année suivante les deux âges auront augmenté de 1 et donc
+    la propriété reste vraie. Elle est donc éternellement vraie. On dit alors qu’on fait un raisonnement par
+    récurrence. Ce genre de raisonnement est un des piliers de la vérification de programme, et on sait, dans certains
+    cas, les algorithmiser. En vérifiant que certaines propriétés bien choisies sont toujours vraies quand on fait
+    tourner un programme, on peut être sûr de ne pas rencontrer certains effets indésirables.
+
+    La démonstration automatique d’invariants est à la base de logiciels de vérification de codes informatiques. Ces
+    logiciels servent en particulier à démontrer l’absence de bug dans des logiciels critiques, dans le transport
+    aérien, les stimulateurs cardiaques, les centrales nucléaires, etc., des situations où le coût d’un bug est jugé
+    inacceptable. On sait aujourd’hui vérifier que le code machine d’un gros logiciel (le compilateur CompCert) est
+    conforme à sa spécification dans un langage formel.
+  en: >-
+    If you have, say, a big sister who is two years older than you, then as a child you probably had thoughts of this
+    kind: I am only four while my sister is six, but one day I will be seven and I will overtake her! And why not,
+    after all? It is logical: every year you gain a year, so you are bound to be seven sooner or later. Admittedly,
+    your sister also gains a year now and then, it is complicated, and so on. Of course, once you are an adult, you
+    realise that this ambition is doomed to failure.
+
+    In computer science, the properties (such as “being older”) that are always true while a program is running are
+    called “invariants”. Can one prove that there is an invariant such as “being the oldest” for a program that would
+    take as input an integer n (the year for which the calculation is made) and would compute your two ages in that
+    year on your birthday? The difficulty is that, in this program, the two ages would probably not be directly linked
+    by a calculation. So it is not immediately obvious that your age stays below your sister’s. One could let the
+    program run, and check every time. If no bound is set, the checking will never stop. But in many programs it is
+    impossible to establish such bounds.
+
+    One can also make an inductive argument: the property is true in the year of your birth, your sister is older. If
+    it is true in any given year, then the following year both ages will have increased by 1, and so the property
+    remains true. It is therefore eternally true. We then say that we are reasoning by induction. This kind of
+    reasoning is one of the pillars of program verification, and in some cases we know how to turn it into an
+    algorithm. By checking that certain well-chosen properties are always true when a program is run, one can be sure
+    of not running into certain unwanted effects.
+
+    The automatic proof of invariants is the basis of software that verifies computer code. This software is used in
+    particular to prove the absence of bugs in critical software, in air transport, pacemakers, nuclear power stations
+    and so on, situations in which the cost of a bug is deemed unacceptable. Today we know how to verify that the
+    machine code of a large piece of software (the CompCert compiler) conforms to its specification in a formal
+    language.
+riddles:
+  - day: 1
+    fr: >-
+      Si le système possède trois solutions réelles positives, quelle est la valeur de x + y + z ? x = √(11 − 2yz), y
+      = √(12 − 2xz), z = √(13 − 2xy).
+    en: >-
+      If x, y and z are positive real numbers that satisfy the system below, what is the value of x + y + z? x = √(11
+      − 2yz), y = √(12 − 2xz), z = √(13 − 2xy).
+    answer: "6"
+    why: >-
+      Squaring the three equations and adding them gives x^{2} + y^{2} + z^{2} + 2yz + 2xz + 2xy = 36, that is (x + y
+      + z)^{2} = 36. As x + y + z is positive, it equals 6.
+    official: "x + y + z = 6."
+  - day: 2
+    fr: >-
+      Combien d’entiers naturels n vérifient que n − 52 et n + 52 sont des nombres entiers au carré ?
+    en: "How many natural numbers n are such that n − 52 and n + 52 are both squares of integers?"
+    answer: "2 (n = 173 and n = 677)"
+    why: >-
+      If n − 52 = a^{2} and n + 52 = b^{2}, then (b − a)(b + a) = 104 with two factors of the same parity: 2 × 52 or 4
+      × 26. This gives (a, b) = (25, 27) or (11, 15), that is n = 677 or n = 173.
+    official: "Deux entiers."
+  - day: 3
+    fr: >-
+      Considérons une planche de bois délimitée par deux cercles concentriques de rayons 1 cm et 6 cm. Quelle est la
+      longueur maximale d’un segment de droite dessiné sur cet anneau de bois ?
+    en: >-
+      Consider a wooden board bounded by two concentric circles of radii 1 cm and 6 cm. What is the maximum length of
+      a straight line segment drawn on this wooden ring?
+    answer: "2√(35) cm (about 11.8 cm)"
+    why: >-
+      The longest segment is a chord of the large circle that just touches the small one. Half of it is the side of a
+      right-angled triangle with hypotenuse 6 and other side 1, i.e. √(36 − 1) = √(35), so its length is 2√(35) cm.
+    official: "2√(35) cm."
+  - day: 4
+    fr: >-
+      Dans l’arrangement des nombres impairs, à quelle ligne et à quelle place dans cette ligne, se trouve le nombre
+      1001 ?
+    en: >-
+      In the arrangement of the odd numbers, in which row, and in which place in that row, is the number 1001?
+    answer: "The 5th number of the 32nd row"
+    why: >-
+      1001 is the 501st odd number. The first 31 rows hold 1 + 2 + ... + 31 = 496 numbers, so 1001 is the 5th number
+      of row 32.
+    official: "Le 5^{e} nombre de la 32^{e} ligne."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 125"><text x="100" y="18" text-anchor="middle"
+      font-size="12" fill="currentColor" stroke="none">1</text><text x="80" y="42" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">3</text><text x="120" y="42" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">5</text><text x="60" y="66" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">7</text><text x="100" y="66" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">9</text><text x="140" y="66" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">11</text><text x="40" y="90" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">13</text><text x="80" y="90" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">15</text><text x="120" y="90" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">17</text><text x="160" y="90" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">19</text><text x="20" y="114" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">21</text><text x="60" y="114" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">23</text><text x="100" y="114" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">···</text></svg>
+    figure-alt: >-
+      The odd numbers written in rows that form a triangle, the row number k holding k numbers, each row centred under
+      the previous one: first row 1; second row 3 5; third row 7 9 11; fourth row 13 15 17 19; fifth row 21 23
+      followed by three dots.
+  - day: 5
+    fr: >-
+      Un groupe de 24 amis va dîner et s’assoit à une table ronde. Chaque femme du groupe dit : “Je suis assise à côté
+      d’un homme.” Si l’on sait qu’il y a deux fois plus de femmes que d’hommes, quel est le nombre minimum de femmes
+      qui mentent ?
+    en: >-
+      A group of 24 friends goes out to dinner and sits down at a round table. Each woman in the group says: “I am
+      sitting next to a man.” Given that there are twice as many women as men, what is the minimum number of women who
+      are lying?
+    answer: "0"
+    why: >-
+      There are 16 women and 8 men. Seating them woman, man, woman, eight times round the table, puts every woman next
+      to a man, so it is possible that no woman lies.
+    official: "0."
+  - day: 8
+    fr: >-
+      Construisons un nombre en multipliant entre eux certains des nombres 3, 4, 5, 6 et 7. Si l’on peut les choisir
+      plusieurs fois, combien doit-on au minimum considérer de nombres pour obtenir un multiple de 3360 ?
+    en: >-
+      Let us build a number by multiplying together some of the numbers 3, 4, 5, 6 and 7. If they may be chosen
+      several times, what is the minimum number of numbers that must be taken to obtain a multiple of 3360?
+    answer: "5 numbers (4 × 4 × 6 × 5 × 7 = 3360)"
+    why: >-
+      3360 = 2^{5} × 3 × 5 × 7. A 5 and a 7 are needed; as each number brings at most 2^{2}, at least three more
+      numbers are needed for 2^{5}, and 4 × 4 × 6 also brings the factor 3. So five numbers, 4 × 4 × 6 × 5 × 7.
+    official: "Cinq nombres."
+  - day: 9
+    fr: >-
+      Les côtés du triangle équilatéral ABC mesurent 4 cm. Si AP = BQ = CR = 1 cm, quelle est l’aire du triangle PQR ?
+    en: >-
+      The sides of the equilateral triangle ABC measure 4 cm. If AP = BQ = CR = 1 cm, what is the area of the triangle
+      PQR?
+    answer: "7√(3)/4 cm^{2} (about 3.03 cm^{2})"
+    why: >-
+      ABC has area 4√(3) cm^{2}. Each of the three corner triangles has sides 1 and 3 around an angle of 60°, so its
+      area is (1/2) × 1 × 3 × √(3)/2 = 3√(3)/4. Hence PQR has area 4√(3) − 9√(3)/4 = 7√(3)/4 cm^{2}.
+    official: "7√(3)/4 cm^{2}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 185"><polygon points="25,163 105,24.4 185,163"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="45,128.4 125,59.1 145,163"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="21" y="177" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">A</text><text x="105" y="18.4" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">B</text><text x="190" y="177" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">C</text><text x="39" y="129.4" text-anchor="end" font-size="12"
+      fill="currentColor" stroke="none">P</text><text x="131" y="58.1" text-anchor="start" font-size="12"
+      fill="currentColor" stroke="none">Q</text><text x="145" y="177" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">R</text></svg>
+    figure-alt: >-
+      Equilateral triangle ABC with A at the bottom left, B at the top and C at the bottom right. P is on the side
+      [AB] near A, Q on the side [BC] near B and R on the side [CA] near C, each a quarter of the way along its side.
+      The triangle PQR is drawn inside ABC. No length is written on the drawing.
+  - day: 10
+    fr: >-
+      Didier possède trois dés. Les faces du premier dé sont numérotées 1, 1, 2, 2, 3, 3, celles du deuxième 2, 2, 4,
+      4, 6, 6 et celles du troisième 1, 1, 3, 3, 5, 5. Didier lance les trois dés et somme les trois chiffres obtenus.
+      Quelle est la probabilité que la somme soit un nombre pair ?
+    en: >-
+      Didier has three dice. The faces of the first die are numbered 1, 1, 2, 2, 3, 3, those of the second 2, 2, 4, 4,
+      6, 6 and those of the third 1, 1, 3, 3, 5, 5. Didier rolls the three dice and adds up the three numbers
+      obtained. What is the probability that the sum is an even number?
+    answer: "2/3"
+    why: >-
+      The second die always shows an even number and the third an odd one, so the sum is even exactly when the first
+      die shows an odd number (1 or 3): 4 faces out of 6, i.e. 2/3.
+    official: "2/3."
+  - day: 11
+    fr: "Combien de nombres réels x vérifient l’équation |x − 2| − 4 = 1/|x − 3| ?"
+    en: "How many real numbers x satisfy the equation |x − 2| − 4 = 1/|x − 3|?"
+    answer: "2"
+    why: >-
+      The right-hand side is positive, so |x − 2| > 4, i.e. x > 6 or x < −2. For x > 6 the equation becomes (x − 6)(x
+      − 3) = 1, which has exactly one root above 6, (9 + √(13))/2; for x < −2 it becomes (x + 2)(x − 3) = 1, which has
+      exactly one root below −2, (1 − √(29))/2.
+    official: "Deux nombres réels."
+  - day: 12
+    fr: >-
+      En utilisant une seule fois chacun des chiffres 1, 2, 3 et 4, il est possible de construire 24 nombres distincts
+      à quatre chiffres. Si l’on classe ces 24 nombres du plus petit au plus grand, à quelle place se trouve 3142 ?
+    en: >-
+      Using each of the digits 1, 2, 3 and 4 exactly once, it is possible to build 24 distinct four-digit numbers. If
+      these 24 numbers are arranged from the smallest to the largest, in which place is 3142?
+    answer: "14th"
+    why: >-
+      Twelve numbers begin with 1 or 2. Of those that begin with 3, the smallest is 3124 and the next is 3142, which
+      is therefore in 14th place.
+    official: "14^{e} place."
+  - day: 15
+    fr: >-
+      Anna et Martin jouent à un jeu constitué de deux piles de trois pièces. Chacun leur tour, ils peuvent décider de
+      prendre une ou plusieurs pièces d’une même pile. Un joueur gagne lorsqu’il prend la dernière pièce du jeu. Si
+      Martin commence le jeu, lequel des deux joueurs peut toujours trouver une stratégie gagnante ?
+    en: >-
+      Anna and Martin play a game made up of two piles of three coins. Taking turns, each may decide to take one or
+      more coins from a single pile. A player wins by taking the last coin of the game. If Martin starts the game,
+      which of the two players can always find a winning strategy?
+    answer: "Anna"
+    why: >-
+      Anna copies each of Martin’s moves in the other pile, so the two piles are equal after each of her turns. Martin
+      always faces two equal piles and can never take the last coin; Anna does.
+    official: "Anna."
+  - day: 16
+    fr: "Si (r + 1/r)^{2} = 3, quelle est la valeur de r^{3} + 1/r^{3} ?"
+    en: "If (r + 1/r)^{2} = 3, what is the value of r^{3} + 1/r^{3}?"
+    answer: "0"
+    why: >-
+      With s = r + 1/r, r^{3} + 1/r^{3} = s^{3} − 3s = s(s^{2} − 3), which is 0 because s^{2} = 3.
+    official: "0."
+  - day: 17
+    fr: "Combien de chiffres composent le nombre 2^{3} × 5^{4} × 10^{5} ?"
+    en: "How many digits does the number 2^{3} × 5^{4} × 10^{5} have?"
+    answer: "9 digits"
+    why: >-
+      2^{3} × 5^{4} = 5 × 10^{3}, so the number is 5 × 10^{8} = 500000000, which has nine digits.
+    official: "Neuf chiffres."
+  - day: 18
+    fr: >-
+      Combien existe-t-il de nombres entiers n tels que la fraction (5n − 23)/(n − 7) soit un nombre entier ?
+    en: "How many integers n are there such that the fraction (5n − 23)/(n − 7) is an integer?"
+    answer: "12"
+    why: >-
+      (5n − 23)/(n − 7) = 5 + 12/(n − 7), so n − 7 must be one of the twelve divisors of 12: ±1, ±2, ±3, ±4, ±6, ±12.
+    official: "12 nombres."
+  - day: 19
+    fr: >-
+      Le demi-cercle a pour rayon 25 cm et celui des deux cercles intérieurs est de 8 cm. Quelle est la distance entre
+      les centres des deux cercles ?
+    en: >-
+      The semicircle has radius 25 cm and the radius of the two circles inside it is 8 cm. What is the distance
+      between the centres of the two circles?
+    answer: "30 cm"
+    why: >-
+      Each centre is 8 cm above the diameter and 25 − 8 = 17 cm from the centre of the semicircle, hence √(17^{2} −
+      8^{2}) = 15 cm to one side of it. The two centres are 2 × 15 = 30 cm apart.
+    official: "30 cm."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110"><path d="M10 100 A90 90 0 0 1 190 100 Z"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="46" cy="71.2" r="28.8" stroke="currentColor"
+      fill="none" stroke-width="1.5"/><circle cx="46" cy="71.2" r="1.3" fill="currentColor" stroke="none"/><circle
+      cx="154" cy="71.2" r="28.8" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="154" cy="71.2"
+      r="1.3" fill="currentColor" stroke="none"/></svg>
+    figure-alt: >-
+      A half-disc with its diameter at the bottom. Inside it, two equal circles, one on the left and one on the right,
+      placed symmetrically: each one touches the diameter and the arc of the half-disc. The centre of each circle is
+      marked with a dot. No length is written on the drawing.
+  - day: 22
+    fr: >-
+      Pour deux nombres a et b, on définit la relation a ⋄ b = a^{2} − 4b. Quelles sont les valeurs de k telles que k
+      ⋄ 2 = 2 ⋄ k ?
+    en: >-
+      For two numbers a and b, we define the operation a ⋄ b = a^{2} − 4b. What are the values of k such that k ⋄ 2 =
+      2 ⋄ k?
+    answer: "k = −6 and k = 2"
+    why: "k ⋄ 2 = k^{2} − 8 and 2 ⋄ k = 4 − 4k, so k^{2} + 4k − 12 = 0, that is (k + 6)(k − 2) = 0."
+    official: "k = −6 et k = 2."
+  - day: 23
+    fr: >-
+      Comme Alexandre n’a pas fait ses devoirs, il a pour punition d’écrire sur une feuille tous les entiers de 1 à
+      2020. Si Alexandre exécute sa punition correctement, combien de 1 devra-t-il écrire ?
+    en: >-
+      As Alexandre has not done his homework, his punishment is to write on a sheet of paper all the integers from 1
+      to 2020. If Alexandre carries out his punishment correctly, how many 1s will he have to write?
+    answer: "1612"
+    why: >-
+      From 0 to 1999, each of the last three places shows a 1 in 200 numbers (600 in all) and the thousands place in
+      1000 numbers, which makes 1600. From 2000 to 2020 there are 12 more (units: 2001 and 2011; tens: 2010 to 2019).
+      Total: 1612.
+    official: "1612 fois."
+  - day: 24
+    fr: >-
+      Considérons deux cercles, l’un de rayon 1 m et l’autre de rayon 3 m tels qu’il existe deux droites
+      perpendiculaires toutes les deux tangentes aux deux cercles. Quelle est la valeur minimale que peut prendre la
+      distance entre les centres des cercles ?
+    en: >-
+      Consider two circles, one of radius 1 m and the other of radius 3 m, such that there are two perpendicular lines
+      that are both tangent to both circles. What is the smallest value that the distance between the centres of the
+      circles can take?
+    answer: "2√(2) m (about 2.83 m)"
+    why: >-
+      Take the two lines as axes: a circle of radius r tangent to both has its centre at (±r, ±r). The centres (±1,
+      ±1) and (±3, ±3) are closest when they lie in the same quadrant, at distance √(2^{2} + 2^{2}) = 2√(2) m.
+    official: "2√(2) m."
+  - day: 25
+    fr: >-
+      Trouver la valeur de la somme : 2020/(11 × 12) + 2020/(12 × 13) + ··· + 2020/(2019 × 2020).
+    en: "Find the value of the sum: 2020/(11 × 12) + 2020/(12 × 13) + ··· + 2020/(2019 × 2020)."
+    answer: "2009/11 (about 182.6)"
+    why: >-
+      Since 1/(k(k + 1)) = 1/k − 1/(k + 1), the sum telescopes to 2020 × (1/11 − 1/2020) = 2020/11 − 1 = 2009/11.
+    official: "2009/11."
+  - day: 26
+    fr: >-
+      On remplit les cases avec les nombres 1, 4, 7, 10 et 13 de telle sorte que la somme des nombres en colonne soit
+      égale à la somme des nombres en ligne. Quelle est la plus grande valeur possible de cette somme ?
+    en: >-
+      The squares are filled with the numbers 1, 4, 7, 10 and 13 in such a way that the sum of the numbers in the
+      column is equal to the sum of the numbers in the row. What is the largest possible value of this sum?
+    answer: "24"
+    why: >-
+      Column sum + row sum = 35 + the centre number, so each sum is (35 + centre)/2 and the centre must be odd. The
+      largest choice, 13 in the centre, gives 24, and it works: 1 + 13 + 10 one way and 4 + 13 + 7 the other.
+    official: "24."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136"><rect x="82" y="14" width="36" height="36"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="46" y="50" width="36" height="36"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="82" y="50" width="36" height="36"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="118" y="50" width="36" height="36"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="82" y="86" width="36" height="36"
+      stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+    figure-alt: >-
+      Five equal empty squares forming a plus sign: a central square with one square above it, one below it, one on
+      its left and one on its right. So there is a column of three squares and a row of three squares that share the
+      central square.
+  - day: 29
+    fr: >-
+      Julien possède un certain nombre de carreaux de 1 cm × 1 cm. Lorsque l’on forme, avec ces carreaux, un carré de
+      côté mesurant n cm, il reste 92 carreaux. Il manque par contre 100 carreaux pour former un carré de côté
+      mesurant (n + 2) cm. Combien de carreaux possède Julien ?
+    en: >-
+      Julien has a certain number of 1 cm × 1 cm tiles. When a square with side n cm is formed with these tiles, 92
+      tiles are left over. On the other hand, 100 tiles are missing to form a square with side (n + 2) cm. How many
+      tiles does Julien have?
+    answer: "2301 tiles"
+    why: >-
+      n^{2} + 92 = (n + 2)^{2} − 100 gives 4n + 4 = 192, so n = 47, and Julien has 47^{2} + 92 = 2301 tiles (which is
+      also 49^{2} − 100).
+    official: "2301 carreaux."
+  - day: 30
+    fr: >-
+      Jean souhaite faire une provision de biscuits pour son chien. Il va dans une boutique et demande 100 biscuits
+      exactement. Le vendeur lui répond : “J’ai seulement des sacs de cinq biscuits et des sacs de sept biscuits.” Si
+      Jean veut le moins de sacs possible, combien de sacs de sept biscuits Jean recevra-t-il ?
+    en: >-
+      Jean wants to stock up on biscuits for his dog. He goes into a shop and asks for exactly 100 biscuits. The
+      shopkeeper answers: “I only have bags of five biscuits and bags of seven biscuits.” If Jean wants as few bags as
+      possible, how many bags of seven biscuits will Jean receive?
+    answer: "10 bags of seven (with 6 bags of five)"
+    why: >-
+      5a + 7b = 100 forces the number b of bags of seven to be a multiple of 5: 0, 5 or 10. The more bags of seven,
+      the fewer bags in all: b = 10 and a = 6 give 16 bags, against 18 and 20.
+    official: "Dix sacs."

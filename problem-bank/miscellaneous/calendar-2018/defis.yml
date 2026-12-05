@@ -1,0 +1,919 @@
+# The weekly challenges of the Calendrier mathématique 2018, as Images des Mathématiques published them (one a
+# week, with the authors' solution the week after), those not already in this folder's months.  fr and official: as
+# published (official: the answer of the authors' solution).  en, answer, why and the figures: written by AI on
+# 2026-12-05 from the pages Antoine saved; no person has checked them yet.  note: where the English departs from the
+# French, and why.  hold: keeps a challenge off the website (bank/riddles.py).
+source: https://images.math.cnrs.fr/billets/defis-du-calendrier-2018/
+defis:
+  - month: 1
+    n: 1
+    week: 1
+    fr: >-
+      Combien de centimètres doit mesurer x pour que la surface de la partie coloriée soit égale à celle du triangle
+      ABC ?
+    en: >-
+      How many centimetres must x measure for the area of the coloured part to be equal to that of the triangle ABC?
+    answer: "6 cm"
+    why: >-
+      The coloured part is a 5 by (x + 2) rectangle and a 10 by 2 rectangle, of total area 5(x + 2) + 20, while the
+      right triangle ABC has legs 15 and x + 2, so area 15(x + 2)/2. Equal areas give 2.5(x + 2) = 20, so x + 2 = 8
+      and x = 6.
+    official: "x = 6 cm."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 138"><polygon class="shade" points="30,38 80,38 80,98
+      180,98 180,118 30,118" stroke="none"/><polygon points="30,38 80,38 80,98 180,98 180,118 30,118"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="80" y1="98" x2="80" y2="118"
+      stroke="currentColor" fill="none" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="30" y1="38" x2="180"
+      y2="118" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="14" x2="30" y2="38"
+      stroke="currentColor" fill="none" stroke-width="1"/><line x1="80" y1="14" x2="80" y2="33" stroke="currentColor"
+      fill="none" stroke-width="1"/><line x1="180" y1="14" x2="180" y2="98" stroke="currentColor" fill="none"
+      stroke-width="1"/><line x1="30" y1="20" x2="80" y2="20" stroke="currentColor" fill="none"
+      stroke-width="1"/><polygon points="30,20 36,17.4 36,22.6" fill="currentColor" stroke="none"/><polygon
+      points="80,20 74,22.6 74,17.4" fill="currentColor" stroke="none"/><line x1="80" y1="20" x2="180" y2="20"
+      stroke="currentColor" fill="none" stroke-width="1"/><polygon points="80,20 86,17.4 86,22.6" fill="currentColor"
+      stroke="none"/><polygon points="180,20 174,22.6 174,17.4" fill="currentColor" stroke="none"/><text x="55" y="15"
+      font-size="12" fill="currentColor" stroke="none" text-anchor="middle">5</text><text x="130" y="15"
+      font-size="12" fill="currentColor" stroke="none" text-anchor="middle">10</text><line x1="82" y1="38" x2="95"
+      y2="38" stroke="currentColor" fill="none" stroke-width="1"/><line x1="89" y1="38" x2="89" y2="98"
+      stroke="currentColor" fill="none" stroke-width="1"/><polygon points="89,38 91.6,44 86.4,44" fill="currentColor"
+      stroke="none"/><polygon points="89,98 86.4,92 91.6,92" fill="currentColor" stroke="none"/><text x="95" y="58"
+      font-size="12" fill="currentColor" stroke="none" text-anchor="start" font-style="italic">x</text><line x1="182"
+      y1="98" x2="196" y2="98" stroke="currentColor" fill="none" stroke-width="1"/><line x1="182" y1="118" x2="196"
+      y2="118" stroke="currentColor" fill="none" stroke-width="1"/><line x1="190" y1="98" x2="190" y2="118"
+      stroke="currentColor" fill="none" stroke-width="1"/><polygon points="190,98 192.6,104 187.4,104"
+      fill="currentColor" stroke="none"/><polygon points="190,118 187.4,112 192.6,112" fill="currentColor"
+      stroke="none"/><text x="195" y="112" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="start">2</text><text x="21" y="42" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle" font-style="italic">A</text><text x="21" y="126" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle" font-style="italic">B</text><text x="180" y="132" font-size="12"
+      fill="currentColor" stroke="none" text-anchor="middle" font-style="italic">C</text></svg>
+    figure-alt: >-
+      A coloured region made of two rectangles side by side on a common base BC, separated by a short dashed line: on
+      the left a tall rectangle 5 wide, with A at its top left corner and B at its bottom left corner; on the right a
+      low strip 10 wide and 2 high, with C at its bottom right corner. The widths 5 and 10 are marked along the top,
+      the height 2 of the strip on the right, and the height x from the level of A down to the top of the strip. A
+      straight line joins A to C, so that ABC is a right triangle with its right angle at B.
+  - month: 1
+    n: 2
+    week: 2
+    fr: >-
+      Rose et Charles ont coupé en deux parties égales deux rectangles identiques, mais ils l'ont fait de manière
+      différente. Rose a obtenu deux rectangles de 70 cm de périmètre chacun et Charles a obtenu deux rectangles de 80
+      cm de périmètre chacun. Quel était le périmètre des rectangles originaux ?
+    en: >-
+      Rose and Charles each cut one of two identical rectangles into two equal parts, but they did it in different
+      ways. Rose obtained two rectangles with a perimeter of 70 cm each, and Charles obtained two rectangles with a
+      perimeter of 80 cm each. What was the perimeter of the original rectangles?
+    answer: "100 cm"
+    why: >-
+      For an a by b rectangle, the two ways of halving it give pieces of perimeter 2a + b and a + 2b. So 2a + b = 80
+      and a + 2b = 70; adding them, 3(a + b) = 150, and the perimeter 2(a + b) is 100 cm (a = 30 cm, b = 20 cm).
+    official: "100 cm."
+  - month: 1
+    n: 3
+    week: 3
+    fr: >-
+      Dans l'expression |1 ○ 2 ○ 3 ○ ··· ○ 806 ○ 807| il faut remplacer chaque symbole ○ par un + ou par un −. Quel
+      est le plus petit nombre qu'on peut obtenir ? (|x| indique la valeur absolue de x.)
+    en: >-
+      In the expression |1 ○ 2 ○ 3 ○ ··· ○ 806 ○ 807|, each symbol ○ must be replaced by a + or by a −. What is the
+      smallest number that can be obtained? (|x| denotes the absolute value of x.)
+    answer: "0"
+    why: >-
+      An absolute value is never negative, and 0 can be reached: 1 + 2 − 3 = 0, and the remaining 804 numbers, from 4
+      to 807, fall into 201 blocks of four consecutive numbers, each signed as +n − (n + 1) − (n + 2) + (n + 3) = 0.
+    official: "0."
+  - month: 1
+    n: 4
+    week: 4
+    fr: >-
+      Dans chaque case d'un damier de 1000 × 1000, on écrit l'un des nombres suivants : 1, −1 ou 0. Ensuite, on ajoute
+      tous les nombres écrits sur chaque ligne et sur chaque colonne, obtenant 2000 résultats. Est-il possible de
+      construire un damier de manière à ce que les 2000 nombres obtenus soient tous distincts ?
+    en: >-
+      In each square of a 1000 × 1000 board, one of the following numbers is written: 1, −1 or 0. Then the numbers
+      written in each row and in each column are added up, which gives 2000 results. Is it possible to build a board
+      so that the 2000 numbers obtained are all different?
+    answer: "Yes"
+    why: >-
+      Start from the 2 × 2 board with rows (1, −1) and (1, 0), whose sums are 0, 1, 2 and −1. To go from 2k × 2k to
+      (2k + 2) × (2k + 2), add a column of 1s and a column of −1s on the right, a row of 1s and a row of −1s below,
+      and the block with rows (1, 0) and (1, −1) in the new corner: the old sums do not change and the four new ones,
+      2k + 1, −2k, 2k + 2 and −(2k + 1), are new. At 1000 × 1000 the sums are all the numbers from −999 to 1000.
+    official: "Oui."
+  - month: 2
+    n: 1
+    week: 5
+    fr: >-
+      On place les nombres de 1 à 25 dans le carré, de telle façon que chaque nombre (sauf le 1 et le 2) soit la somme
+      de deux de ses voisins (le 1 a huit voisins). Combien vaut X ?
+    en: >-
+      The numbers from 1 to 25 are placed in the square so that each number (except 1 and 2) is the sum of two of its
+      neighbours (1 has eight neighbours). What is X?
+    answer: "X = 14"
+    why: >-
+      21 can only be 4 + 17, so 17 sits below 21, and 17 = 3 + 14 or 4 + 13. Next to 22 only 10 + 12 can make it; 10
+      cannot sit above 22 (it would not be the sum of two of its neighbours), so 12 sits there and 10 below the 2.
+      Among X’s neighbours 4, 17, 3, 2 and 12, no two add up to 13, while 12 + 2 = 14.
+    official: "X = 14."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 166"><line x1="25" y1="8" x2="175" y2="8"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="25" y1="8" x2="25" y2="158"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="25" y1="38" x2="175" y2="38"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="55" y1="8" x2="55" y2="158"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="25" y1="68" x2="175" y2="68"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="85" y1="8" x2="85" y2="158"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="25" y1="98" x2="175" y2="98"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="115" y1="8" x2="115" y2="158"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="25" y1="128" x2="175" y2="128"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="145" y1="8" x2="145" y2="158"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="25" y1="158" x2="175" y2="158"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="175" y1="8" x2="175" y2="158"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="130" y="27.5" font-size="13" fill="currentColor"
+      stroke="none" text-anchor="middle">20</text><text x="160" y="27.5" font-size="13" fill="currentColor"
+      stroke="none" text-anchor="middle">21</text><text x="70" y="57.5" font-size="13" fill="currentColor"
+      stroke="none" text-anchor="middle">6</text><text x="100" y="57.5" font-size="13" fill="currentColor"
+      stroke="none" text-anchor="middle">5</text><text x="130" y="57.5" font-size="13" fill="currentColor"
+      stroke="none" text-anchor="middle">4</text><text x="40" y="87.5" font-size="13" fill="currentColor"
+      stroke="none" text-anchor="middle">23</text><text x="70" y="87.5" font-size="13" fill="currentColor"
+      stroke="none" text-anchor="middle">7</text><text x="100" y="87.5" font-size="13" fill="currentColor"
+      stroke="none" text-anchor="middle">1</text><text x="130" y="87.5" font-size="13" fill="currentColor"
+      stroke="none" text-anchor="middle">3</text><text x="160" y="87.5" font-size="13" fill="currentColor"
+      stroke="none" text-anchor="middle" font-style="italic">X</text><text x="70" y="117.5" font-size="13"
+      fill="currentColor" stroke="none" text-anchor="middle">9</text><text x="100" y="117.5" font-size="13"
+      fill="currentColor" stroke="none" text-anchor="middle">8</text><text x="130" y="117.5" font-size="13"
+      fill="currentColor" stroke="none" text-anchor="middle">2</text><text x="40" y="147.5" font-size="13"
+      fill="currentColor" stroke="none" text-anchor="middle">25</text><text x="70" y="147.5" font-size="13"
+      fill="currentColor" stroke="none" text-anchor="middle">24</text><text x="160" y="147.5" font-size="13"
+      fill="currentColor" stroke="none" text-anchor="middle">22</text></svg>
+    figure-alt: >-
+      A 5 × 5 grid of squares, read row by row from the top. Row 1: empty, empty, empty, 20, 21. Row 2: empty, 6, 5,
+      4, empty. Row 3: 23, 7, 1, 3, X. Row 4: empty, 9, 8, 2, empty. Row 5: 25, 24, empty, empty, 22.
+  - month: 2
+    n: 2
+    week: 6
+    fr: >-
+      Combien de paires d'entiers strictement positifs (m, n) vérifient la condition m^{4} + n = 100 000 001 ?
+    en: >-
+      How many pairs of strictly positive integers (m, n) satisfy the condition m^{4} + n = 100000001?
+    answer: "100 pairs"
+    why: >-
+      100000001 = 10^{8} + 1. Since n ≥ 1, m^{4} ≤ 10^{8}, so m ≤ 100, and each m from 1 to 100 gives exactly one
+      pair, with n = 10^{8} + 1 − m^{4}.
+    official: "100 paires."
+  - month: 2
+    n: 3
+    week: 7
+    fr: >-
+      Considérer la suite définie par a_{0} = 0, a_{1} = 1, et pour tout nombre naturel k, a_{k+1} = 3a_{k} + 1. Quel
+      reste obtient-on en divisant a_{155} par 33 ?
+    en: >-
+      Consider the sequence defined by a_{0} = 0, a_{1} = 1 and, for every natural number k, a_{k+1} = 3a_{k} + 1.
+      What remainder is obtained when a_{155} is divided by 33?
+    answer: "22"
+    why: >-
+      Five steps give a_{k+5} = 3^{5}a_{k} + 121, and 121 = 11 × 11, so starting from a_{0} = 0 every a_{5n} is a
+      multiple of 11, a_{155} included. Also a_{155} = 3a_{154} + 1 leaves remainder 1 when divided by 3, and of the
+      remainders 0, 11 and 22 that a multiple of 11 can leave when divided by 33, only 22 is 1 more than a multiple of
+      3.
+    official: "22."
+  - month: 2
+    n: 4
+    week: 8
+    fr: >-
+      Soit p = 2 × 3 × 5 × 7 × … le produit de tous les nombres premiers inférieurs ou égaux à 2018 et q = 3 × 5 × 7 ×
+      9 × … le produit de tous les nombres impairs inférieurs ou égaux à 2017. Quel est le chiffre des dizaines du
+      produit pq ?
+    en: >-
+      Let p = 2 × 3 × 5 × 7 × … be the product of all the prime numbers less than or equal to 2018, and q = 3 × 5 × 7
+      × 9 × … the product of all the odd numbers less than or equal to 2017. What is the tens digit of the product pq?
+    answer: "5"
+    why: >-
+      p and q are both multiples of 5, so pq is a multiple of 25; it is even, because of the 2 in p, but not a
+      multiple of 4, since q is odd. So pq is a multiple of 50 but not of 100: it ends in 50, and its tens digit is 5.
+    official: "5."
+  - month: 3
+    n: 1
+    week: 9
+    fr: >-
+      Diviser 48 en quatre parties de telle sorte qu'en divisant par 3 la première, en multipliant par 3 la deuxième,
+      en ajoutant 3 à la troisième et en enlevant 3 à la quatrième, on obtienne le même nombre. Quel nombre obtient-on
+      ?
+    en: >-
+      Divide 48 into four parts so that dividing the first by 3, multiplying the second by 3, adding 3 to the third
+      and taking 3 away from the fourth all give the same number. What number is obtained?
+    answer: "9"
+    why: >-
+      If the common number is N, the four parts are 3N, N/3, N − 3 and N + 3, which add up to 16N/3 = 48. So N = 9,
+      and the parts are 27, 3, 6 and 12.
+    official: "9."
+  - month: 3
+    n: 2
+    week: 10
+    fr: >-
+      Un club a trois disciplines : athlétisme, natation et cyclisme. Chaque mois, les membres paient 49 €, pour une
+      activité et, s'ils en pratiquent deux, ils paient 40 €, pour chacune d'elles. Les recettes mensuelles ont été de
+      1 198 €, en athlétisme, 1 269 €, en natation et 1 572 €, en cyclisme. S'il y a 78 membres et que personne ne
+      pratique trois disciplines, combien de membres sont inscrits dans chaque discipline ?
+    en: >-
+      A club has three disciplines: athletics, swimming and cycling. Each month, members pay €49 for one activity and,
+      if they practise two, they pay €40 for each of them. The monthly takings were €1198 in athletics, €1269 in
+      swimming and €1572 in cycling. If there are 78 members and nobody practises three disciplines, how many members
+      are registered in each discipline?
+    answer: "25 in athletics, 27 in swimming and 33 in cycling"
+    why: >-
+      Call x, y, z the members doing only athletics, only swimming, only cycling, and u, v, w those doing athletics
+      and swimming, swimming and cycling, athletics and cycling. The three takings add up to 49(x + y + z) + 80(u + v
+      + w) = 4039, which with the 78 members gives u + v + w = 7. Then 49x = 1198 − 40(7 − v) forces v = 4 and x = 22,
+      and in the same way w = 1, y = 21, u = 2 and z = 28: athletics has 22 + 2 + 1 = 25 members, swimming 21 + 2 + 4
+      = 27 and cycling 28 + 4 + 1 = 33.
+    official: >-
+      25 membres pratiquant l'athlétisme, 27 membres pratiquant la natation et 33 membres pratiquant le cyclisme.
+  - month: 3
+    n: 3
+    week: 11
+    fr: >-
+      Si 29a 031 × 342 = 100 900 b02 où a et b sont des chiffres, quelle est la valeur de a + b ?
+    en: "If 29a031 × 342 = 100900b02, where a and b are digits, what is the value of a + b?"
+    answer: "11 (a = 5, b = 6)"
+    why: >-
+      342 is a multiple of 9, so the digit sum 12 + b of 100900b02 must be one too: b = 6. Then 100900602 is a
+      multiple of 11 while 342 is not, so 29a031 is one, and its alternating digit sum makes a − 5 a multiple of 11: a
+      = 5 (indeed 295031 × 342 = 100900602).
+    official: "a + b = 5 + 6 = 11."
+  - month: 3
+    n: 4
+    week: 12
+    fr: "Combien vaut (1 × 1!) + (2 × 2!) + ··· + (n × n!) ? (n! = n × (n − 1) × ··· × 2 × 1.)"
+    en: >-
+      What is the value of (1 × 1!) + (2 × 2!) + ··· + (n × n!)? (n! = n × (n − 1) × ··· × 2 × 1.)
+    answer: "(n + 1)! − 1"
+    why: >-
+      Each term is k × k! = (k + 1)! − k!, so the sum telescopes to (n + 1)! − 1! = (n + 1)! − 1.
+    official: "p = (n + 1)! − 1."
+  - month: 3
+    n: 5
+    week: 13
+    fr: >-
+      Trouver le plus grand entier positif d qui divise tous les nombres n(n + 1)(2n + 1996), où n est un entier
+      positif.
+    en: >-
+      Find the largest positive integer d that divides all the numbers n(n + 1)(2n + 1996), where n is a positive
+      integer.
+    answer: "12"
+    why: >-
+      For n = 1 and n = 2 the numbers are 3996 = 2^{2} × 3^{3} × 37 and 12000 = 2^{5} × 3 × 5^{3}, whose greatest
+      common divisor is 12. Conversely, n(n + 1)(2n + 1996) = 2n(n + 1)(n + 998) is a multiple of 4, since n(n + 1) is
+      even, and of 3, since n, n + 1 and n + 998 leave three different remainders when divided by 3.
+    official: "d = 12."
+  - month: 4
+    n: 1
+    week: 14
+    fr: >-
+      La notation ⌊x⌋ signifie le plus grand entier inférieur ou égal à x. On a par exemple ⌊3,5⌋ = 3 et ⌊4⌋ = 4.
+      Combien y a-t-il d'entiers x tels que ⌊√(x)⌋ = 10 ?
+    en: >-
+      The notation ⌊x⌋ means the greatest integer less than or equal to x. For example, ⌊3.5⌋ = 3 and ⌊4⌋ = 4. How
+      many integers x are there such that ⌊√(x)⌋ = 10?
+    answer: "21"
+    why: "⌊√(x)⌋ = 10 means 10 ≤ √(x) < 11, that is 100 ≤ x < 121: the 21 integers from 100 to 120."
+    official: "21."
+  - month: 4
+    n: 2
+    week: 15
+    fr: "Combien de carrés peut-on former en utilisant les points de la croix comme sommets ?"
+    en: "How many squares can be formed using the points of the cross as vertices?"
+    answer: "21 squares"
+    why: >-
+      Tilted squares count too: there are 9 small squares of side 1, 4 squares of side √(2) around a single dot, 2
+      squares of side √(5) around the four central dots, 4 squares of side √(8) around five dots and 2 large squares
+      of side √(13) around twelve dots, 21 in all.
+    official: "21."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 144"><circle cx="89" cy="17" r="3.2"
+      fill="currentColor" stroke="none"/><circle cx="111" cy="17" r="3.2" fill="currentColor" stroke="none"/><circle
+      cx="89" cy="39" r="3.2" fill="currentColor" stroke="none"/><circle cx="111" cy="39" r="3.2" fill="currentColor"
+      stroke="none"/><circle cx="45" cy="61" r="3.2" fill="currentColor" stroke="none"/><circle cx="67" cy="61"
+      r="3.2" fill="currentColor" stroke="none"/><circle cx="89" cy="61" r="3.2" fill="currentColor"
+      stroke="none"/><circle cx="111" cy="61" r="3.2" fill="currentColor" stroke="none"/><circle cx="133" cy="61"
+      r="3.2" fill="currentColor" stroke="none"/><circle cx="155" cy="61" r="3.2" fill="currentColor"
+      stroke="none"/><circle cx="45" cy="83" r="3.2" fill="currentColor" stroke="none"/><circle cx="67" cy="83"
+      r="3.2" fill="currentColor" stroke="none"/><circle cx="89" cy="83" r="3.2" fill="currentColor"
+      stroke="none"/><circle cx="111" cy="83" r="3.2" fill="currentColor" stroke="none"/><circle cx="133" cy="83"
+      r="3.2" fill="currentColor" stroke="none"/><circle cx="155" cy="83" r="3.2" fill="currentColor"
+      stroke="none"/><circle cx="89" cy="105" r="3.2" fill="currentColor" stroke="none"/><circle cx="111" cy="105"
+      r="3.2" fill="currentColor" stroke="none"/><circle cx="89" cy="127" r="3.2" fill="currentColor"
+      stroke="none"/><circle cx="111" cy="127" r="3.2" fill="currentColor" stroke="none"/></svg>
+    figure-alt: >-
+      Twenty dots on a square grid, forming a plus-shaped cross: a 6 × 6 array of dots from which the 2 × 2 block of
+      dots in each of the four corners has been removed. The two middle rows and the two middle columns have six dots
+      each, and they cross in a block of four dots in the centre.
+  - month: 4
+    n: 3
+    week: 16
+    fr: >-
+      Charles a choisi 5 chiffres distincts et a formé un nombre de 5 chiffres. Sophie a formé un nombre avec les 5
+      chiffres restants. La somme des deux nombres peut-elle être égale à 122 222 ?
+    en: >-
+      Charles chose 5 different digits and formed a 5-digit number. Sophie formed a number with the 5 remaining
+      digits. Can the sum of the two numbers be equal to 122222?
+    answer: "No"
+    why: >-
+      Between them the two numbers use each digit from 0 to 9 once, so their digits add up to 45. A number leaves the
+      same remainder as its digit sum when divided by 9, so the sum of the two numbers is a multiple of 9, but 122222,
+      of digit sum 11, is not.
+    official: "Non."
+  - month: 4
+    n: 4
+    week: 17
+    fr: >-
+      Jean, Marc et Raoul sont boulanger, chauffeur de taxi et pompier (mais pas forcément dans cet ordre). Marc et
+      Raoul aiment le baseball, au contraire du chauffeur de taxi. Le boulanger collectionne des timbres, et Raoul ne
+      sait rien sur les timbres. Qui est le boulanger ?
+    en: >-
+      Jean, Marc and Raoul are a baker, a taxi driver and a firefighter (but not necessarily in that order). Marc and
+      Raoul like baseball, unlike the taxi driver. The baker collects stamps, and Raoul knows nothing about stamps.
+      Who is the baker?
+    answer: "Marc"
+    why: >-
+      The taxi driver does not like baseball, so he is neither Marc nor Raoul: he is Jean. Raoul knows nothing about
+      stamps, so he is not the baker, who collects them: Raoul is the firefighter and Marc is the baker.
+    official: "Marc."
+  - month: 5
+    n: 1
+    week: 18
+    fr: >-
+      Un tonneau est plein d'eau. On vide un tiers de son contenu et on ajoute un litre. Si après avoir fait 6 fois
+      ces deux opérations, il reste 3 litres, combien de litres y avait-il initialement dans le tonneau ?
+    en: >-
+      A barrel is full of water. A third of its contents is poured out and one litre is added. If, after these two
+      operations have been done 6 times, 3 litres are left, how many litres were in the barrel at the start?
+    answer: "3 litres"
+    why: >-
+      With 3 litres in the barrel, pouring out a third leaves 2 litres and adding one gives 3 again, so 3 litres stay
+      3 litres. Each round takes x litres to 2x/3 + 1, and two different amounts never give the same result, so six
+      rounds ending at 3 litres must have started from 3 litres.
+    official: "3 litres."
+  - month: 5
+    n: 2
+    week: 19
+    fr: >-
+      Soient a et b des entiers positifs tels qu'il y a exactement 10 entiers plus grands que a et plus petits que b,
+      et exactement 1000 entiers plus grands que a^{2} et plus petits que b^{2}. Déterminer la valeur de b.
+    en: >-
+      Let a and b be positive integers such that there are exactly 10 integers greater than a and less than b, and
+      exactly 1000 integers greater than a^{2} and less than b^{2}. Find the value of b.
+    answer: "b = 51 (with a = 40)"
+    why: >-
+      The two conditions say that b − a = 11 and b^{2} − a^{2} = 1001. Since b^{2} − a^{2} = (b − a)(b + a), b + a =
+      1001/11 = 91, so b = 51 and a = 40.
+    official: "b = 51."
+  - month: 5
+    n: 3
+    week: 20
+    fr: >-
+      Si on a un cercle de rayon 1, est-il possible de trouver un rectangle qui a la même aire que le cercle et le
+      même périmètre que la circonférence ?
+    en: >-
+      Given a circle of radius 1, is it possible to find a rectangle with the same area as the circle and the same
+      perimeter as its circumference?
+    answer: "No"
+    why: >-
+      The sides a and b would need ab = π and a + b = π, so they would be the roots of t^{2} − πt + π = 0, whose
+      discriminant π^{2} − 4π = π(π − 4) is negative. Put another way, a rectangle of half-perimeter π has an area of
+      at most (π/2)^{2} ≈ 2.47, less than π.
+    official: "Ce n'est pas possible."
+  - month: 5
+    n: 4
+    week: 21
+    fr: >-
+      Trois nombres entiers a, b, c vérifient les conditions suivantes : a^{2} + b^{2} + c^{2} = 210, a + b + c = 24,
+      abc = 440. Quelles sont les valeurs possibles de a^{3} + b^{3} + c^{3} ?
+    en: >-
+      Three integers a, b, c satisfy the following conditions: a^{2} + b^{2} + c^{2} = 210, a + b + c = 24 and abc =
+      440. What are the possible values of a^{3} + b^{3} + c^{3}?
+    answer: "1968 (the only value)"
+    why: >-
+      Since 11 divides abc = 440, one of the numbers is a multiple of 11 whose square is at most 210, so it is ±11;
+      the other two then have squares adding up to 89 and a product of ±40, which makes them ±5 and ±8. With a sum of
+      24 the three numbers are 5, 8 and 11 in some order, and a^{3} + b^{3} + c^{3} = 125 + 512 + 1331 = 1968.
+    official: "1968."
+  - month: 6
+    n: 1
+    week: 22
+    fr: >-
+      La valeur absolue du nombre x se note |x|. Par exemple, |5| = |−5| = 5. Combien de nombres réels x satisfont
+      l'équation |||||x − 1| − 2| − 3| − 4| − 5| = 0 ?
+    en: >-
+      The absolute value of the number x is written |x|. For example, |5| = |−5| = 5. How many real numbers x satisfy
+      the equation |||||x − 1| − 2| − 3| − 4| − 5| = 0?
+    answer: "2 (x = −13 and x = 15)"
+    why: >-
+      Removing the absolute values from the outside in: ||||x − 1| − 2| − 3| − 4| = 5, so |||x − 1| − 2| − 3| is 9 (it
+      cannot be −1), then ||x − 1| − 2| = 12 and |x − 1| = 14 in the same way, which gives x = 15 or x = −13.
+    official: "2 nombres."
+  - month: 6
+    n: 2
+    week: 23
+    fr: >-
+      Le triangle rectangle ABC a une aire de 12 cm^{2}. Si AN = NM = MC, XB = BM et YB = BN. Quelle est l'aire du
+      quadrilatère XYCA ?
+    en: >-
+      The right triangle ABC has an area of 12 cm^{2}. Suppose that AN = NM = MC, XB = BM and YB = BN. What is the
+      area of the quadrilateral XYCA?
+    answer: "32 cm^{2}"
+    why: >-
+      X and Y are the reflections of M and N in B, so XY is parallel to AC and a third as long. B is the midpoint of
+      NY, so the triangle YCA has twice the height of ABC over the same base AC: 24 cm^{2}; the triangle XYA has the
+      same height over a base a third as long: 8 cm^{2}. In all, 24 + 8 = 32 cm^{2}.
+    official: "32 cm^{2}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 148"><line x1="88" y1="16" x2="88" y2="84"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="88" y1="84" x2="190" y2="84"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="88" y1="16" x2="190" y2="84"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="20" y1="106.67" x2="156" y2="61.33"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="54" y1="129.33" x2="122" y2="38.67"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="88" y1="16" x2="20" y2="106.67"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="20" y1="106.67" x2="54" y2="129.33"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="88" y="10" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle" font-style="italic">A</text><text x="128" y="32.67" font-size="12"
+      fill="currentColor" stroke="none" text-anchor="middle" font-style="italic">N</text><text x="162" y="55.33"
+      font-size="12" fill="currentColor" stroke="none" text-anchor="middle" font-style="italic">M</text><text x="192"
+      y="99" font-size="12" fill="currentColor" stroke="none" text-anchor="middle" font-style="italic">C</text><text
+      x="91" y="99" font-size="12" fill="currentColor" stroke="none" text-anchor="middle"
+      font-style="italic">B</text><text x="12" y="110.67" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle" font-style="italic">X</text><text x="52" y="144.33" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle" font-style="italic">Y</text></svg>
+    figure-alt: >-
+      A right triangle ABC with its right angle at B: A is straight above B and C straight to its right. N and M lie
+      on the hypotenuse AC, N nearer A. The segments BN and BM are drawn and extended beyond B to Y and X, so that X
+      and Y lie below and to the left of B, X further to the left. The segments AX and XY are drawn too; the side YC
+      of the quadrilateral XYCA is not.
+  - month: 6
+    n: 3
+    week: 24
+    fr: >-
+      Combien existe-t-il de suites d'entiers positifs consécutifs et de longueur au moins 2, dont la somme est égale
+      à 105 ?
+    en: >-
+      How many sequences of consecutive positive integers, of length at least 2, have a sum equal to 105?
+    answer: "7"
+    why: >-
+      k consecutive numbers starting at a add up to k(2a + k − 1)/2, so k(2a + k − 1) = 210 with 2a + k − 1 > k. This
+      allows k = 2, 3, 5, 6, 7, 10 and 14: 52 + 53, 34 + 35 + 36, 19 to 23, 15 to 20, 12 to 18, 6 to 15 and 1 to 14.
+    official: "7 suites."
+  - month: 6
+    n: 4
+    week: 25
+    fr: >-
+      Dans ce village, les chevaliers disent toujours la vérité, et les artisans mentent toujours. Jean interroge
+      quatre d'entre eux. Louis affirme que Paul est un artisan ; Paul prétend être le seul chevalier parmi eux ;
+      Charles déclare que parmi Louis et Pierre il y a au moins un artisan ; Pierre soutient que tous les quatre sont
+      des chevaliers. Combien y a t-il de chevaliers ?
+    en: >-
+      In this village, knights always tell the truth and craftsmen always lie. Jean questions four of them. Louis
+      states that Paul is a craftsman; Paul claims to be the only knight among them; Charles declares that among Louis
+      and Pierre there is at least one craftsman; Pierre maintains that all four are knights. How many knights are
+      there?
+    answer: "2 (Louis and Charles)"
+    why: >-
+      If all four were knights, Louis would be lying about Paul, so Pierre lies: he is a craftsman. Then what Charles
+      says is true, so Charles is a knight, and Paul, who claims to be the only knight, lies; so Louis, who calls Paul
+      a craftsman, tells the truth. The knights are Louis and Charles.
+    official: "2 chevaliers."
+  - month: 6
+    n: 5
+    week: 26
+    fr: "Le grand cercle a une aire de 1 cm^{2}. Quelle est l'aire du petit cercle ?"
+    en: "The large circle has an area of 1 cm^{2}. What is the area of the small circle?"
+    answer: "4/9 cm^{2}"
+    why: >-
+      Call P the point where the two chords meet and S the opposite end of the diameter through P. The two chords and
+      the tangent at S make an equilateral triangle of height PS, whose inscribed circle is the small circle, so its
+      radius is PS/3 = 2/3 of the radius of the large circle. Its area is (2/3)^{2} = 4/9 of the large circle’s.
+    official: "4/9 cm^{2}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 144"><circle cx="100" cy="72" r="62"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="120.67" cy="72" r="41.33"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="38" y1="72" x2="131" y2="18.31"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="38" y1="72" x2="131" y2="125.69"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M47.53 66.5 A11 11 0 0 1 47.53 77.5"
+      stroke="currentColor" fill="none" stroke-width="1"/><text x="52" y="75.8" font-size="10" fill="currentColor"
+      stroke="none" text-anchor="start">60°</text></svg>
+    figure-alt: >-
+      A large circle. From its leftmost point two chords go out to the right, one upwards and one downwards, symmetric
+      about the horizontal diameter; the angle of 60° between them is marked. A smaller circle lies between the two
+      chords: it touches both of them and touches the large circle at its rightmost point.
+  - month: 7
+    n: 1
+    week: 27
+    fr: >-
+      De combien de manières différentes peut-on placer les chiffres 1, 2, 4, 7 et 9 pour former un nombre de cinq
+      chiffres qui soit multiple de 11 ?
+    en: >-
+      In how many different ways can the digits 1, 2, 4, 7 and 9 be arranged to form a five-digit number that is a
+      multiple of 11?
+    answer: "12"
+    why: >-
+      A number is a multiple of 11 when its digits in odd places and those in even places add up to totals that differ
+      by a multiple of 11. Here the two totals add up to 23, an odd number, so they differ by 11 and are 17 and 6; the
+      6 must be in the two even places (three of the digits add up to at least 7), so 2 and 4 go there, in 2 orders,
+      and 1, 7 and 9 in the odd places, in 6 orders: 2 × 6 = 12.
+    official: "12 manières."
+  - month: 7
+    n: 2
+    week: 28
+    fr: >-
+      Si on écrit les trois derniers chiffres de 2003 à l'envers, on obtient 300. En mai 2003 l'université de
+      Saint-Pétersbourg a fêté ses 300 ans. Combien d'années du XXI^{e} siècle, en comptant 2003, ont cette propriété
+      ?
+    en: >-
+      If the last three digits of 2003 are written backwards, the result is 300. In May 2003 the University of Saint
+      Petersburg celebrated its 300th anniversary. How many years of the 21st century, counting 2003, have this
+      property?
+    answer: "10 years (2003, 2013, 2023, …, 2093)"
+    why: >-
+      In the year 20ab the university is 297 + 10a + b years old, while the last three digits written backwards make
+      100b + 10a. These are equal when 99b = 297, that is b = 3, whatever a is: 2003, 2013, …, 2093.
+    official: "10 années."
+  - month: 7
+    n: 3
+    week: 29
+    fr: >-
+      On place 30 points à l'intérieur d'un carré. On a divisé le carré en triangles qui ne se superposent pas, dont
+      les sommets sont les 30 points intérieurs ainsi que les 4 sommets du carré. Si aucun triplet parmi ces 34 points
+      n'est formé de points colinéaires, combien de triangles y a-t-il ?
+    en: >-
+      Thirty points are placed inside a square. The square has been divided into non-overlapping triangles whose
+      vertices are the 30 interior points and the 4 corners of the square. If no three of these 34 points are
+      collinear, how many triangles are there?
+    answer: "62 triangles"
+    why: >-
+      The angles of all the triangles together fill 360° around each of the 30 inner points and 90° at each corner of
+      the square: 30 × 360° + 4 × 90° = 62 × 180°. Each triangle has 180° of angles, so there are 62 triangles.
+    official: "62 triangles."
+  - month: 7
+    n: 4
+    week: 30
+    fr: "Trouver tous les nombres premiers p, q, r tels que p/q − 4/(r + 1) = 1."
+    en: "Find all the prime numbers p, q, r such that p/q − 4/(r + 1) = 1."
+    answer: "(p, q, r) = (3, 2, 7), (5, 3, 5) and (7, 3, 2)"
+    why: >-
+      The equation gives r + 1 = 4q/(p − q), so p − q divides 4q; it cannot be q, 2q or 4q (p would not be prime), so
+      it is 1, 2 or 4. p − q = 1 gives q = 2, p = 3, r = 7; p − q = 4 gives r = q − 1, so r = 2, q = 3, p = 7; p − q =
+      2 gives r = 2q − 1, and remainders modulo 3 then leave only q = 3, p = 5, r = 5.
+    official: "(p, q, r) = (3, 2, 7), (5, 3, 5) ou (7, 3, 2)."
+  - month: 8
+    n: 1
+    week: 31
+    fr: >-
+      Sur une feuille rectangulaire d'une aire de 300 cm^{2} on peut dessiner le patron suivant d'un cube. Quel est le
+      volume du cube ?
+    en: >-
+      On a rectangular sheet with an area of 300 cm^{2}, the following net of a cube can be drawn. What is the volume
+      of the cube?
+    answer: "125 cm^{3}"
+    why: >-
+      The sheet, dashed around the net, is 4 faces long and 3 faces wide, so it holds 12 squares the size of a face.
+      Each face is 300/12 = 25 cm^{2}, the edge is 5 cm and the volume is 5^{3} = 125 cm^{3}.
+    official: "125 cm^{3}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 114"><rect x="40" y="12" width="120" height="90"
+      stroke="currentColor" fill="none" stroke-width="1.5" stroke-dasharray="5 4"/><rect class="shade" x="40" y="42"
+      width="30" height="30" stroke="none"/><rect x="40" y="42" width="30" height="30" stroke="currentColor"
+      fill="none" stroke-width="1.5"/><rect class="shade" x="70" y="42" width="30" height="30" stroke="none"/><rect
+      x="70" y="42" width="30" height="30" stroke="currentColor" fill="none" stroke-width="1.5"/><rect class="shade"
+      x="100" y="42" width="30" height="30" stroke="none"/><rect x="100" y="42" width="30" height="30"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect class="shade" x="130" y="42" width="30" height="30"
+      stroke="none"/><rect x="130" y="42" width="30" height="30" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><rect class="shade" x="70" y="12" width="30" height="30" stroke="none"/><rect x="70" y="12"
+      width="30" height="30" stroke="currentColor" fill="none" stroke-width="1.5"/><rect class="shade" x="100" y="72"
+      width="30" height="30" stroke="none"/><rect x="100" y="72" width="30" height="30" stroke="currentColor"
+      fill="none" stroke-width="1.5"/></svg>
+    figure-alt: >-
+      A dashed rectangle 4 squares long and 3 squares high (the sheet), and inside it the net of a cube made of six
+      coloured squares: a row of four squares across the middle, one square above the second square of the row and one
+      below the third. The net touches all four sides of the dashed rectangle.
+  - month: 8
+    n: 2
+    week: 32
+    fr: >-
+      Soient a, b, c, d, e des nombres réels tels que a > b, e − a = d − b, c − d < b − a, a + b = c + d. Ranger les
+      nombres a, b, c, d, e du plus grand au plus petit.
+    en: >-
+      Let a, b, c, d, e be real numbers such that a > b, e − a = d − b, c − d < b − a and a + b = c + d. Arrange the
+      numbers a, b, c, d, e from largest to smallest.
+    answer: "e > d > a > b > c"
+    why: >-
+      Adding c − d < b − a and c + d = a + b gives 2c < 2b, so c < b. Putting c = a + b − d into the inequality gives
+      a + b − 2d < b − a, so a < d. Finally e − d = a − b > 0, so e > d.
+    official: "e > d > a > b > c."
+  - month: 8
+    n: 3
+    week: 33
+    fr: >-
+      Est-il possible de diviser l'ensemble {1, 2, 3, …, 32, 33} en 11 sous-ensembles disjoints, qui contiennent trois
+      éléments chacun dont l'un est égal à la somme des deux autres ?
+    en: >-
+      Is it possible to divide the set {1, 2, 3, …, 32, 33} into 11 disjoint subsets of three elements each, one of
+      which is the sum of the other two?
+    answer: "No"
+    why: >-
+      In a set {a, b, a + b} the three numbers add up to 2(a + b), an even number, so the 11 sets together would add
+      up to an even number. But 1 + 2 + ··· + 33 = 33 × 17 = 561 is odd.
+    official: "Ce n'est pas possible."
+  - month: 8
+    n: 4
+    week: 34
+    fr: >-
+      À Piedsrares, les hommes ont le pied gauche deux pointures plus grandes que le droit et les femmes une pointure
+      plus grande. Cependant, on vend des paires de chaussures de la même pointure. Un groupe d'amis a acheté une
+      collection de chaussures et il leur en est resté seulement deux : une de taille 21 et une autre de taille 30.
+      Quel est le plus petit nombre de personnes dans le groupe ?
+    en: >-
+      In Piedsrares, men’s left feet are two sizes larger than their right feet, and women’s one size larger. However,
+      shoes are sold in pairs of the same size. A group of friends bought a collection of shoes, and only two of them
+      were left over: one of size 21 and another of size 30. What is the smallest number of people in the group?
+    answer: "5 people (4 men and 1 woman)"
+    why: >-
+      Each person wears a left shoe one or two sizes larger than the right one, so the pairs bought link up into a
+      chain climbing from the pair of size 21, whose left shoe is left over, to the pair of size 30, whose right shoe
+      is left over, each person climbing 1 or 2 sizes. Climbing 9 sizes takes at least 5 people, and 5 suffice: pairs
+      of sizes 21, 22, 24, 26, 28 and 30, with a woman wearing 21 and 22 and four men.
+    official: "Au moins 5 personnes : 4 hommes et une femme."
+  - month: 8
+    n: 5
+    week: 35
+    fr: >-
+      Pendant ses vacances, Pierre a nagé 12 fois, a joué au football 8 fois le matin, 9 fois l'après-midi et a fait
+      du vélo 15 fois. Il a toujours réalisé une activité le matin et une autre différente l'après-midi. Il n'a jamais
+      fait de natation le matin et de cyclisme l'après-midi, ni de football le matin et de natation l'après-midi.
+      Combien de jours de vacances a eu Pierre ?
+    en: >-
+      During his holidays, Pierre swam 12 times, played football 8 times in the morning and 9 times in the afternoon,
+      and went cycling 15 times. He always did one activity in the morning and a different one in the afternoon. He
+      never swam in the morning and cycled in the afternoon, nor played football in the morning and swam in the
+      afternoon. How many days of holiday did Pierre have?
+    answer: "22 days"
+    why: >-
+      Every day holds exactly two activities, and there were 12 + 8 + 9 + 15 = 44 of them, so there were 22 days. Such
+      holidays exist: 8 days of football then cycling, 7 of swimming then football, 5 of cycling then swimming and 2
+      of cycling then football.
+    official: "22 jours."
+  - month: 9
+    n: 1
+    week: 36
+    fr: >-
+      Si on dessine quatre cercles dans le plan, quel est le nombre maximal de points d'intersection qu'on peut
+      obtenir ?
+    en: >-
+      If four circles are drawn in the plane, what is the largest number of intersection points that can be obtained?
+    answer: "12 points"
+    why: >-
+      Two circles meet in at most 2 points, and four circles make 6 pairs, so there are at most 2 × 6 = 12 points.
+      Twelve can be reached, for instance with four equal circles of radius 1 centred at the corners of a square of
+      side 1/2: every two of them cross, and no point lies on three of them.
+    official: "12 points."
+  - month: 9
+    n: 2
+    week: 37
+    fr: >-
+      Anne a multiplié le numéro de sa maison par 6 ou 7. Jean y a ajouté 6 ou 7, et Tania lui a retranché à son tour
+      6 ou 7. Si Tania a obtenu 2015 et si un des chiffres du numéro de la maison d'Anne est la somme des deux autres
+      chiffres, quel est le numéro de sa maison ?
+    en: >-
+      Anne multiplied her house number by 6 or 7. Jean added 6 or 7 to the result, and Tania in turn subtracted 6 or 7
+      from it. If Tania obtained 2015, and one of the digits of Anne’s house number is the sum of the other two, what
+      is her house number?
+    answer: "336"
+    why: >-
+      Adding 6 or 7 and then taking away 6 or 7 changes Anne’s product by −1, 0 or 1, so 6 or 7 times the house number
+      is 2014, 2015 or 2016. Only 2016 is a multiple of 6 or of 7, which gives 336 or 288; in 336, 6 = 3 + 3, while no
+      digit of 288 is the sum of the other two.
+    official: "336."
+  - month: 9
+    n: 3
+    week: 38
+    fr: >-
+      Trouver tous les nombres réels a, b, c, d, tels que a + b + c + d = 20, ab + ac + ad + bc + bd + cd = 150.
+    en: >-
+      Find all the real numbers a, b, c, d such that a + b + c + d = 20 and ab + ac + ad + bc + bd + cd = 150.
+    answer: "a = b = c = d = 5"
+    why: >-
+      Squaring the sum, 400 = a^{2} + b^{2} + c^{2} + d^{2} + 2 × 150, so the squares add up to 100. Then the six
+      squares (a − b)^{2}, (a − c)^{2}, …, (c − d)^{2} add up to 3 × 100 − 2 × 150 = 0, so the four numbers are equal,
+      each 20/4 = 5.
+    official: "a = b = c = d = 5."
+  - month: 9
+    n: 4
+    week: 39
+    fr: "Combien d'entiers m entre 10 et 100 sont tels que m^{2} + m − 90 est divisible par 17 ?"
+    en: "How many integers m between 10 and 100 are such that m^{2} + m − 90 is divisible by 17?"
+    answer: "10"
+    why: >-
+      m^{2} + m − 90 = (m − 9)(m + 10), and as 17 is prime it divides the product exactly when it divides m − 9 or m +
+      10. Between 10 and 100 that gives m = 26, 43, 60, 77, 94 and m = 24, 41, 58, 75, 92.
+    official: "10 entiers."
+  - month: 10
+    n: 1
+    week: 40
+    fr: >-
+      Si le périmètre d'un triangle rectangle mesure 40 cm et la somme des carrés des longueurs de ses trois côtés est
+      578, combien de centimètres mesure son plus petit côté ?
+    en: >-
+      If the perimeter of a right triangle is 40 cm and the sum of the squares of the lengths of its three sides is
+      578, how many centimetres long is its shortest side?
+    answer: "8 cm"
+    why: >-
+      By Pythagoras the square of the hypotenuse is half of 578, that is 289, so the hypotenuse is 17 cm and the other
+      two sides a and b add up to 23 cm. Then 2ab = 23^{2} − 289 = 240, so ab = 120 and the two sides are 8 cm and 15
+      cm.
+    official: "8 cm."
+  - month: 10
+    n: 2
+    week: 41
+    fr: >-
+      Déterminer l'entier n le plus petit pour lequel (2^{2} − 1)(3^{2} − 1)(4^{2} − 1)···(n^{2} − 1) est le carré
+      d'un nombre entier.
+    en: >-
+      Find the smallest integer n for which (2^{2} − 1)(3^{2} − 1)(4^{2} − 1)···(n^{2} − 1) is the square of an
+      integer.
+    answer: "n = 8"
+    why: >-
+      Since k^{2} − 1 = (k − 1)(k + 1), the product is (n − 1)! × (n + 1)!/2 = (n!)^{2} × (n + 1)/(2n), a square
+      exactly when (n + 1)/(2n) is the square of a fraction. For n from 2 to 7 that fraction is 3/4, 2/3, 5/8, 3/5,
+      7/12 and 4/7, none of them a square, and for n = 8 it is 9/16: the product is then 30240^{2}.
+    official: "n = 8."
+  - month: 10
+    n: 3
+    week: 42
+    fr: >-
+      Trouver six nombres entiers positifs consécutifs non divisibles par 7 dont la somme soit un nombre de quatre
+      chiffres et le carré d'un nombre entier.
+    en: >-
+      Find six consecutive positive integers, none of them divisible by 7, whose sum is a four-digit number and the
+      square of an integer.
+    answer: "659, 660, 661, 662, 663 and 664"
+    why: >-
+      Six consecutive integers none of which is a multiple of 7 are 7n + 1, …, 7n + 6, whose sum is 21(2n + 1). For
+      this to be a square, 2n + 1 must be 21k^{2} with k odd, and the sum 441k^{2} has four digits only for k = 3:
+      then 2n + 1 = 189, n = 94, and the sum is 3969 = 63^{2}.
+    official: "659, 660, 661, 662, 663 et 664."
+  - month: 10
+    n: 4
+    week: 43
+    fr: >-
+      Les racines de l'équation quadratique x^{2} + px + q = 0 sont entières. Si p + q = 198, quelles sont les valeurs
+      possibles de la paire (p, q) ?
+    en: >-
+      The roots of the quadratic equation x^{2} + px + q = 0 are integers. If p + q = 198, what are the possible
+      values of the pair (p, q)?
+    answer: "(p, q) = (−202, 400) or (198, 0)"
+    why: >-
+      If the roots are x_{1} and x_{2}, then p = −(x_{1} + x_{2}) and q = x_{1}x_{2}, so p + q + 1 = (x_{1} − 1)(x_{2}
+      − 1) = 199, which is prime. The two factors are 1 and 199, or −1 and −199, so the roots are 2 and 200, giving
+      (−202, 400), or 0 and −198, giving (198, 0).
+    official: "(−202, 400) et (198, 0)."
+  - month: 11
+    n: 1
+    week: 44
+    fr: >-
+      Un voleur veut trouver la combinaison du coffre-fort et a l'information suivante : la combinaison forme un
+      nombre pair de 5 chiffres ; seul un des chiffres est impair ; la combinaison a 4 chiffres différents, le chiffre
+      répété est pair et apparaît à des positions non consécutives. Combien de combinaisons le voleur doit-il essayer
+      pour être sûr d'ouvrir le coffre ?
+    en: >-
+      A thief wants to find the combination of a safe and has the following information: the combination is an even
+      5-digit number (it may begin with 0); only one of its digits is odd; the combination has 4 different digits, and
+      the repeated digit is even and appears in positions that are not next to each other. How many combinations must
+      the thief try to be sure of opening the safe?
+    answer: "4500"
+    why: >-
+      If the repeated even digit is last, its twin is in one of the first three places (3 × 5 ways), the odd digit in
+      one of the 3 places left (3 × 5 ways) and two other, different even digits fill the rest (4 × 3 ways): 2700.
+      Otherwise the twins are in places 1 and 3, 1 and 4 or 2 and 4 (3 × 5 ways), another even digit is last (4 ways),
+      and the two places left take an odd digit and an even one (2 × 5 × 3 ways): 1800. In all, 2700 + 1800 = 4500.
+    official: "4500 combinaisons."
+    note: >-
+      The English adds that the combination may begin with 0, which the authors' count of 4500 needs.
+  - month: 11
+    n: 2
+    week: 45
+    fr: >-
+      Trouver le nombre de couples d'entiers positifs (a, b) satisfaisant a + b < 100 et a + 1/b = 13(b + 1/a).
+    en: >-
+      Find the number of pairs of positive integers (a, b) satisfying a + b < 100 and a + 1/b = 13(b + 1/a).
+    answer: "7"
+    why: >-
+      a + 1/b = (ab + 1)/b and b + 1/a = (ab + 1)/a, so after dividing by ab + 1, which is positive, the equation
+      becomes 1/b = 13/a, that is a = 13b. Then a + b = 14b < 100 leaves b = 1 to 7: the pairs (13, 1), (26, 2), …,
+      (91, 7).
+    official: "7 paires."
+  - month: 11
+    n: 3
+    week: 46
+    fr: >-
+      Les longueurs des côtés du rectangle du coin ont pour rapport 2. Combien de tels rectangles peut-on loger dans
+      le carré ?
+    en: >-
+      The sides of the rectangle in the corner are in the ratio 2 to 1. How many such rectangles can be fitted into
+      the whole square?
+    answer: "50"
+    why: >-
+      Call l the short side of the rectangle and r the radius of the circle. The rectangle’s inner corner lies on the
+      circle, r − 2l across and r − l up from the centre, so (r − 2l)^{2} + (r − l)^{2} = r^{2}, which gives r = 5l (r
+      = l is too small). The square’s side is then 2r = 10l, and 10 rows of 5 rectangles of l by 2l fill it exactly:
+      50.
+    official: "50 rectangles."
+    note: >-
+      The English says "the whole square" where the French says "le carré": the authors' answer fills the square with
+      rectangles, the circle only fixing their size.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><rect x="38" y="8" width="124" height="124"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle class="shade" cx="100" cy="70" r="62"
+      stroke="none"/><circle cx="100" cy="70" r="62" stroke="currentColor" fill="none" stroke-width="1.5"/><rect
+      class="shade" x="137.2" y="8" width="24.8" height="12.4" stroke="none"/><rect x="137.2" y="8" width="24.8"
+      height="12.4" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+    figure-alt: >-
+      A square with a coloured circle inscribed in it, touching its four sides. In the top right corner of the square,
+      in the gap left by the circle, a small coloured rectangle has its long side along the top of the square and its
+      short side along the right side; its inner corner, the one facing the centre, touches the circle. The rectangle
+      is twice as wide as it is high.
+  - month: 11
+    n: 4
+    week: 47
+    fr: >-
+      En considérant toujours la racine positive, trouver la valeur de : √(6 + √(6 + √(6 + √(6 + ···)))).
+    en: "Always taking the positive square root, find the value of √(6 + √(6 + √(6 + √(6 + ···))))."
+    answer: "3"
+    why: >-
+      If the value is x, the expression under the first root is 6 + x, so x^{2} = 6 + x, that is (x − 3)(x + 2) = 0,
+      and x, being positive, is 3. Indeed the finite towers √(6), √(6 + √(6)), … increase towards 3.
+    official: "3."
+  - month: 11
+    n: 5
+    week: 48
+    fr: >-
+      Trouver le plus grand nombre premier à deux chiffres tel que tant le produit de ses chiffres que le nombre
+      obtenu en échangeant ses chiffres soient aussi des nombres premiers.
+    en: >-
+      Find the largest two-digit prime number such that both the product of its digits and the number obtained by
+      swapping its digits are also prime numbers.
+    answer: "71"
+    why: >-
+      For the product of the two digits to be prime, one digit must be 1 and the other a prime, 2, 3, 5 or 7. The
+      largest number made that way is 71, which is prime, as are 17 and 7 × 1 = 7.
+    official: "71."
+  - month: 12
+    n: 1
+    week: 49
+    fr: >-
+      Combien d'entiers n entre 1 et 100 sont tels que n^{2} + 4 et n + 3 ont un diviseur commun plus grand que 1 ?
+    en: >-
+      How many integers n between 1 and 100 are such that n^{2} + 4 and n + 3 have a common divisor greater than 1?
+    answer: "7"
+    why: >-
+      A common divisor of n^{2} + 4 and n + 3 also divides n^{2} + 4 − (n + 3)(n − 3) = 13, so it is 13, and 13 does
+      divide n^{2} + 4 whenever it divides n + 3. So n + 3 must be a multiple of 13: n = 10, 23, 36, 49, 62, 75 and
+      88.
+    official: "7."
+  - month: 12
+    n: 2
+    week: 50
+    fr: >-
+      Sur une table sont posés 15 bâtonnets en bois de 1, 2, 3, …, 15 cm de longueur. Si on en prend trois au hasard,
+      quelle est la probabilité que l'on puisse former un triangle rectangle avec ces trois bâtonnets ?
+    en: >-
+      On a table lie 15 wooden sticks, 1, 2, 3, …, 15 cm long. If three of them are picked at random, what is the
+      probability that a right triangle can be formed with these three sticks?
+    answer: "4/455"
+    why: >-
+      There are 15 × 14 × 13/6 = 455 ways to pick three sticks, and only four of them make a right triangle: 3, 4, 5;
+      6, 8, 10; 5, 12, 13 and 9, 12, 15.
+    official: "4/455."
+  - month: 12
+    n: 3
+    week: 51
+    fr: >-
+      Soient h, m, t et u des nombres entiers tels que h + u = m + t. Le nombre 1000m + 100h + 10t + u est-il
+      divisible par 11 ?
+    en: >-
+      Let h, m, t and u be integers such that h + u = m + t. Is the number 1000m + 100h + 10t + u divisible by 11?
+    answer: "Yes"
+    why: "1000m + 100h + 10t + u = 11(91m + 9h + t) + (h + u − m − t), and the last bracket is 0."
+    official: "Oui."
+  - month: 12
+    n: 4
+    week: 52
+    fr: >-
+      Les longueurs des côtés d'un triangle rectangle sont de 60 cm, 80 cm et 100 cm. Déterminer la longueur du
+      segment qui part de l'angle droit et divise le triangle en deux triangles de même périmètre.
+    en: >-
+      The sides of a right triangle are 60 cm, 80 cm and 100 cm long. Find the length of the segment that starts from
+      the right angle and divides the triangle into two triangles with the same perimeter.
+    answer: "24√(5) cm, about 53.7 cm"
+    why: >-
+      The segment from the right angle C meets the hypotenuse AB at a point D with CA + AD = CB + BD, both then half
+      of the perimeter 240, so AD = 120 − 60 = 60 cm. With C at the origin, A = (0, 60) and B = (80, 0), D is 60 cm
+      from A along AB, at (48, 24), and CD = √(48^{2} + 24^{2}) = 24√(5) cm.
+    official: "24√(5) cm."

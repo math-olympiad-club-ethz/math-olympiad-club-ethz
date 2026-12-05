@@ -1,0 +1,638 @@
+# The weekly challenges of the Calendrier mathématique 2014, as Images des Mathématiques published them (one a
+# week, with the authors' solution the week after), those not already in this folder's months.  fr and official: as
+# published (official: the answer of the authors' solution).  en, answer, why and the figures: written by AI on
+# 2026-12-05 from the pages Antoine saved; no person has checked them yet.  note: where the English departs from the
+# French, and why.  hold: keeps a challenge off the website (bank/riddles.py).
+source: https://images.math.cnrs.fr/billets/defis-du-calendrier-2014/
+defis:
+  - month: 1
+    n: 1
+    week: 1
+    fr: >-
+      Combien de nombres entre 10 et 99 ont la propriété d’avoir le chiffre des unités supérieur à celui des dizaines
+      ?
+    en: >-
+      How many numbers between 10 and 99 have the property that their units digit is greater than their tens digit?
+    answer: "36"
+    why: >-
+      With tens digit d, the units digit can be any of d + 1, ..., 9: 8 numbers for d = 1, 7 for d = 2, and so on down
+      to 1 for d = 8 (the number 89). In all 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 36.
+    official: "36."
+  - month: 1
+    n: 2
+    week: 2
+    fr: >-
+      Ecrire les entiers de 1 à 2014 dans une liste. Ensuite, remplacer chacun de ces nombres par la somme de ses
+      chiffres. Effectuer ces substitutions jusqu’à avoir 2014 nombres à un seul chiffre. Entre le nombre 1 et le
+      nombre 2, lequel apparaît le plus de fois dans la liste finale ?
+    en: >-
+      Write the integers from 1 to 2014 in a list. Then replace each of these numbers by the sum of its digits. Keep
+      making these replacements until you have 2014 one-digit numbers. Of the numbers 1 and 2, which one appears more
+      often in the final list?
+    answer: "Neither: they appear the same number of times (224 each)"
+    why: >-
+      Replacing a number by the sum of its digits keeps its remainder on division by 9, so the final 1s come from 1,
+      10, 19, ..., 2008 and the final 2s from 2, 11, 20, ..., 2009. Since 2007 = 9 × 223, each of these lists has 224
+      numbers.
+    official: "Les deux nombres apparaissent le même nombre de fois."
+  - month: 1
+    n: 3
+    week: 3
+    fr: >-
+      Soient a et b des nombres réels distincts tels que a^{2} = 6b + 5ab et b^{2} = 6a + 5ab. Quelle est la valeur de
+      ab ?
+    en: >-
+      Let a and b be distinct real numbers such that a^{2} = 6b + 5ab and b^{2} = 6a + 5ab. What is the value of ab?
+    answer: "ab = 6"
+    why: >-
+      Subtracting the equations gives (a − b)(a + b) = −6(a − b), so a + b = −6 because a ≠ b. Adding them gives a^{2}
+      + b^{2} = 6(a + b) + 10ab = −36 + 10ab, while a^{2} + b^{2} = (a + b)^{2} − 2ab = 36 − 2ab: so 12ab = 72 and ab
+      = 6.
+    official: "ab = 6."
+  - month: 1
+    n: 4
+    week: 4
+    fr: >-
+      Dans une grille de 3 lignes et 6 colonnes on place les nombres de 1 à 6. Sur la première ligne, on les dispose
+      dans l’ordre croissant, sur la deuxième dans un ordre quelconque, et sur la troisième on dispose la valeur
+      absolue de la différence des nombres de chaque colonne. Pouvez-vous remplir la deuxième ligne de façon à obtenir
+      6 différences distinctes ?
+    en: >-
+      In a grid of 3 rows and 6 columns, the numbers from 1 to 6 are placed. In the first row they are put in
+      increasing order, in the second row in any order, and in the third row goes the absolute value of the difference
+      of the numbers in each column. Can you fill in the second row so as to get 6 different differences?
+    answer: "No"
+    why: >-
+      Six different differences would be 0, 1, 2, 3, 4 and 5: three of them odd. A difference is odd exactly when its
+      column holds an odd and an even number; if k odd numbers of the second row stand under even ones, then k even
+      numbers stand under odd ones, so there are 2k odd differences, never 3.
+    official: "Non."
+  - month: 1
+    n: 5
+    week: 5
+    fr: >-
+      Les deux arcs de cercle sont égaux. En utilisant seulement deux droites, diviser la figure en deux parties
+      d’aires égales.
+    en: >-
+      The two arcs of circles are equal. Using only two straight lines, divide the figure into two parts of equal
+      area.
+    answer: >-
+      Call A the top corner, B and C the left and right ends of the base, and D the midpoint of the straight segment
+      from B to A. Cut along BD, then straight from D to C: the triangle DBC is one half of the figure, the rest is
+      the other.
+    why: >-
+      The arcs are equal, so what the left arc adds outside the segment BA has the same area as what the right arc
+      takes away inside the segment AC: the figure has the area of the equilateral triangle ABC. The median CD cuts
+      this triangle into two halves, and the half DBC lies inside the figure.
+    official: >-
+      Soit D le point milieu de AB, il s’ensuit que l’aire coloriée et celle qui n’est pas coloriée sont égales.
+      [figure : A le sommet, B et C les extrémités de la base ; le triangle DBC est colorié]
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190"><path d="M20 170L180 170A160 160 0 0 1 100
+      31.44A160 160 0 0 0 20 170Z" stroke="currentColor" fill="none" stroke-width="1.5"
+      stroke-linejoin="round"/></svg>
+    figure-alt: >-
+      A shape like a sail, with three corners. Its base is a straight horizontal segment. From the left end of the
+      base an arc of a circle rises, bulging outwards, to the top corner, which is above the middle of the base; from
+      the top corner an arc of the same size comes down to the right end of the base, bulging inwards. The three
+      corners are those of an equilateral triangle, and each arc is a sixth of a circle whose radius is a side of that
+      triangle. Nothing is labelled.
+  - month: 2
+    n: 1
+    week: 6
+    fr: >-
+      Le nombre naturel n a exactement deux diviseurs positifs, et le nombre n + 1 a exactement trois diviseurs
+      positifs. Combien de diviseurs positifs a n + 2 ?
+    en: >-
+      The natural number n has exactly two positive divisors, and the number n + 1 has exactly three positive
+      divisors. How many positive divisors does n + 2 have?
+    answer: "2 (n = 3, n + 2 = 5)"
+    why: >-
+      n is a prime, and n + 1, with three divisors, is the square of a prime p. Then n = p^{2} − 1 = (p − 1)(p + 1) is
+      prime only if p − 1 = 1: p = 2, n = 3 and n + 2 = 5, which has two divisors.
+    official: "Deux diviseurs positifs."
+  - month: 2
+    n: 2
+    week: 7
+    fr: >-
+      Parmi les sept nombres suivants : −9, 0, −5, 5, −4, −1, −3, on en a choisi six et on les a regroupés par couples
+      de telle façon que la somme des nombres de chaque couple soit la même. Quel est le nombre qui n’a pas été choisi
+      ?
+    en: >-
+      Among the following seven numbers: −9, 0, −5, 5, −4, −1, −3, six were chosen and grouped in pairs so that the
+      sum of the numbers in each pair is the same. Which number was not chosen?
+    answer: "−5"
+    why: >-
+      Only 0 and −4 are even, so the three pairs cannot all have an odd sum (each would need an even number): all sums
+      are even, 0 and −4 are paired together, and the common sum is −4. The other pairs are −9 and 5, −1 and −3, which
+      leaves −5.
+    official: "−5."
+  - month: 2
+    n: 3
+    week: 8
+    fr: "Les points L, M et N sont les milieux des arêtes du cube. Combien mesure l’angle LMN ?"
+    en: >-
+      The points L, M and N are the midpoints of the edges of the cube. What is the size of the angle LMN?
+    answer: "120°"
+    why: >-
+      L, M and N are three consecutive corners of the regular hexagon cut out of the cube by the plane through its
+      centre perpendicular to a long diagonal (this plane passes through the midpoints of six edges), and the angles
+      of a regular hexagon are 120°.
+    official: "120°."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 238"><path d="M30 90L150 90M150 90L150 210M150 210L30
+      210M30 210L30 90M90 15L210 15M210 15L210 135M210 135L90 135M90 135L90 15M30 90L90 15M150 90L210 15M150 210L210
+      135M30 210L90 135" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round"/><circle cx="90"
+      cy="210" r="3" fill="currentColor" stroke="none"/><circle cx="150" cy="150" r="3" fill="currentColor"
+      stroke="none"/><circle cx="180" cy="52.5" r="3" fill="currentColor" stroke="none"/><text x="90" y="231"
+      font-size="16" font-style="italic" text-anchor="middle" fill="currentColor" stroke="none">L</text><text x="162"
+      y="156" font-size="16" font-style="italic" fill="currentColor" stroke="none">M</text><text x="171" y="53.5"
+      font-size="16" font-style="italic" text-anchor="end" fill="currentColor" stroke="none">N</text></svg>
+    figure-alt: >-
+      A cube drawn in oblique perspective, with all twelve edges drawn as full lines: the front face is a square at
+      the bottom left, and the back face is the same square shifted up and to the right. Three points are marked with
+      dots: L, the midpoint of the bottom edge of the front face; M, the midpoint of the right-hand vertical edge of
+      the front face; N, the midpoint of the top edge that runs back from the top right corner of the front face.
+  - month: 3
+    n: 1
+    week: 10
+    fr: >-
+      Déterminer tous les couples (a, b) d’entiers positifs qui satisfont l’équation a^{2} + 10b = 2010.
+    en: "Find all pairs (a, b) of positive integers that satisfy the equation a^{2} + 10b = 2010."
+    answer: "(10, 191), (20, 161), (30, 111) and (40, 41)"
+    why: >-
+      a^{2} = 10(201 − b) is a multiple of 10, so a is a multiple of 10: a = 10x and b = 201 − 10x^{2}. Since b ≥ 1,
+      x^{2} ≤ 20, so x = 1, 2, 3 or 4.
+    official: "(10, 191), (20, 161), (30, 111) et (40, 41)."
+  - month: 3
+    n: 2
+    week: 11
+    fr: >-
+      On a 9 boutons lumineux de couleur verte ou rouge. En appuyant sur un bouton, les couleurs des boutons adjacents
+      changent, mais pas ceux adjacents en diagonale. Si tous les boutons sont verts, est-il possible d’appuyer sur
+      certains boutons pour qu’ils deviennent tous rouges ?
+    en: >-
+      There are 9 light-up buttons, each green or red. When a button is pressed, the colours of the adjacent buttons
+      change, but not those of the buttons diagonally adjacent to it. If all the buttons are green, is it possible to
+      press some of the buttons so that they all turn red?
+    answer: "No"
+    why: >-
+      A corner button changes only when one of the two buttons in the middle of the sides next to it is pressed. To
+      turn the top left and bottom right corners red, the buttons in the middle of the top and left sides must be
+      pressed an odd number of times in all, and so must those in the middle of the bottom and right sides: the four
+      of them an even number of times. The centre button changes exactly when one of those four is pressed, so it ends
+      green.
+    official: "On ne pourra pas faire en sorte que tous les boutons soient rouges."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="40" cy="40" r="16" class="shade"
+      stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="40" r="16" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="160" cy="40" r="16" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="40" cy="100" r="16" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="100" cy="100" r="16" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="160" cy="100" r="16" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="40" cy="160" r="16" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="100" cy="160" r="16" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="160" cy="160" r="16" class="shade" stroke="currentColor"
+      stroke-width="1.5"/></svg>
+    figure-alt: >-
+      Nine identical round buttons arranged in a square of three rows and three columns, evenly spaced (in the
+      calendar they are all green).
+  - month: 3
+    n: 3
+    week: 12
+    fr: >-
+      Un triangle rectangle a des côtés de longueur entière a, b et c tels que a < b < c et a + c = 49 cm. Quelle est
+      son aire ?
+    en: >-
+      A right-angled triangle has sides of whole-number lengths a, b and c such that a < b < c and a + c = 49 cm. What
+      is its area?
+    answer: "210 cm^{2}"
+    why: >-
+      b^{2} = c^{2} − a^{2} = (c − a)(c + a) = 49(49 − 2a), so 49 − 2a is an odd square: 1, 9 or 25. With 1, a = 24
+      and c = 25 leave no room for b; 9 gives the triangle 20, 21, 29 and 25 gives 12, 35, 37, and both have area 210
+      cm^{2}.
+    official: "210 cm^{2}."
+  - month: 3
+    n: 4
+    week: 13
+    fr: >-
+      On a 19 poids différents de 1 gr, 2 gr, 3 gr, ..., 19 gr. Neuf sont en acier, neuf sont en bronze et un est en
+      or. Si on sait que les poids en acier pèsent au total 90 gr de plus que le poids total de ceux en bronze,
+      combien de grammes pèse le poids en or ?
+    en: >-
+      There are 19 different weights of 1 g, 2 g, 3 g, ..., 19 g. Nine are made of steel, nine of bronze and one of
+      gold. If the steel weights weigh 90 g more in total than the bronze ones, how many grams does the gold weight
+      weigh?
+    answer: "10 g"
+    why: >-
+      Nine of the weights weigh at least 1 + 2 + ... + 9 = 45 g and at most 11 + 12 + ... + 19 = 135 g, so a
+      difference of 90 g forces the bronze to be 1 to 9 g and the steel 11 to 19 g, which leaves 10 g for the gold.
+    official: "10 gr."
+  - month: 4
+    n: 1
+    week: 14
+    fr: >-
+      Si a, b, c, d et e représentent les âges de 5 personnes et qu’on a a = 2b = 3c = 4d = 6e, quelle est la plus
+      petite valeur possible de a + b + c + d + e ?
+    en: >-
+      If a, b, c, d and e are the ages of 5 people and a = 2b = 3c = 4d = 6e, what is the smallest possible value of a
+      + b + c + d + e?
+    answer: "27 (ages 12, 6, 4, 3 and 2)"
+    why: >-
+      a is a multiple of 2, 3, 4 and 6, hence of 12: a = 12k gives b = 6k, c = 4k, d = 3k, e = 2k and a sum of 27k,
+      smallest for k = 1.
+    official: "27."
+  - month: 4
+    n: 2
+    week: 15
+    fr: >-
+      On souhaite ajouter à droite du nombre 579 trois chiffres de manière à ce que le nombre obtenu soit divisible
+      par 5 et par 9. Combien de tels triplets de nombres peut-on ajouter ?
+    en: >-
+      We want to add three digits to the right of the number 579 so that the number obtained is divisible by 5 and by
+      9. How many such triples of digits can be added?
+    answer: "22"
+    why: >-
+      Call the three digits a, b, c. The last one, c, must be 0 or 5, and the digit sum 21 + a + b + c must be 27 or
+      36. With c = 0, a + b = 6 (7 ways) or 15 (4 ways); with c = 5, a + b = 1 (2 ways) or 10 (9 ways): 7 + 4 + 2 + 9
+      = 22.
+    official: "22 triplets."
+  - month: 4
+    n: 4
+    week: 17
+    fr: >-
+      Quel est l’entier le plus grand qui divise la somme des carrés de trois nombres pairs consécutifs quelconques ?
+    en: >-
+      What is the largest integer that divides the sum of the squares of any three consecutive even numbers?
+    answer: "4"
+    why: >-
+      (2n − 2)^{2} + (2n)^{2} + (2n + 2)^{2} = 12n^{2} + 8 = 4(3n^{2} + 2) is always a multiple of 4, and 2, 4, 6 give
+      56 while 4, 6, 8 give 116, whose greatest common divisor is 4.
+    official: "4."
+  - month: 5
+    n: 1
+    week: 18
+    fr: >-
+      Pour chaque couple d’entiers a et b, on définit une opération a ⊗ b qui vérifie les propriétés suivantes : a ⊗ a
+      = a + 2 ; a ⊗ b = b ⊗ a ; (a ⊗ (a + b))/(a ⊗ b) = (a + b)/b. Déterminer la valeur de 8 ⊗ 5.
+    en: >-
+      For every pair of integers a and b, an operation a ⊗ b is defined that has the following properties: a ⊗ a = a +
+      2; a ⊗ b = b ⊗ a; (a ⊗ (a + b))/(a ⊗ b) = (a + b)/b. Find the value of 8 ⊗ 5.
+    answer: "120"
+    why: >-
+      Use the third rule down the chain 8, 5, 3, 2, 1, as in Euclid’s algorithm: 8 ⊗ 5 = (8/3)(5 ⊗ 3), 5 ⊗ 3 = (5/2)(3
+      ⊗ 2), 3 ⊗ 2 = 3(2 ⊗ 1), 2 ⊗ 1 = 2(1 ⊗ 1) and 1 ⊗ 1 = 3. So 8 ⊗ 5 = (8/3) × (5/2) × 3 × 2 × 3 = 120.
+    official: "120."
+  - month: 5
+    n: 2
+    week: 19
+    fr: >-
+      Les côtés AD et BC d’un rectangle ABCD mesurent 21 cm. F et E sont des points sur les côtés BC et CD,
+      respectivement, tels que AB = AE, CE = CF et FB = FE. Combien mesure AB ?
+    en: >-
+      The sides AD and BC of a rectangle ABCD measure 21 cm. F and E are points on the sides BC and CD respectively,
+      such that AB = AE, CE = CF and FB = FE. How long is AB?
+    answer: "21√(2) cm, about 29.7 cm"
+    why: >-
+      The triangles ABF and AEF have the same three sides (AB = AE, FB = FE, AF in common), so the angle AEF is a
+      right angle like ABF. The triangle CEF is right-angled and isosceles, so CEF = 45°, which leaves 45° for the
+      angle AED: the triangle ADE is isosceles, DE = AD = 21 cm, and AB = AE = 21√(2) cm.
+    official: "21√(2) cm."
+  - month: 5
+    n: 3
+    week: 20
+    fr: >-
+      Le nombre N = (1 + √(5))/2 = 1,618033989... a la propriété que son inverse est égal à sa partie décimale, ce qui
+      se traduit par 1/N = 0,618033989... Trouver un autre nombre ayant cette propriété.
+    en: >-
+      The number N = (1 + √(5))/2 = 1.618033989... has the property that its reciprocal is equal to its fractional
+      part, which means 1/N = 0.618033989... Find another number with this property.
+    answer: "For example 1 + √(2) = 2.414..., whose reciprocal is √(2) − 1 = 0.414..."
+    why: >-
+      If x has integer part k, the condition 1/x = x − k means x^{2} − kx − 1 = 0, so x = (k + √(k^{2} + 4))/2. k = 1
+      gives N, k = 2 gives 1 + √(2), k = 3 gives (3 + √(13))/2, and so on.
+    official: "1 + √(2)."
+  - month: 5
+    n: 4
+    week: 21
+    fr: >-
+      A un cube solide de 2 cm de côté, on enlève toutes les pyramides dont un sommet est un sommet du cube et les
+      trois autres sommets sont sur les arêtes du cube, à un 1 cm du premier sommet. Combien de sommets a le nouveau
+      polyèdre ?
+    en: >-
+      From a solid cube with sides of 2 cm, we remove all the pyramids that have one vertex at a vertex of the cube
+      and their three other vertices on the edges of the cube, 1 cm from the first vertex. How many vertices does the
+      new polyhedron have?
+    answer: "12"
+    why: >-
+      Each cut goes through the midpoints of the three edges at a corner. Every corner of the cube disappears, and the
+      new vertices are the midpoints of the edges, each shared by the cuts at both ends of its edge: one per edge, 12
+      in all (the solid is a cuboctahedron).
+    official: "12."
+  - month: 5
+    n: 5
+    week: 22
+    fr: >-
+      Si on sait que l’entier positif a a 2 chiffres, l’entier positif b a a chiffres et l’entier positif c a b
+      chiffres. Quelle est la plus petite valeur possible de c ?
+    en: >-
+      Suppose that the positive integer a has 2 digits, the positive integer b has a digits and the positive integer c
+      has b digits. What is the smallest possible value of c?
+    answer: "10^{999999999}, a 1 followed by 999999999 zeros"
+    why: >-
+      Fewer digits make a smaller number: a is at least 10, so b has at least 10 digits and is at least 10^{9}, so c
+      has at least 10^{9} digits and is at least 10^{10^{9} − 1} = 10^{999999999}, which a = 10 and b = 10^{9} allow.
+    official: "10^{999 999 999}."
+  - month: 6
+    n: 4
+    week: 26
+    fr: >-
+      Sans décoller le crayon de la feuille, relier tous les points en utilisant seulement cinq segments de droites.
+    en: >-
+      Without lifting the pencil from the paper, join all the points using only five straight line segments.
+    answer: >-
+      For example: start at the right dot of the bottom row and go up through the middle dot of the second row to
+      beyond the top row; come down through the left dot of the top row and the left dot of the fourth row to beyond
+      the bottom left; go up the long diagonal through four dots to beyond the top right; come back through the right
+      dot of the top row and the left dot of the second row to beyond the left side; end through the left dot of the
+      third row at the right dot of the fourth row.
+    why: >-
+      Number the columns 0 to 4 from the left and the rows 0 to 4 from the top: the dots are the points (x, y) with x
+      + y odd, and the pencil goes (3, 4) → (4/3, −1) → (−1, 6) → (6, −1) → (−1, 4/3) → (4, 3). The five segments pass
+      through 2, 2, 4, 2 and 2 dots: all 12. The trick is to turn outside the square of dots.
+    official: >-
+      Voici une réponse possible : [figure : une ligne brisée de cinq segments en forme d’étoile, qui tourne en dehors
+      du carré de points]
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="60" cy="20" r="5" class="shade"
+      stroke="currentColor" stroke-width="1.5"/><circle cx="140" cy="20" r="5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="20" cy="60" r="5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="100" cy="60" r="5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="180" cy="60" r="5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="60" cy="100" r="5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="140" cy="100" r="5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="20" cy="140" r="5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="100" cy="140" r="5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="180" cy="140" r="5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="60" cy="180" r="5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="140" cy="180" r="5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/></svg>
+    figure-alt: >-
+      Twelve dots on a square grid of five rows and five columns, every other point of it, like the dark squares of a
+      5 × 5 chessboard whose corners are light: two dots in the first row (second and fourth columns), three in the
+      second row (first, third and fifth columns), two in the third, three in the fourth and two in the fifth.
+  - month: 7
+    n: 2
+    week: 28
+    fr: >-
+      Dans un parallélogramme, on indique par des points les milieux des côtés et le centre du parallélogramme. On
+      considère tous les triangles dont les sommets se trouvent parmi les points repérés précédemment. Dans chaque
+      triangle on indique maintenant par un point les milieux des côtés et les milieux des médianes. Combien de points
+      marqués y aura-t-il au total ?
+    en: >-
+      In a parallelogram, the midpoints of the sides and the centre of the parallelogram are marked with points.
+      Consider all the triangles whose vertices are among the points marked so far. In each of these triangles, now
+      mark with a point the midpoints of the sides and the midpoints of the medians. How many marked points will there
+      be in total?
+    answer: "25"
+    why: >-
+      The centre lies halfway between opposite midpoints, so two of the 10 triples of points are in a straight line
+      and the 5 points make 8 triangles. The four with a vertex at the centre bring 8 new midpoints of sides and 12
+      new midpoints of medians; in the four others every such point is already marked. 5 + 8 + 12 = 25.
+    official: "25 points."
+  - month: 7
+    n: 3
+    week: 29
+    fr: >-
+      Un jeu consiste à lancer un dé et à avancer une montre à l’arrêt du nombre d’heures indiqué par le dé. Si au
+      début, la montre indique 12 heures pile et qu’on lance le dé 2014 fois, quelle est la probabilité que l’aiguille
+      des heures soit en position horizontale à la fin ?
+    en: >-
+      A game consists of rolling a die and moving a stopped watch forward by the number of hours shown on the die. If
+      at the start the watch shows exactly 12 o’clock and the die is rolled 2014 times, what is the probability that
+      the hour hand is horizontal at the end?
+    answer: "1/6"
+    why: >-
+      The hand is horizontal when it points at 3 or 9. Wherever it is before the last roll, the six possible moves
+      bring it to six consecutive hours, exactly one of which is 3 or 9: the probability is 1/6, whatever happened
+      before.
+    official: "1/6."
+  - month: 7
+    n: 4
+    week: 30
+    fr: "Combien d’entiers n satisfont que n^{2} + n + 1 est un diviseur de n^{1005} + 20 ?"
+    en: "How many integers n are there such that n^{2} + n + 1 is a divisor of n^{1005} + 20?"
+    answer: "8 (n = −5, −3, −2, −1, 0, 1, 2 and 4)"
+    why: >-
+      n^{2} + n + 1 divides n^{3} − 1, hence n^{1005} − 1 = (n^{3})^{335} − 1; so it divides n^{1005} + 20 exactly
+      when it divides 21. n^{2} + n + 1 = 1, 3, 7 or 21 gives n = 0 or −1, 1 or −2, 2 or −3, 4 or −5.
+    official: "8."
+  - month: 8
+    n: 2
+    week: 32
+    fr: >-
+      Quel est le nombre maximum d’entiers de 1 à 10 qu’on peut écrire sur une ligne, sans répétition, de sorte que
+      pour deux nombres consécutifs quelconques l’un soit toujours multiple de l’autre ?
+    en: >-
+      What is the largest number of integers from 1 to 10 that can be written in a row, without repetition, so that of
+      any two neighbouring numbers, one is always a multiple of the other?
+    answer: "9, for example 10, 5, 1, 8, 4, 2, 6, 3, 9"
+    why: >-
+      7 goes only with 1, so a row containing 7 has it at one end, next to 1; then 5 (which goes only with 1 and 10)
+      and 9 (only with 1 and 3) cannot both sit inside the row, and the rows that remain hold at most 8 numbers, such
+      as 7, 1, 5, 10, 2, 6, 3, 9. Without 7, the nine other numbers fit, as in 10, 5, 1, 8, 4, 2, 6, 3, 9.
+    official: "9."
+  - month: 8
+    n: 3
+    week: 33
+    fr: >-
+      Anne roule à une vitesse constante de 6 km/h. Marc roule sur un chemin parallèle, mais en direction opposée. Les
+      deux chemins sont séparés par 12 km, et entre les chemins, à 3 km du chemin où circule Anne, il y a un poteau. A
+      chaque instant, Anne, Marc et le poteau sont alignés. Quelle est la vitesse à laquelle se déplace Marc ?
+    en: >-
+      Anne rides at a constant speed of 6 km/h. Marc rides along a parallel path, but in the opposite direction. The
+      two paths are 12 km apart, and between them, 3 km from the path Anne is on, there is a post. At every moment,
+      Anne, Marc and the post are in a straight line. How fast is Marc going?
+    answer: "18 km/h"
+    why: >-
+      The post is 3 km from Anne’s path and 9 km from Marc’s, three times as far. A line through the post cuts the two
+      paths in similar triangles with ratio 3, so whenever Anne moves 6 km, Marc moves 18 km the other way.
+    official: "18 km/h."
+  - month: 8
+    n: 5
+    week: 35
+    fr: >-
+      On veut faire des cartes pour représenter les nombres de 000 à 999. Chaque carte a un numéro, et certaines
+      cartes représentent 2 nombres à la fois. Par exemple, en tournant la carte avec le 618 on obtient la carte 819.
+      Si seules les cartes formées à partir des chiffres 0, 1, 6, 8 et 9 peuvent être lues dans les deux sens, combien
+      de cartes doit-on faire ?
+    en: >-
+      We want to make cards showing the numbers from 000 to 999. Each card has a number, and some cards show 2 numbers
+      at once. For example, turning the card with 618 upside down gives the card 819. If only the cards made of the
+      digits 0, 1, 6, 8 and 9 can be read both ways, how many cards must be made?
+    answer: "945"
+    why: >-
+      125 of the 1000 numbers use only the digits 0, 1, 6, 8 and 9. Turned upside down, 15 of them read the same
+      (middle digit 0, 1 or 8; outer digits 0 and 0, 1 and 1, 8 and 8, 6 and 9, or 9 and 6), and the other 110 pair up
+      on 55 cards. So 1000 − 55 = 945 cards are enough.
+    official: "945."
+  - month: 9
+    n: 4
+    week: 39
+    fr: >-
+      Soit S un sous-ensemble de {1, 2, ..., 9} tel que toutes les sommes de deux éléments de S soient distinctes.
+      Quel est le nombre maximal d’éléments qu’il peut y avoir dans S ?
+    en: >-
+      Let S be a subset of {1, 2, ..., 9} such that all the sums of two elements of S are different. What is the
+      largest number of elements that S can have?
+    answer: "5, for example {1, 2, 3, 5, 8}"
+    why: >-
+      {1, 2, 3, 5, 8} works. With 6 elements there would be 15 different sums among the 15 values from 3 to 17, so
+      both 3 = 1 + 2 and 17 = 8 + 9 would occur: 1, 2, 8 and 9 would be in S, and 1 + 9 = 2 + 8.
+    official: "5 éléments."
+  - month: 10
+    n: 1
+    week: 40
+    fr: "Si chaque lettre représente un chiffre distinct, quelle est la valeur de F ?"
+    en: "If each letter stands for a different digit, what is the value of F?"
+    answer: "F = 2 (5436 × 16 = 86976)"
+    why: >-
+      The second line of the working is ABCD × E = ABCD, so E = 1. In CFDED = ABCD × D, D × D ends in D, so D is 5 or
+      6, and the next columns leave only D = 6, C = 3, B = 4, A = 5: 5436 × 6 = 32616, so F = 2, and indeed 5436 × 16
+      = 86976 = GDHID.
+    official: "F = 2."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 176"><text x="103" y="30" font-size="21"
+      font-style="italic" text-anchor="middle" fill="currentColor" stroke="none">A</text><text x="126" y="30"
+      font-size="21" font-style="italic" text-anchor="middle" fill="currentColor" stroke="none">B</text><text x="149"
+      y="30" font-size="21" font-style="italic" text-anchor="middle" fill="currentColor" stroke="none">C</text><text
+      x="172" y="30" font-size="21" font-style="italic" text-anchor="middle" fill="currentColor"
+      stroke="none">D</text><text x="76" y="60" font-size="21" text-anchor="middle" fill="currentColor"
+      stroke="none">×</text><text x="149" y="60" font-size="21" font-style="italic" text-anchor="middle"
+      fill="currentColor" stroke="none">E</text><text x="172" y="60" font-size="21" font-style="italic"
+      text-anchor="middle" fill="currentColor" stroke="none">D</text><line x1="66" y1="70" x2="186" y2="70"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="80" y="96" font-size="21" font-style="italic"
+      text-anchor="middle" fill="currentColor" stroke="none">C</text><text x="103" y="96" font-size="21"
+      font-style="italic" text-anchor="middle" fill="currentColor" stroke="none">F</text><text x="126" y="96"
+      font-size="21" font-style="italic" text-anchor="middle" fill="currentColor" stroke="none">D</text><text x="149"
+      y="96" font-size="21" font-style="italic" text-anchor="middle" fill="currentColor" stroke="none">E</text><text
+      x="172" y="96" font-size="21" font-style="italic" text-anchor="middle" fill="currentColor"
+      stroke="none">D</text><text x="53" y="126" font-size="21" text-anchor="middle" fill="currentColor"
+      stroke="none">+</text><text x="80" y="126" font-size="21" font-style="italic" text-anchor="middle"
+      fill="currentColor" stroke="none">A</text><text x="103" y="126" font-size="21" font-style="italic"
+      text-anchor="middle" fill="currentColor" stroke="none">B</text><text x="126" y="126" font-size="21"
+      font-style="italic" text-anchor="middle" fill="currentColor" stroke="none">C</text><text x="149" y="126"
+      font-size="21" font-style="italic" text-anchor="middle" fill="currentColor" stroke="none">D</text><line x1="43"
+      y1="136" x2="186" y2="136" stroke="currentColor" fill="none" stroke-width="1.5"/><text x="80" y="162"
+      font-size="21" font-style="italic" text-anchor="middle" fill="currentColor" stroke="none">G</text><text x="103"
+      y="162" font-size="21" font-style="italic" text-anchor="middle" fill="currentColor" stroke="none">D</text><text
+      x="126" y="162" font-size="21" font-style="italic" text-anchor="middle" fill="currentColor"
+      stroke="none">H</text><text x="149" y="162" font-size="21" font-style="italic" text-anchor="middle"
+      fill="currentColor" stroke="none">I</text><text x="172" y="162" font-size="21" font-style="italic"
+      text-anchor="middle" fill="currentColor" stroke="none">D</text></svg>
+    figure-alt: >-
+      A long multiplication written with letters instead of digits. On the first line ABCD; on the second line a
+      multiplication sign and ED, aligned on the right; a rule; then the first line of working, CFDED; under it, after
+      a plus sign and shifted one place to the left, the second line of working, ABCD; a second rule; and the result,
+      GDHID.
+  - month: 10
+    n: 5
+    week: 44
+    fr: >-
+      Le nombre 3^{2} satisfait la condition suivante : en lui ajoutant 2 et en lui retranchant 2 on obtient des
+      nombres premiers : 3^{2} + 2 = 11, 3^{2} − 2 = 7. Trouver le plus petit nombre n ≠ 3 tel que n^{2} + 2 et n^{2}
+      − 2 soient des nombres premiers.
+    en: >-
+      The number 3^{2} satisfies the following condition: adding 2 to it and subtracting 2 from it gives prime
+      numbers: 3^{2} + 2 = 11, 3^{2} − 2 = 7. Find the smallest positive integer n ≠ 3 such that n^{2} + 2 and n^{2} −
+      2 are prime numbers.
+    answer: "n = 9 (83 and 79)"
+    why: >-
+      If n is not a multiple of 3, n^{2} + 2 is a multiple of 3, prime only for n = 1, where n^{2} − 2 = −1. So n is a
+      multiple of 3: n = 6 gives 38 = 2 × 19, and n = 9 gives 83 and 79, both prime.
+    official: "n = 9."
+    note: >-
+      The calendar says 'le plus petit nombre n'; the English says 'positive integer', which the answer 9 needs (n =
+      −3, or n = √(5) with 7 and 3, would do otherwise).
+  - month: 11
+    n: 2
+    week: 46
+    fr: >-
+      Chaque quart de cercle est divisé par un segment de droite en deux parties ayant des aires égales. Lequel des
+      segments est le plus long ?
+    en: >-
+      Each quarter circle is divided by a straight segment into two parts of equal area. Which of the segments is the
+      longest?
+    answer: "Segment (2)"
+    why: >-
+      Segment (1) is a radius. Segment (3) is a leg of a right triangle whose hypotenuse is a radius (from the centre
+      to its top end), so it is shorter than a radius. Segment (2) is the hypotenuse of a right triangle whose legs
+      are the vertical radius and part of the horizontal one, so it is longer than a radius.
+    official: "(2)."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 100"><path d="M12 20L12 70L62 70A50 50 0 0 0 12 20Z"
+      stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="12" y1="70" x2="47.36"
+      y2="34.64" stroke="currentColor" fill="none" stroke-width="1.5"/><text x="37.0" y="94" font-size="14"
+      text-anchor="middle" fill="currentColor" stroke="none">(1)</text><path d="M87 20L87 70L137 70A50 50 0 0 0 87
+      20Z" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="87" y1="20"
+      x2="126.27" y2="70" stroke="currentColor" fill="none" stroke-width="1.5"/><text x="112.0" y="94" font-size="14"
+      text-anchor="middle" fill="currentColor" stroke="none">(2)</text><path d="M162 20L162 70L212 70A50 50 0 0 0 162
+      20Z" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="182.2" y1="70"
+      x2="182.2" y2="24.26" stroke="currentColor" fill="none" stroke-width="1.5"/><text x="187.0" y="94"
+      font-size="14" text-anchor="middle" fill="currentColor" stroke="none">(3)</text></svg>
+    figure-alt: >-
+      Three equal quarter discs side by side, labelled (1), (2) and (3) underneath. Each has its right angle at the
+      bottom left: a vertical straight side, a horizontal straight side and the arc joining their ends. In (1) a
+      segment goes from the corner of the right angle to the middle of the arc. In (2) a segment goes from the top end
+      of the vertical side down to a point of the horizontal side about four fifths of the way along it. In (3) a
+      vertical segment goes from the horizontal side, about two fifths of the way along it, up to the arc.
+  - month: 12
+    n: 1
+    week: 49
+    fr: >-
+      Les spectateurs d’un match de football entrent dans le stade un par un par cinq tunnels. Une personne entre par
+      le premier tunnel, deux par le deuxième, trois par le troisième, quatre par le quatrième, cinq par le cinquième,
+      et de nouveau, une personne arrive par le premier, et ainsi de suite. Aldo est le 2014^{e} spectateur à entrer.
+      Déterminer par quel tunnel il passera.
+    en: >-
+      The spectators of a football match enter the stadium one by one through five tunnels. One person comes in
+      through the first tunnel, two through the second, three through the third, four through the fourth, five through
+      the fifth, and then again one person through the first, and so on. Aldo is the 2014th spectator to enter.
+      Through which tunnel will he come in?
+    answer: "The third tunnel"
+    why: >-
+      The pattern repeats every 1 + 2 + 3 + 4 + 5 = 15 spectators, and 2014 = 15 × 134 + 4. In each round the 1st
+      spectator takes the first tunnel, the 2nd and 3rd the second, and the 4th to 6th the third.
+    official: "Par le 3ème tunnel."
+  - month: 12
+    n: 2
+    week: 50
+    fr: >-
+      Un octogone régulier est obtenu à partir d’un carré en coupant un triangle rectangle isocèle en chaque coin. Si
+      les côtés du carré initial mesurent 20 cm, combien mesurent les côtés de l’octogone ?
+    en: >-
+      A regular octagon is obtained from a square by cutting off a right-angled isosceles triangle at each corner. If
+      the sides of the original square are 20 cm long, how long are the sides of the octagon?
+    answer: "20(√(2) − 1) cm, about 8.28 cm"
+    why: >-
+      If each triangle cut off has legs x, its hypotenuse is a side of the octagon, y = x√(2), and a side of the
+      square is x + y + x = 20. So y(√(2) + 1) = 20 and y = 20/(√(2) + 1) = 20(√(2) − 1).
+    official: "20(√(2) − 1) cm."
+  - month: 12
+    n: 3
+    week: 51
+    fr: >-
+      Jean et Louis ont chacun un plateau de jeu de type échiquier, avec L lignes, C colonnes et P pièces. Jean place
+      toutes ses pièces, pas plus d’une par case, de sorte que 8 lignes soient vides et que chacune des autres ait 9
+      cases vides. Louis dispose toutes ses pièces de façon que 12 lignes soient vides et chacune des autres ait 6
+      cases vides. Combien vaut le rapport C/L ?
+    en: >-
+      Jean and Louis each have a game board like a chessboard, with L rows and C columns, and P pieces. Jean places
+      all his pieces, at most one per square, so that 8 rows are empty and each of the other rows has 9 empty squares.
+      Louis places all his pieces so that 12 rows are empty and each of the other rows has 6 empty squares. What is
+      the ratio C/L?
+    answer: "C/L = 3/4"
+    why: >-
+      Counting the occupied squares both ways, P = (L − 8)(C − 9) = (L − 12)(C − 6). Expanding, −9L − 8C = −6L − 12C,
+      so 4C = 3L.
+    official: "C/L = 3/4."

@@ -1,0 +1,374 @@
+# June 2021 of the Calendrier mathématique 2021: the month's text, then a riddle for each weekday.
+# fr: as printed.  en, answer, why and the figures:
+# written by AI on 2026-12-05 from the publisher's sample online (https://www.pug.fr/extract/4422): no printed answer to compare with, each answer checked twice;
+# no person has checked them yet.  note: where the English departs from the print, and why.  hold: keeps a riddle
+# off the website (bank/riddles.py).
+month: 6
+title:
+  fr: "Et si les mathématiques nous payaient un voyage ?"
+  en: "What if mathematics treated us to a trip?"
+text:
+  fr: >-
+    Les voyages interplanétaires nous semblent chers et gourmands en énergie. Mais, depuis une trentaine d'années, les
+    agences spatiales découvrent le low cost spatial, grâce (surprise ?) aux théorèmes mathématiques. À la base de ces
+    théorèmes, rien d'autre que les lois de gravitation de Newton établies au XVIIe siècle !
+
+    En mécanique céleste, ce que l'on appelle “le problème à trois corps restreint” consiste à étudier le mouvement
+    d'un corps de petite masse soumis aux forces d'attraction gravitationnelle de deux corps massifs (par exemple, un
+    satellite dans le système Soleil-Terre ou le système Terre-Lune). Pour étudier ce problème, les équations peuvent
+    être écrites dans un référentiel tournant : les deux corps massifs sont fixes et il faut considérer une force
+    centrifuge. Ce système a cinq points d'équilibre, dits “points de Lagrange”. À ces endroits, les forces
+    d'attraction dues aux deux corps massifs et à la force centrifuge se compensent. C'est pour cela que ces points
+    constituent d'excellents sites pour l'observation du cosmos et que l'on y place de nombreux engins spatiaux. Par
+    exemple, le télescope spatial James-Webb, successeur du télescope Hubble, sera lancé en mars 2021 vers le point de
+    Lagrange L-2 du système Soleil-Terre.
+
+    Ces points de Lagrange ont d'autres propriétés. À partir de chacun des cinq points de Lagrange, il existe des
+    trajectoires bien comprises, chacune engendrant des “courants de gravité”. Comme des courants marins, ils sont
+    capables de transporter un vaisseau spatial de manière totalement “gratuite”, c'est-à-dire sans l'aide d'un
+    moteur. Les courants de gravité se propagent dans des sortes de “tubes” invisibles qui traversent notre système
+    solaire et relient les corps célestes les uns aux autres – et qui bougent sans cesse au gré des éphémérides.
+    L'existence de ces tubes a pu être découverte par une étude purement mathématique des voisinages des points de
+    Lagrange.
+
+    La cartographie des courants de gravité permet d'envisager des missions spatiales interplanétaires (robotisées,
+    car lentes) ne nécessitant presque pas d'énergie. En ce moment, les agences spatiales planifient des missions
+    cargo vers la Lune en utilisant ces courants, dans le but de construire une base lunaire qui servira de point de
+    départ pour de futures missions vers Mars.
+
+    Mais n'oublions pas qu'aucun télescope ne révélera ces courants : ce n'est que l'esprit scientifique qui les
+    apprivoise ! Pour ne pas être d'ignorants touristes spatiaux vers les étoiles à venir, continuons donc à faire des
+    mathématiques !
+  en: >-
+    Interplanetary travel seems expensive to us, and hungry for energy. But for some thirty years now, space agencies
+    have been discovering low-cost space travel, thanks (surprise?) to mathematical theorems. At the root of these
+    theorems lie nothing other than Newton’s laws of gravitation, established in the 17th century!
+
+    In celestial mechanics, what is called “the restricted three-body problem” is the study of the motion of a body of
+    small mass under the gravitational pull of two massive bodies (for example, a satellite in the Sun-Earth system or
+    in the Earth-Moon system). To study this problem, the equations can be written in a rotating frame of reference:
+    the two massive bodies stand still, and a centrifugal force has to be taken into account. This system has five
+    points of equilibrium, called “Lagrange points”. At these places, the attraction of the two massive bodies and the
+    centrifugal force cancel each other out. That is why these points are excellent sites for observing the cosmos,
+    and why many spacecraft are placed there. For example, the James Webb space telescope, the successor of the Hubble
+    telescope, will be launched in March 2021 towards the Lagrange point L2 of the Sun-Earth system.
+
+    These Lagrange points have other properties. From each of the five Lagrange points there are well-understood
+    trajectories, each of which gives rise to “gravity currents”. Like ocean currents, they can carry a spacecraft
+    entirely “for free”, that is, without the help of an engine. The gravity currents run along invisible “tubes” of a
+    sort, which cross our solar system and connect the celestial bodies to one another, and which never stop moving as
+    the bodies move along their courses. The existence of these tubes was discovered by a purely mathematical study of
+    the neighbourhoods of the Lagrange points.
+
+    Mapping the gravity currents makes it possible to plan interplanetary space missions (robotic ones, since they are
+    slow) that need almost no energy. At present, space agencies are planning cargo missions to the Moon that use
+    these currents, with the aim of building a lunar base that will serve as a starting point for future missions to
+    Mars.
+
+    But let us not forget that no telescope will ever reveal these currents: only the scientific mind can tame them!
+    So as not to be ignorant space tourists on the way to the stars in times to come, let us keep doing mathematics!
+riddles:
+  - day: 1
+    fr: "Quelle est la plus grande puissance de 2 qui divise 10^{2021} − 2 × 4^{1010} ?"
+    en: "What is the largest power of 2 that divides 10^{2021} − 2 × 4^{1010}?"
+    answer: "2^{2023}"
+    why: >-
+      2 × 4^{1010} = 2^{2021}, so the number is 2^{2021}(5^{2021} − 1). And 5^{2021} − 1 = 4(5^{2020} + 5^{2019} + … +
+      1), where the second factor is a sum of 2021 odd numbers, hence odd: the largest power of 2 is 2^{2021} × 4 =
+      2^{2023}.
+    official: "2^{2023}."
+  - day: 2
+    fr: >-
+      La moyenne de cinq entiers consécutifs, dont le premier est a, vaut b. Quelle est la moyenne des cinq entiers
+      consécutifs dont le premier est b ?
+    en: >-
+      The mean of five consecutive integers, the first of which is a, is b. What is the mean of the five consecutive
+      integers whose first is b?
+    answer: "a + 4 (that is, b + 2)"
+    why: >-
+      The mean of five consecutive integers is the middle one, so b = a + 2. In the same way the five integers
+      starting at b have the mean b + 2 = a + 4.
+  - day: 3
+    fr: >-
+      Un pavé droit est un prisme dont tous les angles sont droits. Celui de la figure est formé de cubes, avec
+      dimensions 3 × 3 × 4. Combien de pavés droits différents peut-on ainsi construire avec 36 cubes ?
+    en: >-
+      A cuboid is a prism whose angles are all right angles. The one in the figure is made of cubes, with dimensions 3
+      × 3 × 4. How many different cuboids can be built in this way with 36 cubes?
+    answer: "8"
+    why: >-
+      A cuboid of 36 cubes has whole sides whose product is 36, in any order: 1 × 1 × 36, 1 × 2 × 18, 1 × 3 × 12, 1 ×
+      4 × 9, 1 × 6 × 6, 2 × 2 × 9, 2 × 3 × 6 and 3 × 3 × 4.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><path d="M92 40L92 144 M118 40L118 144 M144 40L144
+      144 M170 40L170 144 M92 40L170 40 M92 66L170 66 M92 92L170 92 M92 118L170 118 M92 144L170 144 M76.3 32.95L154.3
+      32.95 M60.59 25.91L138.59 25.91 M44.89 18.86L122.89 18.86 M92 40L44.89 18.86 M118 40L70.89 18.86 M144 40L96.89
+      18.86 M170 40L122.89 18.86 M76.3 32.95L76.3 136.95 M60.59 25.91L60.59 129.91 M44.89 18.86L44.89 122.86 M92
+      40L44.89 18.86 M92 66L44.89 44.86 M92 92L44.89 70.86 M92 118L44.89 96.86 M92 144L44.89 122.86"
+      stroke="currentColor" fill="none" stroke-width="1.2" stroke-linecap="round"/></svg>
+    figure-alt: >-
+      A rectangular box built of small cubes, 3 cubes wide, 4 cubes high and 3 cubes deep, drawn in perspective: the
+      front face, 3 cubes by 4, is on the right, and the top face (3 by 3) and the left face (3 by 4) go back up to
+      the left. The edges of all the visible cubes are drawn.
+  - day: 4
+    fr: >-
+      Soit ABC un triangle équilatéral de côté 1 cm. On construit, à l'extérieur du triangle, les carrés ABDE, BCHI et
+      CAFG s'appuyant sur ses trois côtés. Quelle est l'aire de l'hexagone DEFGHI ?
+    en: >-
+      Let ABC be an equilateral triangle with side 1 cm. Outside the triangle, the squares ABDE, BCHI and CAFG are
+      built on its three sides. What is the area of the hexagon DEFGHI?
+    answer: "(3 + √(3)) cm^{2}, about 4.73 cm^{2}"
+    why: >-
+      The hexagon is made of the triangle (area √(3)/4), the three squares (area 3) and three triangles such as EAF,
+      with two sides of 1 cm and an angle of 360° − 60° − 90° − 90° = 120° between them, each of area (1/2) × sin 120°
+      = √(3)/4. In all, 3 + 4 × √(3)/4 = 3 + √(3) cm^{2}.
+  - day: 7
+    fr: >-
+      Combien de nombres différents peut-on obtenir en ajoutant deux des entiers de la liste 1, 3, 5, 7, 9 ?
+    en: >-
+      How many different numbers can be obtained by adding two of the integers in the list 1, 3, 5, 7, 9?
+    answer: "7 (9 if an integer may be added to itself)"
+    why: >-
+      Two different integers of the list have an even sum from 1 + 3 = 4 to 7 + 9 = 16, and each even number in
+      between occurs: 4, 6, 8, 10, 12, 14 and 16. If an integer may be taken twice, 1 + 1 = 2 and 9 + 9 = 18 come in
+      too, which makes 9.
+    hold: >-
+      not sure yet: Two readings. "Deux des entiers de la liste" most naturally means two different entries, which
+      gives 7; but rene-d answers 9 and writes that the calendar's own answer ("la réponse du livret") lets an integer
+      be added to itself. Both counts checked by listing.
+  - day: 8
+    fr: >-
+      Dans un heptagone régulier, combien y a-t-il de façons de tracer un certain nombre de diagonales (au moins une)
+      de telle sorte qu'elles ne s'intersectent ni à l'intérieur ni au bord de l'heptagone ?
+    en: >-
+      In a regular heptagon, how many ways are there to draw some diagonals (at least one) so that they meet neither
+      inside nor on the boundary of the heptagon?
+    answer: "28"
+    why: >-
+      Diagonals that do not meet share no vertex and do not cross. One diagonal can be drawn in 14 ways; two, with
+      four different ends and not crossing, in 14 ways (7 with two short diagonals, 7 with a short and a long one);
+      three cannot be drawn, since they would use six of the seven vertices and one of them would then join two
+      neighbouring vertices, a side. In all, 14 + 14 = 28.
+  - day: 9
+    fr: "Combien de valeurs peut prendre l'expression ±1 ± 2 ± 3 ± 4 ± 5 ?"
+    en: "How many values can the expression ±1 ± 2 ± 3 ± 4 ± 5 take?"
+    answer: "16"
+    why: >-
+      Turning a + into a − lowers 1 + 2 + 3 + 4 + 5 = 15 by twice that number, so the values are 15 − 2s, where s is a
+      sum of some of the numbers 1 to 5. As s takes every value from 0 to 15, the expression takes the 16 odd values
+      from −15 to 15.
+  - day: 10
+    fr: >-
+      Est-il possible de construire un quadrilatère de telle sorte que, pour tout choix de trois de ses angles
+      intérieurs, leur somme est toujours strictement inférieure à 270° ?
+    en: >-
+      Is it possible to construct a quadrilateral such that, for every choice of three of its interior angles, their
+      sum is always strictly less than 270°?
+    answer: "No"
+    why: >-
+      The four angles add up to 360°, so three of them add up to less than 270° exactly when the fourth is more than
+      90°. All four would have to be more than 90°, and their sum more than 360°.
+  - day: 11
+    fr: >-
+      Combien de nombres peut-on sélectionner au maximum parmi les entiers de 1 à 20 de telle sorte qu'il n'en existe
+      pas deux dont le produit soit le carré d'un nombre entier ?
+    en: >-
+      How many numbers at most can be chosen from the integers 1 to 20 so that no two of them have a product that is
+      the square of an integer?
+    answer: "13"
+    why: >-
+      Two numbers have a square product exactly when they have the same square-free part (what is left once square
+      factors are taken out). From 1 to 20 there are 13 square-free parts (1, 2, 3, 5, 6, 7, 10, 11, 13, 14, 15, 17,
+      19), so at most one number of each can be chosen, and these 13 numbers themselves work.
+  - day: 14
+    fr: "Compléter la multiplication à trous suivante."
+    en: "Fill in the gaps in the following multiplication."
+    answer: "365 × 72 = 26280"
+    why: >-
+      The product lies between 26200 and 26290, so the first factor lies between 26200/72 ≈ 363.9 and 26290/72 ≈
+      365.1: it is 364 or 365. The product ends in 0, which 364 × 72 = 26208 does not, so it is 365 × 72 = 26280.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 104"><text x="100" y="30" font-size="18"
+      text-anchor="middle" fill="currentColor" stroke="none">*</text><text x="124" y="30" font-size="18"
+      text-anchor="middle" fill="currentColor" stroke="none">*</text><text x="148" y="30" font-size="18"
+      text-anchor="middle" fill="currentColor" stroke="none">*</text><text x="76" y="58" font-size="18"
+      text-anchor="middle" fill="currentColor" stroke="none">×</text><text x="124" y="58" font-size="18"
+      text-anchor="middle" fill="currentColor" stroke="none">7</text><text x="148" y="58" font-size="18"
+      text-anchor="middle" fill="currentColor" stroke="none">2</text><line x1="38" y1="68" x2="162" y2="68"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="52" y="94" font-size="18" text-anchor="middle"
+      fill="currentColor" stroke="none">2</text><text x="76" y="94" font-size="18" text-anchor="middle"
+      fill="currentColor" stroke="none">6</text><text x="100" y="94" font-size="18" text-anchor="middle"
+      fill="currentColor" stroke="none">2</text><text x="124" y="94" font-size="18" text-anchor="middle"
+      fill="currentColor" stroke="none">*</text><text x="148" y="94" font-size="18" text-anchor="middle"
+      fill="currentColor" stroke="none">0</text></svg>
+    figure-alt: >-
+      A multiplication set out in columns. Top line: three stars, the three digits of the first factor. Second line:
+      the sign × on the left and the number 72 under the last two stars. Under a rule, the result: 2 6 2 * 0, five
+      digits of which the fourth, the tens digit, is a star.
+  - day: 15
+    fr: "Combien y a-t-il de nombres à cinq chiffres dont la somme des chiffres se termine par 7 ?"
+    en: "How many five-digit numbers are there whose digit sum ends in 7?"
+    answer: "9000"
+    why: >-
+      Whatever the first four digits (9 × 10 × 10 × 10 = 9000 choices), the ten possible last digits give ten
+      consecutive sums, exactly one of which ends in 7.
+  - day: 16
+    fr: >-
+      Une piscine a une forme de croix. La diagonale indiquée sur le schéma mesure 8 m. Quelle est l'aire de la
+      piscine, en mètres carrés ?
+    en: >-
+      A swimming pool is shaped like a cross. The diagonal shown in the diagram measures 8 m. What is the area of the
+      pool, in square metres?
+    answer: "64 m^{2}"
+    why: >-
+      The cross is made of five equal squares of side c, and the diagonal shown spans two squares across and one
+      square up, so 8^{2} = (2c)^{2} + c^{2} = 5c^{2}. The area is 5c^{2} = 64 m^{2}.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 154"><rect x="77" y="8" width="46" height="138"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="31" y="54" width="138" height="46"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="77" y1="100" x2="169" y2="54"
+      stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+    figure-alt: >-
+      A cross made of five equal squares: a centre square with one more square on each of its four sides. One segment
+      is drawn, from the bottom left corner of the centre square to the top right corner of the square on its right:
+      the diagonal of a rectangle two squares wide and one square high.
+  - day: 17
+    fr: >-
+      Quel est le plus petit entier naturel qui donne un reste de 1 quand on le divise par 2, de 2 quand on le divise
+      par 3, et, ainsi de suite, de 3 (respectivement 4, 5, 6, 7 et 8) quand on le divise par 4 (respectivement 5, 6,
+      7, 8 et 9) ?
+    en: >-
+      What is the smallest natural number that leaves a remainder of 1 when divided by 2, of 2 when divided by 3, and
+      so on, of 3 (respectively 4, 5, 6, 7 and 8) when divided by 4 (respectively 5, 6, 7, 8 and 9)?
+    answer: "2519"
+    why: >-
+      One more than the number is divisible by 2, 3, …, 9, so it is a multiple of their least common multiple, 2520.
+      The smallest such number is 2520 − 1 = 2519.
+  - day: 18
+    fr: "Quel est le plus grand nombre parmi la racine carrée de 2 et la racine cinquième de 5 ?"
+    en: "Which is the larger number, the square root of 2 or the fifth root of 5?"
+    answer: "The square root of 2"
+    why: >-
+      Raise both to the power 10: (√(2))^{10} = 2^{5} = 32 and (5^{1/5})^{10} = 5^{2} = 25. As 32 > 25, √(2) is the
+      larger (about 1.414 against 1.380).
+  - day: 21
+    fr: >-
+      Antoine dit à Xavier : « Quand je dis la vérité, toi aussi. » Xavier lui répond : « Quand je mens, toi aussi ».
+      Est-il possible que, dans ces conditions, l'un mente et l'autre dise la vérité ?
+    en: >-
+      Antoine says to Xavier: “When I tell the truth, so do you.” Xavier answers: “When I lie, so do you.” Is it
+      possible, under these conditions, that one of them lies and the other tells the truth?
+    answer: "No"
+    why: >-
+      Xavier’s sentence is the contrapositive of Antoine’s: both say that if Antoine tells the truth, so does Xavier.
+      The two sentences are therefore both true or both false, so the two of them both tell the truth or both lie.
+  - day: 22
+    fr: >-
+      Deux palmiers de 9 m et 6 m de hauteur sont situés de part et d'autre d'une rivière à 15 m de distance. Deux
+      mouettes, perchées sur les deux arbres, s'élancent simultanément en direction d'un poisson qui nage entre les
+      deux palmiers. Elles l'atteignent en même temps. Quelle est la distance entre le poisson et le palmier le plus
+      haut ?
+    en: >-
+      Two palm trees, 9 m and 6 m tall, stand on either side of a river, 15 m apart. Two gulls perched on the two
+      trees take off at the same moment and fly at the same speed towards a fish swimming between the two palm trees.
+      They reach it at the same time. What is the distance between the fish and the taller palm tree?
+    answer: "6 m (from the foot of the 9 m palm)"
+    why: >-
+      Flying at the same speed for the same time, the gulls cover the same distance. If the fish is x m from the foot
+      of the taller palm, 9^{2} + x^{2} = 6^{2} + (15 − x)^{2}, so 81 = 261 − 30x and x = 6.
+    note: >-
+      The calendar does not say that the gulls fly at the same speed, which the answer needs: the English says it.
+  - day: 23
+    fr: >-
+      Le produit 8 × 888…8, où le deuxième facteur a k chiffres, est un entier dont la somme des chiffes vaut 1000.
+      Combien vaut k ?
+    en: >-
+      The product 8 × 888…8, where the second factor has k digits, is an integer whose digit sum is 1000. What is k?
+    answer: "k = 991"
+    why: >-
+      8 × 888…8 = 64 × 111…1, which is 704, 7104, 71104, …: for k ≥ 2, a 7, then k − 2 ones, then 0 and 4, of digit
+      sum k + 9. So k + 9 = 1000 and k = 991.
+    note: "The calendar prints \"chiffes\" for \"chiffres\" (digits); the English reads it as meant."
+  - day: 24
+    fr: >-
+      Notons x_{1}, x_{2}, x_{3}, x_{4} les solutions de l'équation x^{4} − 2x^{3} − 7x^{2} − 2x + 1 = 0. Combien vaut
+      : 1/x_{1} + 1/x_{2} + 1/x_{3} + 1/x_{4} ?
+    en: >-
+      Let x_{1}, x_{2}, x_{3}, x_{4} be the solutions of the equation x^{4} − 2x^{3} − 7x^{2} − 2x + 1 = 0. What is
+      1/x_{1} + 1/x_{2} + 1/x_{3} + 1/x_{4}?
+    answer: "2"
+    why: >-
+      The coefficients read the same both ways, so with each solution x (none is 0), 1/x is a solution too: the sum of
+      the inverses is the sum of the solutions, 2. In the same way, it is the sum of the products of three solutions
+      divided by the product of all four: 2/1.
+    official: "2."
+  - day: 25
+    fr: >-
+      Placer les entiers de 1 à 5 autour d'un cercle de telle façon qu'en sommant un certain nombre d'entiers placés
+      consécutivement, on obtienne tous les entiers de 1 à 15.
+    en: >-
+      Place the integers from 1 to 5 around a circle so that, by adding up some integers placed next to one another,
+      every integer from 1 to 15 can be obtained.
+    answer: "For example 1, 2, 3, 4, 5 in this order round the circle"
+    why: >-
+      Single numbers give 1 to 5, all five give 15, and four of them give 15 minus the fifth, 10 to 14. With 1, 2, 3,
+      4, 5 in order, neighbours give 5 + 1 = 6, 3 + 4 = 7 and 4 + 5 = 9, and 5 + 1 + 2 = 8, which completes 1 to 15.
+    official: "Par exemple 4, 2, 5, 1, 3, dans cet ordre autour du cercle."
+  - day: 28
+    fr: "Quelle est la somme des sept angles indiqués ?"
+    en: "What is the sum of the seven marked angles?"
+    answer: "180°"
+    why: >-
+      Walking along the seven segments of the star, one turns at each point by 180° minus the angle there, always the
+      same way, and is back after three full turns: 7 × 180° − S = 3 × 360°, so the sum S of the seven angles is 180°.
+    official: "180°."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 194"><line x1="113.04" y1="10" x2="112.88" y2="183.15"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="175.5" y1="66.42" x2="38.54" y2="183.6"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="187.63" y1="158.86" x2="14" y2="109.1"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="112.88" y1="183.15" x2="38.42" y2="34.45"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="38.54" y1="183.6" x2="113.04" y2="10"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="14" y1="109.1" x2="175.5" y2="66.42"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="38.42" y1="34.45" x2="187.63" y2="158.86"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M106.34 25.62 A17 17 0 0 0 113.02 27"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M159.07 70.76 A17 17 0 0 0 162.59 77.47"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M174.58 147.98 A17 17 0 0 0 171.29 154.18"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M112.9 166.15 A17 17 0 0 0 105.27 167.95"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M51.46 172.55 A17 17 0 0 0 45.25 167.98"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M30.34 113.79 A17 17 0 0 0 30.44 104.76"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M46.03 49.65 A17 17 0 0 0 51.47 45.33"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="113.04" cy="10" r="2.2" fill="currentColor"
+      stroke="none"/><circle cx="175.5" cy="66.42" r="2.2" fill="currentColor" stroke="none"/><circle cx="187.63"
+      cy="158.86" r="2.2" fill="currentColor" stroke="none"/><circle cx="112.88" cy="183.15" r="2.2"
+      fill="currentColor" stroke="none"/><circle cx="38.54" cy="183.6" r="2.2" fill="currentColor"
+      stroke="none"/><circle cx="14" cy="109.1" r="2.2" fill="currentColor" stroke="none"/><circle cx="38.42"
+      cy="34.45" r="2.2" fill="currentColor" stroke="none"/></svg>
+    figure-alt: >-
+      A seven-pointed star, not quite regular, drawn with seven straight segments: its seven points lie roughly on a
+      circle, and each segment joins a point to the third point after it going round, so that each segment crosses
+      four others. At each of the seven points, the sharp angle between the two segments that meet there is marked
+      with a small arc.
+  - day: 29
+    fr: >-
+      On dispose d'une liste de a nombres dont la moyenne vaut 5 et une liste de b autres nombres dont la moyenne vaut
+      8 (a et b étant strictement positifs). Si l'on sait que la moyenne de tous les nombres est entière, quelles
+      valeurs peut avoir le quotient a/b ?
+    en: >-
+      There is a list of a numbers whose mean is 5 and a list of b other numbers whose mean is 8 (a and b being
+      strictly positive). Given that the mean of all the numbers is a whole number, what values can the quotient a/b
+      take?
+    answer: "2 or 1/2"
+    why: >-
+      The mean of all the numbers is (5a + 8b)/(a + b) = 5 + 3b/(a + b), strictly between 5 and 8, so it is 6 or 7. A
+      mean of 6 gives a = 2b, so a/b = 2; a mean of 7 gives b = 2a, so a/b = 1/2.
+  - day: 30
+    fr: >-
+      Deux vis, trois clous et un écrou pèsent 5 grammes. Une vis, deux clous et deux écrous pèsent 7 grammes. Combien
+      pèsent cinq vis, neuf clous et sept écrous ?
+    en: >-
+      Two screws, three nails and a nut weigh 5 grams. One screw, two nails and two nuts weigh 7 grams. How much do
+      five screws, nine nails and seven nuts weigh?
+    answer: "26 grams"
+    why: >-
+      Five screws, nine nails and seven nuts are the first group once and the second group three times (2 + 3 = 5, 3 +
+      6 = 9, 1 + 6 = 7), so they weigh 5 + 3 × 7 = 26 grams.

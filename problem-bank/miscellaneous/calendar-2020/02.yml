@@ -1,0 +1,436 @@
+# February 2020 of the Calendrier mathématique 2020: the month's text, then a riddle for each weekday.
+# fr and official: as printed (official: the answer on the calendar's own page of answers).  en, answer, why and the figures:
+# written by AI on 2026-12-05 from photos of the calendar, each answer compared with the printed one;
+# no person has checked them yet.  note: where the English departs from the print, and why.  hold: keeps a riddle
+# off the website (bank/riddles.py).
+month: 2
+title:
+  fr: "ÇA VA ÊTRE LONG ?"
+  en: ""
+text:
+  fr: >-
+    Si vous installez parfois des logiciels, vous avez forcément remarqué que la petite barre qui vous indique le
+    temps restant est franchement mensongère. Elle semble avancer à sa guise, sans aucun rapport avec le moment
+    écoulé, ou restant à écouler, etc. Connaître le temps qu’un programme met à s’exécuter, ce n’est pourtant pas
+    beaucoup demander ! En fait, si. Et en gros, à la louche, à peu près, en moyenne ? Même. Connaître le temps
+    d’exécution d’un algorithme est un problème difficile – souvent insoluble en l’état actuel des connaissances. Bien
+    souvent, on donne la complexité dans le pire des cas d’un algorithme, c’est-à-dire le temps de calcul théorique
+    d’un algorithme sur la pire entrée possible, celle qui lui prendra le plus de temps à s’exécuter. On s’intéresse
+    aussi beaucoup au temps de calcul en moyenne sur toutes les entrées possibles, qui est encore plus difficile à
+    calculer.
+
+    Parmi les algorithmes les plus étudiés, on trouve les algorithmes de tri, qui partent d’une suite d’objets non
+    triés et s’occupent de la ranger dans un ordre bien défini. Il en existe de nombreux, aux noms poétiques : tri à
+    bulles, tri par insertion, tri rapide, etc. C’est une des rares familles d’algorithmes dont on connaît bien le
+    temps théorique d’exécution, que ce soit dans le pire des cas ou en moyenne. Le tri par sélection, par exemple,
+    fonctionne de manière très simple : on cherche la plus petite valeur à trier et on la met devant. Puis on cherche
+    la seconde plus petite dans ce qui reste, et on la met en second, etc. Simple, mais pas terrible en complexité !
+    Pour n valeurs à trier, il faut lire une fois toutes les données pour trouver la plus petite valeur, ce qui coûte
+    n opérations. Au total, on a de l’ordre de n^{2} opérations à faire dans le pire des cas comme en moyenne.
+
+    Le tri rapide, ou quicksort, est plus compliqué à comprendre, mais plus efficace : on choisit arbitrairement une
+    valeur dans les données à trier et on met d’un côté toutes les valeurs plus petites, de l’autre toutes les plus
+    grandes. Ça semble farfelu, c’est pourtant très astucieux : on se retrouve avec deux suites de données beaucoup
+    plus petites à trier ! Et on reprend sur ces deux suites. La complexité passe à n*log(n), ce qui représente un
+    gain significatif en temps de calcul.
+
+    En général, on connaît la complexité dans le pire des cas de beaucoup d’algorithmes courants, beaucoup plus
+    rarement la complexité en moyenne. Il reste beaucoup à apprendre.
+  en: ""
+riddles:
+  - day: 3
+    fr: >-
+      Sur une horloge, la somme de trois nombres consécutifs est toujours un multiple de 3. Réordonner les nombres de
+      telle sorte que la somme de trois nombres consécutifs ne soit jamais un multiple de 3.
+    en: >-
+      On a clock, the sum of three consecutive numbers is always a multiple of 3. Rearrange the numbers in such a way
+      that the sum of three consecutive numbers is never a multiple of 3.
+    answer: >-
+      For example, clockwise from the top: 3, 6, 4, 7, 5, 8, 9, 12, 10, 1, 11, 2 (the calendar’s own example; many
+      other arrangements work)
+    why: >-
+      Three numbers have a sum divisible by 3 exactly when their remainders on division by 3 are all equal or all
+      different. Round this dial the remainders run 0, 0, 1, 1, 2, 2, 0, 0, 1, 1, 2, 2, so any three neighbours show
+      exactly two different remainders.
+    official: >-
+      [figure : un cadran portant, dans le sens des aiguilles d’une montre à partir du haut, 3, 6, 4, 7, 5, 8, 9, 12,
+      10, 1, 11, 2] est une possibilité.
+  - day: 4
+    fr: >-
+      Chaque côté de l’hexagone est découpé en trois parties égales. Quelle est la proportion de l’aire de l’hexagone
+      qui est coloriée ?
+    en: >-
+      Each side of the hexagon is divided into three equal parts. What proportion of the area of the hexagon is
+      coloured?
+    answer: "2/9"
+    why: >-
+      Cut the hexagon into the 54 small equilateral triangles whose side is a third of its side. The star is the
+      middle hexagon (6 of them) and its six points: 12 triangles, and 12/54 = 2/9.
+    official: "2/9."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170"><polygon class="shade" points="100,33.04 115,59.02
+      145,59.02 130,85 145,110.98 115,110.98 100,136.96 85,110.98 55,110.98 70,85 55,59.02 85,59.02"
+      stroke="none"/><polygon points="10,85 55,7.06 145,7.06 190,85 145,162.94 55,162.94" stroke="currentColor"
+      fill="none" stroke-width="1.5"/><line x1="25" y1="59.02" x2="175" y2="59.02" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><line x1="25" y1="110.98" x2="175" y2="110.98" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><line x1="85" y1="7.06" x2="160" y2="136.96" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><line x1="115" y1="7.06" x2="40" y2="136.96" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><line x1="85" y1="162.94" x2="160" y2="33.04" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><line x1="115" y1="162.94" x2="40" y2="33.04" stroke="currentColor" fill="none"
+      stroke-width="1.5"/></svg>
+    figure-alt: >-
+      A regular hexagon with a horizontal side at the top and at the bottom. The two points that divide each side into
+      three equal parts are joined across the hexagon by six segments, two parallel to each pair of opposite sides:
+      each segment runs from a division point of one side to a division point of another, parallel to a side, at one
+      third of the way from the centre to that side. The six segments are the sides, prolonged, of the small regular
+      hexagon in the middle (its side is one third of the big one’s). They draw a six-pointed star: that small hexagon
+      and the six small equilateral triangles standing on its sides. The star is coloured yellow; the rest of the big
+      hexagon is white.
+  - day: 5
+    fr: >-
+      Si l’on écrit à l’envers le nombre 123, on obtient 321, qui est plus grand. En revanche, le nombre 121 ne change
+      pas. Combien de nombres de trois chiffres ont la propriété qu’ils augmentent (strictement) quand on les écrit à
+      l’envers ?
+    en: >-
+      If we write the number 123 backwards, we get 321, which is larger. The number 121, on the other hand, does not
+      change. How many three-digit numbers have the property that they increase (strictly) when they are written
+      backwards?
+    answer: "360"
+    why: >-
+      The number increases exactly when its last digit is larger than its first. The first digit is at least 1, so
+      there are 36 pairs (first, last) with 1 ≤ first < last ≤ 9, and 10 choices for the middle digit.
+    official: "360 nombres."
+  - day: 6
+    fr: >-
+      À un examen, Susie a obtenu moins de points que Marie ; Laurie moins de points que Lucie ; Noémie autant que
+      Rosie ; Susie plus que Sophie ; Laurie autant que Marie et Noémie plus que Lucie. Qui a obtenu la plus mauvaise
+      note ?
+    en: >-
+      In an exam, Susie got fewer marks than Marie; Laurie fewer marks than Lucie; Noémie as many as Rosie; Susie more
+      than Sophie; Laurie as many as Marie and Noémie more than Lucie. Who got the worst mark?
+    answer: "Sophie"
+    why: >-
+      Put together, the statements give Sophie < Susie < Marie = Laurie < Lucie < Noémie = Rosie.
+    official: "Sophie."
+  - day: 7
+    fr: >-
+      Si on ajoute à un nombre de deux chiffres le carré de la somme de ses chiffres, on obtient le nombre original,
+      une fois échangés ses deux chiffres. Quelle est la somme de tous les nombres qui vérifient cette condition ?
+    en: >-
+      If we add to a two-digit number the square of the sum of its digits, we get the original number with its two
+      digits swapped. What is the sum of all the numbers that satisfy this condition?
+    answer: "27"
+    why: >-
+      For the number 10a + b the condition is (a + b)^{2} = 9(b − a), so a + b = 3k and b − a = k^{2}. Only k = 1 and
+      k = 2 give two-digit numbers, 12 (12 + 9 = 21) and 15 (15 + 36 = 51), and 12 + 15 = 27; k = 3 would give 09.
+    official: "27."
+  - day: 10
+    fr: >-
+      Trois dés spéciaux mais identiques sont posés sur une table. Sachant que les faces qui se touchent portent le
+      même numéro, déterminer la face à gauche du dé de gauche.
+    en: >-
+      Three special but identical dice are placed on a table. Given that the faces that touch carry the same number,
+      find the face on the left of the left-hand die.
+    answer: "1"
+    why: >-
+      The right-hand die shows 4, 5 and 6, so its left face is 1, 2 or 3; it equals the middle die’s right face, which
+      is next to that die’s 2 and 3, so it is 1, and 1 is opposite 6 on these dice. The middle die’s left face is then
+      6, so is the left-hand die’s right face, and its left face is 1.
+    official: "La face 1."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 86"><rect x="8" y="28" width="50" height="50"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="8,28 58,28 92,8 42,8"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="58" y="28" width="50" height="50"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="58,28 108,28 142,8 92,8"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="108" y="28" width="50" height="50"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="108,28 158,28 192,8 142,8"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="158,28 192,8 192,58 158,78"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="21.5" cy="41.5" r="2.4" fill="currentColor"
+      stroke="none"/><circle cx="44.5" cy="41.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="21.5"
+      cy="64.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="44.5" cy="64.5" r="2.4" fill="currentColor"
+      stroke="none"/><circle cx="94.5" cy="41.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="71.5"
+      cy="64.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="121.5" cy="41.5" r="2.4" fill="currentColor"
+      stroke="none"/><circle cx="144.5" cy="41.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="121.5"
+      cy="64.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="144.5" cy="64.5" r="2.4" fill="currentColor"
+      stroke="none"/><circle cx="133" cy="53" r="2.4" fill="currentColor" stroke="none"/><circle cx="29" cy="23"
+      r="2.4" fill="currentColor" stroke="none"/><circle cx="50" cy="18" r="2.4" fill="currentColor"
+      stroke="none"/><circle cx="71" cy="13" r="2.4" fill="currentColor" stroke="none"/><circle cx="79" cy="23"
+      r="2.4" fill="currentColor" stroke="none"/><circle cx="100" cy="18" r="2.4" fill="currentColor"
+      stroke="none"/><circle cx="121" cy="13" r="2.4" fill="currentColor" stroke="none"/><circle cx="130.68" cy="22.6"
+      r="2.4" fill="currentColor" stroke="none"/><circle cx="153.68" cy="22.6" r="2.4" fill="currentColor"
+      stroke="none"/><circle cx="146.32" cy="13.4" r="2.4" fill="currentColor" stroke="none"/><circle cx="169.32"
+      cy="13.4" r="2.4" fill="currentColor" stroke="none"/><circle cx="168.2" cy="33" r="2.4" fill="currentColor"
+      stroke="none"/><circle cx="168.2" cy="47" r="2.4" fill="currentColor" stroke="none"/><circle cx="168.2" cy="61"
+      r="2.4" fill="currentColor" stroke="none"/><circle cx="181.8" cy="25" r="2.4" fill="currentColor"
+      stroke="none"/><circle cx="181.8" cy="39" r="2.4" fill="currentColor" stroke="none"/><circle cx="181.8" cy="53"
+      r="2.4" fill="currentColor" stroke="none"/></svg>
+    figure-alt: >-
+      Three dice in a row, side by side and touching, drawn as one block in oblique view: the front, the top and the
+      right-hand end can be seen. Front faces, from left to right: 4 (a dot in each corner), 2 (dots top right and
+      bottom left), 5 (four corners and the centre). Top faces, from left to right: 3 (three dots on the diagonal from
+      the front left to the back right), 3 (the same), 4 (a dot in each corner). Right-hand face of the right-hand
+      die: 6 (two rows of three dots).
+  - day: 11
+    fr: >-
+      Déterminer le nombre de solutions (en entiers strictement positifs) de l’équation x^{2}y^{3} = 6^{12}.
+    en: >-
+      Find the number of solutions (in strictly positive integers) of the equation x^{2}y^{3} = 6^{12}.
+    answer: "9"
+    why: >-
+      Write x = 2^{a}3^{b} and y = 2^{c}3^{d}: then 2a + 3c = 12 and 2b + 3d = 12. Each equation has three solutions,
+      (6, 0), (3, 2) and (0, 4), so there are 3 × 3 = 9 pairs (x, y).
+    official: "Neuf solutions."
+  - day: 12
+    fr: >-
+      Sans utiliser de calculatrice, classer les fractions 1000/1001, 2000/2003, 3000/3005, 4000/4007, 5000/5009 de la
+      plus petite à la plus grande. Laquelle est la plus grande ?
+    en: >-
+      Without using a calculator, put the fractions 1000/1001, 2000/2003, 3000/3005, 4000/4007, 5000/5009 in order
+      from the smallest to the largest. Which is the largest?
+    answer: >-
+      1000/1001 is the largest; in order: 5000/5009 < 4000/4007 < 3000/3005 < 2000/2003 < 1000/1001
+    why: >-
+      The reciprocals are 1 + 1/1000, 1 + 3/2000, 1 + 5/3000, 1 + 7/4000 and 1 + 9/5000, that is 1 plus 1, 1.5, 1.67,
+      1.75 and 1.8 thousandths: they increase, so the fractions decrease.
+    official: "1000/1001."
+  - day: 13
+    fr: >-
+      Le cercle est tangent aux deux triangles équilatéraux. Sachant que le côté de chaque triangle mesure 1 cm, quel
+      est le rayon du cercle ?
+    en: >-
+      The circle is tangent to the two equilateral triangles. Given that the side of each triangle measures 1 cm, what
+      is the radius of the circle?
+    answer: "√3/4 cm (about 0.43 cm)"
+    why: >-
+      The centre of the circle is the midpoint of the common side, half a centimetre from each of its ends, and the
+      free sides leave those ends at 60° to it: the distance from the centre to a free side is (1/2) × sin 60° = √3/4.
+    official: "√3/4 cm."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><polygon points="40,110 100,6.08 160,110
+      100,213.92" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="110" x2="160" y2="110"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="100" cy="110" r="51.96" stroke="currentColor"
+      fill="none" stroke-width="1.5"/></svg>
+    figure-alt: >-
+      Two equal equilateral triangles share a horizontal side: one points up, the other down, and together they form a
+      rhombus. A circle centred at the midpoint of the common side lies inside the rhombus and touches its four sides
+      (the two free sides of each triangle).
+  - day: 14
+    fr: "Si √(x − 9) − √(x − 16) = 1, combien vaut x ?"
+    en: "If √(x − 9) − √(x − 16) = 1, what is x?"
+    answer: "x = 25"
+    why: >-
+      (x − 9) − (x − 16) = 7 is the difference of the two roots times their sum, so the sum is 7: the roots are 4 and
+      3, and x = 16 + 9 = 25.
+    official: "x = 25."
+  - day: 17
+    fr: >-
+      Combien de nombres à quatre chiffres ont à la fois le nombre 1 comme chiffre des milliers et au moins trois
+      chiffres égaux ?
+    en: >-
+      How many four-digit numbers have both the number 1 as their thousands digit and at least three equal digits?
+    answer: "37"
+    why: >-
+      At least three 1s: 1111 and the 3 × 9 numbers with a single other digit, 28 in all. Three equal digits other
+      than 1 after the leading 1: 1000, 1222, 1333, ..., 1999, 9 more.
+    official: "37 nombres."
+  - day: 18
+    fr: >-
+      On trace un triangle découpé en “étages” (la figure correspond au cas de trois étages). Sachant que le côté de
+      chaque petit triangle mesure 1 m et que notre stylo contient 100 m d’encre, combien d’étages peut-on faire au
+      maximum ?
+    en: >-
+      We draw a triangle divided into “levels” (the figure shows the case of three levels). Given that the side of
+      each small triangle measures 1 m and that our pen holds 100 m of ink, how many levels can we draw at most?
+    answer: "7 levels"
+    why: >-
+      With n levels there are 1 + 2 + ... + n = n(n + 1)/2 small triangles pointing up, and their sides are exactly
+      the segments to draw, each once: 3n(n + 1)/2 metres. That is 84 m for n = 7 and 108 m for n = 8.
+    official: "Sept étages."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 175"><polygon points="10,165 190,165 100,9.12"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="113.04" x2="160" y2="113.04"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="70" y1="61.08" x2="130" y2="61.08"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="70" y1="165" x2="130" y2="61.08"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="130" y1="165" x2="160" y2="113.04"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="70" y1="165" x2="40" y2="113.04"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="130" y1="165" x2="70" y2="61.08"
+      stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+    figure-alt: >-
+      An equilateral triangle with a horizontal base, divided by segments parallel to its three sides into 9 equal
+      small equilateral triangles, in three horizontal rows (the “levels”) of 1, 3 and 5 triangles from top to bottom.
+  - day: 19
+    fr: >-
+      Les trois cercles ont un rayon de 1 cm. Sachant que le cercle de centre C est tangent au segment [AB] en son
+      milieu, combien mesure l’aire coloriée ?
+    en: >-
+      The three circles have a radius of 1 cm. Given that the circle with centre C is tangent to the segment [AB] at
+      its midpoint, what is the coloured area?
+    answer: "2 cm^{2}"
+    why: >-
+      The disc of centre C loses two lenses; each is twice a quarter disc minus a right-angled triangle of legs 1,
+      that is 2(π/4 − 1/2) = π/2 − 1 cm^{2}. What is left is π − 2(π/2 − 1) = 2 cm^{2}.
+    official: "2 cm^{2}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 185"><path class="shade" d="M55 85 A45 45 0 0 1 145 85
+      A45 45 0 0 0 100 130 A45 45 0 0 0 55 85 Z" stroke="none"/><circle cx="55" cy="130" r="45" stroke="currentColor"
+      fill="none" stroke-width="1.5"/><circle cx="145" cy="130" r="45" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><circle cx="100" cy="85" r="45" stroke="currentColor" fill="none" stroke-width="1.5"/><line
+      x1="55" y1="130" x2="145" y2="130" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="55"
+      cy="130" r="2" fill="currentColor" stroke="none"/><circle cx="145" cy="130" r="2" fill="currentColor"
+      stroke="none"/><circle cx="100" cy="85" r="2" fill="currentColor" stroke="none"/><text x="53" y="146"
+      font-size="12" fill="currentColor" stroke="none" text-anchor="middle">A</text><text x="147" y="146"
+      font-size="12" fill="currentColor" stroke="none" text-anchor="middle">B</text><text x="100" y="78"
+      font-size="12" fill="currentColor" stroke="none" text-anchor="middle">C</text></svg>
+    figure-alt: >-
+      Three circles of the same radius. Two of them, with centres A and B, lie side by side and touch each other at
+      the midpoint of the segment [AB], which is drawn. The third, with centre C, is above: it touches [AB] at its
+      midpoint, so that C is one radius above that midpoint, and it overlaps the two others. The three centres are
+      marked by dots, with A and B written under the segment and C above its dot. The part of the disc of centre C
+      that lies outside the two other discs is coloured yellow: it is bounded above by the upper half of the circle of
+      centre C and below by a quarter of each of the two other circles, the two quarters meeting in a point at the
+      midpoint of [AB].
+  - day: 20
+    fr: >-
+      Après la guerre, le roi répartit son butin de 44 100 pièces d’or. Il en fait des piles de 1, 3, 5, 7, etc.
+      pièces. L’officier qui s’est le moins bravement battu empoche la première pile, le suivant les deux suivantes,
+      puis le troisième les trois suivantes, etc. Combien d’officiers seront ainsi récompensés ?
+    en: >-
+      After the war, the king shares out his booty of 44100 gold coins. He makes piles of 1, 3, 5, 7, etc. coins. The
+      officer who fought the least bravely pockets the first pile, the next one the next two, then the third the next
+      three, etc. How many officers will be rewarded in this way?
+    answer: "20 officers"
+    why: >-
+      The first m odd numbers add up to m^{2}, and 44100 = 210^{2}, so there are 210 piles. The first n officers take
+      1 + 2 + ... + n = n(n + 1)/2 piles, which is 210 for n = 20.
+    official: "20 officiers."
+  - day: 21
+    fr: >-
+      Une urne contient un jeton rouge, deux verts, trois jaunes et quatre bleus. Un joueur va piocher des jetons de
+      l’urne, sans remise. Combien de tirages doit-il réaliser au minimum pour être sûr d’obtenir au moins trois
+      couleurs différentes ?
+    en: >-
+      An urn contains one red token, two green ones, three yellow ones and four blue ones. A player is going to draw
+      tokens from the urn, without replacement. What is the least number of draws he must make to be sure of getting
+      at least three different colours?
+    answer: "8 draws"
+    why: >-
+      He may first draw the four blue and the three yellow tokens: 7 draws and only two colours. No two colours have
+      more than 7 tokens between them, so 8 tokens always show a third colour.
+    official: "8 jetons."
+  - day: 24
+    fr: >-
+      Le quadrilatère ABCD est un carré, et M est le milieu du côté [DC]. Sachant que l’aire du triangle AMD vaut 4
+      m^{2}, quelle est l’aire du carré ?
+    en: >-
+      The quadrilateral ABCD is a square, and M is the midpoint of the side [DC]. Given that the area of the triangle
+      AMD is 4 m^{2}, what is the area of the square?
+    answer: "16 m^{2}"
+    why: >-
+      The triangle AMD is right-angled at D with legs AD = s and DM = s/2: its area s^{2}/4 is a quarter of the
+      square, so the square is 4 × 4 = 16 m^{2}.
+    official: "16 m^{2}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 162"><polygon points="40,22 160,22 160,142 40,142"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="142" x2="100" y2="22"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="30" y="18" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">D</text><text x="100" y="14" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">M</text><text x="170" y="18" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">C</text><text x="30" y="156" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">A</text><text x="170" y="156" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">B</text></svg>
+    figure-alt: >-
+      Square ABCD with D top left, C top right, B bottom right and A bottom left. M is the midpoint of the top side
+      [DC]. The segment [AM] is drawn.
+  - day: 25
+    fr: >-
+      Un seul des coffres contient un trésor, et une seule des inscriptions est fausse. Trouvez le trésor !
+    en: >-
+      Only one of the chests contains a treasure, and only one of the inscriptions is false. Find the treasure!
+    answer: "In chest 3"
+    why: >-
+      If the treasure were in chest 1, the three inscriptions would all be true; in chest 2, all three would be false.
+      In chest 3, only the first inscription is false.
+    official: "Dans le troisième coffre."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 128"><rect x="14" y="14" width="88" height="36"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="14,14 102,14 110,7 22,7"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="102,14 110,7 110,43 102,50"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="6" y="36" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">1</text><text x="58" y="29" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">The treasure</text><text x="58" y="43" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">is here</text><rect x="130" y="14" width="88" height="36" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><polygon points="130,14 218,14 226,7 138,7" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><polygon points="218,14 226,7 226,43 218,50" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><text x="122" y="36" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">2</text><text x="174" y="29" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">The treasure</text><text x="174" y="43" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">is not here</text><rect x="72" y="84" width="88" height="36" stroke="currentColor"
+      fill="none" stroke-width="1.5"/><polygon points="72,84 160,84 168,77 80,77" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><polygon points="160,84 168,77 168,113 160,120" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><text x="64" y="106" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">3</text><text x="116" y="99" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">The treasure</text><text x="116" y="113" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">is not in 2.</text></svg>
+    figure-alt: >-
+      Three chests drawn as closed boxes in oblique view, each with its number written on its left and an inscription
+      on its front. Chests 1 and 2 are side by side at the top, chest 3 is below, in the middle. Chest 1: “Le trésor
+      est ici” (The treasure is here). Chest 2: “Le trésor n’est pas ici” (The treasure is not here). Chest 3: “Le
+      trésor n’est pas dans 2.” (The treasure is not in 2.) In the svg the inscriptions are in English.
+  - day: 26
+    fr: >-
+      Jean dispose de 40 kg de pommes à 3,3 euros le kilo et 50 kg de poires à 2,5 euros le kilo. S’il souhaite faire
+      des paniers qui contiennent chacun 6 kg de pommes, combien doit-il rajouter de poires pour arriver à un mélange
+      coûtant 3,1 euros le kilo ?
+    en: >-
+      Jean has 40 kg of apples at 3.3 euros a kilo and 50 kg of pears at 2.5 euros a kilo. If he wants to make up
+      baskets that each contain 6 kg of apples, what quantity of pears must he add to arrive at a mixture costing 3.1
+      euros a kilo?
+    answer: "2 kg of pears in each basket"
+    why: >-
+      A kilo of apples is 0.2 euro above the target price and a kilo of pears 0.6 euro below it, so the mixture needs
+      three times as much apple as pear: 2 kg of pears for 6 kg of apples (19.80 + 5 = 24.80 euros for 8 kg, 3.10 a
+      kilo).
+    official: "2 kg."
+  - day: 27
+    fr: >-
+      Anne dit que son âge est de 50 ans, 50 mois, 50 semaines et 50 jours. Quel âge aura-t-elle à son prochain
+      anniversaire ?
+    en: >-
+      Anne says that her age is 50 years, 50 months, 50 weeks and 50 days. How old will she be on her next birthday?
+    answer: "56"
+    why: >-
+      50 months are 4 years and 2 months; 50 weeks and 50 days are 400 days, a year and about 35 days. She is 55 years
+      and a little more than 3 months old, so her next birthday is her 56th.
+    official: "56 ans."
+  - day: 28
+    fr: >-
+      Sachant que ABCDE est un pentagone régulier et que DFGE est un carré, combien mesure l’angle GAE ?
+    en: >-
+      Given that ABCDE is a regular pentagon and that DFGE is a square, what is the size of the angle GAE?
+    answer: "9°"
+    why: >-
+      AE = EG, a side of the pentagon and a side of the square, and the angle AEG is 360° − 108° − 90° = 162°. The
+      isosceles triangle AEG therefore has two angles of (180° − 162°)/2 = 9°, one of them GAE.
+    official: "9°."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190"><polygon points="148.54,52.94 100,17.67
+      51.46,52.94 70,110 130,110" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="68.71"
+      x2="148.54" y2="52.94" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="68.71" x2="100"
+      y2="17.67" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="68.71" x2="51.46" y2="52.94"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="68.71" x2="70" y2="110"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="68.71" x2="130" y2="110"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><polyline points="70,110 70,170 130,170 130,110"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="148.54" y1="52.94" x2="130" y2="170"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="100" y="12.67" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">B</text><text x="157.54" y="54.94" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">A</text><text x="42.46" y="54.94" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">C</text><text x="61" y="116" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">D</text><text x="146" y="118" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">E</text><text x="66" y="184" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">F</text><text x="134" y="184" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">G</text></svg>
+    figure-alt: >-
+      A regular pentagon ABCDE with B at the top, A upper right, C upper left, E lower right and D lower left, its
+      side [DE] horizontal at the bottom. The centre of the pentagon is joined to each of the five vertices. Under the
+      pentagon, the square DFGE is built on the side [DE], outside the pentagon: F is under D and G under E. The
+      segment [AG] is drawn.

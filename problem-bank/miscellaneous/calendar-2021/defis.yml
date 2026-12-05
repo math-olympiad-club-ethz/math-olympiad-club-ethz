@@ -1,0 +1,902 @@
+# The weekly challenges of the Calendrier mathématique 2021, as Images des Mathématiques published them (one a
+# week, with the authors' solution the week after), those not already in this folder's months.  fr and official: as
+# published (official: the answer of the authors' solution).  en, answer, why and the figures: written by AI on
+# 2026-12-05 from the pages Antoine saved; no person has checked them yet.  note: where the English departs from the
+# French, and why.  hold: keeps a challenge off the website (bank/riddles.py).
+source: https://images.math.cnrs.fr/billets/defis-du-calendrier-2021/
+defis:
+  - month: 1
+    n: 1
+    week: 1
+    fr: >-
+      Quatre personnes discutent de leur âge. Deux d'entre elles mentent et les deux autres sont honnêtes. Alfred dit
+      : « Bernard est le plus jeune ». Louis : « Je suis le plus jeune ». Hector : « Bernard est le plus vieux et je
+      suis le plus jeune ». Bernard : « Je ne suis ni le plus jeune ni le plus vieux ». Qui dit la vérité ?
+    en: >-
+      Four people are talking about their ages. Two of them are lying and the other two are honest. Alfred says:
+      “Bernard is the youngest.” Louis: “I am the youngest.” Hector: “Bernard is the oldest and I am the youngest.”
+      Bernard: “I am neither the youngest nor the oldest.” Who is telling the truth?
+    answer: "Bernard and Louis"
+    why: >-
+      Hector’s words contradict each of the other three, so he lies. Alfred and Bernard contradict each other, so one
+      of them lies too, and the second honest person is Louis. Louis being the youngest, Alfred lies and Bernard tells
+      the truth.
+    official: "Bernard et Louis."
+  - month: 1
+    n: 2
+    week: 2
+    fr: >-
+      Toutes les longueurs des côtés d'un triangle isocèle sont des nombres entiers. Le périmètre de ce triangle
+      mesure 20 cm. Combien existe-t-il de possibilités pour les longueurs de ses côtés ?
+    en: >-
+      The lengths of the sides of an isosceles triangle are all whole numbers. The perimeter of the triangle is 20 cm.
+      How many possibilities are there for the lengths of its sides?
+    answer: "4: 6, 6, 8; 7, 7, 6; 8, 8, 4 and 9, 9, 2 (in cm)"
+    why: >-
+      With equal sides a, the third side is 20 − 2a, which must be positive and shorter than 2a: 5 < a < 10, so a = 6,
+      7, 8 or 9.
+    official: "4 possibilités."
+  - month: 1
+    n: 3
+    week: 3
+    fr: >-
+      Si m et n sont deux entiers positifs tels que m possède 11 diviseurs positifs et n en possède 15, quelle est la
+      plus petite valeur possible du nombre de diviseurs positifs du produit mn ?
+    en: >-
+      If m and n are two positive integers such that m has 11 positive divisors and n has 15, what is the smallest
+      possible number of positive divisors of the product mn?
+    answer: "25"
+    why: >-
+      11 is prime, so m = p^{10} for a prime p, and n = q^{14} or q^{4}r^{2} for primes q and r. Taking n = p^{14}
+      gives mn = p^{24}, with 25 divisors; every other case gives 45, 65 or 165.
+    official: "25."
+  - month: 1
+    n: 4
+    week: 4
+    fr: >-
+      On construit le cercle inscrit et le cercle circonscrit à un hexagone régulier de cotés mesurant 2 cm. Quelle
+      est l'aire comprise entre ces deux cercles ?
+    en: >-
+      The inscribed circle and the circumscribed circle of a regular hexagon with sides of 2 cm are drawn. What is the
+      area between the two circles?
+    answer: "π cm^{2}, about 3.14 cm^{2}"
+    why: >-
+      With radii R and r, the area is π(R^{2} − r^{2}). Half a side (1 cm), the inner radius r and the outer radius R
+      form a right triangle, so R^{2} − r^{2} = 1 and the area is π cm^{2}.
+    official: "π cm^{2}."
+  - month: 1
+    n: 5
+    week: 5
+    fr: >-
+      Combien de couples de nombres premiers (p, q) sont tels que p^{q} + 1 soit toujours un nombre premier ?
+    en: "How many pairs of prime numbers (p, q) are such that p^{q} + 1 is a prime number too?"
+    answer: "One: (2, 2), with 2^{2} + 1 = 5"
+    why: >-
+      If p is odd, p^{q} + 1 is even and greater than 2. So p = 2, and for an odd prime q, 2^{q} + 1 is divisible by 2
+      + 1 = 3 and greater than 3. Only (2, 2) is left, and 2^{2} + 1 = 5 is prime.
+    official: "1 couple."
+  - month: 2
+    n: 1
+    week: 6
+    fr: >-
+      Placer les nombres de 1 à 16 de façon à ce que la somme de chaque côté des carrés et la somme des quatre sommets
+      de chaque carré soient égales à 34.
+    en: >-
+      Place the numbers from 1 to 16 so that the sum along each side of the squares and the sum of the four corners of
+      each square are all equal to 34.
+    answer: >-
+      Upright square: top side 14, 6, 12, 2; left side 14, 3, 4, 13; right side 2, 11, 16, 5; bottom side 13, 7, 9, 5
+    why: >-
+      Every side then adds up to 34: those of the upright square, and those of the tilted one, such as 15, 3, 6, 10 or
+      10, 12, 11, 1. So do the corners: 14 + 2 + 5 + 13 and 10 + 1 + 8 + 15.
+    official: >-
+      Voici une possibilité : 14, 6, 12, 2 en haut, 3 et 4 à gauche, 11 et 16 à droite, 13, 7, 9, 5 en bas (figure).
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><line x1="48" y1="38" x2="69" y2="38"
+      stroke="currentColor" stroke-width="1.3"/><line x1="89" y1="38" x2="111" y2="38" stroke="currentColor"
+      stroke-width="1.3"/><line x1="131" y1="38" x2="152" y2="38" stroke="currentColor" stroke-width="1.3"/><line
+      x1="162" y1="48" x2="162" y2="69" stroke="currentColor" stroke-width="1.3"/><line x1="162" y1="89" x2="162"
+      y2="111" stroke="currentColor" stroke-width="1.3"/><line x1="162" y1="131" x2="162" y2="152"
+      stroke="currentColor" stroke-width="1.3"/><line x1="152" y1="162" x2="131" y2="162" stroke="currentColor"
+      stroke-width="1.3"/><line x1="111" y1="162" x2="89" y2="162" stroke="currentColor" stroke-width="1.3"/><line
+      x1="69" y1="162" x2="48" y2="162" stroke="currentColor" stroke-width="1.3"/><line x1="38" y1="152" x2="38"
+      y2="131" stroke="currentColor" stroke-width="1.3"/><line x1="38" y1="111" x2="38" y2="89" stroke="currentColor"
+      stroke-width="1.3"/><line x1="38" y1="69" x2="38" y2="48" stroke="currentColor" stroke-width="1.3"/><line
+      x1="24.1" y1="92.9" x2="30.9" y2="86.1" stroke="currentColor" stroke-width="1.3"/><line x1="45.1" y1="71.9"
+      x2="71.9" y2="45.1" stroke="currentColor" stroke-width="1.3"/><line x1="86.1" y1="30.9" x2="92.9" y2="24.1"
+      stroke="currentColor" stroke-width="1.3"/><line x1="107.1" y1="24.1" x2="113.9" y2="30.9" stroke="currentColor"
+      stroke-width="1.3"/><line x1="128.1" y1="45.1" x2="154.9" y2="71.9" stroke="currentColor"
+      stroke-width="1.3"/><line x1="169.1" y1="86.1" x2="175.9" y2="92.9" stroke="currentColor"
+      stroke-width="1.3"/><line x1="175.9" y1="107.1" x2="169.1" y2="113.9" stroke="currentColor"
+      stroke-width="1.3"/><line x1="154.9" y1="128.1" x2="128.1" y2="154.9" stroke="currentColor"
+      stroke-width="1.3"/><line x1="113.9" y1="169.1" x2="107.1" y2="175.9" stroke="currentColor"
+      stroke-width="1.3"/><line x1="92.9" y1="175.9" x2="86.1" y2="169.1" stroke="currentColor"
+      stroke-width="1.3"/><line x1="71.9" y1="154.9" x2="45.1" y2="128.1" stroke="currentColor"
+      stroke-width="1.3"/><line x1="30.9" y1="113.9" x2="24.1" y2="107.1" stroke="currentColor"
+      stroke-width="1.3"/><circle cx="38" cy="38" r="10" fill="none" stroke="currentColor" stroke-width="1.3"/><circle
+      cx="162" cy="38" r="10" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="162" cy="162" r="10"
+      fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="38" cy="162" r="10" fill="none"
+      stroke="currentColor" stroke-width="1.3"/><circle cx="100" cy="17" r="10" fill="none" stroke="currentColor"
+      stroke-width="1.3"/><circle cx="183" cy="100" r="10" fill="none" stroke="currentColor"
+      stroke-width="1.3"/><circle cx="100" cy="183" r="10" fill="none" stroke="currentColor"
+      stroke-width="1.3"/><circle cx="17" cy="100" r="10" fill="none" stroke="currentColor"
+      stroke-width="1.3"/><circle cx="79" cy="38" r="10" fill="none" stroke="currentColor" stroke-width="1.3"/><circle
+      cx="121" cy="38" r="10" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="162" cy="79" r="10"
+      fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="162" cy="121" r="10" fill="none"
+      stroke="currentColor" stroke-width="1.3"/><circle cx="121" cy="162" r="10" fill="none" stroke="currentColor"
+      stroke-width="1.3"/><circle cx="79" cy="162" r="10" fill="none" stroke="currentColor"
+      stroke-width="1.3"/><circle cx="38" cy="121" r="10" fill="none" stroke="currentColor"
+      stroke-width="1.3"/><circle cx="38" cy="79" r="10" fill="none" stroke="currentColor" stroke-width="1.3"/><text
+      x="100" y="17" font-size="9.5" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">10</text><text x="162" y="38" font-size="9.5" text-anchor="middle" dominant-baseline="central"
+      fill="currentColor" stroke="none">2</text><text x="183" y="100" font-size="9.5" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">1</text><text x="17" y="100" font-size="9.5"
+      text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">15</text><text x="38" y="162"
+      font-size="9.5" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">13</text><text x="100" y="183" font-size="9.5" text-anchor="middle" dominant-baseline="central"
+      fill="currentColor" stroke="none">8</text></svg>
+    figure-alt: >-
+      Two squares with the same centre, one upright and one tilted by 45 degrees, like an eight-pointed star; 16
+      circles sit on their outlines. The upright square has a circle at each corner and two on each side, where the
+      tilted square crosses it; the tilted square has a circle at each corner (top, right, bottom, left), and its
+      sides pass through those same crossing circles, so each side of either square carries four circles. Six circles
+      hold numbers: 10 at the top corner of the tilted square, 1 at its right corner, 8 at its bottom corner and 15 at
+      its left corner; 2 at the top right corner of the upright square and 13 at its bottom left corner. The other ten
+      circles are empty.
+  - month: 2
+    n: 2
+    week: 7
+    fr: >-
+      De combien de manières peut-on écrire 273 comme somme de trois entiers positifs de la forme a, ar et ar^{2}, où
+      r est un entier positif ?
+    en: >-
+      In how many ways can 273 be written as the sum of three positive integers of the form a, ar and ar^{2}, where r
+      is a positive integer?
+    answer: "6"
+    why: >-
+      273 = a(1 + r + r^{2}), so 1 + r + r^{2} must divide 273 = 3 × 7 × 13. It takes the values 3, 7, 13, 21, 91 and
+      273 for r = 1, 2, 3, 4, 9 and 16, which gives six ways (for instance 13 + 52 + 208).
+    official: "6 manières."
+  - month: 2
+    n: 3
+    week: 8
+    fr: >-
+      Combien existe-t-il de nombres à trois chiffres tels que tous les chiffres soient différents de zéro et que
+      n'importe quelle permutation (changement de position) des chiffres forme un nombre à trois chiffres divisible
+      par 4 ?
+    en: >-
+      How many three-digit numbers are there whose digits are all different from zero and such that every permutation
+      of the digits (a change of their positions) gives a three-digit number divisible by 4?
+    answer: "8: 444, 448, 484, 488, 844, 848, 884 and 888"
+    why: >-
+      Each digit ends some arrangement, so all the digits are even. A number is divisible by 4 when its last two
+      digits are, and 22, 26, 42, 46, 62, 66, 82 and 86 are not, so 2 and 6 are out: the digits are 4s and 8s, which
+      gives 2 × 2 × 2 = 8 numbers.
+    official: "8."
+  - month: 2
+    n: 4
+    week: 9
+    fr: >-
+      Ces trois carrés sont égaux. Les aires de leurs intersections sont 2 cm^{2}, 5 cm^{2} et 8 cm^{2}. Si l'aire de
+      la réunion des carrés moins celle des intersections est 117 cm^{2}, quelle est la longueur d'un côté d'un carré
+      ?
+    en: >-
+      These three squares are equal. The areas of their intersections are 2 cm^{2}, 5 cm^{2} and 8 cm^{2}. If the area
+      of the union of the squares minus that of the intersections is 117 cm^{2}, what is the length of a side of a
+      square?
+    answer: "7 cm"
+    why: >-
+      No point lies in all three squares, so each intersection is covered twice: the three squares together have area
+      117 + 2 × (2 + 5 + 8) = 147 cm^{2}. Each has area 49 cm^{2}, so its side is 7 cm.
+    official: "7 cm."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176.5 196"><path d="M10 146.1 L86.8 146.1 L86.8 69.3 L10
+      69.3 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M112.2 116.7
+      L166.5 62.3 L112.2 8 L57.9 62.3 Z" fill="none" stroke="currentColor" stroke-width="1.5"
+      stroke-linejoin="round"/><path d="M92 188 L158.5 149.6 L120.1 83 L53.6 121.5 Z" fill="none"
+      stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    figure-alt: >-
+      Three equal squares, drawn as outlines, each overlapping the other two. One stands upright on the left; one,
+      turned by 45 degrees, is above and to the right of it and covers its top right corner; one, turned by about 30
+      degrees, is below and to the right and covers part of its right side and bottom; the square turned by 45 degrees
+      also dips into the top of the third one. No part is common to all three squares. Nothing is labelled or shaded.
+  - month: 3
+    n: 1
+    week: 10
+    fr: >-
+      Prenons un nombre entier k et supposons que l'équation x^{10} + kx^{2} + 4 = 0 possède une solution entière.
+      Quelles sont alors les valeurs possibles pour k ?
+    en: >-
+      Take an integer k and suppose that the equation x^{10} + kx^{2} + 4 = 0 has an integer solution. What are the
+      possible values of k?
+    answer: "k = −5 or k = −257"
+    why: >-
+      An integer solution r is not 0, and r^{2} divides r^{10} and kr^{2}, hence 4: r = ±1 or ±2. Then 1 + k + 4 = 0
+      gives k = −5, and 2^{10} + 4k + 4 = 0 gives k = −257.
+    official: "−5 et −257."
+  - month: 3
+    n: 2
+    week: 11
+    fr: >-
+      On dispose d'un dé à seulement quatre faces numérotées 1, 3, 5, 7 et d'un autre dé à huit faces numérotées 2, 4,
+      6, 8, 10, 12, 14, 16. Pour les deux dés, chaque face a la même probabilité de sortir lors d'un lancer. Quelle
+      est la probabilité qu'en lançant les deux dés à la fois, la somme des deux faces soit de 11 ?
+    en: >-
+      We have a die with only four faces, numbered 1, 3, 5, 7, and another die with eight faces, numbered 2, 4, 6, 8,
+      10, 12, 14, 16. For both dice, every face is equally likely to come up. What is the probability that, when both
+      dice are thrown together, the two faces add up to 11?
+    answer: "1/8"
+    why: >-
+      Of the 4 × 8 = 32 equally likely outcomes, four give 11: 1 + 10, 3 + 8, 5 + 6 and 7 + 4. So the probability is
+      4/32 = 1/8.
+    official: "1/8."
+  - month: 3
+    n: 3
+    week: 12
+    fr: >-
+      Dans une île vivent les Wookies, qui disent toujours la vérité, et les Jawas, qui mentent toujours. Chaque
+      habitant soutient une et une seule équipe de foot. On demande aux 2021 habitants de l'île s'ils soutiennent
+      l'équipe A, B et C. On note les trois réponses. On obtient 3000 réponses oui. Combien de Wookies vivent dans
+      l'île ?
+    en: >-
+      On an island live the Wookies, who always tell the truth, and the Jawas, who always lie. Each inhabitant
+      supports one and only one football team. Each of the 2021 inhabitants of the island is asked whether they
+      support team A, team B and team C, and the three answers are noted. 3000 of the answers are yes. How many
+      Wookies live on the island?
+    answer: "1042"
+    why: >-
+      A Wookie answers yes once, for their own team, and a Jawa twice, for the two other teams. So the Wookies plus
+      twice the Jawas make 3000, while Wookies and Jawas make 2021: there are 979 Jawas and 1042 Wookies.
+    official: "1042."
+  - month: 3
+    n: 4
+    week: 13
+    fr: >-
+      En prenant un nombre à deux chiffres qui est le carré d'un entier, quelle est la probabilité qu'en ajoutant un
+      chiffre de 1 à 9 à sa gauche on obtienne un multiple de 11 ?
+    en: >-
+      Take a two-digit number that is the square of an integer. What is the probability that writing a digit from 1 to
+      9 on its left gives a multiple of 11?
+    answer: "1/9"
+    why: >-
+      The two-digit squares are 16, 25, 36, 49, 64 and 81. Since 100 leaves remainder 1 when divided by 11, exactly
+      one digit works for each of them (616, 825, 836, 649, 264, 781): one digit in nine, whatever the square.
+    official: "1/9."
+  - month: 5
+    n: 1
+    week: 18
+    fr: >-
+      En marchant le long d'une rue, Pauline passe devant quatre maisons, toutes de couleurs différentes. Elle passe
+      devant la maison orange avant la rouge et devant la bleue avant la jaune. La maison bleue n'est pas voisine de
+      la jaune. De combien de manières différentes les maisons peuvent-elles être disposées ?
+    en: >-
+      Walking along a street, Pauline passes four houses, all of different colours. She passes the orange house before
+      the red one, and the blue one before the yellow one. The blue house is not next to the yellow one. In how many
+      different ways can the houses be arranged?
+    answer: "3: blue, orange, yellow, red; blue, orange, red, yellow; orange, blue, red, yellow"
+    why: >-
+      The blue house comes before the yellow one without touching it, so the yellow one is third or fourth. If it is
+      third, the order is blue, orange, yellow, red; if it is fourth, blue and orange take the first two places in
+      either order and red is third.
+    official: "Trois."
+  - month: 5
+    n: 2
+    week: 19
+    fr: >-
+      Dans la figure, combien y a-t-il de rectangles dont les quatre sommets sont de couleur identique et les côtés
+      sont sur les lignes noires ?
+    en: >-
+      In the figure, how many rectangles are there whose four corners are all of the same colour and whose sides lie
+      on the lines of the grid?
+    answer: "16, squares included"
+    why: >-
+      The two colours alternate along every line, so a rectangle with its four corners of one colour has sides of even
+      length: 2 × 2 (9 of them), 2 × 4 (6) or 4 × 4 (1), which makes 16.
+    official: "16."
+    note: >-
+      The French says "les lignes noires" (in the print the lines are black and the dots coloured); the figure here
+      draws everything in the colour of the text, so the English says "the lines of the grid".
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><line x1="28.5" y1="20" x2="51.5" y2="20"
+      stroke="currentColor" stroke-width="1.5"/><line x1="20" y1="28.5" x2="20" y2="51.5" stroke="currentColor"
+      stroke-width="1.5"/><line x1="68.5" y1="20" x2="91.5" y2="20" stroke="currentColor" stroke-width="1.5"/><line
+      x1="60" y1="28.5" x2="60" y2="51.5" stroke="currentColor" stroke-width="1.5"/><line x1="108.5" y1="20"
+      x2="131.5" y2="20" stroke="currentColor" stroke-width="1.5"/><line x1="100" y1="28.5" x2="100" y2="51.5"
+      stroke="currentColor" stroke-width="1.5"/><line x1="148.5" y1="20" x2="171.5" y2="20" stroke="currentColor"
+      stroke-width="1.5"/><line x1="140" y1="28.5" x2="140" y2="51.5" stroke="currentColor" stroke-width="1.5"/><line
+      x1="180" y1="28.5" x2="180" y2="51.5" stroke="currentColor" stroke-width="1.5"/><line x1="28.5" y1="60"
+      x2="51.5" y2="60" stroke="currentColor" stroke-width="1.5"/><line x1="20" y1="68.5" x2="20" y2="91.5"
+      stroke="currentColor" stroke-width="1.5"/><line x1="68.5" y1="60" x2="91.5" y2="60" stroke="currentColor"
+      stroke-width="1.5"/><line x1="60" y1="68.5" x2="60" y2="91.5" stroke="currentColor" stroke-width="1.5"/><line
+      x1="108.5" y1="60" x2="131.5" y2="60" stroke="currentColor" stroke-width="1.5"/><line x1="100" y1="68.5"
+      x2="100" y2="91.5" stroke="currentColor" stroke-width="1.5"/><line x1="148.5" y1="60" x2="171.5" y2="60"
+      stroke="currentColor" stroke-width="1.5"/><line x1="140" y1="68.5" x2="140" y2="91.5" stroke="currentColor"
+      stroke-width="1.5"/><line x1="180" y1="68.5" x2="180" y2="91.5" stroke="currentColor" stroke-width="1.5"/><line
+      x1="28.5" y1="100" x2="51.5" y2="100" stroke="currentColor" stroke-width="1.5"/><line x1="20" y1="108.5" x2="20"
+      y2="131.5" stroke="currentColor" stroke-width="1.5"/><line x1="68.5" y1="100" x2="91.5" y2="100"
+      stroke="currentColor" stroke-width="1.5"/><line x1="60" y1="108.5" x2="60" y2="131.5" stroke="currentColor"
+      stroke-width="1.5"/><line x1="108.5" y1="100" x2="131.5" y2="100" stroke="currentColor"
+      stroke-width="1.5"/><line x1="100" y1="108.5" x2="100" y2="131.5" stroke="currentColor"
+      stroke-width="1.5"/><line x1="148.5" y1="100" x2="171.5" y2="100" stroke="currentColor"
+      stroke-width="1.5"/><line x1="140" y1="108.5" x2="140" y2="131.5" stroke="currentColor"
+      stroke-width="1.5"/><line x1="180" y1="108.5" x2="180" y2="131.5" stroke="currentColor"
+      stroke-width="1.5"/><line x1="28.5" y1="140" x2="51.5" y2="140" stroke="currentColor" stroke-width="1.5"/><line
+      x1="20" y1="148.5" x2="20" y2="171.5" stroke="currentColor" stroke-width="1.5"/><line x1="68.5" y1="140"
+      x2="91.5" y2="140" stroke="currentColor" stroke-width="1.5"/><line x1="60" y1="148.5" x2="60" y2="171.5"
+      stroke="currentColor" stroke-width="1.5"/><line x1="108.5" y1="140" x2="131.5" y2="140" stroke="currentColor"
+      stroke-width="1.5"/><line x1="100" y1="148.5" x2="100" y2="171.5" stroke="currentColor"
+      stroke-width="1.5"/><line x1="148.5" y1="140" x2="171.5" y2="140" stroke="currentColor"
+      stroke-width="1.5"/><line x1="140" y1="148.5" x2="140" y2="171.5" stroke="currentColor"
+      stroke-width="1.5"/><line x1="180" y1="148.5" x2="180" y2="171.5" stroke="currentColor"
+      stroke-width="1.5"/><line x1="28.5" y1="180" x2="51.5" y2="180" stroke="currentColor" stroke-width="1.5"/><line
+      x1="68.5" y1="180" x2="91.5" y2="180" stroke="currentColor" stroke-width="1.5"/><line x1="108.5" y1="180"
+      x2="131.5" y2="180" stroke="currentColor" stroke-width="1.5"/><line x1="148.5" y1="180" x2="171.5" y2="180"
+      stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="8.5" fill="currentColor"
+      stroke="none"/><circle cx="60" cy="20" r="7.8" class="shade" stroke="currentColor" stroke-width="1.5"/><circle
+      cx="100" cy="20" r="8.5" fill="currentColor" stroke="none"/><circle cx="140" cy="20" r="7.8" class="shade"
+      stroke="currentColor" stroke-width="1.5"/><circle cx="180" cy="20" r="8.5" fill="currentColor"
+      stroke="none"/><circle cx="20" cy="60" r="7.8" class="shade" stroke="currentColor" stroke-width="1.5"/><circle
+      cx="60" cy="60" r="8.5" fill="currentColor" stroke="none"/><circle cx="100" cy="60" r="7.8" class="shade"
+      stroke="currentColor" stroke-width="1.5"/><circle cx="140" cy="60" r="8.5" fill="currentColor"
+      stroke="none"/><circle cx="180" cy="60" r="7.8" class="shade" stroke="currentColor" stroke-width="1.5"/><circle
+      cx="20" cy="100" r="8.5" fill="currentColor" stroke="none"/><circle cx="60" cy="100" r="7.8" class="shade"
+      stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="100" r="8.5" fill="currentColor"
+      stroke="none"/><circle cx="140" cy="100" r="7.8" class="shade" stroke="currentColor" stroke-width="1.5"/><circle
+      cx="180" cy="100" r="8.5" fill="currentColor" stroke="none"/><circle cx="20" cy="140" r="7.8" class="shade"
+      stroke="currentColor" stroke-width="1.5"/><circle cx="60" cy="140" r="8.5" fill="currentColor"
+      stroke="none"/><circle cx="100" cy="140" r="7.8" class="shade" stroke="currentColor" stroke-width="1.5"/><circle
+      cx="140" cy="140" r="8.5" fill="currentColor" stroke="none"/><circle cx="180" cy="140" r="7.8" class="shade"
+      stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="180" r="8.5" fill="currentColor"
+      stroke="none"/><circle cx="60" cy="180" r="7.8" class="shade" stroke="currentColor" stroke-width="1.5"/><circle
+      cx="100" cy="180" r="8.5" fill="currentColor" stroke="none"/><circle cx="140" cy="180" r="7.8" class="shade"
+      stroke="currentColor" stroke-width="1.5"/><circle cx="180" cy="180" r="8.5" fill="currentColor"
+      stroke="none"/></svg>
+    figure-alt: >-
+      Twenty-five dots in a square grid of 5 rows and 5 columns, joined by the lines of the grid, which make 4 × 4
+      small squares. The dots are of two colours that alternate like a chessboard along every row and column: the four
+      corners and the dots in the same pattern are dark, the others light.
+  - month: 5
+    n: 3
+    week: 20
+    fr: >-
+      On lance trois dés. Quelle est la probabilité que la somme soit strictement supérieure à 15 ?
+    en: "Three dice are thrown. What is the probability that the sum is strictly greater than 15?"
+    answer: "5/108"
+    why: >-
+      A sum of 16, 17 or 18 comes from 6, 5, 5 or 6, 6, 4 (3 orders each), from 6, 6, 5 (3 orders) or from 6, 6, 6: 10
+      of the 6^{3} = 216 outcomes, and 10/216 = 5/108.
+    official: "5/108."
+  - month: 5
+    n: 4
+    week: 21
+    fr: >-
+      Le nombre entier M est le cube d'un entier naturel et c'est un multiple de 810. Quelle est la valeur minimale de
+      M/810 ?
+    en: >-
+      The whole number M is the cube of a natural number, and it is a multiple of 810. What is the smallest possible
+      value of M/810?
+    answer: "900 (M = 90^{3} = 729000)"
+    why: >-
+      810 = 2 × 3^{4} × 5, and in a cube every prime factor appears to a power that is a multiple of 3. So, leaving
+      out M = 0, the smallest cube that is a multiple of 810 is 2^{3} × 3^{6} × 5^{3} = 90^{3}, and M/810 = 2^{2} ×
+      3^{2} × 5^{2} = 900.
+    official: "900."
+  - month: 6
+    n: 1
+    week: 22
+    fr: >-
+      Considérons un quadrilatère ABCD dont les longueurs des côtés sont AB = 3 cm, BC = 4 cm, CD = 5 cm et DA = 6 cm.
+      Si ABC = 90°, quelle est l'aire du quadrilatère ?
+    en: >-
+      Consider a quadrilateral ABCD whose sides measure AB = 3 cm, BC = 4 cm, CD = 5 cm and DA = 6 cm. If angle ABC =
+      90°, what is the area of the quadrilateral?
+    answer: "18 cm^{2}"
+    why: >-
+      Triangle ABC has area 3 × 4/2 = 6 cm^{2} and hypotenuse AC = 5 cm, so triangle ACD is isosceles with sides 5, 5
+      and 6: its height onto AD is √(5^{2} − 3^{2}) = 4 cm and its area 6 × 4/2 = 12 cm^{2}. In all, 6 + 12 = 18
+      cm^{2}.
+    official: "18 cm^{2}."
+  - month: 7
+    n: 2
+    week: 27
+    fr: "Combien de nombres à deux chiffres sont divisibles par chacun de leurs deux chiffres ?"
+    en: "How many two-digit numbers are divisible by each of their two digits?"
+    answer: "14: 11, 22, ..., 99, 12, 24, 36, 48 and 15"
+    why: >-
+      With digits a and b, a divides 10a + b exactly when b = ta for some whole number t, and then b divides 10a + b
+      exactly when t divides 10. t = 1 gives 11, 22, ..., 99, t = 2 gives 12, 24, 36, 48, and t = 5 gives 15: 9 + 4 +
+      1 = 14.
+    official: "14 nombres."
+  - month: 7
+    n: 3
+    week: 28
+    fr: >-
+      Partant d'un triangle équilatéral de côté 1 cm, on place à l'extérieur des trois côtés trois copies d'un même
+      triangle isocèle. Si la somme des aires des trois triangles isocèles est égale à l'aire du triangle équilatéral,
+      quelle est la longueur des côtés égaux dans les triangles isocèles ?
+    en: >-
+      Starting from an equilateral triangle of side 1 cm, three copies of the same isosceles triangle are placed
+      outside its three sides. If the areas of the three isosceles triangles add up to the area of the equilateral
+      triangle, what is the length of the equal sides of the isosceles triangles?
+    answer: "1/√(3) = √(3)/3 cm, about 0.577 cm"
+    why: >-
+      Joining the centre of the equilateral triangle to its vertices cuts it into three equal isosceles triangles on
+      its sides, whose areas add up to the whole: these are the triangles placed outside. Their equal sides are the
+      distance from the centre to a vertex, 2/3 of the height √(3)/2, that is √(3)/3 = 1/√(3) cm.
+    official: "1/√(3) cm."
+  - month: 7
+    n: 4
+    week: 29
+    fr: >-
+      Est-il possible que le carré d'un nombre entier se termine par deux fois le même chiffre impair ?
+    en: "Can the square of a whole number end in the same odd digit twice?"
+    answer: "No"
+    why: >-
+      A square ends in 0, 1, 4, 5, 6 or 9, so the endings to rule out are 11, 55 and 99. An odd square is (2n + 1)^{2}
+      = 4(n^{2} + n) + 1, one more than a multiple of 4, whereas a number ending in 11, 55 or 99 is 3 more than a
+      multiple of 4.
+    official: "C'est impossible."
+  - month: 7
+    n: 5
+    week: 30
+    fr: >-
+      Léa, Marie et Océane sont, dans le désordre, ingénieure, mathématicienne et physicienne. La mathématicienne est
+      fille unique et c'est la plus âgée, Océane est plus jeune que l'ingénieure et elle est mariée avec le frère de
+      Léa. Quelle est la profession de Marie ?
+    en: >-
+      Léa, Marie and Océane are, in some order, an engineer, a mathematician and a physicist. The mathematician is an
+      only child and the oldest of the three; Océane is younger than the engineer and is married to Léa’s brother.
+      What is Marie’s profession?
+    answer: "Marie is the mathematician"
+    why: >-
+      Océane is younger than the engineer, so she is neither the engineer nor the oldest, the mathematician: she is
+      the physicist. Léa has a brother, so she is not an only child and not the mathematician: she is the engineer,
+      and Marie is the mathematician.
+    official: "Marie est mathématicienne."
+  - month: 8
+    n: 1
+    week: 31
+    fr: >-
+      Combien y a-t-il d'hexagones sur la figure ? (Les hexagones ne sont pas nécessairement réguliers et leurs angles
+      peuvent être aigus.)
+    en: >-
+      How many hexagons are there in the figure? (The hexagons are not necessarily regular, and their angles may be
+      acute.)
+    answer: "12"
+    why: >-
+      The whole outline is one. Four have its leftmost corner but not the rightmost one (the left end cut off by the
+      first slanted lines, then the same piece reaching further and further to the right), four are their mirror
+      images, and three touch neither end: the middle regular hexagon, and the same hexagon without its left or
+      without its right diamond.
+    official: "12 hexagones."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 94"><line x1="32.5" y1="8" x2="167.5" y2="8"
+      stroke="currentColor" stroke-width="1.4"/><line x1="32.5" y1="86" x2="167.5" y2="86" stroke="currentColor"
+      stroke-width="1.4"/><line x1="32.5" y1="8" x2="10" y2="47" stroke="currentColor" stroke-width="1.4"/><line
+      x1="10" y1="47" x2="32.5" y2="86" stroke="currentColor" stroke-width="1.4"/><line x1="167.5" y1="8" x2="190"
+      y2="47" stroke="currentColor" stroke-width="1.4"/><line x1="190" y1="47" x2="167.5" y2="86"
+      stroke="currentColor" stroke-width="1.4"/><line x1="77.5" y1="8" x2="55" y2="47" stroke="currentColor"
+      stroke-width="1.4"/><line x1="55" y1="47" x2="77.5" y2="86" stroke="currentColor" stroke-width="1.4"/><line
+      x1="122.5" y1="8" x2="145" y2="47" stroke="currentColor" stroke-width="1.4"/><line x1="145" y1="47" x2="122.5"
+      y2="86" stroke="currentColor" stroke-width="1.4"/><line x1="77.5" y1="8" x2="122.5" y2="86"
+      stroke="currentColor" stroke-width="1.4"/><line x1="122.5" y1="8" x2="77.5" y2="86" stroke="currentColor"
+      stroke-width="1.4"/></svg>
+    figure-alt: >-
+      Three equal regular hexagons in a row, each with a horizontal top and bottom side, drawn as thin lines. The
+      middle one overlaps each of the others in a diamond, and the left and right ones touch at a single point in the
+      middle. So the figure is one long hexagon whose top and bottom sides are three hexagon sides long; inside it,
+      from left to right, two lines meeting in a point like a <, two lines crossing in an X at the centre, and two
+      lines meeting like a >.
+  - month: 8
+    n: 2
+    week: 32
+    fr: >-
+      Quelle est la probabilité qu'en choisissant au hasard deux entiers compris entre 0 et 9 inclus, pas forcément
+      distincts, leur moyenne soit un nombre entier ?
+    en: >-
+      If two whole numbers from 0 to 9 inclusive, not necessarily different, are chosen at random, what is the
+      probability that their average is a whole number?
+    answer: "1/2"
+    why: >-
+      The average is a whole number when the sum is even, that is when the two numbers have the same parity. Whatever
+      the first number, 5 of the 10 possible second numbers have its parity.
+    official: "1/2."
+  - month: 8
+    n: 3
+    week: 33
+    fr: >-
+      Si, à partir de chaque côté d'un rectangle, on construit un carré, quelle figure forment les centres de ces
+      carrés ?
+    en: >-
+      If a square is built on each side of a rectangle, what figure do the centres of these squares form?
+    answer: "A square"
+    why: >-
+      Let the rectangle have sides 2a and 2b and centre O. The squares on the sides of length 2a have their centres a
+      + b above and below O, and those on the sides of length 2b have theirs a + b to the left and to the right of O.
+      Four points on two perpendicular lines through O, all at the same distance from O, form a square.
+    official: "Un carré."
+  - month: 8
+    n: 4
+    week: 34
+    fr: >-
+      Construisons une suite de nombres de cette manière : on écrit les quatre premiers entiers, puis on en saute un ;
+      on écrit les cinq entiers suivants, puis on en saute deux ; on écrit les six entiers suivants, puis on en saute
+      trois, et ainsi de suite : 1, 2, 3, 4, 6, 7, 8, 9, 10, 13, .... Quel est le nombre en position 500 000 de cette
+      suite ?
+    en: >-
+      Let us build a sequence of numbers as follows: write the first four whole numbers, then skip one; write the next
+      five, then skip two; write the next six, then skip three, and so on: 1, 2, 3, 4, 6, 7, 8, 9, 10, 13, ... What is
+      the number in position 500000 of this sequence?
+    answer: "996506"
+    why: >-
+      The first 996 blocks hold 4 + 5 + ··· + 999 = 499494 numbers and skip 1 + 2 + ··· + 996 = 496506, so they end at
+      996000. Position 500000 is the 506th number of the next block, which starts at 996001: 996506.
+    official: "996 506."
+  - month: 9
+    n: 1
+    week: 35
+    fr: "Combien y a-t-il de nombres à quatre chiffres dont le produit des chiffres vaut 1225 ?"
+    en: "How many four-digit numbers are there whose digits multiply to 1225?"
+    answer: "6: 5577, 5757, 5775, 7557, 7575 and 7755"
+    why: >-
+      1225 = 5^{2} × 7^{2}, and no digit is 25, 35 or 49, so the four digits are 5, 5, 7 and 7. Choosing the two
+      places of the 5s gives 6 numbers.
+    official: "Six."
+  - month: 9
+    n: 2
+    week: 36
+    fr: >-
+      1000 nombres réels différents de zéro et de 1 sont placés sur le contour d'un cercle et peints alternativement
+      en blanc et en noir. Chaque nombre noir est la somme de ses deux nombres voisins. Chaque nombre blanc est le
+      produit de ses deux nombres voisins. Quelles sont les valeurs possibles de la somme des 1000 nombres ?
+    en: >-
+      1000 real numbers different from 0 and 1 are placed around a circle and painted alternately white and black.
+      Each black number is the sum of its two neighbours. Each white number is the product of its two neighbours. What
+      are the possible values of the sum of the 1000 numbers?
+    answer: "Only 375"
+    why: >-
+      A black number b lies between the whites ab and bc, where a and c are the blacks on either side, so b = ab + bc
+      and a + c = 1: blacks two places apart add up to 1. The blacks therefore run x, y, 1 − x, 1 − y, x, ..., and
+      each block of 8 numbers adds up to 3 (2 for its four blacks, xy + y(1 − x) + (1 − x)(1 − y) + (1 − y)x = 1 for
+      its four whites). As 1000 = 8 × 125, the sum is 375.
+    official: "375."
+  - month: 9
+    n: 3
+    week: 37
+    fr: >-
+      Lequel de ces graphes peut-on recouvrir en partant de A, en arrivant à B et sans jamais lever le crayon ni
+      passer deux fois par la même arête ?
+    en: >-
+      Which of these graphs can be drawn starting at A and finishing at B, without ever lifting the pencil or going
+      along the same edge twice?
+    answer: "Graph 2"
+    why: >-
+      Such a path passes through every other vertex an even number of times, so A and B must be the only vertices with
+      an odd number of edges. In each drawing these are A and the vertex on the right (3 edges each), which is B only
+      in graph 2. There, go round the outside back to A, then along the two diagonals to B.
+    official: "Le graphe 2."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><line x1="6" y1="65.8" x2="15.2" y2="21.8"
+      stroke="currentColor" stroke-width="1.3"/><line x1="15.2" y1="21.8" x2="42" y2="12.7" stroke="currentColor"
+      stroke-width="1.3"/><line x1="42" y1="12.7" x2="50.3" y2="30.5" stroke="currentColor" stroke-width="1.3"/><line
+      x1="50.3" y1="30.5" x2="41.5" y2="65.8" stroke="currentColor" stroke-width="1.3"/><line x1="41.5" y1="65.8"
+      x2="6" y2="65.8" stroke="currentColor" stroke-width="1.3"/><line x1="15.2" y1="21.8" x2="41.5" y2="65.8"
+      stroke="currentColor" stroke-width="1.3"/><line x1="15.2" y1="21.8" x2="50.3" y2="30.5" stroke="currentColor"
+      stroke-width="1.3"/><text x="47.5" y="74.8" font-size="11" font-style="italic" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">A</text><text x="42" y="3.7" font-size="11"
+      font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">B</text><text x="23.8" y="86.8" font-size="11" text-anchor="middle" dominant-baseline="central"
+      fill="currentColor" stroke="none">1</text><line x1="76" y1="65.8" x2="85.2" y2="21.8" stroke="currentColor"
+      stroke-width="1.3"/><line x1="85.2" y1="21.8" x2="112" y2="12.7" stroke="currentColor" stroke-width="1.3"/><line
+      x1="112" y1="12.7" x2="120.3" y2="30.5" stroke="currentColor" stroke-width="1.3"/><line x1="120.3" y1="30.5"
+      x2="111.5" y2="65.8" stroke="currentColor" stroke-width="1.3"/><line x1="111.5" y1="65.8" x2="76" y2="65.8"
+      stroke="currentColor" stroke-width="1.3"/><line x1="85.2" y1="21.8" x2="111.5" y2="65.8" stroke="currentColor"
+      stroke-width="1.3"/><line x1="85.2" y1="21.8" x2="120.3" y2="30.5" stroke="currentColor"
+      stroke-width="1.3"/><text x="117.5" y="74.8" font-size="11" font-style="italic" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">A</text><text x="129.3" y="34.5" font-size="11"
+      font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">B</text><text x="93.8" y="86.8" font-size="11" text-anchor="middle" dominant-baseline="central"
+      fill="currentColor" stroke="none">2</text><line x1="146" y1="65.8" x2="155.2" y2="21.8" stroke="currentColor"
+      stroke-width="1.3"/><line x1="155.2" y1="21.8" x2="182" y2="12.7" stroke="currentColor"
+      stroke-width="1.3"/><line x1="182" y1="12.7" x2="190.3" y2="30.5" stroke="currentColor"
+      stroke-width="1.3"/><line x1="190.3" y1="30.5" x2="181.5" y2="65.8" stroke="currentColor"
+      stroke-width="1.3"/><line x1="181.5" y1="65.8" x2="146" y2="65.8" stroke="currentColor"
+      stroke-width="1.3"/><line x1="155.2" y1="21.8" x2="181.5" y2="65.8" stroke="currentColor"
+      stroke-width="1.3"/><line x1="155.2" y1="21.8" x2="190.3" y2="30.5" stroke="currentColor"
+      stroke-width="1.3"/><text x="187.5" y="74.8" font-size="11" font-style="italic" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">A</text><text x="146.2" y="19.8" font-size="11"
+      font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">B</text><text x="163.8" y="86.8" font-size="11" text-anchor="middle" dominant-baseline="central"
+      fill="currentColor" stroke="none">3</text></svg>
+    figure-alt: >-
+      Three copies of the same graph side by side, numbered 1, 2 and 3 underneath. Each has five vertices: bottom
+      left, bottom right (labelled A in all three), top left, a top vertex up and to the right of it, and a right-hand
+      vertex below that. Its seven edges: the bottom side, the left side from bottom left to top left, top left to
+      top, top to right, right to bottom right, and two diagonals from the top left vertex, one to A and one to the
+      right-hand vertex. B labels the top vertex in graph 1, the right-hand vertex in graph 2 and the top left vertex
+      in graph 3.
+  - month: 9
+    n: 4
+    week: 38
+    fr: >-
+      Trois piles ont 11, 7 et 6 pièces. Un jeu consiste à déplacer des pièces d'une pile à une autre de sorte qu'à
+      chaque mouvement, une pile double son nombre de pièces et une seule pile diminue son nombre de pièces. Quel est
+      le nombre minimal de mouvements à faire pour obtenir trois piles égales ?
+    en: >-
+      Three piles have 11, 7 and 6 coins. A game consists of moving coins from one pile to another so that at each
+      move one pile doubles its number of coins and a single pile loses coins. What is the smallest number of moves
+      needed to get three equal piles?
+    answer: "3"
+    why: >-
+      The piles must end with 8 coins each. 11, 7, 6 becomes 4, 14, 6, then 4, 8, 12, then 8, 8, 8. Two moves are not
+      enough: the last move changes two piles, so the third must already hold 8, and no first move makes a pile of 8.
+    official: "Trois."
+  - month: 10
+    n: 1
+    week: 39
+    fr: >-
+      Si le rayon du grand cercle est de 8 cm, que celui des deux petits cercles est de 2 cm et que le segment dessiné
+      est un diamètre, quelle est la distance entre les centres des petits cercles ?
+    en: >-
+      If the radius of the large circle is 8 cm, that of the two small circles is 2 cm, and the segment drawn is a
+      diameter, what is the distance between the centres of the small circles?
+    answer: "12 cm"
+    why: >-
+      Each small circle touches the large one from inside, so its centre is 8 − 2 = 6 cm from the centre of the large
+      circle. The figure is symmetric about that centre, so the two small centres lie on a diameter, on either side of
+      it: 6 + 6 = 12 cm apart.
+    official: "12 cm."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 176"><circle cx="100" cy="88" r="80" fill="none"
+      stroke="currentColor" stroke-width="1.5"/><line x1="20" y1="88" x2="180" y2="88" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="43.4" cy="68" r="20" fill="none" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="156.6" cy="108" r="20" fill="none" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="20" cy="88" r="2.6" fill="currentColor" stroke="none"/><circle cx="180" cy="88"
+      r="2.6" fill="currentColor" stroke="none"/><circle cx="100" cy="88" r="2.6" fill="currentColor"
+      stroke="none"/><circle cx="43.4" cy="68" r="2.6" fill="currentColor" stroke="none"/><circle cx="156.6" cy="108"
+      r="2.6" fill="currentColor" stroke="none"/></svg>
+    figure-alt: >-
+      A large circle with a horizontal diameter drawn; the diameter’s two ends and the centre are marked with dots.
+      Inside are two equal small circles, their centres marked with dots: one on the left, above the diameter, and one
+      on the right, below it. Each small circle touches the large circle and the diameter, and the two are placed
+      symmetrically about the centre.
+  - month: 10
+    n: 2
+    week: 40
+    fr: >-
+      On place un carré de 6 × 6 cm sur un triangle ; la surface de chevauchement correspond à 60 % de la surface du
+      triangle, mais aussi à 2/3 de la surface du carré. Quelle est la surface, en centimètres carrés, du triangle ?
+    en: >-
+      A 6 × 6 cm square is placed on a triangle; the overlap is 60% of the area of the triangle, but also 2/3 of the
+      area of the square. What is the area of the triangle, in square centimetres?
+    answer: "40 cm^{2}"
+    why: >-
+      The overlap is 2/3 × 36 = 24 cm^{2}, and this is 60% of the triangle, whose area is therefore 24/0.6 = 40
+      cm^{2}.
+    official: "40 cm^{2}."
+  - month: 10
+    n: 3
+    week: 41
+    fr: >-
+      Les sommets d'un cube sont numérotés avec les nombres de 1 à 8 de telle manière que chaque face du cube possède
+      les sommets suivants : {1, 2, 6, 7}, {1, 4, 6, 8}, {1, 2, 5, 8}, {2, 3, 5, 7}, {3, 4, 6, 7} et {3, 4, 5, 8}.
+      Quel est le sommet qui se trouve à la plus grande distance du sommet numéroté 6 ?
+    en: >-
+      The vertices of a cube are numbered from 1 to 8 so that the faces of the cube have the following vertices: {1,
+      2, 6, 7}, {1, 4, 6, 8}, {1, 2, 5, 8}, {2, 3, 5, 7}, {3, 4, 6, 7} and {3, 4, 5, 8}. Which vertex is the farthest
+      from vertex 6?
+    answer: "Vertex 5"
+    why: >-
+      The farthest vertex is the opposite one, the only vertex that shares no face with 6. The three faces through 6
+      are {1, 2, 6, 7}, {1, 4, 6, 8} and {3, 4, 6, 7}, which hold every number except 5.
+    official: "5."
+  - month: 10
+    n: 4
+    week: 42
+    fr: >-
+      Soient a, b et c des nombres entiers positifs tels que a + b + c = 12. Quelle est la valeur maximale de abc + ab
+      + bc + ac ?
+    en: >-
+      Let a, b and c be positive integers such that a + b + c = 12. What is the largest value of abc + ab + bc + ac?
+    answer: "112, for a = b = c = 4"
+    why: >-
+      abc + ab + bc + ac = (a + 1)(b + 1)(c + 1) − (a + b + c) − 1 = (a + 1)(b + 1)(c + 1) − 13. The three factors add
+      up to 15, so their product is at most 5^{3} = 125, reached for a = b = c = 4: 125 − 13 = 112.
+    official: "112."
+  - month: 10
+    n: 5
+    week: 43
+    fr: >-
+      Avec huit couleurs différentes, de combien de manières peut-on colorier les huit sommets d'un cube ? Chaque
+      sommet doit avoir une couleur différente, toutes les configurations qui sont équivalentes par rotation du cube
+      ne seront comptées qu'une seule fois.
+    en: >-
+      With eight different colours, in how many ways can the eight vertices of a cube be coloured? Each vertex must
+      have a different colour, and colourings that are the same up to a rotation of the cube count only once.
+    answer: "1680"
+    why: >-
+      A cube that does not move can be coloured in 8! = 40320 ways, and the cube has 24 rotations. With all colours
+      different, no rotation other than the identity leaves a colouring unchanged, so the colourings come in groups of
+      24: 40320/24 = 1680.
+    official: "1680."
+  - month: 11
+    n: 1
+    week: 44
+    fr: >-
+      Ophélie rentre, dans un certain ordre, les nombres 71, 76, 80, 82 et 91 dans un tableur. Après chaque
+      inscription, le tableur calcule automatiquement la moyenne des nombres et Ophélie constate que celle-ci est
+      toujours entière. Quel est le dernier nombre qu'elle a rentré ?
+    en: >-
+      Ophélie types the numbers 71, 76, 80, 82 and 91 into a spreadsheet, in some order. After each entry, the
+      spreadsheet automatically works out the average of the numbers, and Ophélie notices that it is always a whole
+      number. What was the last number she typed?
+    answer: "80"
+    why: >-
+      The five numbers add up to 400 and the first four to a multiple of 4, so the last one is a multiple of 4: 76 or
+      80. If it were 76, the first four would add up to 324 and the first three to a multiple of 3, so the fourth
+      would be a multiple of 3, and none of the numbers is. So the last one is 80.
+    official: "80."
+  - month: 11
+    n: 2
+    week: 45
+    fr: >-
+      De combien de façons peut-on choisir trois des neuf petits carrés ci-dessous de telle sorte qu'ils soient tous
+      reliés par leurs côtés ?
+    en: >-
+      In how many ways can three of the nine small squares below be chosen so that they are all joined by their sides?
+    answer: "22"
+    why: >-
+      Three squares joined by their sides make a straight piece or an L-shaped one. The straight ones are the 3 rows
+      and the 3 columns; an L fills three of the four squares of a 2 × 2 block, and there are 4 such blocks with 4
+      choices each. In all, 6 + 16 = 22.
+    official: "22."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="M25 25 L175 25 L175 175 L25 175 Z"
+      fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="75" y1="25" x2="75"
+      y2="175" stroke="currentColor" stroke-width="1.6"/><line x1="125" y1="25" x2="125" y2="175"
+      stroke="currentColor" stroke-width="1.6"/><line x1="25" y1="75" x2="175" y2="75" stroke="currentColor"
+      stroke-width="1.6"/><line x1="25" y1="125" x2="175" y2="125" stroke="currentColor" stroke-width="1.6"/></svg>
+    figure-alt: "A square divided into nine equal small squares, three rows of three."
+  - month: 11
+    n: 3
+    week: 46
+    fr: >-
+      On considère un ennéagone (polygone à neuf côtés) régulier A_{1}A_{2}A_{3}A_{4}A_{5}A_{6}A_{7}A_{8}A_{9}.
+      Combien peut-on former de triangles équilatéraux dont au moins deux des trois sommets sont des sommets de
+      l'ennéagone ?
+    en: >-
+      Consider a regular nonagon (a polygon with nine sides) A_{1}A_{2}A_{3}A_{4}A_{5}A_{6}A_{7}A_{8}A_{9}. How many
+      equilateral triangles can be formed that have at least two of their three vertices among the vertices of the
+      nonagon?
+    answer: "66"
+    why: >-
+      Each of the 36 pairs of vertices is a side of two equilateral triangles, one on each side of it: 72. The three
+      triangles A_{1}A_{4}A_{7}, A_{2}A_{5}A_{8} and A_{3}A_{6}A_{9} have all three vertices on the nonagon and were
+      counted three times each, so there are 72 − 2 × 3 = 66.
+    official: "66."
+  - month: 11
+    n: 4
+    week: 47
+    fr: >-
+      Deux personnes marchent sur un escalator en fonctionnement. L'une des deux marche trois fois plus vite que
+      l'autre. Lors de la montée, l'une des personnes compte 75 marches alors que l'autre en compte 50. Combien de
+      marches de l'escalator faudrait-il monter s'il était à l'arrêt ?
+    en: >-
+      Two people walk up a moving escalator. One of them walks three times as fast as the other. On the way up, one of
+      them counts 75 steps and the other 50. How many steps would have to be climbed if the escalator were not moving?
+    answer: "100 steps"
+    why: >-
+      The faster walker counts 75 steps in the time the slower one counts 25, so the slower one rides twice as long
+      and is carried twice as many steps. With x steps in all, x − 50 = 2(x − 75), so x = 100.
+    official: "100 marches."
+  - month: 12
+    n: 1
+    week: 48
+    fr: >-
+      En pliant un carré d'aire 32 cm^{2} successivement le long de ses deux diagonales, on obtient un triangle
+      rectangle isocèle. Maintenant, on plie ce triangle le long d'un segment reliant les milieux des deux côtés égaux
+      et on obtient un trapèze. Quelle est l'aire du trapèze ?
+    en: >-
+      Folding a square of area 32 cm^{2} along its two diagonals, one after the other, gives a right isosceles
+      triangle. This triangle is now folded along the segment joining the midpoints of its two equal sides, which
+      gives a trapezium. What is the area of the trapezium?
+    answer: "6 cm^{2}"
+    why: >-
+      Each fold along a diagonal halves the area: 32/4 = 8 cm^{2}. The last fold lays the corner triangle cut off by
+      the midpoints, whose sides are half as long and whose area is a quarter, 2 cm^{2}, onto the rest: the trapezium
+      has area 8 − 2 = 6 cm^{2}.
+    official: "6 cm^{2}."
+  - month: 12
+    n: 2
+    week: 49
+    fr: >-
+      Aujourd'hui, Arlette et Patrick fêtent tous les deux leur anniversaire. Le même jour en 2018, l'âge de Patrick
+      était 3/4 de celui d'Arlette. Le même jour en 2024, l'âge de Patrick sera égal à celui d'Arlette quand il avait
+      20 ans. Quel âge a Arlette aujourd'hui ?
+    en: >-
+      Today, in 2021, Arlette and Patrick are both celebrating their birthdays. On the same day in 2018, Patrick’s age
+      was 3/4 of Arlette’s. On the same day in 2024, Patrick’s age will be what Arlette’s was when he was 20. How old
+      is Arlette today?
+    answer: "31 years old"
+    why: >-
+      If Patrick is p today and Arlette is d years older, then p − 3 = (3/4)(p + d − 3) and p + 3 = 20 + d. The second
+      gives p = 17 + d, and the first then gives d = 7: Patrick is 24 and Arlette 31.
+    official: "31 ans."
+    note: >-
+      The French says only "Aujourd'hui", a day of 2021; the answer needs the year, so the English says "in 2021".
+  - month: 12
+    n: 3
+    week: 50
+    fr: >-
+      Trouver tous les nombres à deux chiffres qui sont divisibles par 4 et pas par 5, et tels qu'en inversant les
+      deux chiffres, on obtient des nombres divisibles par 5 et pas par 4.
+    en: >-
+      Find all two-digit numbers that are divisible by 4 but not by 5, and such that swapping their two digits gives
+      numbers divisible by 5 but not by 4.
+    answer: "52 and 56"
+    why: >-
+      The swapped number must end in 0 or 5, so the first digit is 5 (it cannot be 0). The multiples of 4 from 50 to
+      59 are 52 and 56, and 25 and 65 are divisible by 5 but not by 4.
+    official: "52 et 56."
+  - month: 12
+    n: 4
+    week: 51
+    fr: >-
+      Supprimer un nombre dans chaque ligne du tableau de sorte que la somme des trois nombres restant dans chaque
+      ligne soit toujours la même.
+    en: >-
+      Cross out one number in each row of the table so that the three numbers left in every row have the same sum.
+    answer: >-
+      Cross out the 1 of the first row, the 2 of the second, the 2 of the third and the 4 of the last: every row then
+      adds up to 10
+    why: >-
+      Crossing out one number leaves 9, 10, 6 or 8 in the first row, 9, 8, 9 or 10 in the second, 11, 9, 10 or 6 in
+      the third and 10, 12, 13 or 7 in the fourth. Only 10 is possible in every row, and it fixes the number to cross
+      out in each.
+    official: >-
+      Il faut supprimer le 1 dans la première ligne, le 2 dans la deuxième, le 2 dans la troisième et le 4 dans la
+      dernière.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="M20 20 L180 20 L180 180 L20 180 Z"
+      fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="60" y1="20" x2="60"
+      y2="180" stroke="currentColor" stroke-width="1.6"/><line x1="100" y1="20" x2="100" y2="180"
+      stroke="currentColor" stroke-width="1.6"/><line x1="140" y1="20" x2="140" y2="180" stroke="currentColor"
+      stroke-width="1.6"/><line x1="20" y1="60" x2="180" y2="60" stroke="currentColor" stroke-width="1.6"/><line
+      x1="20" y1="100" x2="180" y2="100" stroke="currentColor" stroke-width="1.6"/><line x1="20" y1="140" x2="180"
+      y2="140" stroke="currentColor" stroke-width="1.6"/><text x="40" y="41" font-size="20" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">2</text><text x="80" y="41" font-size="20"
+      text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">1</text><text x="120" y="41"
+      font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">5</text><text
+      x="160" y="41" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">3</text><text x="40" y="81" font-size="20" text-anchor="middle" dominant-baseline="central"
+      fill="currentColor" stroke="none">3</text><text x="80" y="81" font-size="20" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">4</text><text x="120" y="81" font-size="20"
+      text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">3</text><text x="160" y="81"
+      font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">2</text><text
+      x="40" y="121" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">1</text><text x="80" y="121" font-size="20" text-anchor="middle" dominant-baseline="central"
+      fill="currentColor" stroke="none">3</text><text x="120" y="121" font-size="20" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">2</text><text x="160" y="121" font-size="20"
+      text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">6</text><text x="40" y="161"
+      font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">4</text><text
+      x="80" y="161" font-size="20" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">2</text><text x="120" y="161" font-size="20" text-anchor="middle" dominant-baseline="central"
+      fill="currentColor" stroke="none">1</text><text x="160" y="161" font-size="20" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">7</text></svg>
+    figure-alt: >-
+      A table of 4 rows and 4 columns holding one number per cell. Row 1: 2, 1, 5, 3. Row 2: 3, 4, 3, 2. Row 3: 1, 3,
+      2, 6. Row 4: 4, 2, 1, 7.
+  - month: 12
+    n: 5
+    week: 52
+    fr: >-
+      Un quadrilatère convexe a ses quatre sommets sur un cercle, trois de ses côtés mesurent 1 cm et le quatrième
+      mesure 2 cm. Quel est le rayon du cercle ?
+    en: >-
+      A convex quadrilateral has its four vertices on a circle; three of its sides measure 1 cm and the fourth
+      measures 2 cm. What is the radius of the circle?
+    answer: "1 cm"
+    why: >-
+      Half of a regular hexagon of side 1 cm fits: three sides of 1 cm and a diameter of 2 cm, on a circle of radius 1
+      cm. It is the only one: if each short side is seen from the centre under an angle 2x, then 1 = 2R sin(x) and 2 =
+      2R sin(3x), so sin(3x) = 2 sin(x), that is 3 − 4 sin^{2}(x) = 2, sin(x) = 1/2 and R = 1.

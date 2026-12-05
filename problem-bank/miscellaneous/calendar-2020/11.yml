@@ -1,0 +1,387 @@
+# November 2020 of the Calendrier mathématique 2020: the month's text, then a riddle for each weekday.
+# fr and official: as printed (official: the answer on the calendar's own page of answers).  en, answer, why and the figures:
+# written by AI on 2026-12-05 from photos of the calendar, each answer compared with the printed one;
+# no person has checked them yet.  note: where the English departs from the print, and why.  hold: keeps a riddle
+# off the website (bank/riddles.py).
+month: 11
+title:
+  fr: "ON N’APPREND BIEN QU’EN SE TROMPANT*"
+  en: "You only learn well by making mistakes*"
+text:
+  fr: >-
+    Un enfant apprend sa langue maternelle en écoutant les personnes qui parlent autour de lui, en les imitant sans
+    rien comprendre, dans un premier temps, à la grammaire, aux conjugaisons et aux déclinaisons. Il est incapable
+    d’expliquer pourquoi il ne faut pas dire : “J’ai allé à l’école”, mais “je suis allé à l’école” ; il finit par
+    savoir que cela ne se dit pas. De la même façon qu’on est souvent incapable de caractériser une phrase correcte,
+    il existe de nombreux problèmes que les humains savent résoudre sans vraiment pouvoir en décrire précisément une
+    solution algorithmique. Les algorithmes d’apprentissage servent dans ces cas-là. On entraîne d’abord l’algorithme
+    d’apprentissage sur des cas particuliers du problème en lui donnant les solutions. L’algorithme dégage ensuite un
+    modèle mathématique à partir de ces exemples. Confronté à un nouveau problème de la même famille, il essaie de
+    faire au mieux en appliquant le modèle qu’il a élaboré. C’est peut-être surprenant, mais cette façon de procéder
+    par imitation fonctionne plutôt bien dans de nombreuses situations.
+
+    Par exemple, pour la traduction automatique entre l’anglais et le français, on part de tas d’exemples de couples
+    “texte-traduction”. On utilise des méthodes basées sur les statistiques de traduction de groupes de mots par
+    d’autres groupes de mots. On arrive à améliorer la qualité de la traduction en utilisant des réseaux de neurones
+    artificiels, dont le fonctionnement est inspiré (d’assez loin) par des processus biologiques. Ils consistent en un
+    empilage de couches de neurones artificiels. Chaque neurone traite un petit bout d’information. Tant que le
+    résultat n’est pas satisfaisant, on applique entre chaque couche, localement, des traitements correctifs. Le
+    système finit par s’adapter à la masse d’exemples qu’on lui fait avaler. Ainsi, ses traductions s’améliorent au
+    cours de l’apprentissage, au fil du temps.
+
+    Les techniques d’apprentissage, qui combinent toute une gamme d’algorithmes, ont de nombreuses applications. Ils
+    ont, par exemple, permis aux programmes qui jouent au go de beaucoup progresser, jusqu’à battre les meilleurs
+    joueurs. Dans le cas du jeu de go, l’espace de recherche a une taille gigantesque, et les algorithmes
+    d’exploration de cet espace s’y perdent. Des techniques d’apprentissage par renforcement leur permettent de
+    favoriser les bons choix, c’est-à-dire ceux qui ont conduit à des victoires dans des parties déjà jouées.
+
+    * Proverbe turc.
+  en: >-
+    A child learns its mother tongue by listening to the people who speak around it and by imitating them, at first
+    without understanding anything about grammar, conjugations or declensions. The child is unable to explain why one
+    must not say “J’ai allé à l’école” but “je suis allé à l’école” [in French, “I went to school” with the wrong and
+    with the right auxiliary verb]; it ends up knowing that the first is not said. Just as we are often unable to
+    characterise a correct sentence, there are many problems that humans know how to solve without really being able
+    to describe an algorithmic solution precisely. Learning algorithms are used in those cases. The learning algorithm
+    is first trained on particular cases of the problem, for which it is given the solutions. The algorithm then
+    extracts a mathematical model from these examples. Faced with a new problem of the same family, it tries to do its
+    best by applying the model it has built. It may be surprising, but this way of proceeding by imitation works
+    rather well in many situations.
+
+    For example, for machine translation between English and French, one starts from heaps of examples of “text and
+    translation” pairs. Methods are used that rely on the statistics of how groups of words are translated by other
+    groups of words. The quality of the translation can be improved by using artificial neural networks, whose
+    operation is inspired (rather distantly) by biological processes. They consist of a stack of layers of artificial
+    neurons. Each neuron processes a small piece of information. As long as the result is not satisfactory,
+    corrections are applied locally between each layer. The system ends up adapting to the mass of examples it is fed.
+    In this way its translations improve in the course of the learning, as time goes by.
+
+    Learning techniques, which combine a whole range of algorithms, have many applications. They have, for example,
+    allowed the programs that play go to make great progress, to the point of beating the best players. In the game of
+    go, the search space is gigantic, and the algorithms that explore this space get lost in it. Reinforcement
+    learning techniques allow them to favour the good choices, that is, those that led to wins in games already
+    played.
+
+    * Turkish proverb.
+riddles:
+  - day: 2
+    fr: >-
+      Le point noir, partant du centre, doit visiter tous les carrés sans passer deux fois par le même. Il ne peut
+      passer d’un carré à un autre que s’ils ont un côté en commun. De combien de façons peut-il procéder ?
+    en: >-
+      The black dot, starting from the centre, must visit all the squares without passing through the same square
+      twice. It can only move from one square to another if they share a side. In how many ways can it do this?
+    answer: "8 ways"
+    why: >-
+      The first move goes to one of the 4 squares next to the centre. The 8 outer squares form a ring and the centre
+      cannot be used again, so the dot must then go all the way round the ring, clockwise or anticlockwise: 4 × 2 = 8.
+    official: "Huit façons."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><rect x="40" y="10" width="120" height="120"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="80" y1="10" x2="80" y2="130"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="50" x2="160" y2="50"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="120" y1="10" x2="120" y2="130"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="90" x2="160" y2="90"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="100" cy="70" r="4" fill="currentColor"
+      stroke="none"/></svg>
+    figure-alt: >-
+      A 3 by 3 grid of nine equal squares. A black dot sits in the middle of the central square. Nothing else is
+      drawn, no labels.
+  - day: 3
+    fr: "Des deux nombres 1/√(2) + 1/√(3) et 1 + 1/√(6), qui a la plus grande valeur ?"
+    en: "Of the two numbers 1/√(2) + 1/√(3) and 1 + 1/√(6), which has the greater value?"
+    answer: "1 + 1/√(6)"
+    why: >-
+      The difference (1 + 1/√(6)) − (1/√(2) + 1/√(3)) equals (1 − 1/√(2))(1 − 1/√(3)), a product of two positive
+      numbers. Numerically, about 1.408 against 1.284.
+    official: "1 + 1/√(6)."
+  - day: 4
+    fr: "Si x^{3} + y^{3} = 40 et x^{2}y + xy^{2} = 8, quelle est la valeur de xy ?"
+    en: "If x^{3} + y^{3} = 40 and x^{2}y + xy^{2} = 8, what is the value of xy?"
+    answer: "xy = 2"
+    why: >-
+      (x + y)^{3} = x^{3} + y^{3} + 3(x^{2}y + xy^{2}) = 40 + 24 = 64, so x + y = 4. Then xy(x + y) = 8 gives xy = 2
+      (for example x, y = 2 ± √(2)).
+    official: "xy = 2."
+  - day: 5
+    fr: >-
+      Les points A et B sont les centres des deux cercles. Si la droite (DE) est tangente au petit cercle en F et si
+      DC = 12 cm, quelle est la longueur DE ?
+    en: >-
+      The points A and B are the centres of the two circles. If the line DE is tangent to the small circle at F and DC
+      = 12 cm, what is the length DE?
+    answer: "DE = 8√(2) cm (about 11.3 cm)"
+    why: >-
+      The large circle has radius 6 and the small one, whose diameter is AC, has radius 3, so DB = 9 and BF = 3, with
+      BF perpendicular to DE: DF = √(81 − 9) = 6√(2). The angle DEC is a right angle because DC is a diameter, so the
+      triangles DFB and DEC are similar and DE = DF × 12/9 = 8√(2).
+    official: "DE = 8√(2) cm."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170"><circle cx="100" cy="85" r="70"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="135" cy="85" r="35" stroke="currentColor"
+      fill="none" stroke-width="1.5"/><line x1="30" y1="85" x2="170" y2="85" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><line x1="30" y1="85" x2="154.44" y2="41" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><circle cx="100" cy="85" r="2" fill="currentColor" stroke="none"/><circle cx="135" cy="85"
+      r="2" fill="currentColor" stroke="none"/><text x="14" y="89" font-size="12" fill="currentColor"
+      stroke="none">D</text><text x="90" y="101" font-size="12" fill="currentColor" stroke="none">A</text><text
+      x="131" y="101" font-size="12" fill="currentColor" stroke="none">B</text><text x="175" y="89" font-size="12"
+      fill="currentColor" stroke="none">C</text><text x="109" y="45" font-size="12" fill="currentColor"
+      stroke="none">F</text><text x="158" y="36" font-size="12" fill="currentColor" stroke="none">E</text></svg>
+    figure-alt: >-
+      A large circle with centre A and a horizontal diameter DC, D at its left end and C at its right end. Inside it,
+      a smaller circle with centre B on the radius AC: it passes through A and touches the large circle from the
+      inside at C, so that AC is its diameter and B is the midpoint of AC. A and B are marked by dots on the diameter.
+      A chord DE of the large circle goes from D up to the right, touches the small circle at F (between D and E) and
+      ends at E on the large circle. Labels: D to the left of its point, C to the right of its point, A and B just
+      below the diameter, F above the point of tangency, E above the end of the chord. No length is written on the
+      drawing.
+  - day: 6
+    fr: >-
+      En utilisant chacun des chiffres 1, 2, 3, 4, 5, 6, 7, 8 et 9 une seule fois, on forme différents nombres
+      premiers dont on calcule la somme. Quelle est la plus petite valeur que l’on peut obtenir ?
+    en: >-
+      Using each of the digits 1, 2, 3, 4, 5, 6, 7, 8 and 9 exactly once, several prime numbers are formed and their
+      sum is computed. What is the smallest value that can be obtained?
+    answer: "207"
+    why: >-
+      A prime with more than one digit cannot end in 4, 6 or 8, so each of these three digits stands at least in a
+      tens place and counts at least ten times: the sum is at least 45 + 9 × (4 + 6 + 8) = 207. It is reached by 2 + 3
+      + 5 + 41 + 67 + 89 = 207.
+    official: "207."
+  - day: 9
+    fr: >-
+      Soit S un sous-ensemble de {1, 2, 3, ..., 30} vérifiant qu’il n’existe pas deux éléments de S dont la somme est
+      divisible par 5. Quel est le plus grand nombre possible d’éléments de S ?
+    en: >-
+      Let S be a subset of {1, 2, 3, ..., 30} such that no two elements of S have a sum divisible by 5. What is the
+      largest possible number of elements of S?
+    answer: "13 elements"
+    why: >-
+      Each remainder modulo 5 occurs 6 times among 1, ..., 30. S holds at most one multiple of 5, cannot mix
+      remainders 1 and 4, and cannot mix remainders 2 and 3: at most 1 + 6 + 6 = 13, reached for example by 5 together
+      with all the numbers of remainder 1 or 2.
+    official: "13 éléments."
+  - day: 10
+    fr: >-
+      Si le triangle ABC est équilatéral et si le point E est tel que BA = BE, quelle est la mesure de l’angle AEC ?
+    en: >-
+      If the triangle ABC is equilateral and the point E is such that BA = BE, what is the size of the angle AEC?
+    answer: "30°"
+    why: >-
+      BA = BC = BE, so A, C and E lie on a circle with centre B. The angle AEC, on the circle, is half of the angle
+      ABC at the centre: 60°/2 = 30°.
+    official: "30°."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190"><polygon points="100,29.74 45,125 155,125"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="29.74" x2="145.49" y2="169.74"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="100" y="22" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">A</text><text x="30" y="138" font-size="12" fill="currentColor"
+      stroke="none">B</text><text x="160" y="138" font-size="12" fill="currentColor" stroke="none">C</text><text
+      x="151" y="181" font-size="12" fill="currentColor" stroke="none">E</text></svg>
+    figure-alt: >-
+      An equilateral triangle ABC with A at the top, B at the bottom left and C at the bottom right. A segment AE goes
+      from A down to the right, crosses the side BC near C (about three quarters of the way from B to C) and ends at
+      E, below the line BC and slightly to the left of the vertical through C. E is placed so that BE = BA (on the
+      circle with centre B through A and C, about 24° below BC). The segments BE and CE are not drawn; no length and
+      no angle is marked. Labels: A above its point, B to the lower left, C to the lower right, E to the lower right
+      of the end of the segment.
+  - day: 11
+    fr: >-
+      Pierre doit se rendre chez André, Bruno, Charles et Denis. Il décide qu’avant de se rendre chez Bruno, il se
+      rendra chez André et qu’avant de se rendre chez Denis, il se rendra chez Charles. De combien de manières peut-il
+      procéder ?
+    en: >-
+      Pierre has to visit André, Bruno, Charles and Denis. He decides that he will go to André’s before going to
+      Bruno’s, and to Charles’s before going to Denis’s. In how many ways can he do this?
+    answer: "6 ways"
+    why: >-
+      Of the 4! = 24 possible orders, half have André before Bruno, and half of those have Charles before Denis: 24/4
+      = 6.
+    official: "Six manières."
+  - day: 12
+    fr: "Trouver toutes les solutions réelles de l’équation 1 + x + x^{2} + x^{3} = x^{4} + x^{5}."
+    en: "Find all the real solutions of the equation 1 + x + x^{2} + x^{3} = x^{4} + x^{5}."
+    answer: "x = −1, x = √((1 + √(5))/2) and x = −√((1 + √(5))/2) (about ±1.272)"
+    why: >-
+      The equation reads (1 + x)(1 + x^{2}) = x^{4}(1 + x), so x = −1 or x^{4} − x^{2} − 1 = 0, that is x^{2} = (1 +
+      √(5))/2.
+    official: "±√((1 + √(5))/2) et −1."
+  - day: 13
+    fr: >-
+      Considérons tous les nombres, à quatre chiffres, écrits uniquement avec les chiffres 3 ou 5. Quelle est leur
+      somme ?
+    en: >-
+      Consider all the four-digit numbers written using only the digits 3 or 5. What is their sum?
+    answer: "71104"
+    why: >-
+      There are 2^{4} = 16 such numbers. In each position 3 and 5 each appear 8 times, which gives 8 × (3 + 5) = 64
+      per position, so the sum is 64 × 1111 = 71104.
+    official: "71 104."
+  - day: 16
+    fr: >-
+      Adèle, Louis et Camille jouent à un jeu où le perdant triple le solde de ses adversaires. Trois parties ont été
+      jouées et les perdants ont été dans cet ordre, Adèle, Louis et Camille. Si chaque joueur finit avec un solde de
+      27 euros, quelle somme d’argent possédait initialement Adèle ?
+    en: >-
+      Adèle, Louis and Camille play a game in which the loser triples the balance of each opponent. Three games were
+      played and the losers were, in this order, Adèle, Louis and Camille. If each player ends with a balance of 27
+      euros, how much money did Adèle have at the start?
+    answer: "55 euros"
+    why: >-
+      Work backwards, the total staying 81 euros. Writing (Adèle, Louis, Camille): at the end (27, 27, 27), before the
+      third game (9, 9, 63), before the second (3, 57, 21), before the first (55, 19, 7).
+    official: "55 euros."
+  - day: 17
+    fr: >-
+      Combien de nombres à trois chiffres sont tels que le produit de leurs chiffres est égal à 12 ?
+    en: "How many three-digit numbers are such that the product of their digits is equal to 12?"
+    answer: "15 numbers"
+    why: >-
+      The digits are 1, 2, 6 (6 orders), 1, 3, 4 (6 orders) or 2, 2, 3 (3 orders): 6 + 6 + 3 = 15.
+    official: "15 nombres."
+  - day: 18
+    fr: >-
+      Le cercle a pour centre le point C et la droite (AD) est tangente à ce cercle au point D. Si AD = 10 cm et AB =
+      7 cm, quelle est la longueur BC ?
+    en: >-
+      The circle has centre C and the line AD is tangent to this circle at the point D. If AD = 10 cm and AB = 7 cm,
+      what is the length BC?
+    answer: "BC = 51/14 cm (about 3.64 cm)"
+    why: >-
+      Let r = BC = CD. The triangle ADC is right-angled at D and AC = 7 + r, so (7 + r)^{2} = 10^{2} + r^{2}, that is
+      49 + 14r = 100 and r = 51/14.
+    official: "51/14 cm."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 150"><circle cx="145" cy="74.64" r="47.36"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="15" y1="122" x2="200" y2="122"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="15" y1="122" x2="145" y2="74.64"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="145" cy="74.64" r="2" fill="currentColor"
+      stroke="none"/><circle cx="100.5" cy="90.85" r="2" fill="currentColor" stroke="none"/><circle cx="145" cy="122"
+      r="2" fill="currentColor" stroke="none"/><text x="5" y="138" font-size="12" fill="currentColor"
+      stroke="none">A</text><text x="145" y="139" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">D</text><text x="86.5" y="85.85" font-size="12" fill="currentColor"
+      stroke="none">B</text><text x="145" y="66.64" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">C</text></svg>
+    figure-alt: >-
+      A circle with centre C, marked by a dot. A horizontal line touches the circle at its lowest point D (marked by a
+      dot); it starts at A, to the left of the circle, and goes on a little to the right of D. A segment goes from A
+      up to the right to the centre C; it meets the circle at B (marked by a dot), which lies between A and C. Labels:
+      A below the left end of the tangent, D below the point of tangency, B above and to the left of its point, C
+      above the centre. No length is written on the drawing.
+  - day: 19
+    fr: >-
+      Choisissons une partie des entiers de 1 à 20 telle que deux entiers quelconques de cette partie aient un plus
+      grand diviseur commun différent de 1. Combien d’éléments contient cette partie au maximum ?
+    en: >-
+      Let us choose a subset of the integers from 1 to 20 such that any two integers of this subset have a greatest
+      common divisor different from 1. At most how many elements does this subset contain?
+    answer: "10 elements"
+    why: >-
+      Two consecutive integers have greatest common divisor 1, so the subset contains at most one number from each of
+      the 10 pairs {1, 2}, {3, 4}, ..., {19, 20}. The ten even numbers reach 10.
+    official: "10 nombres."
+  - day: 20
+    fr: >-
+      Pour deux nombres entiers a et b, on définit l’opération ⋆ de la manière suivante : a ⋆ b = ab + 3. Combien de 1
+      doit-on écrire pour avoir l’égalité (((1 ⋆ 1) ⋆ 1) ⋆ ··· ⋆ 1) ⋆ 1 = 2020 ?
+    en: >-
+      For two integers a and b, the operation ⋆ is defined as follows: a ⋆ b = ab + 3. How many 1s must be written to
+      obtain the equality (((1 ⋆ 1) ⋆ 1) ⋆ ··· ⋆ 1) ⋆ 1 = 2020?
+    answer: "674"
+    why: >-
+      x ⋆ 1 = x + 3, so each extra 1 adds 3: with n ones the value is 1 + 3(n − 1) = 3n − 2, and 3n − 2 = 2020 gives n
+      = 674.
+    official: "674."
+  - day: 23
+    fr: >-
+      Le pentagone ABECD est formé d’un carré ABCD dont les côtés mesurent 8 cm et d’un triangle BEC tel que EB = EC.
+      Si ce pentagone a une aire égale à 90 cm^{2}, quelle est l’aire du triangle ECA ?
+    en: >-
+      The pentagon ABECD is made up of a square ABCD whose sides measure 8 cm and a triangle BEC such that EB = EC. If
+      this pentagon has an area of 90 cm^{2}, what is the area of the triangle ECA?
+    answer: "42 cm^{2}"
+    why: >-
+      The triangle BEC has area 90 − 64 = 26, so E is 6.5 cm from the side BC; being on the perpendicular bisector of
+      BC, it is 4 cm from the line AB. Then area(ECA) = area(ABC) + area(BEC) − area(ABE) = 32 + 26 − 16 = 42.
+    official: "42 cm^{2}."
+  - day: 24
+    fr: >-
+      Si a et b sont des entiers positifs tels que (a^{2} + b^{2})^{2} − (a^{2} − b^{2})^{2} = 144, quelle est la plus
+      petite valeur possible que peut prendre a^{2} + b^{2} ?
+    en: >-
+      If a and b are positive integers such that (a^{2} + b^{2})^{2} − (a^{2} − b^{2})^{2} = 144, what is the smallest
+      possible value of a^{2} + b^{2}?
+    answer: "13"
+    why: >-
+      The left-hand side equals 4a^{2}b^{2}, so ab = 6. The pair 1, 6 gives 37 and the pair 2, 3 gives 13.
+    official: "13."
+  - day: 25
+    fr: >-
+      Trouver tous les nombres premiers à deux chiffres tels que le reste de leur division par 3 soit 1 et celui de
+      leur division par 5 soit 4.
+    en: >-
+      Find all the two-digit prime numbers that leave a remainder of 1 when divided by 3 and a remainder of 4 when
+      divided by 5.
+    answer: "19 and 79"
+    why: >-
+      The two conditions say that the number is 4 more than a multiple of 15: 19, 34, 49, 64, 79, 94. Only 19 and 79
+      are prime.
+    official: "19 et 79."
+  - day: 26
+    fr: >-
+      Trouver tous les couples (x, y) formés de nombres entiers positifs ou nuls vérifiant l’équation x^{3}y + x + y =
+      xy + 2xy^{2}.
+    en: >-
+      Find all the pairs (x, y) of non-negative integers satisfying the equation x^{3}y + x + y = xy + 2xy^{2}.
+    answer: "(0, 0), (1, 1) and (2, 2)"
+    why: >-
+      If x or y is 0, then both are. Otherwise the equation shows that x divides y and that y divides x, so x = y, and
+      it becomes x^{3} − 2x^{2} − x + 2 = (x − 2)(x^{2} − 1) = 0, which gives x = 1 or x = 2.
+    official: "(0, 0), (1, 1) et (2, 2)."
+  - day: 27
+    fr: "Déterminer l’aire de la zone coloriée."
+    en: "Find the area of the coloured region."
+    answer: "8 − 8π + 4√(2)π cm^{2} (about 0.64 cm^{2})"
+    why: >-
+      The diagonal AC is 4 cm long, so the circle centred at A, which touches the arc of radius 2√(2) centred at C,
+      has radius 4 − 2√(2). The coloured region is the square without the quarter disc centred at C and without the
+      quarter of the small disc that lies in the square: 8 − 2π − π(4 − 2√(2))^{2}/4 = 8 − 8π + 4√(2)π.
+    official: "8 − 8π + 4√(2)π cm^{2}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 175"><path class="shade" d="M 96.42 50 L 155 50 A 100
+      100 0 0 0 84.29 79.29 A 41.42 41.42 0 0 0 96.42 50 Z" stroke="none"/><path class="shade" d="M 55 91.42 L 55 150
+      A 100 100 0 0 1 84.29 79.29 A 41.42 41.42 0 0 1 55 91.42 Z" stroke="none"/><rect x="55" y="50" width="100"
+      height="100" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="55" cy="50" r="41.42"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M 55 150 A 100 100 0 0 1 155 50"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="55" cy="50" r="2" fill="currentColor"
+      stroke="none"/><text x="41" y="45" font-size="12" fill="currentColor" stroke="none">A</text><text x="159" y="46"
+      font-size="12" fill="currentColor" stroke="none">D</text><text x="159" y="164" font-size="12"
+      fill="currentColor" stroke="none">C</text><text x="41" y="164" font-size="12" fill="currentColor"
+      stroke="none">B</text><text x="105" y="166" font-size="12" fill="currentColor" stroke="none"
+      text-anchor="middle">2√2 cm</text><text x="161" y="104" font-size="12" fill="currentColor" stroke="none">2√2
+      cm</text></svg>
+    figure-alt: >-
+      A square ABCD with A at the top left, D at the top right, C at the bottom right and B at the bottom left. The
+      right side DC and the bottom side BC each carry the label 2√2 cm (in the print the label of DC is turned to run
+      along the side). A quarter circle with centre C and radius the side of the square is drawn inside the square,
+      from B to D. A full circle is drawn with centre A (A is marked by a dot); it touches the quarter circle at one
+      point, on the diagonal AC, and three quarters of it lie outside the square. The coloured region is the part of
+      the square that lies outside the quarter disc centred at C and outside the disc centred at A: two thin
+      three-cornered pieces with curved sides, one along the side AD with its tip at D, the other along the side AB
+      with its tip at B; they meet at the point where the two circles touch.
+  - day: 30
+    fr: >-
+      Olivia fabrique une tresse à quatre brins, nommés de gauche à droite a, b, c, d, et 20 rangs : (1) à chaque rang
+      impair, elle fait passer le brin de gauche sur les deux brins du milieu ; (2) à chaque rang pair, elle fait
+      passer le brin de droite sur les deux du milieu. Dans quel ordre, de gauche à droite, se trouvent les brins à la
+      fin ?
+    en: >-
+      Olivia makes a braid with four strands, named a, b, c, d from left to right, and 20 rows: (1) at each odd row,
+      she passes the left strand over the two middle strands; (2) at each even row, she passes the right strand over
+      the two middle ones. In what order, from left to right, are the strands at the end?
+    answer: "b, d, c, a"
+    why: >-
+      An odd row moves the left strand to the third place and an even row moves the right strand to the second place.
+      After rows 1 to 6 the order is bcad, bdca, dcba, dacb, acdb, abcd: it repeats every 6 rows, and 20 = 18 + 2, so
+      the final order is the one after row 2.
+    official: "b, d, c, a."

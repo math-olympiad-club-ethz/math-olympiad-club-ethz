@@ -1,0 +1,504 @@
+# March 2020 of the Calendrier mathématique 2020: the month's text, then a riddle for each weekday.
+# fr and official: as printed (official: the answer on the calendar's own page of answers).  en, answer, why and the figures:
+# written by AI on 2026-12-05 from the publisher's sample online (https://www.pug.fr/extract/4115), each answer compared with the calendar's printed one;
+# no person has checked them yet.  note: where the English departs from the print, and why.  hold: keeps a riddle
+# off the website (bank/riddles.py).
+month: 3
+title:
+  fr: "Dessine-moi un algorithme"
+  en: "Draw Me an Algorithm"
+text:
+  fr: >-
+    Jusqu'à la fin du siècle dernier, le traitement d'images faisait appel à des lentilles, des filtres, des bancs de
+    marbre, etc. Et puis les images sont devenues numériques, ouvrant la porte aux traitements algorithmiques de plus
+    en plus puissants. Nous nous baladons avec des téléphones qui prennent des photos avec des millions de pixels et
+    réalisent des traitements logiciels qui auraient fait pâlir d'envie les professionnels du traitement d'image de la
+    fin du siècle dernier. Un téléphone intelligent offre une énorme gamme de fonctionnalités depuis la mise au point
+    automatique jusqu'à la reconnaissance de visage. Ces mêmes téléphones vont bientôt nous ouvrir à des mondes
+    nouveaux de réalités virtuelles ou augmentées. Tout cela s'appuie sur des algorithmes de géométrie.
+
+    Considérons une version très simplifiée d'un tel algorithme : le ray tracing. On dispose du modèle d'un monde en
+    trois dimensions et on aimerait construire une vue de ce monde depuis un point particulier, censé représenter un
+    œil, un appareil photo. Intuitivement, on lance un rayon depuis ce point de vue et on cherche quand et où ce rayon
+    rencontrera un objet du modèle 3D. Le ray tracing permet de dessiner ce que l'on voit à partir de ce point de vue.
+    Une balle devient un rond et un objet derrière la balle n'est représenté que partiellement, le point de vue ne
+    voit pas la partie cachée par la balle.
+
+    Dans le modèle 3D, on peut représenter un objet par un petit triangle, un carré, ou un parallélépipède. Pour
+    calculer le point d'intersection d'une ligne droite avec de tels objets, il suffit de résoudre des équations
+    vectorielles. Pour réaliser le ray tracing, on a donc à effectuer un très grand nombre de calculs. Comme les
+    calculs pour chaque point de l'image peuvent être faits indépendamment, on peut les réaliser en parallèle. Ces
+    applications graphiques ont d'ailleurs conduit à de superavancées pour des processeurs massivement parallèles.
+
+    Avec cet algorithme, on peut calculer l'objet visible en chaque point. On peut alors lancer des rayons depuis
+    chaque point d'impact vers les sources de lumière pour déterminer sa luminosité. Observez que, dans le monde réel,
+    les rayons lumineux vont de la source de lumière vers le point de vue. Ici, on “remonte” le chemin des rayons
+    jusqu'à la source de lumière.
+  en: >-
+    Until the end of the last century, image processing called on lenses, filters, marble benches and so on. Then
+    images became digital, opening the door to ever more powerful algorithmic processing. We walk around with phones
+    that take photos with millions of pixels and carry out software processing that would have made the
+    image-processing professionals of the end of the last century pale with envy. A smartphone offers a huge range of
+    features, from autofocus to face recognition. These same phones will soon open new worlds of virtual or augmented
+    reality to us. All of this rests on geometric algorithms.
+
+    Let us consider a very simplified version of such an algorithm: ray tracing. We have a model of a
+    three-dimensional world and would like to build a view of this world from a particular point, meant to stand for
+    an eye or a camera. Intuitively, we cast a ray from this viewpoint and look for when and where the ray will meet
+    an object of the 3D model. Ray tracing makes it possible to draw what is seen from this viewpoint. A ball becomes
+    a disc, and an object behind the ball is only partly shown: the viewpoint does not see the part hidden by the
+    ball.
+
+    In the 3D model, an object can be represented by a small triangle, a square or a parallelepiped. To compute the
+    point where a straight line meets such objects, it is enough to solve vector equations. To carry out ray tracing,
+    one therefore has to perform a very large number of computations. As the computations for each point of the image
+    can be done independently, they can be carried out in parallel. These graphics applications have in fact led to
+    huge advances in massively parallel processors.
+
+    With this algorithm, one can compute the object visible at each point. One can then cast rays from each point of
+    impact towards the light sources to determine its brightness. Note that in the real world, light rays travel from
+    the light source to the viewpoint. Here, we “trace back” the path of the rays to the light source.
+riddles:
+  - day: 2
+    fr: >-
+      Dans un sac il y a deux sortes de fruits et au total il y a 24 fruits. S'il y a six poires de plus que de
+      pommes, quel est le rapport entre le nombre de poires et le nombre de pommes ?
+    en: >-
+      In a bag there are two kinds of fruit, and there are 24 fruits in all. If there are six more pears than apples,
+      what is the ratio of the number of pears to the number of apples?
+    answer: "5/3 (15 pears and 9 apples)"
+    why: >-
+      Pears and apples make 24 together and differ by 6, so there are (24 + 6)/2 = 15 pears and 9 apples: 15/9 = 5/3.
+    official: "5/3."
+  - day: 3
+    fr: >-
+      Des villages A, B, C, D et E se trouvent le long d'une route. Le tableau indique la distance entre chacun d'eux.
+      Quel est l'ordre de ces villages le long de la route ?
+    en: >-
+      The villages A, B, C, D and E lie along a road. The table gives the distance between each two of them. In what
+      order are these villages along the road?
+    answer: "C, A, D, B, E (or the same order read from the other end: E, B, D, A, C)"
+    why: >-
+      C and E are 9 apart, the largest distance, so they are the two ends. Measured from C, A is at 3, D at 4, B at 6
+      and E at 9, and every other distance in the table is the difference of two of these (AD = 1, DB = 2, AB = BE =
+      3, DE = 5, AE = 6).
+    official: "EBDAC ou CADBE."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><line x1="40" y1="4" x2="40" y2="136"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="26" x2="190" y2="26"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="70" y1="4" x2="70" y2="136"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="48" x2="190" y2="48"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="4" x2="100" y2="136"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="70" x2="190" y2="70"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="130" y1="4" x2="130" y2="136"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="92" x2="190" y2="92"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="160" y1="4" x2="160" y2="136"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="114" x2="190" y2="114"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="55" y="19.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">A</text><text x="25" y="41.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">A</text><text x="85" y="19.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">B</text><text x="25" y="63.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">B</text><text x="115" y="19.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">C</text><text x="25" y="85.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">C</text><text x="145" y="19.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">D</text><text x="25" y="107.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">D</text><text x="175" y="19.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">E</text><text x="25" y="129.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">E</text><text x="55" y="41.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">0</text><text x="85" y="41.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">3</text><text x="115" y="41.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">3</text><text x="145" y="41.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">1</text><text x="175" y="41.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">6</text><text x="55" y="63.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">3</text><text x="85" y="63.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">0</text><text x="115" y="63.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">6</text><text x="145" y="63.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">2</text><text x="175" y="63.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">3</text><text x="55" y="85.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">3</text><text x="85" y="85.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">6</text><text x="115" y="85.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">0</text><text x="145" y="85.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">4</text><text x="175" y="85.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">9</text><text x="55" y="107.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">1</text><text x="85" y="107.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">2</text><text x="115" y="107.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">4</text><text x="145" y="107.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">0</text><text x="175" y="107.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">5</text><text x="55" y="129.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">6</text><text x="85" y="129.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">3</text><text x="115" y="129.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">9</text><text x="145" y="129.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">5</text><text x="175" y="129.3" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">0</text></svg>
+    figure-alt: >-
+      A table of distances, 6 rows by 6 columns, with no outer frame: the first row names the columns A, B, C, D, E
+      and the first column names the rows A, B, C, D, E; vertical rules separate the columns and horizontal rules the
+      rows. Row by row from the top, in the order of the columns A, B, C, D, E: row A: 0, 3, 3, 1, 6; row B: 3, 0, 6,
+      2, 3; row C: 3, 6, 0, 4, 9; row D: 1, 2, 4, 0, 5; row E: 6, 3, 9, 5, 0.
+  - day: 4
+    fr: >-
+      Une droite est tracée à une distance de √(2)/2 cm du centre d'un cercle de rayon 1 cm, et divise ce cercle en
+      deux parties. Quelle est l'aire de la partie la plus petite ?
+    en: >-
+      A straight line is drawn at a distance of √(2)/2 cm from the centre of a circle of radius 1 cm, and divides this
+      circle into two parts. What is the area of the smaller part?
+    answer: "(π/4 − 1/2) cm^{2}, about 0.285 cm^{2}"
+    why: >-
+      Since cos 45° = √(2)/2, the ends of the chord make an angle of 2 × 45° = 90° at the centre. The smaller part is
+      then a quarter of the disc, π/4, minus the right-angled triangle formed by the centre and the ends of the chord,
+      of area 1/2.
+    official: "(π/4 − 1/2) cm^{2}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><circle cx="100" cy="70" r="60"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="142.43" y1="27.57" x2="142.43" y2="112.43"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="70" x2="142.43" y2="70"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><polyline points="136.43,70 136.43,64 142.43,64"
+      stroke="currentColor" fill="none" stroke-width="1"/><circle cx="100" cy="70" r="2" fill="currentColor"
+      stroke="none"/><text x="123.33" y="85" font-size="11" fill="currentColor" stroke="none"
+      text-anchor="middle">√2</text><line x1="115.33" y1="88.5" x2="131.33" y2="88.5" stroke="currentColor"
+      fill="none" stroke-width="1"/><text x="123.33" y="99" font-size="11" fill="currentColor" stroke="none"
+      text-anchor="middle">2</text></svg>
+    figure-alt: >-
+      A circle with its centre marked by a dot. To the right of the centre a vertical chord is drawn, and a horizontal
+      segment joins the centre to the middle of the chord, meeting it at a right angle (marked by a small square). The
+      segment is labelled with the fraction √(2)/2.
+  - day: 5
+    fr: >-
+      Le produit de trois entiers positifs est égal à trois fois la somme de ces entiers. Combien de triplets de
+      nombres entiers positifs vérifient cette propriété ?
+    en: >-
+      The product of three positive integers is equal to three times the sum of these integers. How many triples of
+      positive integers have this property?
+    answer: "6, not counting the order of the three numbers (28 if the order counts)"
+    why: >-
+      If a ≤ b ≤ c, then abc = 3(a + b + c) ≤ 9c gives ab ≤ 9, and c = 3(a + b)/(ab − 3) must be a whole number at
+      least b. That leaves (1, 4, 15), (1, 5, 9), (1, 6, 7), (2, 2, 12), (2, 3, 5) and (3, 3, 3).
+    official: "Six triplets."
+  - day: 6
+    fr: >-
+      Une amibe est un être vivant unicellulaire, qui se reproduit en se divisant en deux exactement chaque minute. Si
+      deux amibes placées dans un tube à essai peuvent remplir complètement le tube en deux heures, combien de temps
+      faudra-t-il à une seule amibe pour remplir un tube à essai de même capacité ?
+    en: >-
+      An amoeba is a single-celled living being that reproduces by dividing in two exactly every minute. If two
+      amoebas placed in a test tube can fill the tube completely in two hours, how long will it take a single amoeba
+      to fill a test tube of the same capacity?
+    answer: "2 hours and 1 minute"
+    why: >-
+      After one minute the single amoeba has become two, and from then on everything happens as in the first tube,
+      which two amoebas fill in two hours.
+    official: "Deux heures et une minute."
+  - day: 9
+    fr: >-
+      Soit n un nombre entier, et m le nombre entier que l'on obtient lorsqu'on enlève à n son chiffre des unités. Si
+      n − m = 2020, quelle est la valeur de n ?
+    en: >-
+      Let n be a whole number, and m the whole number obtained by removing the units digit of n. If n − m = 2020, what
+      is the value of n?
+    answer: "n = 2244"
+    why: >-
+      Write n = 10m + u, where u is the units digit: n − m = 9m + u = 2020. As 2020 = 9 × 224 + 4 and u is at most 9,
+      m = 224 and u = 4, so n = 2244 (and indeed 2244 − 224 = 2020).
+    official: "n = 2244."
+  - day: 10
+    fr: >-
+      Le triangle ABC est isocèle en A et les segments divisent [AB] et [AC] en parties égales. Si BC = 40 cm, que
+      vaut la longueur XY ?
+    en: >-
+      The triangle ABC is isosceles with apex A, and the segments divide [AB] and [AC] into equal parts. If BC = 40
+      cm, what is the length XY?
+    answer: "35 cm"
+    why: >-
+      The seven segments, all parallel to BC, cut [AB] and [AC] into 8 equal parts, and XY is the lowest of them, 7/8
+      of the way from A. The triangle AXY is ABC scaled down by 7/8, so XY = 7/8 × 40 = 35 cm.
+    official: "35 cm."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><polygon points="100,22 20,102 180,102"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="90" y1="32" x2="110" y2="32"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="80" y1="42" x2="120" y2="42"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="70" y1="52" x2="130" y2="52"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="60" y1="62" x2="140" y2="62"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="50" y1="72" x2="150" y2="72"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="82" x2="160" y2="82"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="92" x2="170" y2="92"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="100" y="16" font-size="12" fill="currentColor"
+      stroke="none" text-anchor="middle">A</text><text x="6" y="114" font-size="12" fill="currentColor"
+      stroke="none">B</text><text x="182" y="114" font-size="12" fill="currentColor" stroke="none">C</text><text
+      x="15" y="96" font-size="12" fill="currentColor" stroke="none">X</text><text x="175" y="96" font-size="12"
+      fill="currentColor" stroke="none">Y</text></svg>
+    figure-alt: >-
+      A wide isosceles triangle ABC, with A at the top, B at the bottom left and C at the bottom right. Seven segments
+      parallel to the base BC join the side AB to the side AC and cut each of them into eight equal parts. The lowest
+      of the seven, just above BC, runs from X on AB to Y on AC.
+  - day: 11
+    fr: >-
+      Après avoir joué 500 parties de solitaire, j'ai gagné dans 49 % des cas. Supposons qu'à partir de maintenant, je
+      gagne toutes les parties suivantes. Combien de parties dois-je jouer pour que mon pourcentage de victoires soit
+      de 50 % ?
+    en: >-
+      After playing 500 games of solitaire, I have won 49 % of them. Suppose that from now on I win every game. How
+      many games must I play for my percentage of wins to be 50 %?
+    answer: "10 more games"
+    why: >-
+      I have won 49 % of 500 games, that is 245. After k more games, all won, the share is (245 + k)/(500 + k), which
+      is 1/2 when 490 + 2k = 500 + k, that is k = 10.
+    official: "Dix parties."
+  - day: 12
+    fr: >-
+      Michel, Fabien et Jean participent à un marathon. Au départ, Michel était devant, et derrière lui dans l'ordre
+      il y avait Fabien puis Jean. Pendant la course, Michel et Fabien se sont dépassés neuf fois. Fabien et Jean se
+      sont dépassés dix fois, et Michel et Jean se sont dépassés onze fois. Dans quel ordre terminent-ils le marathon
+      ?
+    en: >-
+      Michel, Fabien and Jean take part in a marathon. At the start Michel was in front, and behind him, in this
+      order, were Fabien and then Jean. During the race, Michel and Fabien overtook each other nine times. Fabien and
+      Jean overtook each other ten times, and Michel and Jean overtook each other eleven times. In what order do they
+      finish the marathon?
+    answer: "Fabien first, then Jean, then Michel"
+    why: >-
+      Each overtaking swaps the order of the two runners concerned. Michel and Fabien swapped places an odd number of
+      times, and so did Michel and Jean, so Fabien and Jean both finish ahead of Michel; Fabien and Jean swapped an
+      even number of times, so Fabien stays ahead of Jean.
+    official: "Fabien, puis Jean, puis Michel."
+  - day: 13
+    fr: >-
+      Sur les neuf cartes de Sophie sont écrits les premiers nombres premiers à deux chiffres. Sophie aimerait ranger
+      ses cartes en ligne de façon à ce que la différence entre les nombres inscrits sur deux cartes voisines soit une
+      puissance de 2. Combien existe-t-il de rangements différents ?
+    en: >-
+      On Sophie’s nine cards are written the first two-digit prime numbers. Sophie would like to lay her cards out in
+      a row so that the difference between the numbers on any two neighbouring cards is a power of 2. How many
+      different arrangements are there?
+    answer: "4 arrangements"
+    why: >-
+      The cards are 11, 13, 17, 19, 23, 29, 31, 37 and 41, and only 37 can stand next to 41, so a row runs 41, 37, 29
+      from one end. Next comes 31 (after 13, the card 31 could only end the row, next to 23, and 11 or 17 would be
+      left out), then 23, 19, and the row ends 11, 13, 17 or 17, 13, 11. These 2 rows, each read from either end, make
+      4 arrangements.
+    official: "Quatre possibilités."
+  - day: 16
+    fr: >-
+      Il faut trouver un nombre inconnu avec les indices suivants : les chiffres du nombre sont 0, 2, 4, 6, 8 sans
+      répétition. Le premier chiffre est un tiers du cinquième. Le deuxième chiffre est le plus petit de tous et le
+      quatrième chiffre est le produit du premier et du troisième. Quel est ce nombre inconnu ?
+    en: >-
+      An unknown number has to be found from the following clues: the digits of the number are 0, 2, 4, 6, 8, without
+      repetition. The first digit is a third of the fifth. The second digit is the smallest of all, and the fourth
+      digit is the product of the first and the third. What is this unknown number?
+    answer: "20486"
+    why: >-
+      The first digit is a third of the fifth and is not 0, so they are 2 and 6; the second, the smallest, is 0. The
+      fourth is twice the third, which leaves 4 and then 8: the number is 20486.
+    official: "20 486."
+  - day: 17
+    fr: >-
+      Dans la figure cinq allumettes forment deux triangles. Si l'on dispose de 21 allumettes, comment peut-on former
+      trois carrés et sept triangles ?
+    en: >-
+      In the figure, five matches form two triangles. With 21 matches, how can three squares and seven triangles be
+      formed?
+    answer: >-
+      For example, a triangle in the middle, a square on each of its three sides, and two triangles in each of the
+      three gaps between neighbouring squares
+    why: >-
+      That takes 3 matches for the middle triangle, 3 for each square and 3 for each gap: 3 + 9 + 9 = 21. Each gap is
+      an angle of 360° − 60° − 90° − 90° = 120°, which a match from the corner of the middle triangle, joined by two
+      more matches to the corners of the two squares, splits into two equilateral triangles: 1 + 6 = 7 triangles and 3
+      squares.
+    official: >-
+      [figure : un triangle équilatéral au centre, un carré sur chacun de ses trois côtés, et deux triangles
+      équilatéraux dans chacun des trois creux laissés entre deux carrés voisins] est une possibilité.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 145.24"><line x1="66.75" y1="69.59" x2="98.25"
+      y2="15.03" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round"/><line x1="101.75"
+      y1="15.03" x2="133.25" y2="69.59" stroke="currentColor" fill="none" stroke-width="1.5"
+      stroke-linecap="round"/><line x1="68.5" y1="72.62" x2="131.5" y2="72.62" stroke="currentColor" fill="none"
+      stroke-width="1.5" stroke-linecap="round"/><line x1="66.75" y1="75.65" x2="98.25" y2="130.21"
+      stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round"/><line x1="101.75" y1="130.21"
+      x2="133.25" y2="75.65" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round"/></svg>
+    figure-alt: >-
+      Five matches of the same length, drawn as five separate segments that almost touch at their ends: they form two
+      equilateral triangles that share a horizontal side, one pointing up and one pointing down, like a diamond with
+      its horizontal diagonal drawn.
+  - day: 18
+    fr: >-
+      Si 20 caisses de papayes pèsent 800 kg, et chaque caisse vide pèse un demi-kilogramme, combien pèsent toutes les
+      papayes au total ?
+    en: >-
+      If 20 crates of papayas weigh 800 kg, and each empty crate weighs half a kilogram, how much do all the papayas
+      weigh in total?
+    answer: "790 kg"
+    why: "The 20 empty crates weigh 20 × 1/2 = 10 kg, so the papayas weigh 800 − 10 = 790 kg."
+    official: "790 kg."
+  - day: 19
+    fr: >-
+      Le point B est sur la diagonale d'un carré de côté 2 cm de sorte que le triangle SBT soit équilatéral.
+      Déterminer la longueur AB.
+    en: >-
+      The point B is on the diagonal of a square of side 2 cm, such that the triangle SBT is equilateral. Find the
+      length AB.
+    answer: "(√(2) + √(6)) cm, about 3.86 cm"
+    why: >-
+      As SBT is equilateral, B lies on the perpendicular bisector of ST, which is the other diagonal, through A and
+      the centre O of the square. ST is a diagonal, 2√(2) long, so OB, the height of SBT, is (√(3)/2) × 2√(2) = √(6),
+      while OA = √(2): AB = √(2) + √(6).
+    official: "(√(2) + √(6)) cm."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 145.28"><rect x="50" y="20" width="80" height="80"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="50" y1="100" x2="130" y2="20"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="50" y1="20" x2="159.28" y2="129.28"
+      stroke="currentColor" fill="none" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="50" y1="100" x2="159.28"
+      y2="129.28" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="130" y1="20" x2="159.28" y2="129.28"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="37" y="17" font-size="12" fill="currentColor"
+      stroke="none">A</text><text x="133" y="16" font-size="12" fill="currentColor" stroke="none">T</text><text x="37"
+      y="113" font-size="12" fill="currentColor" stroke="none">S</text><text x="163.28" y="140.28" font-size="12"
+      fill="currentColor" stroke="none">B</text></svg>
+    figure-alt: >-
+      A square with A at the top left, T at the top right and S at the bottom left; the fourth corner, at the bottom
+      right, has no label. The diagonal ST is drawn. A dashed line goes from A through the unlabelled corner and on,
+      outside the square, to a point B below and to the right of it. The segments SB and TB are drawn, so that S, B
+      and T form a triangle.
+  - day: 20
+    fr: >-
+      Si on continue cette suite de symboles, quels seront les symboles en positions 100 et 101 de la suite ? ♡ ♢ ♡ ♣
+      ♡ ♠ ♡ ♢ ♡ ♣ ♡ ♠ ...
+    en: >-
+      If this sequence of symbols is continued, which symbols will be in positions 100 and 101 of the sequence? ♡ ♢ ♡
+      ♣ ♡ ♠ ♡ ♢ ♡ ♣ ♡ ♠ ...
+    answer: "♣ (a club) in position 100 and ♡ (a heart) in position 101"
+    why: >-
+      The symbols repeat in blocks of six, ♡ ♢ ♡ ♣ ♡ ♠. As 100 = 6 × 16 + 4 and 101 = 6 × 16 + 5, positions 100 and
+      101 hold the 4th and 5th symbols of a block: ♣ and ♡.
+    official: "♣ ♡."
+  - day: 23
+    fr: >-
+      Supposons que x_{1}, x_{2}, x_{3} et x_{4} soient des nombres qui vérifient les équations suivantes : x_{1} +
+      4x_{2} + 9x_{3} + 16x_{4} = 1 ; 4x_{1} + 9x_{2} + 16x_{3} + 25x_{4} = 8 ; 9x_{1} + 16x_{2} + 25x_{3} + 36x_{4} =
+      23. Quelle est alors la valeur de x_{1} + x_{2} + x_{3} + x_{4} ?
+    en: >-
+      Suppose that x_{1}, x_{2}, x_{3} and x_{4} are numbers that satisfy the following equations: x_{1} + 4x_{2} +
+      9x_{3} + 16x_{4} = 1; 4x_{1} + 9x_{2} + 16x_{3} + 25x_{4} = 8; 9x_{1} + 16x_{2} + 25x_{3} + 36x_{4} = 23. What,
+      then, is the value of x_{1} + x_{2} + x_{3} + x_{4}?
+    answer: "4"
+    why: >-
+      Let f(k) = (1 + k)^{2}x_{1} + (2 + k)^{2}x_{2} + (3 + k)^{2}x_{3} + (4 + k)^{2}x_{4}: it is a polynomial of
+      degree 2 in k whose coefficient of k^{2} is S = x_{1} + x_{2} + x_{3} + x_{4}, so f(2) − 2f(1) + f(0) = 2S. The
+      three equations say f(0) = 1, f(1) = 8 and f(2) = 23, so 2S = 23 − 16 + 1 = 8 and S = 4.
+    official: "4."
+  - day: 24
+    fr: >-
+      Déterminer la moyenne entre les nombres suivants : (1 + 2 + 3)/3, (2 + 3 + 4)/3, (3 + 4 + 5)/3, ..., (998 + 999
+      + 1000)/3.
+    en: >-
+      Find the mean of the following numbers: (1 + 2 + 3)/3, (2 + 3 + 4)/3, (3 + 4 + 5)/3, ..., (998 + 999 + 1000)/3.
+    answer: "1001/2, that is 500.5"
+    why: >-
+      Each number is the mean of three consecutive integers, that is the middle one: the list is 2, 3, 4, ..., 999.
+      The mean of these equally spaced numbers is that of the first and the last, (2 + 999)/2 = 1001/2.
+    official: "1001/2."
+  - day: 25
+    fr: >-
+      Trois carrés sont disposés comme le montre la figure ci-dessous. Les aires des triangles colorés sont-elles
+      égales ?
+    en: >-
+      Three squares are arranged as the figure below shows. Are the areas of the coloured triangles equal?
+    answer: "Yes"
+    why: >-
+      Call a and b the sides of the small and the large square. The two right-angled triangles under the tilted square
+      are congruent, with legs a and b, so the top corner of the tilted square stands b above the top of the small
+      square and a above the top of the large one. The left coloured triangle thus has base a and height b, the right
+      one base b and height a: both have area ab/2.
+    official: "Oui."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><polygon points="12,88 34,88 56,22" class="shade"
+      stroke="currentColor" stroke-width="1.5"/><polygon points="56,22 122,44 188,44" class="shade"
+      stroke="currentColor" stroke-width="1.5"/><polygon points="12,110 34,110 34,88 12,88" stroke="currentColor"
+      fill="none" stroke-width="1.5"/><polygon points="34,88 100,110 122,44 56,22" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><polygon points="122,110 188,110 188,44 122,44" stroke="currentColor" fill="none"
+      stroke-width="1.5"/><line x1="34" y1="110" x2="122" y2="110" stroke="currentColor" fill="none"
+      stroke-width="1.5"/></svg>
+    figure-alt: >-
+      Three squares. A small square on the left and a large square on the right, three times as wide, stand on the
+      same horizontal line, with a gap between them. A tilted square fills the gap: one of its corners is on the
+      ground between the two, one is the top right corner of the small square, one is the top left corner of the large
+      square, and the fourth is higher than both squares. Two triangles are coloured: one has the top side of the
+      small square as its base and the top corner of the tilted square as its apex; the other has the top side of the
+      large square as its base and the same apex.
+  - day: 26
+    fr: >-
+      Sur cette figure est représenté un mur à cinq niveaux construit avec 13 briques. Combien de briques faut-il pour
+      construire un mur sur le même modèle mais à 100 niveaux ?
+    en: >-
+      This figure shows a wall of five levels built with 13 bricks. How many bricks are needed to build a wall on the
+      same pattern but with 100 levels?
+    answer: "250 bricks"
+    why: >-
+      The levels alternate between 3 bricks and 2 bricks, so 100 levels make 50 of each: 50 × 3 + 50 × 2 = 250 bricks.
+    official: "250 briques."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><rect x="34" y="5" width="44" height="22"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="78" y="5" width="44" height="22"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="122" y="5" width="44" height="22"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="56" y="27" width="44" height="22"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="100" y="27" width="44" height="22"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="34" y="49" width="44" height="22"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="78" y="49" width="44" height="22"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="122" y="49" width="44" height="22"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="56" y="71" width="44" height="22"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="100" y="71" width="44" height="22"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="34" y="93" width="44" height="22"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="78" y="93" width="44" height="22"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="122" y="93" width="44" height="22"
+      stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+    figure-alt: >-
+      A wall of five rows of bricks of the same size. The bottom, middle and top rows each have 3 bricks side by side;
+      the second and fourth rows each have 2 bricks, shifted by half a brick, with an empty half-brick space at each
+      end. 13 bricks in all.
+  - day: 27
+    fr: >-
+      Trouver tous les nombres entiers positifs à quatre chiffres, qui sont égaux au cube de la somme des chiffres qui
+      les constituent.
+    en: >-
+      Find all the four-digit positive integers that are equal to the cube of the sum of their digits.
+    answer: "4913 and 5832"
+    why: >-
+      Such a number is a cube between 1000 and 9999, the cube of one of 10, 11, ..., 21, and that number must be its
+      digit sum. Only 4913 = 17^{3} (4 + 9 + 1 + 3 = 17) and 5832 = 18^{3} (5 + 8 + 3 + 2 = 18) pass.
+    official: "4913 et 5832."
+  - day: 30
+    fr: >-
+      Dans un rectangle PQRS, le rapport entre les angles PSQ et PQS est de 1/5. Combien mesure l'angle RSQ ?
+    en: >-
+      In a rectangle PQRS, the ratio of the angle PSQ to the angle PQS is 1/5. What is the size of the angle RSQ?
+    answer: "75°"
+    why: >-
+      The triangle PQS has a right angle at P, so PSQ + PQS = 90°, and PQS = 5 × PSQ: PSQ = 15° and PQS = 75°. Then
+      RSQ = 90° − PSQ = 75°, which is also PQS, as SR is parallel to PQ.
+    official: "angle RSQ = 75°."
+  - day: 31
+    fr: >-
+      D'un côté d'une rue se trouvent les maisons 1, 3, 5, 7 en face desquelles se trouvent respectivement les maisons
+      2, 4, 6, 8. Le facteur visite toutes les maisons en commençant par la 1, en traversant la rue entre chaque
+      maison et sans aller à la maison située directement en face. De combien de manières différentes peut-il réaliser
+      son parcours ?
+    en: >-
+      On one side of a street are the houses 1, 3, 5, 7, opposite which stand the houses 2, 4, 6, 8 respectively. The
+      postman visits all the houses, starting with number 1, crossing the street between one house and the next and
+      never going to the house directly opposite. In how many different ways can he make his round?
+    answer: "18 ways (the calendar’s 12 leaves out the rounds that end at house 2)"
+    why: >-
+      After house 1 the odd houses can come in 6 orders, and for each there are exactly 3 ways to fit the even houses
+      in between without ever crossing straight over (for 1, 3, 5, 7: 6, 8, 2, 4; 6, 8, 4, 2; or 8, 2, 4, 6), which
+      makes 6 × 3 = 18 rounds. The calendar’s 12 counts only the rounds that do not end at house 2, as if the postman
+      also had to cross back to house 1 at the end.
+    official: "12 manières."
+    hold: >-
+      not sure yet: My answer (18) is not the printed one ("12 manières"). Checked by computer over all 6 × 24 rounds
+      that start at 1 and alternate sides: 18 never cross straight over (6 ending at house 2, 4 at each of 4, 6 and
+      8). Second route: the allowed crossings make the 8 houses the corners of a cube (each house joined to the three
+      across the street that are not opposite it), and a cube has 144 paths through all its corners counted with their
+      direction, 18 from each corner. The printed 12 is exactly the number of rounds that could be closed by crossing
+      back to house 1 (12 = twice the cube's 6 cycles through all its corners), so it fits a postman who returns to
+      house 1, which the statement does not say; either the printed answer is wrong or the return was meant. To keep
+      12, the English would have to add that he comes back to house 1 at the end, again without crossing straight
+      over.

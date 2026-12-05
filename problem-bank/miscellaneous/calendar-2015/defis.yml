@@ -1,0 +1,1050 @@
+# The weekly challenges of the Calendrier mathématique 2015, as Images des Mathématiques published them (one a
+# week, with the authors' solution the week after), those not already in this folder's months.  fr and official: as
+# published (official: the answer of the authors' solution).  en, answer, why and the figures: written by AI on
+# 2026-12-05 from the pages Antoine saved; no person has checked them yet.  note: where the English departs from the
+# French, and why.  hold: keeps a challenge off the website (bank/riddles.py).
+source: https://images.math.cnrs.fr/billets/defis-du-calendrier-2015/
+defis:
+  - month: 1
+    n: 1
+    week: 1
+    fr: >-
+      Depuis le 1er janvier 2015, Louis calcule chaque jour la somme des chiffres de la date du jour. Par exemple, le
+      1/1/2015, Louis a trouvé 1 + 1 + 2 + 0 + 1 + 5 = 10. Quel est le plus grand nombre qu'il va obtenir durant
+      l'année 2015 ?
+    en: >-
+      Since 1 January 2015, Louis has been working out, every day, the sum of the digits of the day’s date. For
+      example, on 1/1/2015, Louis found 1 + 1 + 2 + 0 + 1 + 5 = 10. What is the largest number he will get during the
+      year 2015?
+    answer: "28 (on 29/9/2015)"
+    why: >-
+      The year always gives 2 + 0 + 1 + 5 = 8, the month at most 9 (September) and the day at most 2 + 9 = 11 (the
+      29th). These maxima come together on 29/9/2015: 11 + 9 + 8 = 28.
+    official: "28."
+  - month: 1
+    n: 2
+    week: 2
+    fr: >-
+      Le nombre de bonbons qu'Anna a dans son sac est un nombre à deux chiffres. Anna calcule la somme de ces deux
+      chiffres et retire autant de bonbons de son sac. Elle recommence l'opération jusqu'à ce qu'il ne reste qu'un
+      nombre à un seul chiffre de bonbons. Combien en reste-t-il ?
+    en: >-
+      The number of sweets in Anna’s bag is a two-digit number. Anna works out the sum of its two digits and takes
+      that many sweets out of her bag. She repeats the operation until the number of sweets left has only one digit.
+      How many are left?
+    answer: "9 sweets"
+    why: >-
+      Taking the digit sum a + b away from 10a + b leaves 9a, a multiple of 9. A two-digit multiple of 9 has digits
+      that add up to 9, so each later step takes away exactly 9, until 9 is left.
+    official: "9 bonbons."
+  - month: 1
+    n: 3
+    week: 3
+    fr: >-
+      Une suite de nombres est écrite au tableau. Les deux premiers nombres inscrits sont 1 et 2, puis on écrit 1 + 2
+      + (1 × 2) = 5, puis 2 + 5 + (2 × 5) = 17. Si m et n sont deux nombres incrits consécutivement, le suivant est m
+      + n + mn. Donner une expression de tous les nombres qui seront inscrits.
+    en: >-
+      A sequence of numbers is written on the board. The first two numbers written are 1 and 2, then 1 + 2 + (1 × 2) =
+      5 is written, then 2 + 5 + (2 × 5) = 17. If m and n are two numbers written one after the other, the next one is
+      m + n + mn. Give an expression for all the numbers that will be written.
+    answer: "2^{a} × 3^{b} − 1, where a ≤ b are two consecutive Fibonacci numbers"
+    why: >-
+      Since m + n + mn + 1 = (m + 1)(n + 1), adding 1 to the numbers gives a list in which each term is the product of
+      the two before it: 2, 3, 6, 18, 108, 1944, ... So the exponents of 2 and of 3 each follow the Fibonacci rule,
+      and the numbers are 1, 2, 5 = 2^{1} × 3^{1} − 1, 17 = 2^{1} × 3^{2} − 1, 107 = 2^{2} × 3^{3} − 1, 1943 = 2^{3} ×
+      3^{5} − 1, ...
+    official: "2^{a} × 3^{b} − 1 avec a ≤ b des nombres de Fibonacci consécutifs."
+  - month: 1
+    n: 4
+    week: 4
+    fr: "Les nombres indiquent les aires des zones coloriées exprimées en cm^{2}. Combien vaut x ?"
+    en: "The numbers give the areas of the coloured regions, in cm^{2}. What is x?"
+    answer: "x = 50 cm^{2}"
+    why: >-
+      Call E and F the points on the left and bottom sides. The triangles DEC and AFD each cover half of the
+      rectangle, so their areas add up to the whole rectangle; between them they cover the region x twice, the white
+      regions once and the regions 9, 35 and 6 not at all. Hence x = 9 + 35 + 6 = 50.
+    official: "x = 50 cm^{2}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 143.5"><polygon class="shade" points="24,16 24,66.7
+      57.57,55.5" stroke="none"/><polygon class="shade" points="24,66.7 24,123.5 115.36,123.5 87.14,90.3"
+      stroke="none"/><polygon class="shade" points="125.92,104.79 115.36,123.5 176,123.5" stroke="none"/><polygon
+      class="shade" points="57.57,55.5 176,16 125.92,104.79 87.14,90.3" stroke="none"/><polygon points="24,16 176,16
+      176,123.5 24,123.5" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="24"
+      y1="16" x2="115.36" y2="123.5" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="24" y1="66.7"
+      x2="176" y2="16" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="24" y1="66.7" x2="176"
+      y2="123.5" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="176" y1="16" x2="115.36" y2="123.5"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="34.19" y="50.07" font-size="11"
+      fill="currentColor" stroke="none" text-anchor="middle">9</text><text x="58.63" y="107" font-size="12"
+      fill="currentColor" stroke="none" text-anchor="middle">35</text><text x="141.09" y="121.06" font-size="10"
+      fill="currentColor" stroke="none" text-anchor="middle">6</text><text x="115.66" y="68.65" font-size="12"
+      font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">x</text><text x="16" y="14"
+      font-size="12" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">A</text><text x="184"
+      y="14" font-size="12" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">D</text><text
+      x="16" y="135.5" font-size="12" font-style="italic" fill="currentColor" stroke="none"
+      text-anchor="middle">B</text><text x="184" y="135.5" font-size="12" font-style="italic" fill="currentColor"
+      stroke="none" text-anchor="middle">C</text></svg>
+    figure-alt: >-
+      A rectangle ABCD, wider than it is high: A top left, D top right, B bottom left, C bottom right. A point on the
+      left side, a little above its middle, and a point on the bottom side, a little to the right of its middle, are
+      not labelled. Four segments are drawn: from A to the point on the bottom side, from the point on the left side
+      to D and to C, and from D to the point on the bottom side. They cut the rectangle into eight regions, four of
+      them coloured: the small triangle in the corner at A, marked 9; the region in the corner at B, under the segment
+      to C and left of the segment from A, marked 35; the small triangle in the corner at C, marked 6; and the region
+      in the middle, between the segment from A and the segment from D down to the bottom side, marked x. The other
+      four regions are white: a triangle along the top side, a thin triangle at the point on the left side, a small
+      triangle just above the point on the bottom side, and a triangle along the right side.
+  - month: 1
+    n: 5
+    week: 5
+    fr: "Combien de nombres qui sont des cubes divisent 3! × 5! × 7! ? (n! = 1 × 2 × … × n.)"
+    en: "How many numbers that are cubes divide 3! × 5! × 7!? (n! = 1 × 2 × … × n.)"
+    answer: "6"
+    why: >-
+      3! × 5! × 7! = 2^{8} × 3^{4} × 5^{2} × 7. A cube that divides it has exponents that are multiples of 3: 0, 3 or
+      6 for 2, 0 or 3 for 3, and 0 for 5 and 7, which makes 3 × 2 = 6 cubes (1, 8, 27, 64, 216 and 1728).
+    official: "6."
+  - month: 2
+    n: 1
+    week: 6
+    fr: >-
+      Mon numéro de téléphone est ABCDEFGHIJ. Chaque lettre représente un chiffre différent, de sorte que : A > B > C,
+      D > E > F et G > H > I > J. De plus, D, E, F sont des chiffres pairs consécutifs, G, H, I, J sont des chiffres
+      impairs consécutifs et A + B + C = 9. Combien vaut A ?
+    en: >-
+      My telephone number is ABCDEFGHIJ. Each letter stands for a different digit, so that A > B > C, D > E > F and G
+      > H > I > J. Moreover, D, E, F are consecutive even digits, G, H, I, J are consecutive odd digits, and A + B + C
+      = 9. What is A?
+    answer: "A = 8"
+    why: >-
+      The ten letters use all ten digits. The odd digit that G, H, I, J leave over is 1 or 9, and it must be 1 since A
+      + B + C = 9; the two even digits that D, E, F leave over then add up to 8, and of the pairs they can leave (6
+      and 8, 0 and 8, 0 and 2) only 0 and 8 do. So A, B, C are 8, 1, 0.
+    official: "A = 8."
+  - month: 2
+    n: 2
+    week: 7
+    fr: >-
+      Chacun des 100 employés d'une entreprise parle espagnol ou français. On sait aussi que 37,5% de ceux qui parlent
+      espagnol parlent français et que 60% de ceux qui parlent français parlent espagnol. Combien d'employés parlent
+      les deux langues ?
+    en: >-
+      Each of the 100 employees of a company speaks Spanish or French. We also know that 37.5% of those who speak
+      Spanish speak French and that 60% of those who speak French speak Spanish. How many employees speak both
+      languages?
+    answer: "30 employees"
+    why: >-
+      If b employees speak both, they are 3/8 of the Spanish speakers and 3/5 of the French speakers, who are
+      therefore 8b/3 and 5b/3. Counting everyone once, 8b/3 + 5b/3 − b = 10b/3 = 100, so b = 30 (80 speak Spanish and
+      50 French).
+    official: "30 personnes."
+  - month: 2
+    n: 3
+    week: 8
+    fr: >-
+      Un héritage est divisé, équitablement, entre trois héritiers. Le notaire mentionne les chiffres de la somme à
+      partager. Ce sont : 0, 0, 0, 1, 2, 3, 5, 6, 7, 9, 9, mais pas dans cet ordre. Puis il ajoute : « En
+      arrondissant, chacun reçoit... » L'un des enfants l'interrompt : « Je regrette, mais il y a une erreur. »
+      Comment a-t-il pu le savoir ?
+    en: >-
+      An inheritance is divided fairly among three heirs. The notary mentions the digits of the sum to be shared. They
+      are: 0, 0, 0, 1, 2, 3, 5, 6, 7, 9, 9, but not in that order. Then he adds: “Rounding off, each of you
+      receives...” One of the children interrupts him: “I’m sorry, but there is a mistake.” How could he know?
+    answer: "The sum divides exactly by 3, so there is nothing to round"
+    why: >-
+      Whatever their order, the digits add up to 0 + 0 + 0 + 1 + 2 + 3 + 5 + 6 + 7 + 9 + 9 = 42, a multiple of 3. So
+      the sum is a multiple of 3 and each heir gets an exact third.
+    official: >-
+      La somme des chiffres est 42, le nombre est divisible par 3 : il ne sera pas nécessaire d'arrondir.
+  - month: 2
+    n: 4
+    week: 9
+    fr: "L'hexagone et le pentagone sont réguliers. Trouver la mesure de l'angle FAG."
+    en: "The hexagon and the pentagon are regular. Find the size of the angle FAG."
+    answer: "24°"
+    why: >-
+      The two polygons share the side EF, so FA = FE = FG. At F the hexagon’s angle of 120° and the pentagon’s angle
+      of 108° leave 360° − 120° − 108° = 132° for the angle AFG, so the two equal angles of the isosceles triangle AFG
+      measure (180° − 132°)/2 = 24°.
+    official: "FAG = 24°."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204.3 164.71"><polygon points="48,108.07 22,63.03 48,18
+      100,18 126,63.03 100,108.07" stroke="currentColor" fill="none" stroke-width="1.5"
+      stroke-linejoin="round"/><polyline points="126,63.03 176.86,73.84 182.3,125.56 134.79,146.71 100,108.07"
+      stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="48" y1="108.07"
+      x2="134.79" y2="146.71" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M69 108.07 A21 21 0 0 1
+      67.18 116.61" stroke="currentColor" fill="none" stroke-width="1"/><text x="40" y="118.07" font-size="12"
+      font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">A</text><text x="13" y="67.03"
+      font-size="12" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">B</text><text x="42"
+      y="13" font-size="12" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">C</text><text
+      x="106" y="13" font-size="12" font-style="italic" fill="currentColor" stroke="none"
+      text-anchor="middle">D</text><text x="134" y="57.03" font-size="12" font-style="italic" fill="currentColor"
+      stroke="none" text-anchor="middle">E</text><text x="109" y="111.07" font-size="12" font-style="italic"
+      fill="currentColor" stroke="none" text-anchor="middle">F</text><text x="134.79" y="160.71" font-size="12"
+      font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">G</text><text x="191.3" y="133.56"
+      font-size="12" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">H</text><text
+      x="185.86" y="73.84" font-size="12" font-style="italic" fill="currentColor" stroke="none"
+      text-anchor="middle">I</text></svg>
+    figure-alt: >-
+      A regular hexagon ABCDEF with its side AF horizontal at the bottom: A bottom left, B on the left, C top left, D
+      top right, E on the right, F bottom right. A regular pentagon EIHGF is built outside the hexagon on its side EF:
+      I to the right of E, H further down on the right, and G at the bottom, below and to the right of F. The segment
+      AG is drawn, and the angle FAG at A, between AF and AG, is marked with a small arc.
+  - month: 3
+    n: 1
+    week: 10
+    fr: >-
+      Les points d'une grille sont numérotés suivant la trajectoire. Quel est le numéro se trouvant à la gauche de
+      2015 ?
+    en: >-
+      The points of a grid are numbered following the path. What is the number to the left of 2015?
+    answer: "1860"
+    why: >-
+      The path completes an n × n square of points at n^{2}, on the bottom edge when n is odd and on the left edge
+      when n is even. So 2015 lies on the column that runs down to 45^{2} = 2025, 10 points above the bottom edge, and
+      the column to its left runs up from 43^{2} + 1 = 1850, which gives 1850 + 10 = 1860.
+    official: "1860."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 186"><line x1="32" y1="166" x2="32" y2="10"
+      stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="58" y1="166" x2="58" y2="10"
+      stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="84" y1="166" x2="84" y2="10"
+      stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="110" y1="166" x2="110" y2="10"
+      stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="136" y1="166" x2="136" y2="10"
+      stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="162" y1="166" x2="162" y2="10"
+      stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="32" y1="166" x2="188" y2="166"
+      stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="32" y1="140" x2="188" y2="140"
+      stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="32" y1="114" x2="188" y2="114"
+      stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="32" y1="88" x2="188" y2="88"
+      stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="32" y1="62" x2="188" y2="62"
+      stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="32" y1="36" x2="188" y2="36"
+      stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><polyline points="32,166 58,166 58,140
+      32,140 32,114 84,114 84,166 110,166 110,88 32,88 32,62 136,62 136,166 162,166 162,36 32,36 32,10"
+      stroke="currentColor" fill="none" stroke-width="2.6" stroke-linejoin="miter" stroke-linecap="butt"/><text x="32"
+      y="181" font-size="12" fill="currentColor" stroke="none" text-anchor="middle">1</text><text x="58" y="181"
+      font-size="12" fill="currentColor" stroke="none" text-anchor="middle">2</text><text x="84" y="181"
+      font-size="12" fill="currentColor" stroke="none" text-anchor="middle">9</text><text x="110" y="181"
+      font-size="12" fill="currentColor" stroke="none" text-anchor="middle">10</text><text x="61.5" y="136"
+      font-size="12" fill="currentColor" stroke="none" text-anchor="start">3</text><text x="26" y="144.5"
+      font-size="12" fill="currentColor" stroke="none" text-anchor="end">4</text><text x="26" y="118.5" font-size="12"
+      fill="currentColor" stroke="none" text-anchor="end">5</text><text x="61.5" y="110" font-size="12"
+      fill="currentColor" stroke="none" text-anchor="start">6</text><text x="87.5" y="110" font-size="12"
+      fill="currentColor" stroke="none" text-anchor="start">7</text><text x="87.5" y="136" font-size="12"
+      fill="currentColor" stroke="none" text-anchor="start">8</text><text x="113.5" y="136" font-size="12"
+      fill="currentColor" stroke="none" text-anchor="start">11</text><text x="113.5" y="110" font-size="12"
+      fill="currentColor" stroke="none" text-anchor="start">12</text><text x="113.5" y="84" font-size="12"
+      fill="currentColor" stroke="none" text-anchor="start">13</text><text x="87.5" y="84" font-size="12"
+      fill="currentColor" stroke="none" text-anchor="start">14</text></svg>
+    figure-alt: >-
+      The bottom left corner of a square grid of light lines, which goes on to the right and upwards. A thick path
+      runs along the grid lines through the grid points, numbered in the order the path visits them: 1 is the bottom
+      left corner; the path goes right to 2, up to 3, left to 4 on the left edge, up to 5, right through 6 to 7, down
+      through 8 to 9 on the bottom edge, right to 10, up through 11 and 12 to 13, then left through 14 to the left
+      edge. It goes on in the same way: up one step, right four steps, down four steps to the bottom edge, right one
+      step, up five steps, left five steps to the left edge, and up out of the drawing. Only the numbers 1 to 14 are
+      written, each beside its point.
+  - month: 3
+    n: 2
+    week: 11
+    fr: >-
+      Jean possède un grand nombre de cubes blancs identiques. Il trace une diagonale sur chacune des faces des cubes.
+      Combien peut-il obtenir au maximum de cubes différents ? (Deux cubes sont identiques s'ils diffèrent d'une
+      rotation.)
+    en: >-
+      Jean has a large number of identical white cubes. He draws a diagonal on each face of the cubes. At most, how
+      many different cubes can he obtain? (Two cubes are the same if they differ by a rotation.)
+    answer: "8 cubes"
+    why: >-
+      Each face can carry either of its two diagonals, which gives 2^{6} = 64 drawings, and the rotations of the cube
+      sort them into 8 classes. Counted by the number of pairs of opposite faces with parallel diagonals, there are 2
+      different cubes with three such pairs, 1 with two, 3 with one and 2 with none: 2 + 1 + 3 + 2 = 8.
+    official: "8 cubes."
+  - month: 3
+    n: 3
+    week: 12
+    fr: >-
+      Neuf nombres sont écrits en ordre croissant. Le nombre du milieu est la moyenne des neuf nombres. La moyenne des
+      cinq plus grands est 80 et celle des cinq plus petits est 50. Quelle est la valeur de la somme de tous les
+      nombres ?
+    en: >-
+      Nine numbers are written in increasing order. The middle number is the mean of the nine numbers. The mean of the
+      five largest is 80 and that of the five smallest is 50. What is the sum of all the numbers?
+    answer: "585"
+    why: >-
+      The five largest add up to 400 and the five smallest to 250. Together they count each number once and the middle
+      number m twice, and the nine add up to 9m, so 650 = 10m, m = 65 and the sum is 9 × 65 = 585.
+    official: "585."
+  - month: 3
+    n: 4
+    week: 13
+    fr: "Si les cordes [AB] et [CD] sont perpendiculaires, quelle est la valeur de COB + AOD ?"
+    en: "If the chords [AB] and [CD] are perpendicular, what is the value of angle COB + angle AOD?"
+    answer: "180°"
+    why: >-
+      An angle at the centre is twice an inscribed angle on the same arc: the angle COB is twice the angle CAB, and
+      the angle AOD twice the angle ACD. In the triangle formed by A, C and the crossing point of the chords, the
+      angle at that point is 90°, so CAB + ACD = 90° and COB + AOD = 180°.
+    official: "COB + AOD = 180°."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 174"><circle cx="100" cy="88" r="72"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="64" y1="25.65" x2="64" y2="150.35"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="37.65" y1="52" x2="162.35" y2="52"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="88" x2="64" y2="25.65"
+      stroke="currentColor" fill="none" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="100" y1="88" x2="64"
+      y2="150.35" stroke="currentColor" fill="none" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="100"
+      y1="88" x2="37.65" y2="52" stroke="currentColor" fill="none" stroke-width="0.9" stroke-dasharray="3 2.5"/><line
+      x1="100" y1="88" x2="162.35" y2="52" stroke="currentColor" fill="none" stroke-width="0.9" stroke-dasharray="3
+      2.5"/><text x="64" y="19.65" font-size="12" font-style="italic" fill="currentColor" stroke="none"
+      text-anchor="middle">A</text><text x="64" y="165.35" font-size="12" font-style="italic" fill="currentColor"
+      stroke="none" text-anchor="middle">B</text><text x="28.65" y="56" font-size="12" font-style="italic"
+      fill="currentColor" stroke="none" text-anchor="middle">C</text><text x="171.35" y="56" font-size="12"
+      font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">D</text><text x="107" y="102"
+      font-size="12" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">O</text></svg>
+    figure-alt: >-
+      A circle with centre O. Two chords cross at a right angle inside it, both away from the centre: AB is vertical,
+      to the left of the centre, with A at the top and B at the bottom; CD is horizontal, above the centre, with C on
+      the left and D on the right. The four radii OA, OB, OC and OD are drawn dashed.
+  - month: 4
+    n: 1
+    week: 14
+    fr: >-
+      Si l'on place au hasard 3 points sur un cercle, quelle est la probabilité qu'ils appartiennent tous les trois à
+      un même demi-cercle ?
+    en: >-
+      If 3 points are placed at random on a circle, what is the probability that all three of them lie on the same
+      semicircle?
+    answer: "3/4"
+    why: >-
+      Fix the first point A and let x and y be the angles from A to the other two points, measured anticlockwise, each
+      equally likely to be anything from 0° to 360°. The three points share no semicircle exactly when 180° < y < 180°
+      + x (if x ≤ 180°) or x − 180° < y < 180° (if x ≥ 180°): in the 360° by 360° square of all pairs (x, y), these
+      pairs fill two triangles that cover a quarter of it, so the probability is 3/4.
+    official: "3/4."
+  - month: 4
+    n: 2
+    week: 15
+    fr: "Trouver le plus petit nombre premier p > 2 tel que p^{3} + 7p^{2} soit un carré."
+    en: "Find the smallest prime number p > 2 such that p^{3} + 7p^{2} is a perfect square."
+    answer: "p = 29"
+    why: >-
+      p^{3} + 7p^{2} = p^{2}(p + 7) is a square exactly when p + 7 = n^{2} is one. n = 4 and n = 5 give p = 9 and p =
+      18, which are not prime, while n = 6 gives p = 29, which is (n = 3 gives p = 2, which is excluded).
+    official: "p = 29."
+  - month: 4
+    n: 3
+    week: 16
+    fr: >-
+      Jean souhaite faire des briques en forme de parallélépipèdes, toutes différentes et telles que les mesures de
+      leurs arêtes soient des nombres entiers inférieurs ou égaux à 7. Combien de briques pourra faire Jean ?
+    en: >-
+      Jean wants to make bricks in the shape of cuboids, all different, and such that the lengths of their edges are
+      whole numbers less than or equal to 7. How many bricks can Jean make?
+    answer: "84 bricks"
+    why: >-
+      A brick is fixed by its three edge lengths, in any order, each from 1 to 7. There are 7 bricks with three equal
+      edges, 7 × 6 = 42 with exactly two equal edges and (7 × 6 × 5)/6 = 35 with three different edges: 7 + 42 + 35 =
+      84.
+    official: "84 briques."
+    note: >-
+      'Parallélépipèdes' is translated as 'cuboids' (rectangular boxes, the shape of a brick), which is what the
+      authors count.
+  - month: 4
+    n: 4
+    week: 17
+    fr: >-
+      Un point P est à l'intérieur d'un triangle équilatéral ABC. Soient Q, R et S les pieds respectifs des
+      perpendiculaires aux côtés [AB], [BC] et [AC] et passant par P. Si PQ = 1 cm, PR = 2 cm et PS = 3 cm, combien
+      mesure un côté du triangle ABC ?
+    en: >-
+      A point P lies inside an equilateral triangle ABC. Let Q, R and S be the feet of the perpendiculars through P to
+      the sides [AB], [BC] and [AC] respectively. If PQ = 1 cm, PR = 2 cm and PS = 3 cm, what is the length of a side
+      of the triangle ABC?
+    answer: "4√(3) cm (about 6.93 cm)"
+    why: >-
+      The segments PA, PB and PC cut ABC into three triangles with heights 1, 2 and 3 cm on sides equal to the side a
+      of ABC, so the area of ABC is a × (1 + 2 + 3)/2 and its height is 6 cm. By Pythagoras in half of ABC, (a/2)^{2}
+      + 6^{2} = a^{2}, so a^{2} = 48 and a = 4√(3) cm.
+    official: "4√(3) cm."
+  - month: 5
+    n: 1
+    week: 18
+    fr: >-
+      Placer les nombres de 1 à 9 dans les cercles de sorte que chaque nombre à l'intérieur d'un triangle soit la
+      somme des nombres des trois cercles qui l'entourent.
+    en: >-
+      Place the numbers from 1 to 9 in the circles so that each number inside a triangle is the sum of the numbers in
+      the three circles around it.
+    answer: "4 in the centre; round the rim, clockwise from the top: 8, 6, 5, 1, 9, 2, 7, 3"
+    why: >-
+      The eight triangle numbers add up to 114, which counts each rim number twice and the centre number c eight
+      times: 2 × (45 − c) + 8c = 114, so c = 4. The two circles of the 10 triangle then hold 1 and 5, and the 5 is the
+      right-hand circle, since a 1 there would need a 10 in the circle above it; the other circles follow one by one
+      round the wheel.
+    official: >-
+      4 au centre ; autour, depuis le haut, dans le sens des aiguilles d'une montre : 8, 6, 5, 1, 9, 2, 7, 3.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 196"><path d="M111.97 16.88 A82 82 0 0 1 148.9 32.18"
+      fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M165.82 49.1 A82 82 0 0 1 181.12 86.03"
+      fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M181.12 109.97 A82 82 0 0 1 165.82 146.9"
+      fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M148.9 163.82 A82 82 0 0 1 111.97 179.12"
+      fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M88.03 179.12 A82 82 0 0 1 51.1 163.82"
+      fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M34.18 146.9 A82 82 0 0 1 18.88 109.97"
+      fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M18.88 86.03 A82 82 0 0 1 34.18 49.1" fill="none"
+      stroke="currentColor" stroke-width="1.5"/><path d="M51.1 32.18 A82 82 0 0 1 88.03 16.88" fill="none"
+      stroke="currentColor" stroke-width="1.5"/><line x1="100" y1="86" x2="100" y2="28" stroke="currentColor"
+      stroke-width="1.5"/><line x1="108.49" y1="89.51" x2="149.5" y2="48.5" stroke="currentColor"
+      stroke-width="1.5"/><line x1="112" y1="98" x2="170" y2="98" stroke="currentColor" stroke-width="1.5"/><line
+      x1="108.49" y1="106.49" x2="149.5" y2="147.5" stroke="currentColor" stroke-width="1.5"/><line x1="100" y1="110"
+      x2="100" y2="168" stroke="currentColor" stroke-width="1.5"/><line x1="91.51" y1="106.49" x2="50.5" y2="147.5"
+      stroke="currentColor" stroke-width="1.5"/><line x1="88" y1="98" x2="30" y2="98" stroke="currentColor"
+      stroke-width="1.5"/><line x1="91.51" y1="89.51" x2="50.5" y2="48.5" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="100" cy="98" r="12" fill="none" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="100" cy="16" r="12" fill="none" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="157.98" cy="40.02" r="12" fill="none" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="182" cy="98" r="12" fill="none" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="157.98" cy="155.98" r="12" fill="none" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="100" cy="180" r="12" fill="none" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="42.02" cy="155.98" r="12" fill="none" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="18" cy="98" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/><circle
+      cx="42.02" cy="40.02" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="118.83" y="57.55"
+      text-anchor="middle" font-size="14" fill="currentColor" stroke="none">18</text><text x="145.45" y="84.17"
+      text-anchor="middle" font-size="14" fill="currentColor" stroke="none">15</text><text x="145.45" y="121.83"
+      text-anchor="middle" font-size="14" fill="currentColor" stroke="none">10</text><text x="118.83" y="148.45"
+      text-anchor="middle" font-size="14" fill="currentColor" stroke="none">14</text><text x="81.17" y="148.45"
+      text-anchor="middle" font-size="14" fill="currentColor" stroke="none">15</text><text x="54.55" y="121.83"
+      text-anchor="middle" font-size="14" fill="currentColor" stroke="none">13</text><text x="54.55" y="84.17"
+      text-anchor="middle" font-size="14" fill="currentColor" stroke="none">14</text><text x="81.17" y="57.55"
+      text-anchor="middle" font-size="14" fill="currentColor" stroke="none">15</text></svg>
+    figure-alt: >-
+      A wheel: a large circle with eight small empty circles evenly spaced on it (at the top, the bottom, the left,
+      the right and the four diagonal positions) and a ninth empty circle at its centre. Eight straight spokes join
+      the centre circle to the eight circles of the rim, cutting the wheel into eight sectors, the ‘triangles’ of the
+      statement, each with a number inside. Going clockwise from the top, the sector just right of the top spoke shows
+      18, and the next ones show 15, 10, 14, 15, 13, 14 and 15, the last one just left of the top spoke.
+  - month: 5
+    n: 2
+    week: 19
+    fr: >-
+      Trouver les valeurs des entiers positifs a, b, c, d et e, strictement supérieurs à 1, qui satisfont les égalités
+      a(b + c + d + e) = 128 ; b(a + c + d + e) = 155 ; c(a + b + d + e) = 203 ; d(a + b + c + e) = 243 ; e(a + b + c
+      + d) = 275.
+    en: >-
+      Find the values of the positive integers a, b, c, d and e, strictly greater than 1, that satisfy the equalities
+      a(b + c + d + e) = 128; b(a + c + d + e) = 155; c(a + b + d + e) = 203; d(a + b + c + e) = 243; e(a + b + c + d)
+      = 275.
+    answer: "a = 4, b = 5, c = 7, d = 9, e = 11"
+    why: >-
+      155 = 5 × 31 and 203 = 7 × 29, while a sum of four of the numbers is at least 8, so b = 5 and c = 7, and a + b +
+      c + d + e = 36. Then a(36 − a) = 128 = 2^{7} leaves a = 4 (a = 32 is too big), and e(16 + d) = 275 = 25 × 11
+      with d + e = 20 gives d = 9 and e = 11.
+    official: "a = 4, b = 5, c = 7, d = 9 et e = 11."
+  - month: 5
+    n: 3
+    week: 20
+    fr: >-
+      Diviser ce carré en 4 figures égales de telle sorte que chaque figure contienne une des lettres.
+    en: "Divide this square into 4 identical pieces so that each piece contains one of the letters."
+    answer: >-
+      For instance four spirals of 16 squares, each a quarter-turn of the next about the centre of the square
+    why: >-
+      Each piece has 64/4 = 16 squares. Take as the piece of A the top row without its left-hand square (7 squares),
+      the 5 squares below the left end of that row, 3 squares to the right along the 6th row, then 1 square up onto A;
+      turned by a quarter-turn, a half-turn and three quarter-turns about the centre of the square, it gives three
+      more pieces, which fill the rest of the grid and hold D, C and B.
+    official: >-
+      Une possibilité : quatre spirales de 16 cases, chacune obtenue de la suivante par un quart de tour autour du
+      centre du carré.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 196"><line x1="34" y1="10" x2="34" y2="186"
+      stroke="currentColor" stroke-width="1"/><line x1="12" y1="32" x2="188" y2="32" stroke="currentColor"
+      stroke-width="1"/><line x1="56" y1="10" x2="56" y2="186" stroke="currentColor" stroke-width="1"/><line x1="12"
+      y1="54" x2="188" y2="54" stroke="currentColor" stroke-width="1"/><line x1="78" y1="10" x2="78" y2="186"
+      stroke="currentColor" stroke-width="1"/><line x1="12" y1="76" x2="188" y2="76" stroke="currentColor"
+      stroke-width="1"/><line x1="100" y1="10" x2="100" y2="186" stroke="currentColor" stroke-width="1"/><line x1="12"
+      y1="98" x2="188" y2="98" stroke="currentColor" stroke-width="1"/><line x1="122" y1="10" x2="122" y2="186"
+      stroke="currentColor" stroke-width="1"/><line x1="12" y1="120" x2="188" y2="120" stroke="currentColor"
+      stroke-width="1"/><line x1="144" y1="10" x2="144" y2="186" stroke="currentColor" stroke-width="1"/><line x1="12"
+      y1="142" x2="188" y2="142" stroke="currentColor" stroke-width="1"/><line x1="166" y1="10" x2="166" y2="186"
+      stroke="currentColor" stroke-width="1"/><line x1="12" y1="164" x2="188" y2="164" stroke="currentColor"
+      stroke-width="1"/><rect x="12" y="10" width="176" height="176" fill="none" stroke="currentColor"
+      stroke-width="1.5"/><text x="111" y="114" text-anchor="middle" font-size="14" fill="currentColor" stroke="none"
+      font-style="italic">A</text><text x="133" y="136" text-anchor="middle" font-size="14" fill="currentColor"
+      stroke="none" font-style="italic">B</text><text x="155" y="158" text-anchor="middle" font-size="14"
+      fill="currentColor" stroke="none" font-style="italic">C</text><text x="177" y="180" text-anchor="middle"
+      font-size="14" fill="currentColor" stroke="none" font-style="italic">D</text></svg>
+    figure-alt: >-
+      A square divided into 8 × 8 small squares by grid lines. Four of the small squares hold a letter, on the
+      diagonal that runs down to the bottom right-hand corner: A in the 5th row from the top and the 5th column from
+      the left, B in the 6th row and 6th column, C in the 7th row and 7th column, and D in the bottom right-hand
+      corner square. All the other squares are empty.
+  - month: 5
+    n: 4
+    week: 21
+    fr: >-
+      L'ensemble {1, 2, 3, 6} est interchangeable car 1 < 2 < 3 < 6 et si l'on prend les couples {1, 2} et {3, 6} avec
+      lesquels on peut former les nombres 12, 21 et 36, 63 respectivement, on a 21 × 36 = 12 × 63. Combien existe-t-il
+      d'ensembles interchangeables de 4 chiffres ?
+    en: >-
+      The set {1, 2, 3, 6} is interchangeable because 1 < 2 < 3 < 6 and, if we take the pairs {1, 2} and {3, 6}, from
+      which we can form the numbers 12, 21 and 36, 63 respectively, we have 21 × 36 = 12 × 63. How many
+      interchangeable sets of 4 digits are there?
+    answer: "5 sets: {1, 2, 3, 6}, {1, 2, 4, 8}, {2, 3, 4, 6}, {2, 3, 6, 9} and {3, 4, 6, 8}"
+    why: >-
+      For digits a < b < c < d, expanding (10b + a)(10c + d) = (10a + b)(10d + c) leaves 99bc = 99ad, so the condition
+      is ad = bc. The digits 5 and 7 cannot appear (no other digit is a multiple of them), and going through the
+      possible largest digits 6, 8 and 9 gives exactly these five sets.
+    official: "5 ensembles."
+  - month: 5
+    n: 5
+    week: 22
+    fr: >-
+      Si l'on choisit un point P dans un plan cartésien contenu dans un rectangle dont les sommets sont les points de
+      coordonnées (0, 0), (2, 0), (2, 1) et (0, 1), quelle est la probabilité que P soit plus proche de l'origine que
+      du point de coordonnées (3, 1) ?
+    en: >-
+      If a point P is chosen in a Cartesian plane, inside a rectangle whose vertices are the points with coordinates
+      (0, 0), (2, 0), (2, 1) and (0, 1), what is the probability that P is closer to the origin than to the point with
+      coordinates (3, 1)?
+    answer: "3/4"
+    why: >-
+      The points as far from the origin as from (3, 1) form the line 6x + 2y = 10, that is y = 5 − 3x, which cuts the
+      rectangle into two trapeziums. The one on the side of the origin has parallel sides 5/3 and 4/3 and height 1, so
+      its area is 3/2 out of the rectangle’s 2: the probability is 3/4.
+    official: "3/4."
+  - month: 6
+    n: 1
+    week: 23
+    fr: >-
+      Si l'on écrit les nombres de 0 à 2015 en base 3, combien de ces nombres sont des palindromes (nombres qui
+      peuvent se lire indifféremment de gauche à droite ou de droite à gauche) ?
+    en: >-
+      If the numbers from 0 to 2015 are written in base 3, how many of these numbers are palindromes (numbers that
+      read the same from left to right and from right to left)?
+    answer: "101"
+    why: >-
+      2015 is written 2202122 in base 3, so the numbers have 1 to 7 digits. There are 3, 2, 6, 6, 18 and 18
+      palindromes with 1 to 6 digits (the first digit is 1 or 2, except for 0 itself), and 54 with 7 digits, of which
+      the 6 starting with 221 or 222 are beyond 2202122: 3 + 2 + 6 + 6 + 18 + 18 + 48 = 101.
+    official: "101 nombres."
+  - month: 6
+    n: 2
+    week: 24
+    fr: >-
+      Un triangle ABC est rectangle en B. Les points M et N sont respectivement les milieux des segments [AB] et [BC].
+      Si AN = 19 cm et MC = 22 cm, quelle est la longueur du segment [AC] ?
+    en: >-
+      A triangle ABC has a right angle at B. The points M and N are the midpoints of the segments [AB] and [BC]
+      respectively. If AN = 19 cm and MC = 22 cm, what is the length of the segment [AC]?
+    answer: "26 cm"
+    why: >-
+      Pythagoras in the right triangles ABN and MBC gives AB^{2} + BC^{2}/4 = 19^{2} and BC^{2} + AB^{2}/4 = 22^{2}.
+      Solving, AB^{2} = 256 and BC^{2} = 420, so AC = √(256 + 420) = √(676) = 26 cm.
+    official: "26 cm."
+  - month: 6
+    n: 3
+    week: 25
+    fr: >-
+      Dans une école, les étudiants peuvent faire du football ou du basketball. Un cinquième des étudiants qui jouent
+      au football jouent également au basketball et un septième de ceux qui jouent au basketball jouent aussi au
+      football. Si 110 étudiants pratiquent un seul de ces deux sports, combien pratiquent les deux sports ?
+    en: >-
+      In a school, the students can play football or basketball. One fifth of the students who play football also play
+      basketball, and one seventh of those who play basketball also play football. If 110 students play only one of
+      these two sports, how many play both sports?
+    answer: "11 students"
+    why: >-
+      If d students play both sports, then 5d play football and 7d basketball, so 4d play only football and 6d only
+      basketball. Then 10d = 110 and d = 11.
+    official: "11 étudiants."
+  - month: 6
+    n: 4
+    week: 26
+    fr: >-
+      Soient p et q deux nombres premiers inférieurs à 100. Si les nombres p + 6, p + 10, q + 4, q + 10 et p + q + 1
+      sont tous premiers, quelle est la plus grande valeur que peut prendre p + q ?
+    en: >-
+      Let p and q be two prime numbers less than 100. If the numbers p + 6, p + 10, q + 4, q + 10 and p + q + 1 are
+      all prime, what is the largest value that p + q can take?
+    answer: "100 (p = 97, q = 3)"
+    why: >-
+      p = 2 and p = 3 fail (p + 6 is 8 or 9), and if p leaves a remainder of 2 when divided by 3, p + 10 is a multiple
+      of 3, so p leaves a remainder of 1. Then a remainder of 1 for q would make p + q + 1 a multiple of 3, a
+      remainder of 2 would make q + 4 one, and q = 2 gives q + 4 = 6, so q = 3. The largest prime below 100 with
+      remainder 1 is 97, and 103, 107, 7, 13 and 101 are all prime, so p + q = 100.
+    official: "100."
+  - month: 7
+    n: 1
+    week: 27
+    fr: >-
+      Dans un triangle isocèle ABC, les côtés [AB] et [AC] sont égaux. Un point D appartenant au côté [AC] est placé
+      de façon que les triangles ABD et DBC soient aussi isocèles. Si BD = BC, déterminer la mesure de l'angle BCA.
+    en: >-
+      In an isosceles triangle ABC, the sides [AB] and [AC] are equal. A point D on the side [AC] is placed so that
+      the triangles ABD and DBC are isosceles too. If BD = BC, find the size of the angle BCA.
+    answer: "72°"
+    why: >-
+      Call c the angle BCA. Since BD = BC, the angle BDC is also c, so in triangle ABD the angles are 180° − 2c at A,
+      3c − 180° at B and 180° − c at D. Making two of them equal gives c = 0°, c = 90° or c = 72°, and only 72° is
+      possible (ABC then has angles 36°, 72° and 72°).
+    official: "BCA = 72°."
+  - month: 7
+    n: 2
+    week: 28
+    fr: >-
+      La suite de nombres 5 ; 5 ; −13 ; 5 ; 5 ; 5 ; −13 ; 5 ; 5 ; −13 ; 5 ; 5 ; 5 ; −13 a la propriété suivante : la
+      somme de sept nombres consécutifs pris dans cette suite est −1 et la somme de onze nombres consécutifs est 1.
+      Combien de nombres 5 ou −13 peut-on rajouter à droite de cette suite de manière que la propriété soit conservée
+      ?
+    en: >-
+      The sequence of numbers 5, 5, −13, 5, 5, 5, −13, 5, 5, −13, 5, 5, 5, −13 has the following property: the sum of
+      any seven consecutive numbers taken from it is −1 and the sum of any eleven consecutive numbers is 1. How many
+      numbers, each equal to 5 or −13, can be added to the right of this sequence so that the property still holds?
+    answer: "2 (both equal to 5)"
+    why: >-
+      The last six numbers add up to −6, so a sum of −1 for seven forces the next number to be 5, and in the same way
+      the one after it. A third number would follow six numbers adding up to 12, so it would have to be −13, while the
+      ten before it add up to −4, so it would have to be 5: impossible.
+    official: "Seulement 2 nombres."
+  - month: 7
+    n: 3
+    week: 29
+    fr: >-
+      Combien de nombres à trois chiffres sont divisibles par 45 et sont tels que leurs chiffres, mis dans un ordre
+      donné, forment une progression arithmétique ?
+    en: >-
+      How many three-digit numbers are divisible by 45 and have digits that, arranged in some order, form an
+      arithmetic progression?
+    answer: "6 (135, 315, 360, 630, 675 and 765)"
+    why: >-
+      The number ends in 0 or 5 and its digit sum is a multiple of 9. Ending in 0, the digits are 0, r and 2r with 3r
+      a multiple of 9, so r = 3: 360 and 630. Ending in 5, the digits 5, 5 + r, 5 + 2r need 15 + 3r to be a multiple
+      of 9 (r = −2 or 1: 135, 315, 675, 765), while 5 − r, 5, 5 + r always add up to 15.
+    official: "6 nombres."
+  - month: 7
+    n: 4
+    week: 30
+    fr: >-
+      Compléter ce tableau avec les nombres entiers de 1 à 9 de sorte que la moyenne de chaque ligne et de chaque
+      colonne soit la même.
+    en: >-
+      Fill in this grid with the whole numbers from 1 to 9 so that every row and every column has the same mean.
+    answer: "For example, row by row from the top: 9, 1 / 2, 6, 7, 5 / 4, 8, 3 (every mean is 5)"
+    why: >-
+      The cell alone in its column equals the common mean m, and the three rows hold 9 numbers adding up to 9m = 45,
+      so m = 5. That cell is 5, the first two columns must add up to 15, the third to 10, the top row to 10 and the
+      bottom row to 15, which the grid above does (there are 8 such grids in all).
+    official: "9, 1 / 2, 6, 7, 5 / 4, 8, 3 (ligne par ligne). Cette solution n'est pas unique."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><rect x="20" y="10" width="40" height="40"
+      fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="60" y="10" width="40" height="40" fill="none"
+      stroke="currentColor" stroke-width="1.5"/><rect x="20" y="50" width="40" height="40" fill="none"
+      stroke="currentColor" stroke-width="1.5"/><rect x="60" y="50" width="40" height="40" fill="none"
+      stroke="currentColor" stroke-width="1.5"/><rect x="100" y="50" width="40" height="40" fill="none"
+      stroke="currentColor" stroke-width="1.5"/><rect x="140" y="50" width="40" height="40" fill="none"
+      stroke="currentColor" stroke-width="1.5"/><rect x="20" y="90" width="40" height="40" fill="none"
+      stroke="currentColor" stroke-width="1.5"/><rect x="60" y="90" width="40" height="40" fill="none"
+      stroke="currentColor" stroke-width="1.5"/><rect x="100" y="90" width="40" height="40" fill="none"
+      stroke="currentColor" stroke-width="1.5"/></svg>
+    figure-alt: >-
+      A grid of nine equal square cells in three rows that all start at the same left edge: 2 cells in the top row, 4
+      in the middle row and 3 in the bottom row. The columns, from left to right, therefore have 3, 3, 2 and 1 cells:
+      the fourth cell of the middle row sticks out on the right on its own. All the cells are empty.
+  - month: 7
+    n: 5
+    week: 31
+    fr: >-
+      On considère un nombre à deux chiffres et on multiplie les deux chiffres. Si le résultat est un nombre à un
+      chiffre, on l'appelle l'« image » du nombre de départ. Si le résultat est un nombre à deux chiffres, on répète
+      l'opération jusqu'à obtenir un nombre à un chiffre qui sera son « image ». Combien de nombres à deux chiffres
+      ont pour « image » 8 ?
+    en: >-
+      Take a two-digit number and multiply its two digits. If the result is a one-digit number, it is called the
+      “image” of the starting number. If the result is a two-digit number, the operation is repeated until a one-digit
+      number is reached, which will be its “image”. How many two-digit numbers have 8 as their “image”?
+    answer: "22"
+    why: >-
+      Work backwards from 8 = 1 × 8 = 2 × 4: first 18, 81, 24, 42; then the numbers whose digits multiply to one of
+      these: 29, 92, 36, 63, 99, 38, 83, 46, 64, 67, 76; then 49, 94, 66 (to 36), 79, 97 (to 63) and 88 (to 64);
+      finally 77 (to 49). That makes 4 + 11 + 6 + 1 = 22.
+    official: "22 nombres."
+  - month: 8
+    n: 1
+    week: 32
+    fr: >-
+      Un cube d'arête n cm est peint, puis découpé en n^{3} petits cubes d'arête 1 cm. Ainsi certains de ces petits
+      cubes n'ont aucune face peinte, d'autres en ont une, deux ou trois. Pour quel nombre n le nombre de cubes qui
+      n'ont pas de face peinte est-il égal à celui des cubes qui n'ont qu'une seule face peinte ?
+    en: >-
+      A cube with edges n cm long is painted, then cut into n^{3} small cubes with edges 1 cm long. So some of these
+      small cubes have no painted face, and others have one, two or three. For which number n is the number of cubes
+      with no painted face equal to the number of cubes with only one painted face?
+    answer: "n = 8"
+    why: >-
+      The cubes with no painted face form the inner cube, (n − 2)^{3} of them; those with exactly one painted face lie
+      in the middle of the six faces, 6(n − 2)^{2} of them. These are equal when n − 2 = 6, that is n = 8 (216 of
+      each).
+    official: "n = 8."
+  - month: 8
+    n: 2
+    week: 33
+    fr: >-
+      Étant donnés 7 points sur une droite, on colorie en rouge les milieux de tous les segments déterminés par ces
+      points. Trouver la quantité minimale de points rouges.
+    en: >-
+      Given 7 points on a line, the midpoints of all the segments they determine are coloured red. Find the smallest
+      possible number of red points.
+    answer: "11"
+    why: >-
+      Number the points from left to right. The midpoints of the segments from the first point to each of the six
+      others, then from the second, third, …, sixth point to the last one, increase strictly, so there are at least 6
+      + 5 = 11 red points. The points 0, 2, 4, …, 12 give exactly 11 midpoints, 1 to 11.
+    official: "11 points."
+  - month: 8
+    n: 3
+    week: 34
+    fr: >-
+      Trouver le plus petit entier positif N tel qu'il y ait exactement 25 entiers x satisfaisant l'inégalité 2 ≤ N/x
+      ≤ 5.
+    en: >-
+      Find the smallest positive integer N such that exactly 25 integers x satisfy the inequality 2 ≤ N/x ≤ 5.
+    answer: "N = 80"
+    why: >-
+      For N > 0 the inequality forces x > 0 and means N/5 ≤ x ≤ N/2. For N = 80 that is 16 ≤ x ≤ 40, exactly 25
+      integers, while for every smaller N the interval holds at most 24 of them (for N = 79, x runs from 16 to 39).
+    official: "80."
+  - month: 8
+    n: 4
+    week: 35
+    fr: >-
+      Combien de triplets de nombres premiers (p, q, r) satisfont l'équation p + q^{2} + r^{3} = 200 ?
+    en: "How many triples of prime numbers (p, q, r) satisfy the equation p + q^{2} + r^{3} = 200?"
+    answer: "4"
+    why: >-
+      200 is even, so one of p, q, r is 2; also q^{2} < 200 and r^{3} < 200 give q ≤ 13 and r ≤ 5. Going through the
+      cases leaves (71, 2, 5), (167, 5, 2), (71, 11, 2) and (23, 13, 2).
+    official: "4 triplets."
+  - month: 9
+    n: 1
+    week: 36
+    fr: >-
+      Si l'aire du carré le plus grand est de 16 cm^{2}, combien vaut l'aire de la région coloriée ?
+    en: "If the area of the largest square is 16 cm^{2}, what is the area of the coloured region?"
+    answer: "7 cm^{2}"
+    why: >-
+      The large square has side 4 cm, so the corner squares are 1 cm by 1 cm, the side rectangles 2 cm by 1 cm and the
+      central square 2 cm by 2 cm. The coloured parts are 4 half corner squares (0.5 cm^{2} each), 4 triangles of base
+      2 cm and height 1 cm (1 cm^{2} each) and the tilted square (2 cm^{2}) minus the white square (1 cm^{2}): 2 + 4 +
+      1 = 7 cm^{2}.
+    official: "7 cm^{2}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><polygon points="55,10 10,55 55,55" class="shade"
+      stroke="none"/><polygon points="145,10 190,55 145,55" class="shade" stroke="none"/><polygon points="10,145
+      55,190 55,145" class="shade" stroke="none"/><polygon points="190,145 145,190 145,145" class="shade"
+      stroke="none"/><polygon points="55,55 100,10 145,55" class="shade" stroke="none"/><polygon points="55,145
+      100,190 145,145" class="shade" stroke="none"/><polygon points="55,55 10,100 55,145" class="shade"
+      stroke="none"/><polygon points="145,55 190,100 145,145" class="shade" stroke="none"/><polygon points="100,55
+      77.5,77.5 122.5,77.5" class="shade" stroke="none"/><polygon points="145,100 122.5,77.5 122.5,122.5"
+      class="shade" stroke="none"/><polygon points="100,145 122.5,122.5 77.5,122.5" class="shade"
+      stroke="none"/><polygon points="55,100 77.5,122.5 77.5,77.5" class="shade" stroke="none"/><line x1="55" y1="10"
+      x2="55" y2="190" stroke="currentColor" stroke-width="1.5"/><line x1="145" y1="10" x2="145" y2="190"
+      stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="55" x2="190" y2="55" stroke="currentColor"
+      stroke-width="1.5"/><line x1="10" y1="145" x2="190" y2="145" stroke="currentColor" stroke-width="1.5"/><line
+      x1="55" y1="10" x2="10" y2="55" stroke="currentColor" stroke-width="1.5"/><line x1="145" y1="10" x2="190"
+      y2="55" stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="145" x2="55" y2="190" stroke="currentColor"
+      stroke-width="1.5"/><line x1="190" y1="145" x2="145" y2="190" stroke="currentColor"
+      stroke-width="1.5"/><polyline points="55,55 100,10 145,55" fill="none" stroke="currentColor" stroke-width="1.5"
+      stroke-linejoin="round"/><polyline points="55,145 100,190 145,145" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linejoin="round"/><polyline points="55,55 10,100 55,145" fill="none"
+      stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><polyline points="145,55 190,100 145,145"
+      fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><polygon points="100,55 145,100
+      100,145 55,100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="77.5"
+      y="77.5" width="45" height="45" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10"
+      width="180" height="180" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    figure-alt: >-
+      A large square cut by two vertical and two horizontal lines into a 3 by 3 grid whose middle row and middle
+      column are twice as wide as the outer ones: four small squares at the corners, four rectangles along the sides
+      and a square in the centre. Each corner square is cut by its diagonal that misses the corner of the large
+      square, and its half on the side of the centre is coloured. In each side rectangle, a coloured triangle has the
+      rectangle’s inner side as its base and the midpoint of the large square’s side as its apex. In the central
+      square, a tilted square joins the midpoints of its sides, and inside that a smaller upright white square joins
+      the midpoints of the tilted square’s sides; the four triangles between the two are coloured.
+  - month: 9
+    n: 2
+    week: 37
+    fr: >-
+      Ana dessine un rectangle avec deux côtés jaunes de 24 cm et deux côtés rouges de 36 cm. Ensuite, elle peint
+      chaque point du rectangle de la couleur du côté le plus proche. Trouver l'aire de la région jaune.
+    en: >-
+      Ana draws a rectangle with two yellow sides of 24 cm and two red sides of 36 cm. Then she paints each point of
+      the rectangle the colour of the nearest side. Find the area of the yellow region.
+    answer: "288 cm^{2}"
+    why: >-
+      The points as near to a yellow side as to a red one lie on the bisectors of the corners. Next to each yellow
+      side they cut off a right isosceles triangle with that 24 cm side as hypotenuse and height 12 cm, of area 144
+      cm^{2}; the two triangles make 288 cm^{2}.
+    official: "288 cm^{2}."
+  - month: 9
+    n: 3
+    week: 38
+    fr: >-
+      Déterminer toutes les paires (x, y) de nombres réels telles que xy + 1/x + 1/y = 1/(xy) + x + y.
+    en: "Find all pairs (x, y) of real numbers such that xy + 1/x + 1/y = 1/(xy) + x + y."
+    answer: "(1, y), (x, 1) and (x, 1/x), for any non-zero x and y"
+    why: >-
+      x and y cannot be 0. Multiplying by xy and moving everything to one side gives x^{2}y^{2} − x^{2}y − xy^{2} + x
+      + y − 1 = 0, which factorises as (x − 1)(y − 1)(xy − 1) = 0: so x = 1, y = 1 or xy = 1.
+    official: "(1, y), (x, 1) et (x, 1/x), avec x et y non nuls."
+  - month: 9
+    n: 4
+    week: 39
+    fr: >-
+      Trois nombres premiers ont les formes suivantes : AA, BAB et AAAC. En sachant que chaque lettre représente un
+      chiffre différent, quelles sont les valeurs possibles pour B ?
+    en: >-
+      Three prime numbers have the following forms: AA, BAB and AAAC. Given that each letter stands for a different
+      digit, what are the possible values of B?
+    answer: "B = 3 or B = 9"
+    why: >-
+      AA = 11 × A is prime only for A = 1. Among 1110 to 1119 only 1117 is prime, so C = 7, and among the numbers B1B
+      only 313 and 919 are prime.
+    official: "B = 3 ou B = 9."
+  - month: 10
+    n: 1
+    week: 40
+    fr: >-
+      La division de 80 par un entier positif n donne un reste égal à 4. Quel reste obtiendrait-on pour la division de
+      155 par n ?
+    en: >-
+      Dividing 80 by a positive integer n leaves a remainder of 4. What remainder would dividing 155 by n leave?
+    answer: "3"
+    why: >-
+      80 − 4 = 76 = 2^{2} × 19 is a multiple of n, and n > 4 because the remainder is 4, so n is 19, 38 or 76. All
+      three divide 152 = 155 − 3, so the remainder is 3 whichever n it is.
+    official: "3."
+  - month: 10
+    n: 2
+    week: 41
+    fr: "Découper la figure en trois parties qui peuvent se réassembler en un rectangle."
+    en: "Cut the figure into three pieces that can be put back together to form a rectangle."
+    answer: >-
+      Cut from the apex to the midpoint of one wall, then on to the bottom corner of the other wall: the three pieces
+      form a square of side (√(5)/2)x
+    why: >-
+      The two cuts meet at a right angle and are both (√(5)/2)x long, so the big piece already holds a corner and two
+      sides of a square of side (√(5)/2)x, and the two small triangles fill the rest of it. The areas agree: x^{2} +
+      x^{2}/4 = 5x^{2}/4 = ((√(5)/2)x)^{2}.
+    official: >-
+      Coupes du sommet du toit au milieu du côté droit, puis de ce point au coin inférieur gauche (angle droit entre
+      les deux) ; les trois morceaux forment un carré.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 212"><polygon points="28,170 128,170 128,70 78,20
+      28,70" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="28" y1="70"
+      x2="128" y2="70" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="4 3"/><polyline
+      points="72.34,25.66 78,31.31 83.66,25.66" stroke="currentColor" fill="none" stroke-width="1"/><line x1="28"
+      y1="188" x2="128" y2="188" stroke="currentColor" fill="none" stroke-width="1"/><line x1="28" y1="182" x2="28"
+      y2="194" stroke="currentColor" fill="none" stroke-width="1"/><line x1="128" y1="182" x2="128" y2="194"
+      stroke="currentColor" fill="none" stroke-width="1"/><polygon points="28,188 35,185.2 35,190.8"
+      fill="currentColor" stroke="none"/><polygon points="128,188 121,190.8 121,185.2" fill="currentColor"
+      stroke="none"/><text x="78" y="204" fill="currentColor" stroke="none" text-anchor="middle" font-size="12"
+      font-style="italic">x</text><line x1="148" y1="20" x2="148" y2="170" stroke="currentColor" fill="none"
+      stroke-width="1"/><line x1="142" y1="20" x2="154" y2="20" stroke="currentColor" fill="none"
+      stroke-width="1"/><line x1="142" y1="70" x2="154" y2="70" stroke="currentColor" fill="none"
+      stroke-width="1"/><line x1="142" y1="170" x2="154" y2="170" stroke="currentColor" fill="none"
+      stroke-width="1"/><polygon points="148,20 150.8,27 145.2,27" fill="currentColor" stroke="none"/><polygon
+      points="148,70 145.2,63 150.8,63" fill="currentColor" stroke="none"/><polygon points="148,70 150.8,77 145.2,77"
+      fill="currentColor" stroke="none"/><polygon points="148,170 145.2,163 150.8,163" fill="currentColor"
+      stroke="none"/><text x="165" y="49" fill="currentColor" stroke="none" text-anchor="middle"
+      font-size="12">½<tspan font-style="italic">x</tspan></text><text x="160" y="124" fill="currentColor"
+      stroke="none" text-anchor="middle" font-size="12" font-style="italic">x</text></svg>
+    figure-alt: >-
+      A house shape: a square of side x, its width x marked under it and its height x on the right, with a roof on
+      top: a triangle whose two sloping sides meet at the apex, above the middle of the square, at a right angle
+      (marked with a small square). The height of the roof, marked on the right, is ½x. The top side of the square,
+      under the roof, is dashed.
+  - month: 10
+    n: 3
+    week: 42
+    fr: "Si 2^{2015} a m chiffres et que 5^{2015} en a n, déterminer la valeur de m + n."
+    en: "If 2^{2015} has m digits and 5^{2015} has n digits, find the value of m + n."
+    answer: "m + n = 2016"
+    why: >-
+      Neither power is a power of 10, so 10^{m−1} < 2^{2015} < 10^{m} and 10^{n−1} < 5^{2015} < 10^{n}. Multiplying,
+      10^{m+n−2} < 10^{2015} < 10^{m+n}, so m + n − 1 = 2015.
+    official: "m + n = 2016."
+  - month: 10
+    n: 4
+    week: 43
+    fr: >-
+      Trouver tous les triplets d'entiers strictement positifs (x, y, z) tels que xyz + xy + +yz + zx + x + y + z =
+      243.
+    en: >-
+      Find all triples of positive integers (x, y, z) such that xyz + xy + yz + zx + x + y + z = 243.
+    answer: "(1, 1, 60), (1, 60, 1) and (60, 1, 1)"
+    why: >-
+      Adding 1 to both sides gives (x + 1)(y + 1)(z + 1) = 244 = 2 × 2 × 61. Each factor is at least 2 and 61 is
+      prime, so the factors are 2, 2 and 61 in some order.
+    official: "(1, 1, 60), (1, 60, 1), (60, 1, 1)."
+    note: "The English leaves out the stray second plus sign that the French prints before yz."
+  - month: 10
+    n: 5
+    week: 44
+    fr: >-
+      Dans le quadrilatère ABCD, AC = BC + CD. L'angle BCD mesure 120° et sa bissectrice est AC. Déterminer la
+      longueur BD.
+    en: >-
+      In the quadrilateral ABCD, AC = BC + CD. The angle BCD measures 120° and its bisector is AC. Find the length BD.
+    answer: "5 cm"
+    why: >-
+      Take P on AC with CP = CD; then AP = BC, and triangle DPC is equilateral because its angle at C is 60°. So PD =
+      CD and the angle APD is 120°, like the angle BCD: the triangles APD and BCD are congruent, and BD = AD = 5 cm.
+    official: "5 cm."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 165"><polygon points="30,52.12 117.02,142.61 170,89.63
+      151.88,22" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="30"
+      y1="52.12" x2="170" y2="89.63" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="117.02"
+      y1="142.61" x2="151.88" y2="22" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M162.22 97.41 A11
+      11 0 0 1 167.15 79.01" stroke="currentColor" fill="none" stroke-width="1"/><text x="21" y="56.12"
+      fill="currentColor" stroke="none" text-anchor="middle" font-size="12" font-style="italic">A</text><text
+      x="117.02" y="157.61" fill="currentColor" stroke="none" text-anchor="middle" font-size="12"
+      font-style="italic">B</text><text x="180" y="93.63" fill="currentColor" stroke="none" text-anchor="middle"
+      font-size="12" font-style="italic">C</text><text x="153.88" y="15" fill="currentColor" stroke="none"
+      text-anchor="middle" font-size="12" font-style="italic">D</text><text x="88.78" y="31.32" fill="currentColor"
+      stroke="none" text-anchor="middle" font-size="12">5 cm</text></svg>
+    figure-alt: >-
+      A quadrilateral ABCD: A on the far left, D at the top right, C on the right and B at the bottom, so that its
+      sides are AB, BC, CD and DA. Both diagonals, AC and BD, are drawn. The side AD is marked 5 cm, and the angle BCD
+      at C is marked with an arc.
+  - month: 11
+    n: 1
+    week: 45
+    fr: >-
+      Trouver tous les nombres strictement positifs x qui satisfont l'équation √(x^{x}) = x^{√(x)}.
+    en: "Find all positive numbers x that satisfy the equation √(x^{x}) = x^{√(x)}."
+    answer: "x = 1 and x = 4"
+    why: >-
+      The left-hand side is x^{x/2}. Apart from x = 1, where both sides are 1, the two exponents must be equal: x/2 =
+      √(x), so x = 4, and indeed √(4^{4}) = 16 = 4^{2}.
+    official: "x = 1 et x = 4."
+  - month: 11
+    n: 2
+    week: 46
+    fr: >-
+      Est-il possible de placer un nombre dans chaque case de la grille de façon que la somme des nombres dans chaque
+      colonne, chaque ligne et les deux diagonales soit la même ?
+    en: >-
+      Is it possible to put a number in each square of the grid so that the sum of the numbers in each column, each
+      row and both diagonals is the same?
+    answer: "Yes"
+    why: >-
+      Setting the sums equal two at a time fixes the empty squares one after another, and the only filling is 35.5,
+      −3, 20 in the top row, 2, 17.5, 33 in the middle row and 15, 38, −0.5 in the bottom row: every row, column and
+      diagonal adds up to 52.5. It cannot be done with whole numbers only.
+    official: "Oui."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136"><rect x="40" y="8" width="120" height="120"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="80" y1="8" x2="80" y2="128"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="48" x2="160" y2="48"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="120" y1="8" x2="120" y2="128"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="88" x2="160" y2="88"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="100" y="34" fill="currentColor" stroke="none"
+      text-anchor="middle" font-size="17">−3</text><text x="140" y="34" fill="currentColor" stroke="none"
+      text-anchor="middle" font-size="17">20</text><text x="60" y="74" fill="currentColor" stroke="none"
+      text-anchor="middle" font-size="17">2</text></svg>
+    figure-alt: >-
+      A 3 by 3 grid. In the top row, the middle square holds −3 and the right-hand square 20; in the middle row, the
+      left-hand square holds 2. The other six squares are empty.
+  - month: 11
+    n: 3
+    week: 47
+    fr: >-
+      En échangeant les chiffres des unités et des dizaines, les résultats des multiplications suivantes ne changent
+      pas : 12 × 42 = 21 × 24 = 504 ; 24 × 84 = 42 × 48 = 2 016. Est-il possible de trouver trois autres
+      multiplications ayant cette propriété.
+    en: >-
+      Swapping the units and tens digits does not change the results of the following multiplications: 12 × 42 = 21 ×
+      24 = 504 and 24 × 84 = 42 × 48 = 2016. Is it possible to find three other multiplications with this property?
+    answer: "Yes, for example 12 × 63 = 21 × 36, 12 × 84 = 21 × 48 and 13 × 93 = 31 × 39"
+    why: >-
+      If the two numbers have digits a, b and c, d, then (10a + b)(10c + d) − (10b + a)(10d + c) = 99(ac − bd), so the
+      product does not change exactly when ac = bd. 1 × 6 = 2 × 3, 1 × 8 = 2 × 4 and 1 × 9 = 3 × 3 give the three
+      examples (756, 1008 and 1209).
+    official: "Oui."
+  - month: 11
+    n: 4
+    week: 48
+    fr: >-
+      On considère les 120 nombres à quatre chiffres distincts formés uniquement à l'aide des chiffres 1, 2, 3, 4 et
+      5. La somme de ces 120 nombres donne un résultat S. Calculer la somme des chiffres de S.
+    en: >-
+      Consider the 120 numbers with four different digits made only from the digits 1, 2, 3, 4 and 5. Adding these 120
+      numbers gives a result S. Find the sum of the digits of S.
+    answer: "36"
+    why: >-
+      In each of the four places, each of the digits 1 to 5 appears 24 times, which makes 24 × 15 = 360 per place. So
+      S = 360 × 1111 = 399960, whose digits add up to 36.
+    official: "36."
+  - month: 12
+    n: 1
+    week: 49
+    fr: >-
+      Le centre du cercle a est sur le cercle b et le centre du cercle b est sur le cercle c. Quel est le rapport
+      entre l'aire de la partie coloriée et l'aire de la partie non coloriée ?
+    en: >-
+      The centre of circle a lies on circle b, and the centre of circle b lies on circle c. What is the ratio of the
+      area of the coloured part to the area of the uncoloured part?
+    answer: "3/13"
+    why: >-
+      As the circles touch at one point, each radius is half the one before: 4r, 2r and r. The coloured part has area
+      4πr^{2} − πr^{2} = 3πr^{2} and the rest of circle a 16πr^{2} − 3πr^{2} = 13πr^{2}.
+    official: "3/13."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 162"><path class="shade" stroke="none" d="M164 90 A32
+      32 0 1 0 100 90 A32 32 0 1 0 164 90 Z M164 90 A16 16 0 1 1 132 90 A16 16 0 1 1 164 90 Z"/><circle cx="100"
+      cy="90" r="64" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="132" cy="90" r="32"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="148" cy="90" r="16" stroke="currentColor"
+      fill="none" stroke-width="1.5"/><text x="100" y="20" fill="currentColor" stroke="none" text-anchor="middle"
+      font-size="13" font-style="italic">a</text><text x="138" y="52" fill="currentColor" stroke="none"
+      text-anchor="middle" font-size="13" font-style="italic">b</text><text x="148" y="94.5" fill="currentColor"
+      stroke="none" text-anchor="middle" font-size="13" font-style="italic">c</text></svg>
+    figure-alt: >-
+      Three circles that touch at one point, on the right: a large circle a, a medium circle b inside it and a small
+      circle c inside b. The centre of a lies on circle b, and the centre of b on circle c. The ring inside b and
+      outside c is coloured; the inside of c and the rest of a are not.
+  - month: 12
+    n: 2
+    week: 50
+    fr: >-
+      Peut-on extraire sept nombres distincts de l'ensemble {1, 2, 3, 4, 6, 7, 8, 9} de sorte que leur somme soit un
+      multiple de 5 ?
+    en: >-
+      Can seven different numbers be taken from the set {1, 2, 3, 4, 6, 7, 8, 9} so that their sum is a multiple of 5?
+    answer: "No"
+    why: >-
+      The eight numbers add up to 40, a multiple of 5. Taking seven of them means leaving one out, and the sum stays a
+      multiple of 5 only if the number left out is one, which none of them is.
+    official: "Non."
+  - month: 12
+    n: 3
+    week: 51
+    fr: >-
+      Le code d'un coffre-fort est un nombre à six chiffres qui utilise chacun des chiffres de 1 à 6 exactement une
+      fois. Si le code est pair et si parmi deux chiffres consécutifs l'un est toujours multiple de l'autre, quel est
+      le code ?
+    en: >-
+      The code of a safe is a six-digit number that uses each of the digits from 1 to 6 exactly once. If the code is
+      even and, of any two adjacent digits, one is always a multiple of the other, what is the code?
+    answer: "513624"
+    why: >-
+      5 divides no other digit and is a multiple only of 1, so it stands at one end, next to 1; as the code is even,
+      it starts 51. Of 2, 3, 4 and 6, the 3 can only stand next to 6 and the 4 only next to 2, so the code ends 3624
+      or 4263, and only the first is even.
+    official: "513 624."
+  - month: 12
+    n: 4
+    week: 52
+    fr: "Si x = √(5√(3√(5√(3…)))), quelle est la valeur de x^{3} ?"
+    en: "If x = √(5√(3√(5√(3…)))), what is the value of x^{3}?"
+    answer: "75"
+    why: >-
+      Squaring gives x^{2} = 5√(3√(5√(3…))) = 5√(3x). Squaring again gives x^{4} = 75x, and as x is not 0, x^{3} = 75.
+    official: "x^{3} = 75."

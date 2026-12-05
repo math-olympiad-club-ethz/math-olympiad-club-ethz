@@ -1,0 +1,816 @@
+# The weekly challenges of the Calendrier mathématique 2019, as Images des Mathématiques published them (one a
+# week, with the authors' solution the week after), those not already in this folder's months.  fr and official: as
+# published (official: the answer of the authors' solution).  en, answer, why and the figures: written by AI on
+# 2026-12-05 from the pages Antoine saved; no person has checked them yet.  note: where the English departs from the
+# French, and why.  hold: keeps a challenge off the website (bank/riddles.py).
+source: https://images.math.cnrs.fr/billets/defis-du-calendrier-2019/
+defis:
+  - month: 1
+    n: 1
+    week: 1
+    fr: "Quel est le chiffre des unités de S = 1! + 2! + 3! + ··· + 99! (où n! = 1 × 2 × ... × n) ?"
+    en: "What is the units digit of S = 1! + 2! + 3! + ··· + 99! (where n! = 1 × 2 × ... × n)?"
+    answer: "3"
+    why: >-
+      From 5! = 120 on, every factorial is a multiple of 10 and ends in 0, so S ends like 1! + 2! + 3! + 4! = 33.
+    official: "3."
+  - month: 1
+    n: 2
+    week: 2
+    fr: >-
+      Pierre et Louis montent en marchant un escalier mécanique en mouvement. Lorsque Pierre arrive en haut de
+      l'escalier, il a monté 21 marches alors que Louis, avec une vitesse double de celle de Pierre, en a monté 28.
+      Combien de marches l'escalier possède-t-il au repos ?
+    en: >-
+      Pierre and Louis walk up a moving escalator. When Pierre reaches the top of the escalator, he has climbed 21
+      steps, whereas Louis, walking at twice Pierre’s speed, has climbed 28. How many steps does the escalator have
+      when it is not moving?
+    answer: "42 steps"
+    why: >-
+      Louis’s 28 steps take him as long as 14 steps take Pierre, so Louis is on the escalator for 2/3 of Pierre’s time
+      and it carries him 2/3 as far. With x steps in all, x − 28 = (2/3)(x − 21), so x = 42.
+    official: "42 marches."
+  - month: 1
+    n: 3
+    week: 3
+    fr: >-
+      Quel est le plus petit multiple positif de 1998 qui contient uniquement les chiffres 0 et 3 ?
+    en: "What is the smallest positive multiple of 1998 whose only digits are 0 and 3?"
+    answer: "3333333330 (= 1998 × 1668335)"
+    why: >-
+      The number must be even, so it ends in 0, and dividing it by 3 gives a number written with 0s and 1s that must
+      be a multiple of 9 (1998 = 2 × 27 × 37): it needs at least nine 1s. The smallest candidate, 1111111110, works:
+      3333333330 = 1998 × 1668335.
+    official: "3 333 333 330."
+  - month: 1
+    n: 4
+    week: 4
+    fr: >-
+      Ernest est parti en vacances durant quelques jours et il a noté qu'il a plu sept fois durant ses vacances. Quand
+      il pleuvait le matin, le temps était clair l'après-midi. De plus, il n'a pas plu cinq après-midi et six matins.
+      Combien de jours ont duré les vacances d'Ernest ?
+    en: >-
+      Ernest went on holiday for a few days and noted that it rained seven times during his holiday. When it rained in
+      the morning, the afternoon was clear. Moreover, there were five afternoons and six mornings without rain. How
+      many days did Ernest’s holiday last?
+    answer: "9 days"
+    why: >-
+      Over n days it rained on n − 6 mornings and n − 5 afternoons, never both on the same day, so (n − 6) + (n − 5) =
+      7 and n = 9.
+    official: "9 jours."
+  - month: 2
+    n: 1
+    week: 5
+    fr: >-
+      Deux bulles de savon, assimilées à des sphères, ont leurs centres séparés de 50 mm et leurs rayons mesurent
+      respectivement 40 mm et 30 mm. Les deux bulles sont collées et leur intersection forme un cercle. Quel est le
+      rayon de ce cercle ?
+    en: >-
+      Two soap bubbles, taken to be spheres, have their centres 50 mm apart, and their radii measure 40 mm and 30 mm
+      respectively. The two bubbles are stuck together and their intersection forms a circle. What is the radius of
+      this circle?
+    answer: "24 mm"
+    why: >-
+      A cut through the two centres shows a triangle with sides 30, 40 and 50 mm, right-angled since 30^{2} + 40^{2} =
+      50^{2}. The radius of the circle is the height of this triangle onto the side of 50 mm: 30 × 40/50 = 24 mm.
+    official: "24 mm."
+  - month: 2
+    n: 2
+    week: 6
+    fr: >-
+      Trouvez dix entiers positifs distincts tels que chacun d'entre eux divise la somme de ces dix nombres.
+    en: >-
+      Find ten distinct positive integers such that each of them divides the sum of the ten numbers.
+    answer: "For example 1, 2, 3, 6, 12, 24, 48, 96, 192, 384"
+    why: >-
+      Start with 1, 2, 3 and make each next number the sum of all those before it: 6, 12, 24, ..., 384. The ten
+      numbers add up to 768 = 2 × 384 = 2^{8} × 3, which each of them divides.
+    official: "Une solution est 1, 2, 3, 6, 12, 24, 48, 96, 192, 384."
+  - month: 2
+    n: 3
+    week: 7
+    fr: >-
+      Les nombres dans les grands cercles sont la somme des nombres écrits dans les petits cercles adjacents à chacun
+      d'eux. Quelle est la somme des nombres dans les petits cercles ?
+    en: >-
+      The number in each large circle is the sum of the numbers written in the small circles next to it. What is the
+      sum of the numbers in the small circles?
+    answer: "11"
+    why: >-
+      The figure says that x + y = 5, x + z = 7 and y + z = 10. Adding the three gives 2(x + y + z) = 22, so x + y + z
+      = 11 (with x = 1, y = 4, z = 6).
+    official: "11."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 168"><line x1="94.6" y1="27.6" x2="70.8" y2="70"
+      stroke="currentColor" stroke-width="1.5"/><line x1="55.2" y1="98" x2="31.4" y2="140.4" stroke="currentColor"
+      stroke-width="1.5"/><line x1="105.4" y1="27.6" x2="129.2" y2="70" stroke="currentColor"
+      stroke-width="1.5"/><line x1="144.8" y1="98" x2="168.6" y2="140.4" stroke="currentColor"
+      stroke-width="1.5"/><line x1="37" y1="150" x2="84" y2="150" stroke="currentColor" stroke-width="1.5"/><line
+      x1="116" y1="150" x2="163" y2="150" stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="18" r="11"
+      fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="26" cy="150" r="11" fill="none"
+      stroke="currentColor" stroke-width="1.5"/><circle cx="174" cy="150" r="11" fill="none" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="63" cy="84" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><circle
+      cx="137" cy="84" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="150" r="16"
+      fill="none" stroke="currentColor" stroke-width="1.5"/><text x="100" y="18" font-size="13" font-style="italic"
+      text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">x</text><text x="26" y="150"
+      font-size="13" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">y</text><text x="174" y="150" font-size="13" font-style="italic" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">z</text><text x="63" y="84" font-size="14"
+      text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">5</text><text x="137" y="84"
+      font-size="14" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">7</text><text
+      x="100" y="150" font-size="14" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">10</text></svg>
+    figure-alt: >-
+      A triangle with circles on it, joined by its sides: a small circle at each corner, holding x (top), y (bottom
+      left) and z (bottom right), and a large circle in the middle of each side, holding 5 (left side, between x and
+      y), 7 (right side, between x and z) and 10 (bottom side, between y and z).
+  - month: 2
+    n: 4
+    week: 8
+    fr: >-
+      Deux nombres positifs sont tels que leur somme est inférieure ou égale à leur produit. Quelle est la valeur
+      minimale de leur somme ?
+    en: >-
+      Two positive numbers are such that their sum is less than or equal to their product. What is the smallest
+      possible value of their sum?
+    answer: "4"
+    why: >-
+      Since ab ≤ ((a + b)/2)^{2}, the condition a + b ≤ ab gives a + b ≤ (a + b)^{2}/4, so a + b ≥ 4. The value 4 is
+      reached with a = b = 2.
+    official: "4."
+  - month: 3
+    n: 1
+    week: 9
+    fr: >-
+      Nous disposons de 9 pièces de monnaie à première vue toutes identiques. En réalité huit sont authentiques et de
+      poids égal mais une est fausse et plus légère que les autres. Est-il possible d'identifier la fausse pièce en
+      n'effectuant que deux pesées sur une balance à plateaux ?
+    en: >-
+      We have 9 coins that at first sight all look the same. In fact eight are genuine and of equal weight, but one is
+      fake and lighter than the others. Is it possible to find the fake coin with only two weighings on a pan balance?
+    answer: "Yes"
+    why: >-
+      Put three coins in each pan: the fake coin is in the lighter pan or, if they balance, among the three left
+      aside. Then weigh two of those three against each other: the lighter one is fake or, if they balance, it is the
+      third.
+    official: "Oui."
+  - month: 4
+    n: 1
+    week: 14
+    fr: >-
+      Trouver tous les entiers strictement positifs n et m vérifiant l'équation 1/m + 1/n − 1/(mn^{2}) = 3/4.
+    en: >-
+      Find all strictly positive integers n and m satisfying the equation 1/m + 1/n − 1/(mn^{2}) = 3/4.
+    answer: "n = 2 and m = 3"
+    why: >-
+      Multiplying by 4mn^{2} gives n(4n + 4m − 3mn) = 4, so n divides 4. n = 1 would give m = 0 and n = 4 gives 8m =
+      15, so only n = 2 is left, with m = 3.
+    official: "n = 2 et m = 3."
+  - month: 4
+    n: 2
+    week: 15
+    fr: >-
+      Un groupe de cinq amis joue aux cartes. À chaque tour participent quatre des cinq amis, jamais les mêmes. La
+      somme des âges des participants à chaque tour a respectivement été 124, 128, 130, 136 et 142 ans. Quel est l'âge
+      du plus jeune joueur ?
+    en: >-
+      A group of five friends plays cards. In each round four of the five friends play, never the same four. The sums
+      of the players' ages in the rounds were 124, 128, 130, 136 and 142 years. How old is the youngest player?
+    answer: "23 years old"
+    why: >-
+      Each friend sits out exactly one of the five rounds, so the five sums add up to four times the total of the
+      ages: 660 = 4 × 165. The round with the largest sum is the one the youngest sat out, so the youngest is 165 −
+      142 = 23.
+    official: "23 ans."
+  - month: 4
+    n: 3
+    week: 16
+    fr: >-
+      On considère l'ensemble A de tous les nombres de la forme n^{3} − n, où n est un entier. Quel est le plus grand
+      diviseur commun de tous les éléments de A ?
+    en: >-
+      Consider the set A of all numbers of the form n^{3} − n, where n is an integer. What is the greatest common
+      divisor of all the elements of A?
+    answer: "6"
+    why: >-
+      n^{3} − n = (n − 1)n(n + 1) is a product of three consecutive integers, so it is divisible by 2 and by 3, hence
+      by 6; and 6 = 2^{3} − 2 is itself in A.
+    official: "6."
+  - month: 4
+    n: 4
+    week: 17
+    fr: >-
+      Trouver tous les nombres à trois chiffres (tous distincts et différents de 0) égaux à la somme de tous les
+      nombres à deux chiffres que l'on peut former avec les chiffres du nombre initial.
+    en: >-
+      Find all three-digit numbers (with digits all different and different from 0) equal to the sum of all the
+      two-digit numbers that can be formed with the digits of the original number.
+    answer: "132, 264 and 396"
+    why: >-
+      With digits a, b and c, the six two-digit numbers made of two of them add up to 22(a + b + c), so 100a + 10b + c
+      = 22(a + b + c), that is 26a = 4b + 7c. Then c is even and 26a ≤ 4 × 9 + 7 × 8, so a ≤ 3, and the only solutions
+      are 132, 264 and 396.
+    official: "132, 264 et 396."
+  - month: 5
+    n: 1
+    week: 18
+    fr: >-
+      L'arête du cube mesure 3 cm. Placer X à une distance de 1 cm de A sur [AD], Z à 1 cm de G sur [GF] et Y à 2 cm
+      de B sur [BE]. Quelle est l'aire du triangle XYZ ?
+    en: >-
+      The edge of the cube is 3 cm long. Place X on [AD] at a distance of 1 cm from A, Z on [GF] at 1 cm from G, and Y
+      on [BE] at 2 cm from B. What is the area of triangle XYZ?
+    answer: "7√(3)/2 cm^{2}, about 6.06 cm^{2}"
+    why: >-
+      A third of a turn about the diagonal HC of the cube takes X to Z, Z to Y and Y to X, so the triangle is
+      equilateral. Its side is XZ, with XZ^{2} = XG^{2} + GZ^{2} = (2^{2} + 3^{2}) + 1 = 14, so its area is (√(3)/4) ×
+      14 = 7√(3)/2 cm^{2}.
+    official: "7√(3)/2 cm^{2}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190"><path d="M32 60 L138 60 L138 166 L32 166 Z"
+      fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><line x1="68" y1="24" x2="174"
+      y2="24" stroke="currentColor" stroke-width="2.2"/><line x1="68" y1="24" x2="32" y2="60" stroke="currentColor"
+      stroke-width="2.2"/><line x1="174" y1="24" x2="138" y2="60" stroke="currentColor" stroke-width="2.2"/><line
+      x1="174" y1="24" x2="174" y2="130" stroke="currentColor" stroke-width="2.2"/><line x1="174" y1="130" x2="138"
+      y2="166" stroke="currentColor" stroke-width="2.2"/><line x1="68" y1="24" x2="68" y2="130" stroke="currentColor"
+      stroke-width="1"/><line x1="68" y1="130" x2="174" y2="130" stroke="currentColor" stroke-width="1"/><line x1="68"
+      y1="130" x2="32" y2="166" stroke="currentColor" stroke-width="1"/><text x="59" y="17" font-size="13"
+      font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">A</text><text x="183" y="19" font-size="13" font-style="italic" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">D</text><text x="21" y="62" font-size="13"
+      font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">B</text><text x="128" y="73" font-size="13" font-style="italic" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">C</text><text x="58" y="123" font-size="13"
+      font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">H</text><text x="184" y="133" font-size="13" font-style="italic" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">G</text><text x="22" y="175" font-size="13"
+      font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">E</text><text x="146" y="177" font-size="13" font-style="italic" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">F</text></svg>
+    figure-alt: >-
+      A cube in perspective, seen from the front, slightly from above and from the right. Front face: B top left, C
+      top right, F bottom right, E bottom left. Back face, up and to the right of it: A behind B, D behind C, G behind
+      F, H behind E. The three edges at H (to A, to G and to E) are hidden and drawn thinner. So [AD] is the back edge
+      of the top face, [GF] the edge from the back bottom right corner to the front bottom right corner, and [BE] the
+      left edge of the front face.
+  - month: 5
+    n: 2
+    week: 19
+    fr: >-
+      Dans une boîte, il y a 10 cartes présentant chacune un nombre distinct entre 1 et 10. Si l'on pioche 3 cartes au
+      hasard, quelle est la probabilité que l'on sorte ces cartes dans l'ordre croissant ?
+    en: >-
+      A box holds 10 cards, each showing a different number from 1 to 10. If 3 cards are drawn at random, what is the
+      probability that they come out in increasing order?
+    answer: "1/6"
+    why: >-
+      Whichever three cards are drawn, the 3! = 6 orders in which they can come out are equally likely, and only one
+      of them is increasing.
+    official: "1/6."
+  - month: 5
+    n: 3
+    week: 20
+    fr: >-
+      Deux rectangles identiques de côtés 3 cm et 9 cm se superposent comme sur la figure. Quelle est l'aire de la
+      partie commune à ces deux rectangles ?
+    en: >-
+      Two identical rectangles with sides 3 cm and 9 cm overlap as in the figure. What is the area of the part common
+      to the two rectangles?
+    answer: "15 cm^{2}"
+    why: >-
+      The two rectangles share a diagonal, and the parts outside the common region are four equal right triangles with
+      legs 3 and 9 − x and hypotenuse x. So x^{2} = (9 − x)^{2} + 3^{2}, x = 5, and the common part is a parallelogram
+      with base 5 cm and height 3 cm: 15 cm^{2}.
+    official: "15 cm^{2}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 176"><path d="M10 118 L190 118 L190 58 L10 58 Z"
+      fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 118 L46 166 L190 58
+      L154 10 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    figure-alt: >-
+      A long rectangle lying flat, three times as long as it is high, and an identical rectangle tilted upwards to the
+      right that shares its diagonal from the bottom left corner to the top right corner: the two rectangles have
+      those two corners in common and cross each other, their common part a slanted band across the middle. Nothing is
+      labelled or shaded.
+  - month: 5
+    n: 4
+    week: 21
+    fr: >-
+      Combien d'entiers entre 1 et 1000 ne peuvent pas s'exprimer comme la différence entre deux carrés d'entiers ?
+    en: >-
+      How many integers between 1 and 1000 cannot be written as the difference of two squares of integers?
+    answer: "250"
+    why: >-
+      x^{2} − y^{2} = (x − y)(x + y), and the two factors have the same parity, so the difference is odd or a multiple
+      of 4. Conversely 2r + 1 = (r + 1)^{2} − r^{2} and 4m = (m + 1)^{2} − (m − 1)^{2}. The numbers left are 2, 6, 10,
+      ..., 998: 250 of them.
+    official: "250."
+  - month: 5
+    n: 5
+    week: 22
+    fr: >-
+      Soit X le résultat d'une seule des expériences suivantes : Exp. 1 : X est le nombre obtenu à l'issue d'un lancer
+      de dé à 6 faces. Exp. 2 : X est le nombre de « faces » obtenu à l'issue de cinq lancers de pile ou face avec une
+      pièce de monnaie. Si X = 5, de quelle expérience provient le plus probablement ce résultat ?
+    en: >-
+      Let X be the result of just one of the following experiments. Exp. 1: X is the number obtained by rolling a
+      6-sided die. Exp. 2: X is the number of “heads” obtained in five tosses of a coin. If X = 5, which experiment
+      did this result most probably come from?
+    answer: "Experiment 1, the die"
+    why: >-
+      A die shows 5 with probability 1/6, whereas five tosses give five heads with probability (1/2)^{5} = 1/32. If
+      either experiment was as likely to be the one made, X = 5 came from the die with probability (1/6)/(1/6 + 1/32)
+      = 16/19.
+    official: "L'expérience 1."
+  - month: 6
+    n: 1
+    week: 23
+    fr: >-
+      La population d'une ville est un nombre entier au carré. Avec 100 personnes de plus, la nouvelle population
+      devient le carré d'un nombre entier plus 1. Et avec une autre augmentation de 100 personnes, la nouvelle
+      population est à nouveau un carré. Quelle est la population initiale de cette ville ?
+    en: >-
+      The population of a town is the square of a whole number. With 100 more people, the new population becomes the
+      square of a whole number plus 1. And with another increase of 100 people, the new population is a square again.
+      What is the initial population of the town?
+    answer: "2401 people"
+    why: >-
+      If the populations are a^{2}, b^{2} + 1 and c^{2}, then (c − a)(c + a) = 200, with both factors even, which
+      gives a = 49, 23 or 5. Only a = 49 also makes a^{2} + 99 a square (49^{2} + 99 = 50^{2}), so the town had 49^{2}
+      = 2401 people.
+    official: "2401 personnes."
+  - month: 6
+    n: 2
+    week: 24
+    fr: >-
+      En continuant le schéma, dans quelle position se trouve le nombre 2019 ? (On numérotera les colonnes de gauche à
+      droite et les lignes de haut en bas.)
+    en: >-
+      Continuing the pattern, in which position is the number 2019? (Number the columns from left to right and the
+      rows from top to bottom.)
+    answer: "Column 45, row 7"
+    why: >-
+      The odd squares end up at the top of the odd columns (9 in column 3, 25 in column 5), the path climbing those
+      columns. So 2025 = 45^{2} is at the top of column 45, and 2019 = 2025 − 6 is six places below it, in row 7.
+    official: "Colonne 45, ligne 7."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190"><line x1="42" y1="22" x2="54" y2="22"
+      stroke="currentColor" stroke-width="1.5"/><polygon points="61,22 54,25.8 54,18.2" fill="currentColor"
+      stroke="none"/><line x1="76" y1="35" x2="76" y2="51" stroke="currentColor" stroke-width="1.5"/><polygon
+      points="76,58 72.2,51 79.8,51" fill="currentColor" stroke="none"/><line x1="61" y1="71" x2="49" y2="71"
+      stroke="currentColor" stroke-width="1.5"/><polygon points="42,71 49,67.2 49,74.8" fill="currentColor"
+      stroke="none"/><line x1="27" y1="84" x2="27" y2="100" stroke="currentColor" stroke-width="1.5"/><polygon
+      points="27,107 23.2,100 30.8,100" fill="currentColor" stroke="none"/><line x1="42" y1="120" x2="54" y2="120"
+      stroke="currentColor" stroke-width="1.5"/><polygon points="61,120 54,123.8 54,116.2" fill="currentColor"
+      stroke="none"/><line x1="91" y1="120" x2="103" y2="120" stroke="currentColor" stroke-width="1.5"/><polygon
+      points="110,120 103,123.8 103,116.2" fill="currentColor" stroke="none"/><line x1="125" y1="107" x2="125" y2="91"
+      stroke="currentColor" stroke-width="1.5"/><polygon points="125,84 128.8,91 121.2,91" fill="currentColor"
+      stroke="none"/><line x1="125" y1="58" x2="125" y2="42" stroke="currentColor" stroke-width="1.5"/><polygon
+      points="125,35 128.8,42 121.2,42" fill="currentColor" stroke="none"/><line x1="140" y1="22" x2="152" y2="22"
+      stroke="currentColor" stroke-width="1.5"/><polygon points="159,22 152,25.8 152,18.2" fill="currentColor"
+      stroke="none"/><line x1="174" y1="35" x2="174" y2="51" stroke="currentColor" stroke-width="1.5"/><polygon
+      points="174,58 170.2,51 177.8,51" fill="currentColor" stroke="none"/><line x1="174" y1="84" x2="174" y2="100"
+      stroke="currentColor" stroke-width="1.5"/><polygon points="174,107 170.2,100 177.8,100" fill="currentColor"
+      stroke="none"/><line x1="174" y1="133" x2="174" y2="149" stroke="currentColor" stroke-width="1.5"/><polygon
+      points="174,156 170.2,149 177.8,149" fill="currentColor" stroke="none"/><line x1="159" y1="169" x2="147"
+      y2="169" stroke="currentColor" stroke-width="1.5"/><polygon points="140,169 147,165.2 147,172.8"
+      fill="currentColor" stroke="none"/><line x1="110" y1="169" x2="98" y2="169" stroke="currentColor"
+      stroke-width="1.5"/><polygon points="91,169 98,165.2 98,172.8" fill="currentColor" stroke="none"/><line x1="61"
+      y1="169" x2="49" y2="169" stroke="currentColor" stroke-width="1.5"/><polygon points="42,169 49,165.2 49,172.8"
+      fill="currentColor" stroke="none"/><text x="27" y="22" font-size="17" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">1</text><text x="76" y="22" font-size="17"
+      text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">2</text><text x="76" y="71"
+      font-size="17" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">3</text><text
+      x="27" y="71" font-size="17" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">4</text><text x="27" y="120" font-size="17" text-anchor="middle" dominant-baseline="central"
+      fill="currentColor" stroke="none">5</text><text x="76" y="120" font-size="17" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">6</text><text x="125" y="120" font-size="17"
+      text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">7</text><text x="125" y="71"
+      font-size="17" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">8</text><text
+      x="125" y="22" font-size="17" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">9</text><text x="174" y="22" font-size="17" text-anchor="middle" dominant-baseline="central"
+      fill="currentColor" stroke="none">10</text><text x="174" y="71" font-size="17" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">11</text><text x="174" y="120" font-size="17"
+      text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">12</text><text x="174"
+      y="169" font-size="17" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">13</text><text x="125" y="169" font-size="17" text-anchor="middle" dominant-baseline="central"
+      fill="currentColor" stroke="none">14</text><text x="76" y="169" font-size="17" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">15</text><text x="27" y="169" font-size="17"
+      text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">16</text></svg>
+    figure-alt: >-
+      The numbers 1 to 16 in a grid of 4 rows and 4 columns, an arrow from each number to the next. Row 1: 1, 2, 9,
+      10; row 2: 4, 3, 8, 11; row 3: 5, 6, 7, 12; row 4: 16, 15, 14, 13. The path goes 1 right to 2, down to 3, left
+      to 4, down to 5, right to 6 and 7, up to 8 and 9, right to 10, down to 11, 12 and 13, then left to 14, 15 and
+      16.
+  - month: 6
+    n: 3
+    week: 25
+    fr: "Trouver tous les nombres entiers solutions de l'équation x^{4} = y^{2} + 71."
+    en: "Find all the integer solutions of the equation x^{4} = y^{2} + 71."
+    answer: "x = ±6 and y = ±35: (6, 35), (−6, 35), (6, −35) and (−6, −35)"
+    why: >-
+      (x^{2} − y)(x^{2} + y) = 71 is prime, so the two factors are 1 and 71 in some order (−1 and −71 would make x^{2}
+      negative). Then 2x^{2} = 72, so x = ±6, and y = ±35.
+    official: "(±6, ±35)."
+  - month: 6
+    n: 4
+    week: 26
+    fr: >-
+      Deux fourmis marchent autour d'un cercle dans la même direction, et l'une d'entre elles marche treize fois plus
+      vite que l'autre. La fourmi la plus lente met une heure à faire un tour complet. Si les deux fourmis commencent
+      à marcher à partir d'un même point du cercle, au bout de combien de temps vont-elles se retrouver ?
+    en: >-
+      Two ants walk round a circle in the same direction, and one of them walks thirteen times as fast as the other.
+      The slower ant takes an hour to go once round. If the two ants start walking from the same point of the circle,
+      after how long will they meet again?
+    answer: "5 minutes"
+    why: >-
+      The fast ant gains 13 − 1 = 12 laps an hour on the slow one, and they meet again when it has gained a whole lap:
+      after 1/12 of an hour, 5 minutes.
+    official: "5 minutes."
+  - month: 7
+    n: 1
+    week: 27
+    fr: >-
+      Quel est le plus petit entier strictement positif pouvant s'écrire de deux manières différentes comme la somme
+      de nombres premiers distincts ?
+    en: >-
+      What is the smallest strictly positive integer that can be written in two different ways as the sum of two
+      distinct prime numbers?
+    answer: "16 = 13 + 3 = 11 + 5"
+    why: >-
+      An odd sum of two primes must contain 2, so it can be written only one way; among the even numbers, 8 = 5 + 3,
+      10 = 7 + 3, 12 = 7 + 5 and 14 = 11 + 3 have one way each, and 16 = 13 + 3 = 11 + 5 is the first with two.
+    official: "16."
+    note: >-
+      The French says "la somme de nombres premiers distincts" without "two"; the authors' answer, 16, counts sums of
+      two primes only, so the English says "two".
+  - month: 7
+    n: 2
+    week: 28
+    fr: >-
+      Les côtés des carrés mesurent 4 et 6 centimètres respectivement, et le sommet du grand carré est sur le centre
+      du petit carré. Combien mesure l'aire colorée ?
+    en: >-
+      The sides of the squares measure 4 and 6 centimetres respectively, and the corner of the large square lies on
+      the centre of the small square. What is the area of the coloured region?
+    answer: "4 cm^{2}"
+    why: >-
+      The two sides of the large square that meet at the centre O of the small square cut off a quarter of it: turning
+      the right angle about O moves a triangle out on one side and an equal triangle in on the other. So the area is a
+      quarter of 4^{2}: 4 cm^{2}.
+    official: "4 cm^{2}."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190"><path d="M78 147.9 L113 130.4 L113 112.9 L60.5
+      112.9" class="shade" stroke="none"/><path d="M43 182.9 L113 182.9 L113 112.9 L43 112.9 Z" fill="none"
+      stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M78 147.9 L171.9 100.9 L124.9 7 L31
+      54 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    figure-alt: >-
+      A small square with horizontal and vertical sides, and a larger square tilted at about 27 degrees, one of whose
+      corners sits exactly on the centre of the small square; the large square extends up and to the right, its two
+      sides from that corner crossing the right side and the top side of the small square. The part of the small
+      square covered by the large one, a quadrilateral with the small square’s top right corner, is shaded.
+  - month: 7
+    n: 3
+    week: 29
+    fr: >-
+      Anne souhaite distribuer tous ses bonbons à plusieurs enfants de la manière suivante : le premier enfant aura 1
+      bonbon, le second 2 bonbons, le troisième le double du précédent et ainsi de suite. Si Anne possède 2019
+      bonbons, quel est le nombre minimum de bonbons lui manquant afin de pouvoir distribuer ses bonbons de cette
+      manière ?
+    en: >-
+      Anne wants to give all her sweets to several children in the following way: the first child gets 1 sweet, the
+      second 2 sweets, the third twice as many as the one before, and so on. If Anne has 2019 sweets, what is the
+      smallest number of sweets she is missing to be able to give out her sweets in this way?
+    answer: "28 sweets"
+    why: >-
+      The children get 1, 2, 4, 8, ..., and the first k children get 2^{k} − 1 sweets in all. The smallest such total
+      that is at least 2019 is 2^{11} − 1 = 2047, so she is missing 2047 − 2019 = 28.
+    official: "28 bonbons."
+  - month: 7
+    n: 4
+    week: 30
+    fr: >-
+      On définit le « miroir » d'un nombre entier à deux chiffres comme le nombre obtenu en permutant ses deux
+      chiffres (par exemple, le « miroir » de 34 est 43). Combien de nombres entiers à deux chiffres sont tels que que
+      si l'on ajoute le nombre à son « miroir », on obtient un nombre entier au carré ?
+    en: >-
+      The “mirror” of a two-digit whole number is the number obtained by swapping its two digits (for example, the
+      “mirror” of 34 is 43). How many two-digit whole numbers are such that adding the number to its “mirror” gives
+      the square of a whole number?
+    answer: "8 numbers: 29, 38, 47, 56, 65, 74, 83 and 92"
+    why: >-
+      With digits a and b, the number plus its mirror is (10a + b) + (10b + a) = 11(a + b). For this to be a square,
+      11 must divide a + b, which is at most 18: a + b = 11, which gives the eight numbers 29, 38, ..., 92.
+    official: "8 nombres."
+  - month: 8
+    n: 1
+    week: 31
+    fr: >-
+      Si douze nombres strictement positifs a_{1} ≤ a_{2} ≤ ··· ≤ a_{12} sont tels que, dès que l'on en choisit trois
+      parmi eux, on ne peut pas construire de triangle (non plat) dont les côtés aient pour longueurs ces trois
+      nombres, quelle est la plus petite valeur possible de a_{12}/a_{1} ?
+    en: >-
+      If twelve strictly positive numbers a_{1} ≤ a_{2} ≤ ··· ≤ a_{12} are such that, whichever three of them are
+      chosen, no (non-flat) triangle can be built whose sides have these three numbers as lengths, what is the
+      smallest possible value of a_{12}/a_{1}?
+    answer: "144"
+    why: >-
+      No triangle means a_{k} + a_{k+1} ≤ a_{k+2} for every k, so the numbers grow at least like the Fibonacci
+      numbers: a_{12} ≥ 55a_{1} + 89a_{2} ≥ 144a_{1}. The Fibonacci numbers 1, 1, 2, 3, 5, ..., 144 reach this value.
+    official: "144."
+  - month: 8
+    n: 2
+    week: 32
+    fr: >-
+      Avec trois allumettes, on peut former un triangle équilatéral. Peut-on former, avec 9 allumettes, 7 triangles
+      comme celui-ci ?
+    en: >-
+      With three matches, an equilateral triangle can be formed. Can 7 triangles like this one be formed with 9
+      matches?
+    answer: "Yes, in space"
+    why: >-
+      Build two tetrahedra, one on top of the other, sharing a face: this takes 9 matches, and gives the 6 outer faces
+      and the shared face in between, 7 equilateral triangles.
+    official: "Oui."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 142"><line x1="97" y1="23.2" x2="41" y2="120.2"
+      stroke="currentColor" stroke-width="2"/><line x1="44" y1="125.4" x2="156" y2="125.4" stroke="currentColor"
+      stroke-width="2"/><line x1="159" y1="120.2" x2="103" y2="23.2" stroke="currentColor" stroke-width="2"/><circle
+      cx="100" cy="18" r="6" class="shade" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="125.4" r="6"
+      class="shade" stroke="currentColor" stroke-width="1.5"/><circle cx="162" cy="125.4" r="6" class="shade"
+      stroke="currentColor" stroke-width="1.5"/></svg>
+    figure-alt: >-
+      An equilateral triangle made of three matches, one along each side, with a small round head drawn at each of its
+      three corners.
+  - month: 8
+    n: 4
+    week: 34
+    fr: >-
+      Combien peut-on trouver de nombres à deux chiffres vérifiant que la somme de leurs chiffres soit divisible par 6
+      ?
+    en: "How many two-digit numbers are there whose digit sum is divisible by 6?"
+    answer: "14"
+    why: >-
+      The digit sum must be 6, 12 or 18. A sum of 6 gives 15, 24, 33, 42, 51, 60; a sum of 12 gives 39, 48, 57, 66,
+      75, 84, 93; and a sum of 18 gives 99: 6 + 7 + 1 = 14.
+    official: "14."
+  - month: 8
+    n: 5
+    week: 35
+    fr: >-
+      Trouver le plus petit entier n tel que si on lui rajoute un 2 à gauche et un 1 à droite, on obtienne 33 × n.
+    en: >-
+      Find the smallest integer n such that writing a 2 on its left and a 1 on its right gives 33 × n.
+    answer: "87 (2871 = 33 × 87)"
+    why: >-
+      If n has m digits, the new number is 2 × 10^{m+1} + 10n + 1, so 23n = 2 × 10^{m+1} + 1. For m = 1 this is 201,
+      not a multiple of 23; for m = 2 it is 2001 = 23 × 87, and 87 has two digits.
+    official: "n = 87."
+  - month: 10
+    n: 1
+    week: 40
+    fr: >-
+      « J'ai toujours eu 45 ans de plus que ton père » dit une grand-mère à son petit-fils. « Mais aujourd'hui, les
+      deux chiffres de mon âge sont exactement les mêmes que ceux de ton père. Et en plus nos deux âges sont
+      divisibles par 9 ! » Quel âge a la grand-mère ?
+    en: >-
+      “I have always been 45 years older than your father,” a grandmother tells her grandson. “But today, the two
+      digits of my age are exactly those of your father’s age. And both our ages are divisible by 9 as well!” How old
+      is the grandmother?
+    answer: "72 years old"
+    why: >-
+      If she is 10a + b and the father 10b + a, the difference 9(a − b) = 45 gives a = b + 5. Her age is divisible by
+      9, so a + b = 2b + 5 is 9, which gives b = 2 and a = 7: she is 72 and he is 27.
+    official: "72 ans."
+  - month: 10
+    n: 2
+    week: 41
+    fr: "Calculer la somme de tous les nombres palindromes à 3 chiffres."
+    en: "Work out the sum of all three-digit palindromes."
+    answer: "49500"
+    why: >-
+      A three-digit palindrome is aba = 101a + 10b, with a from 1 to 9 and b from 0 to 9. Over the 90 of them, the a’s
+      add up to 10 × 45 and the b’s to 9 × 45, so the sum is 101 × 450 + 10 × 405 = 49500.
+    official: "49 500."
+  - month: 10
+    n: 3
+    week: 42
+    fr: "Notons ABCDEFGH les sommets du cube de côté 1. Quel est le volume du tétraèdre ACFH ?"
+    en: >-
+      Let ABCDEFGH be the vertices of the cube of side 1. What is the volume of the tetrahedron ACFH?
+    answer: "1/3"
+    why: >-
+      The tetrahedron is what is left of the cube once four corner pyramids such as ABCF are removed. Each of them has
+      volume (1/3) × (1/2) × 1 = 1/6, so the tetrahedron has volume 1 − 4/6 = 1/3.
+    official: "1/3."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 194"><path d="M24 175 L124 175 L124 75 L24 75 Z"
+      fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><line x1="24" y1="75" x2="84"
+      y2="20" stroke="currentColor" stroke-width="2.2"/><line x1="84" y1="20" x2="184" y2="20" stroke="currentColor"
+      stroke-width="2.2"/><line x1="184" y1="20" x2="124" y2="75" stroke="currentColor" stroke-width="2.2"/><line
+      x1="184" y1="20" x2="184" y2="120" stroke="currentColor" stroke-width="2.2"/><line x1="184" y1="120" x2="124"
+      y2="175" stroke="currentColor" stroke-width="2.2"/><line x1="84" y1="20" x2="84" y2="120" stroke="currentColor"
+      stroke-width="1"/><line x1="84" y1="120" x2="24" y2="175" stroke="currentColor" stroke-width="1"/><line x1="84"
+      y1="120" x2="184" y2="120" stroke="currentColor" stroke-width="1"/><line x1="24" y1="175" x2="184" y2="120"
+      stroke="currentColor" stroke-width="1"/><line x1="24" y1="175" x2="124" y2="75" stroke="currentColor"
+      stroke-width="1"/><line x1="24" y1="175" x2="84" y2="20" stroke="currentColor" stroke-width="1"/><line x1="184"
+      y1="120" x2="124" y2="75" stroke="currentColor" stroke-width="1"/><line x1="184" y1="120" x2="84" y2="20"
+      stroke="currentColor" stroke-width="1"/><line x1="124" y1="75" x2="84" y2="20" stroke="currentColor"
+      stroke-width="1"/><text x="15" y="184" font-size="13" font-style="italic" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">A</text><text x="132" y="185" font-size="13"
+      font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">B</text><text x="194" y="123" font-size="13" font-style="italic" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">C</text><text x="73" y="115" font-size="13"
+      font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">D</text><text x="13" y="75" font-size="13" font-style="italic" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">E</text><text x="115" y="91" font-size="13"
+      font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">F</text><text x="193" y="13" font-size="13" font-style="italic" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">G</text><text x="82" y="10" font-size="13"
+      font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">H</text></svg>
+    figure-alt: >-
+      A cube in perspective, seen from the front, slightly from above and from the right. Front face: A bottom left, B
+      bottom right, F top right, E top left. Back face, up and to the right: D behind A, C behind B, G behind F, H
+      behind E. The three edges at D are hidden and drawn thin. The six edges of the tetrahedron ACFH are drawn as
+      thin lines: AC, AF, AH, CF, CH and FH, the diagonals of six faces of the cube.
+  - month: 10
+    n: 4
+    week: 43
+    fr: >-
+      Prenons un câble d'un mètre de long et choisissons au hasard deux longueurs a et b mesurées en mètre avec 0 < a
+      < b < 1. Coupons le câble en ces deux nombres. Quelle est la probabilité de pouvoir former un triangle avec les
+      trois morceaux de câble ainsi obtenus ?
+    en: >-
+      Take a cable one metre long and choose at random two lengths a and b, in metres, with 0 < a < b < 1. Cut the
+      cable at these two lengths. What is the probability that the three pieces of cable obtained can form a triangle?
+    answer: "1/4"
+    why: >-
+      The pieces a, b − a and 1 − b form a triangle when each is shorter than half a metre: a < 1/2, b > 1/2 and b − a
+      < 1/2. In the triangle 0 < a < b < 1 of area 1/2, these points make a triangle of area 1/8, so the probability
+      is (1/8)/(1/2) = 1/4.
+    official: "1/4."
+  - month: 11
+    n: 1
+    week: 44
+    fr: "Sans lever le crayon, dessiner 4 segments de droites qui passent par les 9 points."
+    en: "Without lifting your pencil, draw 4 straight line segments that pass through the 9 points."
+    answer: "It can be done by going outside the square of dots"
+    why: >-
+      Number the columns and rows 0, 1, 2 from the bottom left dot. Go up the left column to the point (0, 3) above
+      the top dot, then down through (1, 2) and (2, 1) to (3, 0), back along the bottom row to (0, 0), and finally up
+      the diagonal through (1, 1) to (2, 2).
+    official: >-
+      Il n'y a pas de solution qui reste à l'intérieur du carré délimité par les 9 points. Mais on peut en sortir.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><circle cx="50" cy="25" r="5" fill="currentColor"
+      stroke="none"/><circle cx="100" cy="25" r="5" fill="currentColor" stroke="none"/><circle cx="150" cy="25" r="5"
+      fill="currentColor" stroke="none"/><circle cx="50" cy="75" r="5" fill="currentColor" stroke="none"/><circle
+      cx="100" cy="75" r="5" fill="currentColor" stroke="none"/><circle cx="150" cy="75" r="5" fill="currentColor"
+      stroke="none"/><circle cx="50" cy="125" r="5" fill="currentColor" stroke="none"/><circle cx="100" cy="125" r="5"
+      fill="currentColor" stroke="none"/><circle cx="150" cy="125" r="5" fill="currentColor" stroke="none"/></svg>
+    figure-alt: >-
+      Nine dots in a square grid of three rows and three columns, evenly spaced. Nothing else is drawn.
+  - month: 11
+    n: 2
+    week: 45
+    fr: >-
+      Quel est le chiffre des unités du nombre obtenu en multipliant tous les nombres entiers premiers inférieurs à
+      2018 ?
+    en: >-
+      What is the units digit of the number obtained by multiplying together all the prime numbers less than 2018?
+    answer: "0"
+    why: "The primes 2 and 5 are among the factors, so the product is a multiple of 10."
+    official: "0."
+  - month: 11
+    n: 3
+    week: 46
+    fr: "Si p et p^{2} + 8 sont des nombres premiers, quelle est la valeur de p^{3} + 4 ?"
+    en: "If p and p^{2} + 8 are prime numbers, what is the value of p^{3} + 4?"
+    answer: "31"
+    why: >-
+      A prime p other than 3 is of the form 3n ± 1, and then p^{2} + 8 = 9n^{2} ± 6n + 9 is a multiple of 3 greater
+      than 3, so not prime. So p = 3 (and 3^{2} + 8 = 17 is prime), which gives p^{3} + 4 = 31.
+    official: "31."
+  - month: 11
+    n: 4
+    week: 47
+    fr: >-
+      Combien de chiffres a le plus petit nombre entier qui se termine par 2 tel que si on déplace le chiffre 2 en
+      tête du nombre on obtient un nombre deux fois plus grand ?
+    en: >-
+      How many digits are there in the smallest whole number that ends in 2 and is such that moving this digit 2 to
+      the front of the number gives a number twice as large?
+    answer: "18 digits: the number is 105263157894736842"
+    why: >-
+      Doubling the number must give the number with its 2 moved to the front, so its digits can be found from the
+      right: it ends in 2, its double ends in 4, so it ends in 42, its double in 84, so it ends in 842, and so on,
+      until the double starts with the 2. This first happens for 105263157894736842, whose double is
+      210526315789473684.
+    official: "18 chiffres."
+  - month: 11
+    n: 5
+    week: 48
+    fr: >-
+      Combien de triplets (x, y, z) de nombres entiers satisfont-ils à l'inégalité : x^{2} + y^{2} + z^{2} + 3 < xy +
+      3y + 2z ?
+    en: >-
+      How many triples (x, y, z) of integers satisfy the inequality x^{2} + y^{2} + z^{2} + 3 < xy + 3y + 2z?
+    answer: "One: (x, y, z) = (1, 2, 1)"
+    why: >-
+      The inequality can be written (x − y/2)^{2} + (3/4)(y − 2)^{2} + (z − 1)^{2} < 1. This forces z = 1 and y = 1, 2
+      or 3, and trying the few values of x left, only (1, 2, 1) works.
+    official: "Un : le triplet (1, 2, 1)."
+  - month: 12
+    n: 1
+    week: 49
+    fr: "Calculer l'aire de la région colorée."
+    en: "Work out the area of the coloured region."
+    answer: "290/17 = 17 + 1/17, about 17.06"
+    why: >-
+      Each coloured band is a parallelogram with base 2 and height 5, of area 10. The two bands are perpendicular and
+      overlap in a square whose side is 10/√(34) (similar triangles, with 34 = 5^{2} + 3^{2}), of area 50/17, so the
+      coloured area is 20 − 50/17 = 290/17.
+    official: "17 + 1/17."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 198"><path d="M30 24 L180 114 L180 174 L30 84"
+      class="shade" stroke="none"/><path d="M30 174 L90 174 L113.8 134.3 L69.7 107.8" class="shade"
+      stroke="none"/><path d="M96.2 63.7 L140.3 90.2 L180 24 L120 24" class="shade" stroke="none"/><path d="M30 174
+      L180 174 L180 24 L30 24 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line
+      x1="30" y1="24" x2="180" y2="114" stroke="currentColor" stroke-width="1.6"/><line x1="30" y1="84" x2="180"
+      y2="174" stroke="currentColor" stroke-width="1.6"/><line x1="30" y1="174" x2="69.7" y2="107.8"
+      stroke="currentColor" stroke-width="1.6"/><line x1="90" y1="174" x2="113.8" y2="134.3" stroke="currentColor"
+      stroke-width="1.6"/><line x1="96.2" y1="63.7" x2="120" y2="24" stroke="currentColor" stroke-width="1.6"/><line
+      x1="140.3" y1="90.2" x2="180" y2="24" stroke="currentColor" stroke-width="1.6"/><text x="75" y="13"
+      font-size="14" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">3</text><text
+      x="150" y="13" font-size="14" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">2</text><text x="193" y="69" font-size="14" text-anchor="middle" dominant-baseline="central"
+      fill="currentColor" stroke="none">3</text><text x="193" y="144" font-size="14" text-anchor="middle"
+      dominant-baseline="central" fill="currentColor" stroke="none">2</text><text x="60" y="187" font-size="14"
+      text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">2</text><text x="135" y="187"
+      font-size="14" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">3</text><text
+      x="17" y="54" font-size="14" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+      stroke="none">2</text><text x="17" y="129" font-size="14" text-anchor="middle" dominant-baseline="central"
+      fill="currentColor" stroke="none">3</text></svg>
+    figure-alt: >-
+      A square whose sides are marked as cut into lengths 3 and 2: the top side 3 then 2 from the left, the right side
+      3 then 2 from the top, the bottom side 2 then 3 from the left, the left side 2 then 3 from the top. Two shaded
+      bands cross the square. One runs from the top left corner and the cut point 2 below it on the left side, down to
+      the cut point 2 above the bottom right corner and that corner. The other runs from the bottom left corner and
+      the cut point 2 to its right on the bottom side, up to the cut point 2 left of the top right corner and that
+      corner. The two bands cross at right angles in the middle; the rest of the square, four triangles, is white.
+  - month: 12
+    n: 2
+    week: 50
+    fr: "Écrire le nombre 2019 sous la forme d'une somme de cinq nombres entiers au cube."
+    en: "Write the number 2019 as a sum of five cubes of whole numbers."
+    answer: "2019 = 11^{3} + 7^{3} + 7^{3} + 1^{3} + 1^{3}"
+    why: >-
+      13^{3} = 2197 is too big, so the largest cube is 11^{3} or 12^{3}; with 11^{3} = 1331, what is left, 688, is 343
+      + 343 + 1 + 1.
+    official: "2019 = 11^{3} + 7^{3} + 7^{3} + 1^{3} + 1^{3}."
+  - month: 12
+    n: 3
+    week: 51
+    fr: >-
+      Quel est le plus petit nombre entier positif qui peut s'écrire comme la différence des carrés de deux nombres
+      entiers de trois façons différentes ?
+    en: >-
+      What is the smallest positive whole number that can be written as the difference of the squares of two whole
+      numbers in three different ways?
+    answer: "45 = 23^{2} − 22^{2} = 9^{2} − 6^{2} = 7^{2} − 2^{2}"
+    why: >-
+      Each way of writing x = a^{2} − b^{2} = (a + b)(a − b) gives a different factorisation of x into two factors of
+      the same parity. 45 = 45 × 1 = 15 × 3 = 9 × 5 has three, and no smaller number has three.
+    official: "45."
+  - month: 12
+    n: 4
+    week: 52
+    fr: >-
+      Combien de triangles non plats ayant leurs sommets parmi les points ci-dessous peut-on former ?
+    en: "How many non-flat triangles with their vertices among the points below can be formed?"
+    answer: "407"
+    why: >-
+      There are C(15, 3) = 455 ways to choose three of the 15 points. Along each of the three directions of the grid,
+      the lines of 5, 4 and 3 points hold 10 + 4 + 1 = 15 aligned triples, and each of the three medians of the big
+      triangle holds 3 points: 455 − 45 − 3 = 407.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 164"><circle cx="100" cy="16" r="6.5" class="shade"
+      stroke="currentColor" stroke-width="1.5"/><circle cx="81.5" cy="48" r="6.5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="118.5" cy="48" r="6.5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="63" cy="80.1" r="6.5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="100" cy="80.1" r="6.5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="137" cy="80.1" r="6.5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="44.5" cy="112.1" r="6.5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="81.5" cy="112.1" r="6.5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="118.5" cy="112.1" r="6.5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="155.5" cy="112.1" r="6.5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="26" cy="144.2" r="6.5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="63" cy="144.2" r="6.5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="100" cy="144.2" r="6.5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="137" cy="144.2" r="6.5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="174" cy="144.2" r="6.5" class="shade" stroke="currentColor"
+      stroke-width="1.5"/></svg>
+    figure-alt: >-
+      Fifteen dots arranged in a triangle: rows of 1, 2, 3, 4 and 5 dots from the top, equally spaced, so that the
+      dots form a triangular grid filling an equilateral triangle. Nothing else is drawn.

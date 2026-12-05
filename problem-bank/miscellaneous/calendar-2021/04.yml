@@ -1,0 +1,440 @@
+# April 2021 of the Calendrier mathématique 2021: the month's text, then a riddle for each weekday.
+# fr: as printed.  en, answer, why and the figures:
+# written by AI on 2026-12-05 from the publisher's sample online (https://www.pug.fr/extract/4422): no printed answer to compare with, each answer checked twice;
+# no person has checked them yet.  note: where the English departs from the print, and why.  hold: keeps a riddle
+# off the website (bank/riddles.py).
+month: 4
+title:
+  fr: "Notre système solaire va-t-il s'effondrer ?"
+  en: "Is our solar system going to collapse?"
+text:
+  fr: >-
+    Cette question est loin d'être théorique ! Le système solaire compte huit planètes qui tournent autour du Soleil.
+    Chacun de ces neuf astres, ou corps, exerce une force de gravité sur les autres corps, et chacun est attiré par
+    les huit autres. Les lois de la mécanique de Newton permettent d'écrire des équations gouvernant le mouvement de
+    l'ensemble. On parle de “problème à neuf corps” car il y a neuf astres en interaction. Le mot “problème” vient du
+    fait que la connaissance des forces qui gouvernent le système n'implique pas que l'on puisse résoudre les
+    équations et, donc, décrire le mouvement des astres.
+
+    Pour pouvoir en dire quelque chose, il faut simplifier le problème. Le Soleil est très massif, les forces de
+    gravitation entre lui et chacune des huit planètes dominent les autres forces. Le problème à neuf corps se
+    transforme alors en huit problèmes à deux corps. On fait comme si chacune des planètes n'interagissait qu'avec le
+    Soleil en tournant selon une orbite elliptique autour de lui.
+
+    Ainsi, il est mathématiquement possible de déterminer où seront les planètes dans un, dix ou cent ans… mais pas
+    dans 10 millions d'années ! À cette échelle de temps, le système solaire ne se comporte plus comme huit problèmes
+    à deux corps indépendants, car les petites interactions entre les planètes ne sont plus négligeables. Il est aussi
+    impossible de prédire la position exacte des planètes à cette échelle de temps que de prévoir exactement la météo
+    en France dans un mois. À cause de cette imprévisibilité, on parle de système chaotique. Cela ne signifie pas que
+    nous ne pouvons rien savoir du futur astronomique de notre planète, mais une autre approche est nécessaire, par
+    exemple en faisant appel aux statistiques pour décrire en moyenne le comportement des planètes.
+
+    Jacques Laskar, astronome à l'Observatoire de Paris, a fait calculer par un ordinateur le futur du système solaire
+    sur cinq milliards d'années. Pour cela, il a remplacé le problème initial par le problème moyennisé, pour lequel
+    les méthodes de calcul numérique sont mille fois plus rapides. Les calculs ont été faits non pas une fois, mais 2
+    500 fois. À chaque fois, les positions des planètes, à partir desquelles le futur est calculé, diffèrent de
+    presque rien (environ un mètre). Ces disparités sont invisibles à l'œil nu mais donnent des trajectoires
+    divergeant drastiquement à partir de dix millions d'années. Parmi ces trajectoires, environ 1 % comporte une
+    collision entre des planètes. C'est donc peu probable mais 1 % ce n'est quand même pas rien !
+  en: >-
+    This question is far from theoretical! The solar system has eight planets that go round the Sun. Each of these
+    nine heavenly objects, or bodies, exerts a gravitational force on the other bodies, and each is attracted by the
+    eight others. The laws of Newton’s mechanics make it possible to write down equations that govern the motion of
+    the whole. We speak of a “nine-body problem” because there are nine bodies interacting. The word “problem” comes
+    from the fact that knowing the forces that govern the system does not mean that the equations can be solved, and
+    so that the motion of the bodies can be described.
+
+    To be able to say anything about it, the problem has to be simplified. The Sun is very massive, and the
+    gravitational forces between it and each of the eight planets outweigh the other forces. The nine-body problem
+    then turns into eight two-body problems: we act as if each planet interacted only with the Sun, going round it on
+    an elliptical orbit.
+
+    In this way it is mathematically possible to work out where the planets will be in one, ten or a hundred years…
+    but not in 10 million years! On that timescale the solar system no longer behaves like eight independent two-body
+    problems, because the small interactions between the planets are no longer negligible. It is as impossible to
+    predict the exact position of the planets on that timescale as to forecast the exact weather in France a month
+    ahead. Because of this unpredictability, the system is called chaotic. This does not mean that we can know nothing
+    about the astronomical future of our planet, but another approach is needed, for example using statistics to
+    describe the behaviour of the planets on average.
+
+    Jacques Laskar, an astronomer at the Paris Observatory, had a computer calculate the future of the solar system
+    over five billion years. To do so, he replaced the original problem by the averaged problem, for which numerical
+    methods are a thousand times faster. The calculations were done not once but 2500 times. Each time, the positions
+    of the planets from which the future is calculated differ by almost nothing (about a metre). These differences are
+    invisible to the naked eye, but they give trajectories that diverge drastically after ten million years. Among
+    these trajectories, about 1% include a collision between planets. So it is unlikely, but 1% is still not nothing!
+riddles:
+  - day: 1
+    fr: >-
+      Si O est le centre du cercle et [OX] est perpendiculaire au diamètre [BC], combien mesure l'angle OXA ?
+    en: >-
+      If O is the centre of the circle and [OX] is perpendicular to the diameter [BC], what is the size of the angle
+      OXA?
+    answer: "25°"
+    why: >-
+      The inscribed angle ABC of 20° makes the central angle AOC 40°, so the angle AOX is 40° + 90° = 130°. The
+      triangle OXA is isosceles (OA and OX are radii), so its angle at X is (180° − 130°)/2 = 25°.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 176"><circle cx="100" cy="88" r="62"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="38" y1="88" x2="162" y2="88"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="38" y1="88" x2="147.49" y2="48.15"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="147.49" y1="48.15" x2="100" y2="150"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="88" x2="100" y2="150"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M55 88 A17 17 0 0 0 53.97 82.19"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="147.49" cy="48.15" r="2.2" fill="currentColor"
+      stroke="none"/><circle cx="38" cy="88" r="2.2" fill="currentColor" stroke="none"/><circle cx="162" cy="88"
+      r="2.2" fill="currentColor" stroke="none"/><circle cx="100" cy="88" r="2.2" fill="currentColor"
+      stroke="none"/><circle cx="100" cy="150" r="2.2" fill="currentColor" stroke="none"/><text x="151.49" y="44.15"
+      font-size="12" font-style="italic" fill="currentColor" stroke="none">A</text><text x="25" y="92" font-size="12"
+      font-style="italic" fill="currentColor" stroke="none">B</text><text x="167" y="92" font-size="12"
+      font-style="italic" fill="currentColor" stroke="none">C</text><text x="88" y="103" font-size="12"
+      font-style="italic" fill="currentColor" stroke="none">O</text><text x="105" y="163" font-size="12"
+      font-style="italic" fill="currentColor" stroke="none">X</text><text x="75" y="85" font-size="10"
+      fill="currentColor" stroke="none">20°</text></svg>
+    figure-alt: >-
+      A circle with its centre O marked by a dot. Its horizontal diameter [BC] has B on the left and C on the right. A
+      is a point on the upper right part of the circle and X is the lowest point of the circle, so that [OX] is
+      vertical, at right angles to [BC]. The segments [BA], [AX] and [OX] are drawn; [AX] crosses the diameter to the
+      right of O. The angle at B between [BA] and [BC] is marked 20°.
+  - day: 2
+    fr: >-
+      Si x et y sont deux nombres réels vérifiant x^{2} + 4y^{2} = 1, quelle est la plus petite valeur possible pour
+      |x| + 2|y| ?
+    en: >-
+      If x and y are two real numbers such that x^{2} + 4y^{2} = 1, what is the smallest possible value of |x| + 2|y|?
+    answer: "1"
+    why: >-
+      Put u = |x| and v = 2|y|: then u^{2} + v^{2} = 1 with u, v ≥ 0, and (u + v)^{2} = 1 + 2uv ≥ 1, so u + v ≥ 1. The
+      value 1 is reached for x = ±1, y = 0 (or x = 0, y = ±1/2).
+  - day: 5
+    fr: >-
+      Combien peut-on former de carrés dont les sommets se trouvent sur la grille et dont les côtés sont parallèles
+      aux bords de la grille ?
+    en: >-
+      How many squares can be formed whose vertices lie on the grid and whose sides are parallel to the edges of the
+      grid?
+    answer: "55 squares"
+    why: >-
+      On a grid of 6 × 6 points, a square of side k (k = 1 to 5) can be placed in (6 − k)^{2} ways: 25 + 16 + 9 + 4 +
+      1 = 55.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160"><circle cx="40" cy="20" r="5" fill="currentColor"
+      stroke="none"/><circle cx="64" cy="20" r="5" fill="currentColor" stroke="none"/><circle cx="88" cy="20" r="5"
+      fill="currentColor" stroke="none"/><circle cx="112" cy="20" r="5" fill="currentColor" stroke="none"/><circle
+      cx="136" cy="20" r="5" fill="currentColor" stroke="none"/><circle cx="160" cy="20" r="5" fill="currentColor"
+      stroke="none"/><circle cx="40" cy="44" r="5" fill="currentColor" stroke="none"/><circle cx="64" cy="44" r="5"
+      fill="currentColor" stroke="none"/><circle cx="88" cy="44" r="5" fill="currentColor" stroke="none"/><circle
+      cx="112" cy="44" r="5" fill="currentColor" stroke="none"/><circle cx="136" cy="44" r="5" fill="currentColor"
+      stroke="none"/><circle cx="160" cy="44" r="5" fill="currentColor" stroke="none"/><circle cx="40" cy="68" r="5"
+      fill="currentColor" stroke="none"/><circle cx="64" cy="68" r="5" fill="currentColor" stroke="none"/><circle
+      cx="88" cy="68" r="5" fill="currentColor" stroke="none"/><circle cx="112" cy="68" r="5" fill="currentColor"
+      stroke="none"/><circle cx="136" cy="68" r="5" fill="currentColor" stroke="none"/><circle cx="160" cy="68" r="5"
+      fill="currentColor" stroke="none"/><circle cx="40" cy="92" r="5" fill="currentColor" stroke="none"/><circle
+      cx="64" cy="92" r="5" fill="currentColor" stroke="none"/><circle cx="88" cy="92" r="5" fill="currentColor"
+      stroke="none"/><circle cx="112" cy="92" r="5" fill="currentColor" stroke="none"/><circle cx="136" cy="92" r="5"
+      fill="currentColor" stroke="none"/><circle cx="160" cy="92" r="5" fill="currentColor" stroke="none"/><circle
+      cx="40" cy="116" r="5" fill="currentColor" stroke="none"/><circle cx="64" cy="116" r="5" fill="currentColor"
+      stroke="none"/><circle cx="88" cy="116" r="5" fill="currentColor" stroke="none"/><circle cx="112" cy="116" r="5"
+      fill="currentColor" stroke="none"/><circle cx="136" cy="116" r="5" fill="currentColor" stroke="none"/><circle
+      cx="160" cy="116" r="5" fill="currentColor" stroke="none"/><circle cx="40" cy="140" r="5" fill="currentColor"
+      stroke="none"/><circle cx="64" cy="140" r="5" fill="currentColor" stroke="none"/><circle cx="88" cy="140" r="5"
+      fill="currentColor" stroke="none"/><circle cx="112" cy="140" r="5" fill="currentColor" stroke="none"/><circle
+      cx="136" cy="140" r="5" fill="currentColor" stroke="none"/><circle cx="160" cy="140" r="5" fill="currentColor"
+      stroke="none"/></svg>
+    figure-alt: "Thirty-six dots, equally spaced in a square grid of 6 rows and 6 columns."
+  - day: 6
+    fr: >-
+      Une petite cartouche d'encre imprime 600 pages. Trois petites cartouches d'encre impriment le même nombre de
+      pages qu'une cartouche de taille moyenne. Trois de ces cartouches impriment le même nombre de pages que deux
+      grandes cartouches. Combien de pages peut-on imprimer avec une grande cartouche ?
+    en: >-
+      A small ink cartridge prints 600 pages. Three small ink cartridges print the same number of pages as one
+      medium-sized cartridge. Three of these cartridges print the same number of pages as two large cartridges. How
+      many pages can be printed with one large cartridge?
+    answer: "2700 pages"
+    why: >-
+      A medium cartridge prints 3 × 600 = 1800 pages. Three medium cartridges print 5400 pages, as many as two large
+      ones, so a large cartridge prints 5400/2 = 2700 pages.
+  - day: 7
+    fr: >-
+      Les côtés de l'hexagone régulier mesurent 1 cm. Calculer la distance séparant les points X et Y.
+    en: >-
+      The sides of the regular hexagon measure 1 cm. Find the distance between the points X and Y.
+    answer: "√(3)/3 cm (that is 1/√(3) cm), about 0.577 cm"
+    why: >-
+      The angles BAC, ABF, CBD and BCA are all 30°, so the triangles AXB and BYC are isosceles and the triangle XBY,
+      with XB = YB and a 60° angle at B, is equilateral: AX = XB = XY = YB = YC. So X and Y cut the diagonal [AC], of
+      length √(3) cm, into three equal parts, and XY = √(3)/3 cm.
+    official: "1/√(3) cm."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 172"><polygon points="70,137.96 130,137.96 160,86
+      130,34.04 70,34.04 40,86" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="86" x2="130"
+      y2="137.96" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="70" y1="137.96" x2="160" y2="86"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="130" y1="137.96" x2="130" y2="34.04"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="70" cy="137.96" r="2.2" fill="currentColor"
+      stroke="none"/><circle cx="130" cy="137.96" r="2.2" fill="currentColor" stroke="none"/><circle cx="160" cy="86"
+      r="2.2" fill="currentColor" stroke="none"/><circle cx="130" cy="34.04" r="2.2" fill="currentColor"
+      stroke="none"/><circle cx="70" cy="34.04" r="2.2" fill="currentColor" stroke="none"/><circle cx="40" cy="86"
+      r="2.2" fill="currentColor" stroke="none"/><circle cx="100" cy="120.64" r="2.2" fill="currentColor"
+      stroke="none"/><circle cx="130" cy="103.32" r="2.2" fill="currentColor" stroke="none"/><text x="58" y="152.96"
+      font-size="12" font-style="italic" fill="currentColor" stroke="none">A</text><text x="133" y="152.96"
+      font-size="12" font-style="italic" fill="currentColor" stroke="none">B</text><text x="166" y="90" font-size="12"
+      font-style="italic" fill="currentColor" stroke="none">C</text><text x="133" y="28.04" font-size="12"
+      font-style="italic" fill="currentColor" stroke="none">D</text><text x="58" y="28.04" font-size="12"
+      font-style="italic" fill="currentColor" stroke="none">E</text><text x="26" y="90" font-size="12"
+      font-style="italic" fill="currentColor" stroke="none">F</text><text x="96" y="113.64" font-size="12"
+      font-style="italic" fill="currentColor" stroke="none">X</text><text x="117" y="98.32" font-size="12"
+      font-style="italic" fill="currentColor" stroke="none">Y</text></svg>
+    figure-alt: >-
+      A regular hexagon ABCDEF with the side [AB] at the bottom (A on the left, B on the right), then C on the right,
+      D at the top right, E at the top left and F on the left. Three segments are drawn inside: [FB], [AC] and [BD],
+      which is vertical. X is the point where [FB] meets [AC], and Y the point where [AC] meets [BD].
+  - day: 8
+    fr: >-
+      On tire au hasard une carte dans un jeu de 40 cartes distinctes, puis on la remet immédiatement dans le paquet.
+      On mélange les cartes, puis on en choisit de nouveau une au hasard. Quelle est la probabilité de choisir la même
+      carte que celle choisie la première fois ?
+    en: >-
+      A card is drawn at random from a pack of 40 different cards, then it is put straight back into the pack. The
+      cards are shuffled, then one is chosen at random again. What is the probability of choosing the same card as the
+      one chosen the first time?
+    answer: "1/40"
+    why: >-
+      Whatever the first card was, the second draw is a new random choice among the same 40 cards, one of which is
+      that card: 1/40. Counting pairs of draws gives the same, 40 favourable pairs out of 40 × 40.
+  - day: 9
+    fr: >-
+      Dans un pays lointain, sont organisés tous les cinq ans en février des jeux de sports d'hiver dont la cérémonie
+      de clôture a lieu le dernier jour du mois. Cette compétition a eu lieu pour la première fois en l'an 740.
+      Combien d'années cette compétition a-t-elle fini un 29 février ?
+    en: >-
+      In a faraway country, winter sports games are held every five years in February, and their closing ceremony
+      takes place on the last day of the month. This competition was held for the first time in the year 740. In how
+      many years has the competition ended on 29 February?
+    answer: "56 (up to the games of 2020, with today’s leap-year rule)"
+    why: >-
+      The games are held in the multiples of 5 from 740 on, and 29 February exists only in leap years, which are
+      multiples of 4: so the games can end on 29 February only in the multiples of 20 from 740 to 2020, 65 years. Of
+      these, the century years 900, 1000, 1100, 1300, 1400, 1500, 1700, 1800 and 1900 are not leap years (not
+      multiples of 400), which leaves 65 − 9 = 56.
+    hold: >-
+      not sure yet: The statement says neither up to which year to count nor which leap-year rule holds in the
+      country. 56 counts up to 2020, the last games before this 2021 calendar, with the Gregorian rule for every year;
+      with the Julian calendar before 1582 (every fourth year a leap year, as in Europe) it would be 62, and with
+      every fourth year throughout, 65. Checked by listing the years (Python). rene-d also answers 56, with the same
+      rule and the same end.
+  - day: 12
+    fr: "Combien de couples de nombres réels (x, y) satisfont : 1 + x = y^{2} ; 1 + y = x^{2} ?"
+    en: "How many pairs of real numbers (x, y) satisfy both 1 + x = y^{2} and 1 + y = x^{2}?"
+    answer: "4 pairs"
+    why: >-
+      Subtracting one equation from the other gives x − y = y^{2} − x^{2}, that is (x − y)(1 + x + y) = 0. If x = y,
+      then x^{2} − x − 1 = 0, which gives the two pairs x = y = (1 ± √(5))/2; if x + y = −1, then 1 + x = (1 + x)^{2},
+      which gives (0, −1) and (−1, 0).
+  - day: 13
+    fr: >-
+      Parmi les nombres composés compris entre 1 et 100, combien sont premiers avec l'entier 21 ? On dit qu'un nombre
+      entier est composé s'il possède au moins un diviseur différent de 1 et de lui-même.
+    en: >-
+      Among the composite numbers from 1 to 100, how many are coprime to the integer 21? An integer is called
+      composite if it has at least one divisor other than 1 and itself.
+    answer: "33"
+    why: >-
+      From 1 to 100, 100 − 33 − 14 + 4 = 57 numbers are divisible by neither 3 nor 7. They include 1, which is not
+      composite, and the 23 primes other than 3 and 7; the remaining 57 − 1 − 23 = 33 are composite.
+    note: >-
+      The English says "from 1 to 100" for "compris entre 1 et 100", which in French includes both ends; the answer
+      counts 100.
+  - day: 14
+    fr: >-
+      Les côtés des carrés mesurent 1 cm. En utilisant exactement 16 figures comme celles-ci, trouver une manière de
+      paver un carré de taille 8 × 8 cm.
+    en: >-
+      The sides of the squares measure 1 cm. Using exactly 16 shapes like this one, find a way to tile a square of
+      size 8 × 8 cm.
+    answer: "Cut the square into four 4 × 4 squares and tile each with four pieces"
+    why: >-
+      In a 4 × 4 square, rows counted from the top, one piece covers the first three cells of row 1 and the second
+      cell of row 2; one the last cell of rows 1 to 3 and the third cell of row 2; one the first cell of rows 2 to 4
+      and the second cell of row 3; one the last three cells of row 4 and the third cell of row 3. Four such squares
+      make the 8 × 8 square with 16 pieces.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110"><rect x="80" y="10" width="40" height="40"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="40" y="50" width="40" height="40"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="80" y="50" width="40" height="40"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="120" y="50" width="40" height="40"
+      stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+    figure-alt: >-
+      A piece made of four squares: three squares side by side in a row, and a fourth square on top of the middle one,
+      like a T upside down.
+  - day: 15
+    fr: >-
+      Dans un carré ABCD, on trace deux segments partageant l'angle DAB en trois angles égaux et construisant ainsi
+      deux triangles égaux et un quadrilatère. Quel est le rapport de l'aire de ce quadrilatère sur l'aire d'un des
+      triangles égaux ?
+    en: >-
+      In a square ABCD, two segments are drawn that divide the angle DAB into three equal angles, so making two equal
+      triangles and a quadrilateral. What is the ratio of the area of this quadrilateral to the area of one of the
+      equal triangles?
+    answer: "2√(3) − 2, about 1.46"
+    why: >-
+      Take a side of 1. The segments make 30° with [AB] and with [AD] and end on [BC] and [CD] at a distance tan 30° =
+      1/√(3) from B and from D, so each triangle has area 1/(2√(3)) = √(3)/6. The quadrilateral has area 1 − √(3)/3,
+      and the ratio is (1 − √(3)/3)/(√(3)/6) = 2√(3) − 2.
+  - day: 16
+    fr: >-
+      Chaque sommet d'un polygone régulier à dix côtés est étiqueté par un nombre entier qui a pour parité celle de la
+      somme des deux nombres attribués aux sommets voisins. Quelle est la parité du nombre de sommets étiquetés par
+      des nombres impairs ?
+    en: >-
+      Each vertex of a regular ten-sided polygon is labelled with an integer whose parity is that of the sum of the
+      two numbers on the neighbouring vertices. What is the parity of the number of vertices labelled with odd
+      numbers?
+    answer: "Even (in fact every label is even)"
+    why: >-
+      Adding up the ten conditions shows that the sum S of the labels has the parity of 2S, so S is even, and so is
+      the number of odd labels. In fact it is 0: going round, each parity is the sum of the two before it, a pattern
+      that repeats every three vertices and cannot close up round ten unless all the labels are even.
+  - day: 19
+    fr: >-
+      Quel est le plus grand des nombres suivants : 1^{3} + 2021^{3}, 2^{3} + 2020^{3}, 3^{3} + 2019^{3}, …, 1011^{3}
+      + 1011^{3} ?
+    en: >-
+      Which is the largest of the following numbers: 1^{3} + 2021^{3}, 2^{3} + 2020^{3}, 3^{3} + 2019^{3}, …, 1011^{3}
+      + 1011^{3}?
+    answer: "1^{3} + 2021^{3}"
+    why: >-
+      In each of them a + b = 2022, and a^{3} + b^{3} = (a + b)^{3} − 3ab(a + b) = 2022^{3} − 6066ab, which is largest
+      when the product ab is smallest, that is for 1 × 2021.
+  - day: 20
+    fr: >-
+      Combien de nombres à deux chiffres sont tels que la somme de leurs chiffres est une puissance de 2 ?
+    en: "How many two-digit numbers are such that the sum of their digits is a power of 2?"
+    answer: "18"
+    why: >-
+      The digit sum is between 1 and 18, so it must be 1, 2, 4, 8 or 16. That gives 1 number (10), 2 (11, 20), 4 (13,
+      22, 31, 40), 8 (17, 26, …, 80) and 3 (79, 88, 97): 18 in all.
+  - day: 21
+    fr: >-
+      Sophie souhaite découper en morceaux la figure pour former un carré de taille 3 × 3. Combien de coups de ciseaux
+      devra-t-elle donner au minimum pour y parvenir ?
+    en: >-
+      Sophie wants to cut the figure into pieces to make a 3 × 3 square. What is the least number of scissor cuts she
+      will need?
+    answer: "2 cuts"
+    why: >-
+      Two cuts are enough: cut the top two squares off the upright arm and the last two squares off the flat arm; the
+      L of five squares that is left and the two dominoes fill the 3 × 3 square. One cut is not: the two ends of the
+      figure and its outer corner are at least 5 apart, more than the diagonal of the square (about 4.24), so they
+      must go to three different pieces, and the three pieces of a straight cut through both arms never fit together
+      into the square.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><rect x="35" y="8" width="26" height="26"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="35" y="34" width="26" height="26"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="35" y="60" width="26" height="26"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="35" y="86" width="26" height="26"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="35" y="112" width="26" height="26"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="61" y="112" width="26" height="26"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="87" y="112" width="26" height="26"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="113" y="112" width="26" height="26"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="139" y="112" width="26" height="26"
+      stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+    figure-alt: >-
+      An L-shaped figure made of nine equal squares: an upright column of five squares on the left, whose bottom
+      square is also the first of a row of five squares going to the right, so that both arms are five squares long.
+  - day: 22
+    fr: >-
+      Trouver tous les triplets (a, b, c) d'entiers positifs, avec a ≤ b ≤ c, qui ne soient pas tous les trois
+      multiples d'un même nombre premier mais tels que a divise b + c, b divise a + c et c divise a + b.
+    en: >-
+      Find all the triples (a, b, c) of positive integers, with a ≤ b ≤ c, that are not all three multiples of the
+      same prime number but such that a divides b + c, b divides a + c and c divides a + b.
+    answer: "(1, 1, 1), (1, 1, 2) and (1, 2, 3)"
+    why: >-
+      As a + b ≤ 2c and c divides a + b, either a + b = 2c, which forces a = b = c and so (1, 1, 1), or a + b = c.
+      Then b divides a + c = 2a + b, so b divides 2a ≤ 2b: either b = a, giving (a, a, 2a) and so (1, 1, 2), or b =
+      2a, giving (a, 2a, 3a) and so (1, 2, 3).
+    official: "(1, 1, 1), (1, 1, 2) et (1, 2, 3)."
+  - day: 23
+    fr: >-
+      Combien peut-on construire de triangles dont les trois sommets sont placés sur des points de la même couleur ?
+    en: "How many triangles can be made whose three vertices are on points of the same colour?"
+    answer: "129 triangles"
+    why: >-
+      The 6 dark points make 20 triples, 2 of them in a straight line (the first column and a diagonal): 18 triangles.
+      The 10 light points make 120 triples, 9 of them in a straight line (4 in the last column, the first and the last
+      row, the second column and two diagonals): 111 triangles. In all, 129.
+    official: "129 triangles."
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><circle cx="46" cy="21" r="8" fill="currentColor"
+      stroke="none"/><circle cx="82" cy="21" r="7.25" class="shade" stroke="currentColor" stroke-width="1.5"/><circle
+      cx="118" cy="21" r="7.25" class="shade" stroke="currentColor" stroke-width="1.5"/><circle cx="154" cy="21"
+      r="7.25" class="shade" stroke="currentColor" stroke-width="1.5"/><circle cx="46" cy="57" r="8"
+      fill="currentColor" stroke="none"/><circle cx="82" cy="57" r="7.25" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="118" cy="57" r="8" fill="currentColor" stroke="none"/><circle cx="154" cy="57"
+      r="7.25" class="shade" stroke="currentColor" stroke-width="1.5"/><circle cx="46" cy="93" r="8"
+      fill="currentColor" stroke="none"/><circle cx="82" cy="93" r="8" fill="currentColor" stroke="none"/><circle
+      cx="118" cy="93" r="7.25" class="shade" stroke="currentColor" stroke-width="1.5"/><circle cx="154" cy="93"
+      r="7.25" class="shade" stroke="currentColor" stroke-width="1.5"/><circle cx="46" cy="129" r="7.25" class="shade"
+      stroke="currentColor" stroke-width="1.5"/><circle cx="82" cy="129" r="7.25" class="shade" stroke="currentColor"
+      stroke-width="1.5"/><circle cx="118" cy="129" r="8" fill="currentColor" stroke="none"/><circle cx="154" cy="129"
+      r="7.25" class="shade" stroke="currentColor" stroke-width="1.5"/></svg>
+    figure-alt: >-
+      Sixteen dots in a square grid of 4 rows and 4 columns, in two colours: six are drawn dark and ten light. Row by
+      row from the top, D for dark and L for light: D L L L / D L D L / D D L L / L L D L.
+  - day: 26
+    fr: >-
+      Une bassine d'eau a le même volume que trois grands vases et un petit. Elle a aussi le même volume que quatre
+      petits vases et deux grands. Combien de petits vases sont nécessaires pour remplir la bassine ?
+    en: >-
+      A basin of water has the same volume as three large vases and a small one. It also has the same volume as four
+      small vases and two large ones. How many small vases are needed to fill the basin?
+    answer: "10 small vases"
+    why: >-
+      Three large vases and a small one hold as much as two large and four small, so a large vase holds as much as
+      three small ones. The basin then holds 3 × 3 + 1 = 10 small vases.
+  - day: 27
+    fr: >-
+      Soit ABC un triangle aigu et soit H le pied de la hauteur issue de C sur [AB]. Le rapport entre l'aire du
+      triangle AHC et l'aire du triangle ABC est égal au rapport des longueurs AC et 2AB. Calculer la valeur de
+      l'angle CAB.
+    en: >-
+      Let ABC be an acute triangle and let H be the foot of the altitude from C to [AB]. The ratio of the area of the
+      triangle AHC to the area of the triangle ABC is equal to the ratio of the lengths AC and 2AB. Find the size of
+      the angle CAB.
+    answer: "60°"
+    why: >-
+      The two triangles have the same height CH, so the ratio of their areas is AH/AB. Then AH/AB = AC/(2AB) gives AH
+      = AC/2, and in the right-angled triangle AHC, cos A = AH/AC = 1/2: the angle CAB is 60°.
+  - day: 28
+    fr: >-
+      Existe-t-il un entier positif tel que le produit des chiffres qui le composent soit égal à 2021 ?
+    en: "Is there a positive integer such that the product of its digits is equal to 2021?"
+    answer: "No"
+    why: >-
+      2021 = 43 × 47, while a product of digits, which are at most 9, has no prime factor other than 2, 3, 5 and 7.
+  - day: 29
+    fr: >-
+      Si a, b et c sont trois entiers distincts compris entre 1 et 10, quelle est la plus grande valeur que a(b + c) −
+      b(a + c) peut atteindre ?
+    en: >-
+      If a, b and c are three different integers from 1 to 10, what is the largest value that a(b + c) − b(a + c) can
+      reach?
+    answer: "81"
+    why: >-
+      a(b + c) − b(a + c) = c(a − b). With c = 9, a = 10 and b = 1 it is 81. If c = 10, then a − b ≤ 9 − 1 = 8, which
+      gives at most 80, and if c ≤ 8 the product is at most 8 × 9 = 72.
+    official: "81."
+    note: >-
+      The English says "from 1 to 10" for "compris entre 1 et 10", which in French includes both ends; the answer uses
+      10.
+    hold: "the same riddle as 6 April 2020, which the site already shows"
+  - day: 30
+    fr: "Pour quels entiers n le nombre n^{5} − 5n^{3} + 4n est-il divisible par 120 ?"
+    en: "For which integers n is the number n^{5} − 5n^{3} + 4n divisible by 120?"
+    answer: "For every integer n"
+    why: >-
+      n^{5} − 5n^{3} + 4n = n(n^{2} − 1)(n^{2} − 4) = (n − 2)(n − 1)n(n + 1)(n + 2), a product of five consecutive
+      integers. Among them are a multiple of 3, a multiple of 5, a multiple of 4 and another even number, so the
+      product is divisible by 3 × 5 × 8 = 120.
+    official: "Pour tout entier n."

@@ -1,0 +1,339 @@
+# March 2019 of the Calendrier mathématique 2019: the month's text, then a riddle for each weekday.
+# fr: as printed.  en, answer, why and the figures:
+# written by AI on 2026-12-05 from the publisher's sample online (https://www.pug.fr/extract/3996): no printed answer to compare with, each answer checked twice;
+# no person has checked them yet.  note: where the English departs from the print, and why.  hold: keeps a riddle
+# off the website (bank/riddles.py).
+month: 3
+title:
+  fr: "Le générateur aléatoire"
+  en: "The Random Generator"
+text:
+  fr: >-
+    Les tirages aléatoires de nombres interviennent dans de très nombreux domaines : les simulations numériques de
+    phénomènes physiques, la cryptographie ou encore les méthodes de Monte-Carlo (voir le mois de février). Le procédé
+    qui, à chaque tirage aléatoire, associe un nombre s'appelle une variable aléatoire. Avant le tirage, on ne peut
+    pas connaître la valeur qui va sortir.
+
+    La loi de probabilité d'une variable aléatoire est l'outil mathématique qui décrit les valeurs que peut prendre
+    cette variable, ainsi que la fréquence à laquelle ces valeurs apparaissent. Une variable aléatoire peut suivre
+    différentes lois de probabilité, comme une loi uniforme, une loi de Poisson, une loi gaussienne, etc.
+    Théoriquement, si l'on sait simuler selon la loi uniforme, on sait le faire selon toute autre loi.
+    Concentrons-nous donc sur le tirage de valeurs selon la loi uniforme continue sur [0;1]. Le cerveau humain n'est
+    pas du tout performant lorsqu'il s'agit de simuler des valeurs selon une loi uniforme. Faisons donc appel à
+    l'ordinateur. A priori cela peut paraître absurde, puisque par construction un ordinateur est complètement
+    déterministe (c'est-à-dire dépourvu d'aléatoire). L'ordinateur produit en réalité des nombres dits
+    pseudo-aléatoires, au sens où ils sont générés de façon déterministe par un programme informatique, mais imitent
+    de façon satisfaisante les résultats de tirages aléatoires. Voyons comment sont générés ces nombres
+    pseudo-aléatoires.
+
+    Il existe différentes méthodes. La plus simple est celle des « générateurs linéaires congruentiels ». On découpe
+    l'intervalle [0;1] en m morceaux, avec m très grand. On se contente de simuler des entiers compris entre 0 et m,
+    puisqu'en divisant chacun de ces entiers par m on obtient les nombres souhaités entre 0 et 1. On construit pour
+    cela une suite d'entiers (S_{n}) par récurrence à partir d'une graine S_{0}. La valeur S_{n+1} s'obtient en
+    calculant le reste de la division euclidienne de aS_{n} + b par m, avec a et b astucieusement choisis. Ce reste
+    est forcément compris entre 0 et m.
+
+    Comment évaluer la qualité du générateur pseudo-aléatoire ? Pour cela on utilise des critères statistiques afin de
+    s'assurer que l'on ne parvient pas à distinguer le comportement statistique des nombres ainsi générés de celui de
+    variables aléatoires uniformes. Parmi les propriétés pertinentes, on pourra ainsi vérifier que la densité des
+    points est uniforme ou encore que les tirages ne sont pas corrélés (autrement dit, que le fait de savoir où se
+    trouve un point ne donne pas d'information sur la place d'un autre). En fait, le comportement statistique des
+    générateurs congruentiels n'est pas très satisfaisant car ils sont périodiques. Une perspective d'avenir ?
+    L'aléatoire étant intrinsèquement présent en physique quantique, pour générer des nombres vraiment aléatoires,
+    pourquoi ne pas utiliser un ordinateur quantique ?
+  en: >-
+    Random draws of numbers come into a great many fields: numerical simulations of physical phenomena, cryptography,
+    or Monte Carlo methods (see the month of February). The process that assigns a number to each random draw is
+    called a random variable. Before the draw, the value that will come out cannot be known.
+
+    The probability distribution of a random variable is the mathematical tool that describes the values this variable
+    can take, and how often these values appear. A random variable can follow different probability distributions,
+    such as a uniform distribution, a Poisson distribution, a Gaussian distribution, and so on. In theory, if we know
+    how to simulate the uniform distribution, we know how to simulate any other distribution. So let us concentrate on
+    drawing values according to the continuous uniform distribution on [0;1]. The human brain is not at all good at
+    simulating values according to a uniform distribution, so let us call on the computer. At first sight this may
+    seem absurd, since by construction a computer is completely deterministic (that is, devoid of randomness). In fact
+    the computer produces so-called pseudo-random numbers, in the sense that they are generated deterministically by a
+    computer program, but imitate the results of random draws satisfactorily. Let us see how these pseudo-random
+    numbers are generated.
+
+    There are various methods. The simplest is that of “linear congruential generators”. The interval [0;1] is cut
+    into m pieces, with m very large. It is enough to simulate integers between 0 and m, since dividing each of these
+    integers by m gives the desired numbers between 0 and 1. To do so, a sequence of integers (S_{n}) is built by
+    recurrence from a seed S_{0}. The value S_{n+1} is obtained by computing the remainder of the Euclidean division
+    of aS_{n} + b by m, with a and b cleverly chosen. This remainder necessarily lies between 0 and m.
+
+    How can the quality of the pseudo-random generator be assessed? Statistical criteria are used to make sure that
+    the statistical behaviour of the numbers generated in this way cannot be told apart from that of uniform random
+    variables. Among the relevant properties, we can thus check that the density of the points is uniform, or that the
+    draws are not correlated (in other words, that knowing where one point lies gives no information about the
+    position of another). In fact, the statistical behaviour of congruential generators is not very satisfactory,
+    because they are periodic. A prospect for the future? Since randomness is intrinsically present in quantum
+    physics, why not use a quantum computer to generate truly random numbers?
+riddles:
+  - day: 1
+    fr: "Si BAD = α, AB = AC et AD = AE. Combien mesure l'angle CDE ?"
+    en: "If angle BAD = α, AB = AC and AD = AE, what is the size of angle CDE?"
+    answer: "α/2"
+    why: >-
+      Let β be the equal angles at B and C, and γ the equal angles ADE and AED. The exterior angle ADC of triangle ABD
+      is α + β, and it is also γ + CDE; the exterior angle AED of triangle DEC gives γ = CDE + β. So α + β = CDE + β +
+      CDE, and CDE = α/2.
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 132"><polygon points="100 18 36 114 164 114"
+      stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="100" y1="18" x2="110.24"
+      y2="114" stroke="currentColor" fill="none" stroke-width="1"/><line x1="110.24" y1="114" x2="153.55" y2="98.33"
+      stroke="currentColor" fill="none" stroke-width="1"/><path d="M91.12 31.31 A16 16 0 0 0 101.7 33.91"
+      stroke="currentColor" fill="none" stroke-width="1"/><text x="93.56" y="48.42" text-anchor="middle"
+      font-size="12" fill="currentColor" stroke="none">α</text><text x="100" y="12" text-anchor="middle"
+      font-size="12" fill="currentColor" stroke="none">A</text><text x="28" y="118" text-anchor="middle"
+      font-size="12" fill="currentColor" stroke="none">B</text><text x="172" y="118" text-anchor="middle"
+      font-size="12" fill="currentColor" stroke="none">C</text><text x="110.24" y="129" text-anchor="middle"
+      font-size="12" fill="currentColor" stroke="none">D</text><text x="162.55" y="97.33" text-anchor="middle"
+      font-size="12" fill="currentColor" stroke="none">E</text></svg>
+    figure-alt: >-
+      A triangle ABC with A at the top and the side BC horizontal at the bottom, B on the left and C on the right,
+      with AB = AC. D is a point of [BC] a little to the right of its midpoint, and E a point of [AC] near C, with AE
+      = AD. The segments [AD] and [DE] are drawn. The angle BAD, between AB and AD, is marked with an arc and labelled
+      α.
+  - day: 4
+    fr: >-
+      On dispose d'un réservoir d'eau et de deux bidons de 3 et 5 litres. Peut-on mesurer exactement 4 litres d'eau en
+      utilisant uniquement ces deux bidons ?
+    en: >-
+      We have a water tank and two cans of 3 and 5 litres. Can exactly 4 litres of water be measured using only these
+      two cans?
+    answer: "Yes"
+    why: >-
+      Fill the 5-litre can and pour it into the 3-litre can: 2 litres are left. Empty the small can, pour the 2 litres
+      into it, fill the large can again and top up the small one from it: 5 − 1 = 4 litres remain in the large can.
+  - day: 5
+    fr: "Trouver deux nombres réels a et b tels que 2^{a} × 4^{b} = 8 et a + 7b = 4."
+    en: "Find two real numbers a and b such that 2^{a} × 4^{b} = 8 and a + 7b = 4."
+    answer: "a = 13/5 and b = 1/5"
+    why: >-
+      2^{a} × 4^{b} = 2^{a + 2b} = 2^{3}, so a + 2b = 3. Taking this from a + 7b = 4 gives 5b = 1, so b = 1/5 and a =
+      3 − 2/5 = 13/5.
+  - day: 6
+    fr: >-
+      Un couple a deux enfants dont on ignore les sexes. Si l'on apprend que l'un des deux est un garçon, quelle est
+      la probabilité que l'autre soit également un garçon ? On suppose qu'il est aussi probable d'avoir un garçon
+      qu'une fille.
+    en: >-
+      A couple has two children whose sexes are unknown. If we learn that one of the two is a boy, what is the
+      probability that the other is also a boy? Assume that a boy is as likely as a girl.
+    answer: "1/3"
+    why: >-
+      The four equally likely families are boy-boy, boy-girl, girl-boy and girl-girl. Learning that one of the two is
+      a boy rules out only girl-girl, and of the three families left only one has two boys.
+    hold: >-
+      not sure yet: The boy or girl paradox, which can be read two ways: if "one of the two is a boy" means "at least
+      one", the answer is 1/3; if a particular child is known to be a boy (the elder, or the one we met), the other is
+      a boy with probability 1/2. Both checked by listing the four families. 1/3 is surely the intended answer, but
+      there is no printed answer to confirm it.
+  - day: 7
+    fr: >-
+      Peut-on écrire les nombres 1, 2, ..., 1000 de telle sorte que deux nombres consécutifs ne diffèrent jamais de
+      (strictement) moins de 500 ?
+    en: >-
+      Can the numbers 1, 2, ..., 1000 be written one after another so that two consecutive numbers never differ by
+      (strictly) less than 500?
+    answer: "Yes: 501, 1, 502, 2, ..., 1000, 500"
+    why: >-
+      In the order 501, 1, 502, 2, 503, 3, ..., 1000, 500, each number is followed by one that is 500 smaller or 501
+      larger, so neighbours always differ by at least 500.
+  - day: 8
+    fr: "Quels sont les nombres rationnels positifs r tels que r + 1/r soit un entier ?"
+    en: "Which positive rational numbers r are such that r + 1/r is an integer?"
+    answer: "Only r = 1"
+    why: >-
+      Write r = p/q in lowest terms. Then r + 1/r = (p^{2} + q^{2})/(pq), so p divides p^{2} + q^{2}, hence q^{2};
+      being coprime to q, p = 1, and in the same way q = 1. Conversely 1 + 1/1 = 2.
+    official: "r = 1."
+  - day: 11
+    fr: >-
+      Théo est plus vieux que Léo, lui-même plus vieux qu'Enzo. Léo a la même différence d'âge avec Théo qu'avec Enzo.
+      Il y a cinq ans, l'âge de Théo était le double de la différence d'âge qu'il avait avec Léo. Quel âge a Enzo ?
+    en: >-
+      Théo is older than Léo, who is himself older than Enzo. Léo has the same age difference with Théo as with Enzo.
+      Five years ago, Théo’s age was twice the age difference between him and Léo. How old is Enzo?
+    answer: "5 years old"
+    why: >-
+      Call d the common age difference: Léo is d years younger than Théo and Enzo 2d years younger. Five years ago
+      Théo was 2d years old, so he is now 2d + 5, and Enzo is 2d + 5 − 2d = 5.
+  - day: 12
+    fr: >-
+      Combien peut-on former de triangles isocèles dont les sommets sont des sommets d'un pentagone régulier ?
+    en: >-
+      How many isosceles triangles can be formed whose vertices are vertices of a regular pentagon?
+    answer: "10"
+    why: >-
+      There are 10 ways to choose three of the five vertices, and each gives an isosceles triangle: three consecutive
+      vertices give two equal sides of the pentagon, and two neighbouring vertices with the one opposite them give two
+      equal diagonals.
+  - day: 13
+    fr: >-
+      Chez les Martin vivent : M. et Mme Martin, leur fils, la sœur de M. Martin et le père de Mme Martin. En les
+      appelant par leurs signes astrologiques, on sait que Lion et Taureau ne sont pas liés par le sang, que Bélier
+      est plus jeune que sa belle-sœur mais plus vieux que Taureau et que Cancer est plus vieux que Balance. Qui est
+      Balance ?
+    en: >-
+      Living at the Martins' are Mr and Mrs Martin, their son, Mr Martin’s sister and Mrs Martin’s father. Calling
+      them by their star signs, we know that Leo and Taurus are not related by blood, that Aries is younger than his
+      or her sister-in-law but older than Taurus, and that Cancer is older than Libra. Who is Libra?
+    answer: "The son"
+    why: >-
+      The son is a blood relative of all the others, so he is neither Leo nor Taurus, and he has no sister-in-law in
+      the house, so he is not Aries: he is Cancer or Libra. If he were Cancer, Libra would be younger than him, but
+      everyone else is older: his parents, his grandfather, and his aunt too when she is not Aries (Aries is then his
+      mother, who is younger than the aunt). So the son is Libra.
+  - day: 14
+    fr: >-
+      Un ballon de football est formé de 32 panneaux de cuir, dont 20 sont des hexagones réguliers et 12 des
+      pentagones réguliers. Combien de coutures doit-on réaliser et combien de coins obtient-on ?
+    en: >-
+      A football is made of 32 leather panels, 20 of which are regular hexagons and 12 regular pentagons. How many
+      seams must be sewn, and how many corners are there?
+    answer: "90 seams and 60 corners"
+    why: >-
+      The panels have 20 × 6 + 12 × 5 = 180 sides, sewn together in pairs: 90 seams. At each corner three panels meet
+      (two hexagons and a pentagon), so their 180 corners make 180 / 3 = 60 corners of the ball. Euler’s formula
+      agrees: 60 − 90 + 32 = 2.
+    official: "90 coutures et 60 coins."
+  - day: 15
+    fr: >-
+      Combien y a-t-il de nombres entiers à deux chiffres tels que la différence entre le nombre lui-même et le
+      produit de ses deux chiffres soit 12 ?
+    en: >-
+      How many two-digit whole numbers are there such that the difference between the number itself and the product of
+      its two digits is 12?
+    answer: "2 (28 and 39)"
+    why: >-
+      With digits a and b, 10a + b − ab = 12 can be written (a − 1)(10 − b) = 2. So either a = 2 and b = 8, giving 28
+      (28 − 16 = 12), or a = 3 and b = 9, giving 39 (39 − 27 = 12).
+  - day: 18
+    fr: >-
+      Un quart de cercle est inscrit dans un carré de côté 4. Combien mesure le rayon du petit cercle, supposé tangent
+      au quart de cercle et à deux côtés du carré ?
+    en: >-
+      A quarter circle is inscribed in a square of side 4. What is the radius of the small circle, assumed to be
+      tangent to the quarter circle and to two sides of the square?
+    answer: "12 − 8√(2), about 0.69"
+    why: >-
+      The quarter circle has radius 4 and its centre O at a corner. The small circle, of radius r, touches the two far
+      sides, so its centre is at a distance (4 − r)√(2) from O; it touches the quarter circle from outside, so that
+      distance is 4 + r. Hence r = 4(√(2) − 1)/(√(2) + 1) = 4(√(2) − 1)^{2} = 12 − 8√(2).
+    figure: >-
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 146"><rect x="44" y="8" width="120" height="120"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M44 8 A120 120 0 0 1 164 128"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="143.41" cy="28.59" r="20.59"
+      stroke="currentColor" fill="none" stroke-width="1.5"/><text x="34" y="72" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">4</text><text x="104" y="144" text-anchor="middle" font-size="12"
+      fill="currentColor" stroke="none">4</text></svg>
+    figure-alt: >-
+      A square of side 4: its left side and its bottom side are each labelled 4. A quarter circle of radius 4, centred
+      at the bottom left corner, goes from the top left corner to the bottom right corner. A small circle sits in the
+      top right corner, touching the top side, the right side and the quarter circle.
+  - day: 19
+    fr: >-
+      Un vendeur malhonnête escroque ses clients de 12 % en utilisant des poids truqués pour sa balance. Combien pèse
+      réellement son poids de un “kilogramme” ?
+    en: >-
+      A dishonest seller cheats his customers by 12% by using rigged weights on his scales. How much does his
+      “kilogram” weight really weigh?
+    answer: "880 g"
+    why: >-
+      A customer who pays for 1 kg should get 1000 g; cheated by 12%, he gets 12% less, 1000 × 0.88 = 880 g, and that
+      is what the “kilogram” weight really weighs.
+    hold: >-
+      not sure yet: Can be read two ways: if "cheated by 12%" means that the customer pays 12% too much for what he
+      gets, the weight is 1000/1.12 ≈ 893 g. 880 g is the more usual reading, but there is no printed answer to
+      confirm it.
+  - day: 20
+    fr: >-
+      Quelle fraction obtient-on en simplifiant l'expression (2^{n+4} − 2 × 2^{n})/(2 × 2^{n+3}) ?
+    en: >-
+      What fraction is obtained by simplifying the expression (2^{n+4} − 2 × 2^{n})/(2 × 2^{n+3})?
+    answer: "7/8"
+    why: >-
+      The numerator is 2^{n}(16 − 2) = 14 × 2^{n} and the denominator 2^{n+4} = 16 × 2^{n}, so the expression is 14/16
+      = 7/8, whatever n is.
+  - day: 21
+    fr: >-
+      Soient D et D′ deux droites parallèles. On fixe 4 points sur D et 5 points sur D′ et on trace tous les segments
+      joignant ceux-ci à ceux-là. Combien y aura-t-il d'intersections entre ces segments ? (On ne compte pas les
+      points d'intersection sur D et D′ et on suppose que trois de ces segments ne s'intersectent jamais en un même
+      point).
+    en: >-
+      Let D and D′ be two parallel lines. 4 points are fixed on D and 5 points on D′, and all the segments joining the
+      former to the latter are drawn. How many intersections will there be between these segments? (The points of
+      intersection on D and D′ are not counted, and it is assumed that no three of these segments ever meet at the
+      same point.)
+    answer: "60"
+    why: >-
+      Two segments can cross only if they join two different points of D to two different points of D′, and of the two
+      ways of pairing such points exactly one crosses. So each choice of 2 of the 4 points (6 ways) and 2 of the 5
+      points (10 ways) gives one intersection: 6 × 10 = 60.
+  - day: 22
+    fr: >-
+      En notant a, b et c les solutions de l'équation x^{3} − 2x^{2} − 5x + 6 = 0, combien vaut 1/(ab) + 1/(ac) +
+      1/(bc) ?
+    en: >-
+      Denoting by a, b and c the solutions of the equation x^{3} − 2x^{2} − 5x + 6 = 0, what is the value of 1/(ab) +
+      1/(ac) + 1/(bc)?
+    answer: "−1/3"
+    why: >-
+      1/(ab) + 1/(ac) + 1/(bc) = (a + b + c)/(abc), and the coefficients give a + b + c = 2 and abc = −6, so the sum
+      is −1/3. (The roots are 1, 3 and −2.)
+  - day: 25
+    fr: >-
+      Trouver tous les entiers strictement positifs x et y tels que 6 × (x! + 3) = y^{2} + 5 (où x! désigne le produit
+      1 × 2 × 3 × ··· × x).
+    en: >-
+      Find all strictly positive integers x and y such that 6 × (x! + 3) = y^{2} + 5 (where x! denotes the product 1 ×
+      2 × 3 × ··· × x).
+    answer: "x = 2, y = 5 and x = 3, y = 7"
+    why: >-
+      The equation says y^{2} = 6 × x! + 13. For x ≥ 5, x! is a multiple of 10, so y^{2} would end in 3, which no
+      square does. For x = 1, 2, 3, 4 the right-hand side is 19, 25, 49, 157, and only 25 = 5^{2} and 49 = 7^{2} are
+      squares.
+    official: "(x, y) = (2, 5) et (3, 7)."
+  - day: 26
+    fr: "Effectuer mentalement la multiplication 98 × 102."
+    en: "Work out the multiplication 98 × 102 in your head."
+    answer: "9996"
+    why: "98 × 102 = (100 − 2)(100 + 2) = 100^{2} − 2^{2} = 10000 − 4 = 9996."
+  - day: 27
+    fr: >-
+      Soit ABC un triangle équilatéral. On note L et M les milieux des côtés [AB] et [AC] et N le point d'intersection
+      de la demi-droite [LM) avec le cercle circonscrit à ABC. Calculer LM/MN.
+    en: >-
+      Let ABC be an equilateral triangle. Let L and M be the midpoints of the sides [AB] and [AC], and N the point
+      where the ray from L through M meets the circle circumscribed about ABC. Calculate LM/MN.
+    answer: "(1 + √(5))/2, the golden ratio, about 1.618"
+    why: >-
+      Take sides of length 2, so LM = 1. The line LM meets the circle at N beyond M and at P beyond L, with PL = MN =
+      x by symmetry. The chords through M give MA × MC = MN × MP, that is 1 = x(x + 1), so x = (√(5) − 1)/2 and LM/MN
+      = 1/x = (1 + √(5))/2.
+  - day: 28
+    fr: "Quels entiers strictement positifs n et m vérifient 2^{n} + 1 = m^{2} ?"
+    en: "Which strictly positive integers n and m satisfy 2^{n} + 1 = m^{2}?"
+    answer: "n = 3 and m = 3"
+    why: >-
+      2^{n} = m^{2} − 1 = (m − 1)(m + 1), so m − 1 and m + 1 are both powers of 2, and they differ by 2: they can only
+      be 2 and 4. So m = 3, 2^{n} = 8 and n = 3.
+  - day: 29
+    fr: >-
+      Un village comporte 70 % de “pires” et 30 % de “purs”. Les “pires” disent la vérité 5 fois sur 100 alors que les
+      “purs” le font 90 fois sur 100. Si l'on demande à un habitant : “Es-tu un pire ?” et qu'il répond “Oui”, quelle
+      est la probabilité qu'il soit un “pire” ?
+    en: >-
+      A village is made up of 70% “pires” and 30% “purs”. The “pires” tell the truth 5 times out of 100, whereas the
+      “purs” do so 90 times out of 100. If an inhabitant is asked “Are you a pire?” and answers “Yes”, what is the
+      probability that he is a “pire”?
+    answer: "7/13, about 0.54"
+    why: >-
+      A pire answers “Yes” when he tells the truth, which makes 0.7 × 0.05 = 0.035 of the village; a pur answers “Yes”
+      when he lies, 0.3 × 0.1 = 0.03 of the village. Among those who answer “Yes”, the share of pires is 0.035/0.065 =
+      7/13.
+    official: "7/13 ≈ 0,538."
