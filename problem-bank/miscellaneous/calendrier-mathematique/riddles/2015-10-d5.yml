@@ -1,0 +1,29 @@
+date: 2015-10, week 44
+review: ai
+
+fr: >-
+  Dans le quadrilatère ABCD, AC = BC + CD. L'angle BCD mesure 120° et sa bissectrice est AC. Déterminer la
+  longueur BD.
+en: >-
+  In the quadrilateral ABCD, AC = BC + CD. The angle BCD measures 120° and its bisector is AC. Find the length BD.
+answer: "5 cm"
+why: >-
+  Take P on AC with CP = CD; then AP = BC, and triangle DPC is equilateral because its angle at C is 60°. So PD =
+  CD and the angle APD is 120°, like the angle BCD: the triangles APD and BCD are congruent, and BD = AD = 5 cm.
+official: "5 cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 165"><polygon points="30,52.12 117.02,142.61 170,89.63
+  151.88,22" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="30"
+  y1="52.12" x2="170" y2="89.63" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="117.02"
+  y1="142.61" x2="151.88" y2="22" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M162.22 97.41 A11
+  11 0 0 1 167.15 79.01" stroke="currentColor" fill="none" stroke-width="1"/><text x="21" y="56.12"
+  fill="currentColor" stroke="none" text-anchor="middle" font-size="12" font-style="italic">A</text><text
+  x="117.02" y="157.61" fill="currentColor" stroke="none" text-anchor="middle" font-size="12"
+  font-style="italic">B</text><text x="180" y="93.63" fill="currentColor" stroke="none" text-anchor="middle"
+  font-size="12" font-style="italic">C</text><text x="153.88" y="15" fill="currentColor" stroke="none"
+  text-anchor="middle" font-size="12" font-style="italic">D</text><text x="88.78" y="31.32" fill="currentColor"
+  stroke="none" text-anchor="middle" font-size="12">5 cm</text></svg>
+figure-alt: >-
+  A quadrilateral ABCD: A on the far left, D at the top right, C on the right and B at the bottom, so that its
+  sides are AB, BC, CD and DA. Both diagonals, AC and BD, are drawn. The side AD is marked 5 cm, and the angle BCD
+  at C is marked with an arc.

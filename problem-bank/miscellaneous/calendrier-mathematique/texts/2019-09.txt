@@ -1,0 +1,65 @@
+date: 2019-09
+review: ai
+
+Le bruit dans une image numérique
+
+Dans une image numérique, le bruit se caractérise par la présence de pixels parasites qui dénaturent
+l'image. La valeur de niveau de gris d'un pixel bruité est incorrecte au regard de l'image originale
+non bruitée. À quoi ressemble une image bruitée ? Cela dépend du type de bruit. En pratique, il
+existe différents types de bruit qui correspondent à des effets visuels différents et à des façons
+diverses de fausser la valeur de certains pixels de l'image. Un bruit peut être additif, auquel cas
+les erreurs s'ajoutent aux véritables niveaux de gris de certains pixels. Le bruit gaussien est un
+exemple de bruit additif qui occasionne des erreurs aléatoires, centrées en zéro, souvent petites,
+rarement grandes. Ainsi, la plupart des pixels bruités sont un peu plus foncés ou un peu plus clairs
+que ce qu'ils auraient dû être, et quelques rares pixels sont beaucoup plus foncés ou beaucoup plus
+clairs. La répartition spatiale d'un tel bruit est uniforme et ne dépend pas de l'image réelle
+représentée. Un bruit peut également être multiplicatif, auquel cas les erreurs viennent multiplier
+les véritables niveaux de gris de certains pixels. Le bruit de granularité cohérente, dit speckle,
+en est un exemple. Il se produit dans les images radar et sonar, les éclairages laser… Il existe
+encore d'autres types de bruits, comme le bruit uniforme dû à la quantification, le bruit de Poisson
+dû à des fluctuations fallacieuses du nombre de photons enregistrés par un détecteur, le bruit
+poivre et sel dû à des erreurs de transmission de l'information, etc.
+
+Bien sûr, dans la pratique, on ignore quels sont les pixels bruités et avec quelle intensité ils le
+sont ! Le traitement informatique du bruit n'est pas générique. Dans le cas d'un bruit gaussien, une
+méthode classique de débruitage consiste à remplacer la valeur de chaque pixel de l'image par une
+moyenne pondérée de ce pixel avec ceux qui l'entourent. La conséquence d'un tel traitement est de
+flouter l'image, car les discontinuités qui marquent les bords des objets sont alors atténuées. Une
+méthode alternative consiste à exploiter la similitude de certaines petites zones de l'image et à
+effectuer des moyennes de pixels entre ces petites zones. Les niveaux de gris des pixels
+correspondant aux bords des objets sont moyennés avec ceux des pixels correspondant à d'autres bords
+d'objets. Ainsi, les discontinuités qui marquent les bords des objets persistent. Encore faut-il que
+l'image réelle présente de petites zones similaires. Les recherches actuelles en matière de
+débruitage s'orientent vers l'exploitation des propriétés statistiques de petites zones de l'image
+délimitées de façon appropriée.
+
+---
+
+Noise in a Digital Image
+
+In a digital image, noise shows itself as stray pixels that spoil the image. The grey level of a
+noisy pixel is wrong compared with the original image without noise. What does a noisy image look
+like? That depends on the type of noise. In practice there are different types of noise, which
+correspond to different visual effects and to various ways of distorting the value of some pixels of
+the image. Noise can be additive, in which case the errors are added to the true grey levels of some
+pixels. Gaussian noise is an example of additive noise: it causes random errors centred on zero,
+often small, rarely large. So most noisy pixels are a little darker or a little lighter than they
+should have been, and a very few pixels are much darker or much lighter. The spatial distribution of
+such noise is uniform and does not depend on the actual image shown. Noise can also be
+multiplicative, in which case the errors multiply the true grey levels of some pixels. Coherent
+granular noise, called speckle, is an example. It occurs in radar and sonar images, laser lighting…
+There are still other types of noise, such as the uniform noise due to quantisation, Poisson noise
+due to misleading fluctuations in the number of photons recorded by a detector, salt-and-pepper
+noise due to errors in the transmission of information, and so on.
+
+Of course, in practice we do not know which pixels are noisy, nor how strongly! The computer
+processing of noise is not generic. In the case of Gaussian noise, a classic denoising method
+consists in replacing the value of each pixel of the image by a weighted average of this pixel and
+those around it. The consequence of such processing is to blur the image, because the
+discontinuities that mark the edges of objects are then softened. An alternative method consists in
+exploiting the similarity of certain small areas of the image and averaging pixels across these
+small areas. The grey levels of the pixels on the edges of objects are then averaged with those of
+pixels on other edges of objects. In this way the discontinuities that mark the edges of objects
+persist. Still, the actual image must contain small similar areas. Current research in denoising is
+moving towards exploiting the statistical properties of small, suitably delimited areas of the
+image.

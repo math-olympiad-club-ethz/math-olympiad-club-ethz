@@ -1,0 +1,10 @@
+date: 2020-02-14
+review: ai
+
+fr: "Si √(x − 9) − √(x − 16) = 1, combien vaut x ?"
+en: "If √(x − 9) − √(x − 16) = 1, what is x?"
+answer: "x = 25"
+why: >-
+  (x − 9) − (x − 16) = 7 is the difference of the two roots times their sum, so the sum is 7: the roots are 4 and
+  3, and x = 16 + 9 = 25.
+official: "x = 25."

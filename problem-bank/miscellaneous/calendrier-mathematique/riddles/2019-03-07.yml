@@ -1,0 +1,13 @@
+date: 2019-03-07
+review: ai
+
+fr: >-
+  Peut-on écrire les nombres 1, 2, ..., 1000 de telle sorte que deux nombres consécutifs ne diffèrent jamais de
+  (strictement) moins de 500 ?
+en: >-
+  Can the numbers 1, 2, ..., 1000 be written one after another so that two consecutive numbers never differ by
+  (strictly) less than 500?
+answer: "Yes: 501, 1, 502, 2, ..., 1000, 500"
+why: >-
+  In the order 501, 1, 502, 2, 503, 3, ..., 1000, 500, each number is followed by one that is 500 smaller or 501
+  larger, so neighbours always differ by at least 500.

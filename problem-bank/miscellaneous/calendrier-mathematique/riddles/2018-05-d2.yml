@@ -1,0 +1,14 @@
+date: 2018-05, week 19
+review: ai
+
+fr: >-
+  Soient a et b des entiers positifs tels qu'il y a exactement 10 entiers plus grands que a et plus petits que b,
+  et exactement 1000 entiers plus grands que a^{2} et plus petits que b^{2}. Déterminer la valeur de b.
+en: >-
+  Let a and b be positive integers such that there are exactly 10 integers greater than a and less than b, and
+  exactly 1000 integers greater than a^{2} and less than b^{2}. Find the value of b.
+answer: "b = 51 (with a = 40)"
+why: >-
+  The two conditions say that b − a = 11 and b^{2} − a^{2} = 1001. Since b^{2} − a^{2} = (b − a)(b + a), b + a =
+  1001/11 = 91, so b = 51 and a = 40.
+official: "b = 51."

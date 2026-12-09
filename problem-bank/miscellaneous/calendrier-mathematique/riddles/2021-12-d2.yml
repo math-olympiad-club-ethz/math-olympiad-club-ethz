@@ -1,0 +1,16 @@
+date: 2021-12, week 49
+review: ai
+
+fr: >-
+  Aujourd'hui, Arlette et Patrick fêtent tous les deux leur anniversaire. Le même jour en 2018, l'âge de Patrick
+  était 3/4 de celui d'Arlette. Le même jour en 2024, l'âge de Patrick sera égal à celui d'Arlette quand il avait
+  20 ans. Quel âge a Arlette aujourd'hui ?
+en: >-
+  Today, in 2021, Arlette and Patrick are both celebrating their birthdays. On the same day in 2018, Patrick’s age
+  was 3/4 of Arlette’s. On the same day in 2024, Patrick’s age will be what Arlette’s was when he was 20. How old
+  is Arlette today?
+answer: "31 years old"
+why: >-
+  If Patrick is p today and Arlette is d years older, then p − 3 = (3/4)(p + d − 3) and p + 3 = 20 + d. The second
+  gives p = 17 + d, and the first then gives d = 7: Patrick is 24 and Arlette 31.
+official: "31 ans."

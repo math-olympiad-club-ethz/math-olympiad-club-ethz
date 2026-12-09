@@ -1,0 +1,38 @@
+date: 2017-03, week 9
+review: ai
+
+fr: >-
+  Chaque boîte contient 2 boules et il y a en tout 4 boules noires et 4 blanches. Les nombres de boules noires
+  écrites sur chaque boîte sont tous faux. Si la dernière boîte a plus de boules blanches que la première, combien
+  de boules noires y a-t-il dans chaque boîte ?
+en: >-
+  Each box holds 2 balls, and there are 4 black balls and 4 white ones in all. The numbers of black balls written
+  on the boxes are all wrong. If the last box has more white balls than the first, how many black balls are there
+  in each box?
+answer: "1, 1, 2 and 0 black balls, from the first box to the last"
+why: >-
+  The last box (labelled 1) has fewer black balls than the first, which cannot have 2 (its label), so the last box
+  has 0 and the first 1. The middle boxes share the other 3 black balls, and the third (labelled 1) cannot have
+  exactly 1, so it has 2 and the second 1.
+official: "1, 1, 2 et 0."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 207 64"><rect x="7" y="20" width="34" height="34"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="7,20 16,11 50,11 41,20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="41,20 50,11 50,45 41,54"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="24" y="41" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">2</text><rect x="57" y="20" width="34" height="34" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><polygon points="57,20 66,11 100,11 91,20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="91,20 100,11 100,45 91,54" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="74" y="41" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">0</text><rect x="107" y="20" width="34" height="34" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="107,20 116,11 150,11 141,20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="141,20 150,11 150,45 141,54" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="124" y="41" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">1</text><rect x="157" y="20" width="34" height="34" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="157,20 166,11 200,11 191,20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="191,20 200,11 200,45 191,54" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="174" y="41" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">1</text></svg>
+figure-alt: >-
+  Four boxes side by side, drawn as cubes in perspective, with a number written on the front of each: from left to
+  right (from the first box to the last), 2, 0, 1 and 1.

@@ -1,0 +1,18 @@
+date: 2015-07, week 31
+review: ai
+
+fr: >-
+  On considère un nombre à deux chiffres et on multiplie les deux chiffres. Si le résultat est un nombre à un
+  chiffre, on l'appelle l'« image » du nombre de départ. Si le résultat est un nombre à deux chiffres, on répète
+  l'opération jusqu'à obtenir un nombre à un chiffre qui sera son « image ». Combien de nombres à deux chiffres
+  ont pour « image » 8 ?
+en: >-
+  Take a two-digit number and multiply its two digits. If the result is a one-digit number, it is called the
+  “image” of the starting number. If the result is a two-digit number, the operation is repeated until a one-digit
+  number is reached, which will be its “image”. How many two-digit numbers have 8 as their “image”?
+answer: "22"
+why: >-
+  Work backwards from 8 = 1 × 8 = 2 × 4: first 18, 81, 24, 42; then the numbers whose digits multiply to one of
+  these: 29, 92, 36, 63, 99, 38, 83, 46, 64, 67, 76; then 49, 94, 66 (to 36), 79, 97 (to 63) and 88 (to 64);
+  finally 77 (to 49). That makes 4 + 11 + 6 + 1 = 22.
+official: "22 nombres."

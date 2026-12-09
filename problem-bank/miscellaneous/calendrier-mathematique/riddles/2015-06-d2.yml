@@ -1,0 +1,14 @@
+date: 2015-06, week 24
+review: ai
+
+fr: >-
+  Un triangle ABC est rectangle en B. Les points M et N sont respectivement les milieux des segments [AB] et [BC].
+  Si AN = 19 cm et MC = 22 cm, quelle est la longueur du segment [AC] ?
+en: >-
+  A triangle ABC has a right angle at B. The points M and N are the midpoints of the segments [AB] and [BC]
+  respectively. If AN = 19 cm and MC = 22 cm, what is the length of the segment [AC]?
+answer: "26 cm"
+why: >-
+  Pythagoras in the right triangles ABN and MBC gives AB^{2} + BC^{2}/4 = 19^{2} and BC^{2} + AB^{2}/4 = 22^{2}.
+  Solving, AB^{2} = 256 and BC^{2} = 420, so AC = √(256 + 420) = √(676) = 26 cm.
+official: "26 cm."

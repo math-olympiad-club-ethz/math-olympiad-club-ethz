@@ -1,0 +1,7 @@
+date: 2019-03-26
+review: ai
+
+fr: "Effectuer mentalement la multiplication 98 × 102."
+en: "Work out the multiplication 98 × 102 in your head."
+answer: "9996"
+why: "98 × 102 = (100 − 2)(100 + 2) = 100^{2} − 2^{2} = 10000 − 4 = 9996."

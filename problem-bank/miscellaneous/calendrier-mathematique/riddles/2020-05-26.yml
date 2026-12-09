@@ -1,0 +1,10 @@
+date: 2020-05-26
+review: ai
+
+fr: "Si 0 < x < 100, pour combien de valeurs de x le nombre √(10 + x) est-il un nombre entier ?"
+en: "If 0 < x < 100, for how many values of x is the number √(10 + x) an integer?"
+answer: "7 values"
+why: >-
+  10 + x lies strictly between 10 and 110 and must be a perfect square: 16, 25, 36, 49, 64, 81 or 100, that is x =
+  6, 15, 26, 39, 54, 71 or 90.
+official: "Sept valeurs."

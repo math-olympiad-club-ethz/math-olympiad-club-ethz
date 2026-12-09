@@ -1,0 +1,17 @@
+date: 2017-06, week 23
+review: ai
+
+fr: >-
+  Mehdi a 5 pièces. Côté pile est écrit le nombre 1, et côté face les fractions 1/2, 1/3, 1/4, 1/5 et 1/6
+  respectivement. Il y a 32 façons de poser les pièces sur une table. Mehdi les réalise une par une et à chaque
+  fois note le produit des nombres visibles. Quelle est la somme des 32 nombres obtenus ?
+en: >-
+  Mehdi has 5 coins. The number 1 is written on the tails side, and the fractions 1/2, 1/3, 1/4, 1/5 and 1/6
+  respectively on the heads side. There are 32 ways of laying the coins on a table. Mehdi makes them one by one
+  and each time writes down the product of the numbers that can be seen. What is the sum of the 32 numbers
+  obtained?
+answer: "7/2"
+why: >-
+  Expanding (1 + 1/2)(1 + 1/3)(1 + 1/4)(1 + 1/5)(1 + 1/6) gives exactly the 32 products, one for each way of
+  laying the coins, so their sum is 3/2 × 4/3 × 5/4 × 6/5 × 7/6 = 7/2.
+official: "7/2."

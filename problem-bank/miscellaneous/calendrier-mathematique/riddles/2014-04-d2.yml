@@ -1,0 +1,15 @@
+date: 2014-04, week 15
+review: ai
+
+fr: >-
+  On souhaite ajouter à droite du nombre 579 trois chiffres de manière à ce que le nombre obtenu soit divisible
+  par 5 et par 9. Combien de tels triplets de nombres peut-on ajouter ?
+en: >-
+  We want to add three digits to the right of the number 579 so that the number obtained is divisible by 5 and by
+  9. How many such triples of digits can be added?
+answer: "22"
+why: >-
+  Call the three digits a, b, c. The last one, c, must be 0 or 5, and the digit sum 21 + a + b + c must be 27 or
+  36. With c = 0, a + b = 6 (7 ways) or 15 (4 ways); with c = 5, a + b = 1 (2 ways) or 10 (9 ways): 7 + 4 + 2 + 9
+  = 22.
+official: "22 triplets."

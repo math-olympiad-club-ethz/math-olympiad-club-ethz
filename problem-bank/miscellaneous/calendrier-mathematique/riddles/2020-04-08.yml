@@ -1,0 +1,14 @@
+date: 2020-04-08
+review: ai
+
+fr: >-
+  Trouver la somme des solutions mises à la puissance 6 de cette équation : x^{6} − 16x^{4} + 16x^{2} − 1 = 0.
+en: >-
+  Find the sum of the solutions, each raised to the power 6, of this equation: x^{6} − 16x^{4} + 16x^{2} − 1 = 0.
+answer: "6662"
+why: >-
+  With y = x^{2} the equation is y^{3} − 16y^{2} + 16y − 1 = (y − 1)(y^{2} − 15y + 1) = 0. Its roots are 1 and two
+  positive numbers of sum 15 and product 1, whose cubes add up to 15^{3} − 3 × 15 = 3330, so the three values of
+  y^{3} add up to 3331. Each positive y gives two real solutions ±√(y) with x^{6} = y^{3}: the sum is 2 × 3331 =
+  6662.
+official: "6662."

@@ -1,0 +1,18 @@
+date: 2014-01, week 4
+review: ai
+
+fr: >-
+  Dans une grille de 3 lignes et 6 colonnes on place les nombres de 1 à 6. Sur la première ligne, on les dispose
+  dans l’ordre croissant, sur la deuxième dans un ordre quelconque, et sur la troisième on dispose la valeur
+  absolue de la différence des nombres de chaque colonne. Pouvez-vous remplir la deuxième ligne de façon à obtenir
+  6 différences distinctes ?
+en: >-
+  In a grid of 3 rows and 6 columns, the numbers from 1 to 6 are placed. In the first row they are put in
+  increasing order, in the second row in any order, and in the third row goes the absolute value of the difference
+  of the numbers in each column. Can you fill in the second row so as to get 6 different differences?
+answer: "No"
+why: >-
+  Six different differences would be 0, 1, 2, 3, 4 and 5: three of them odd. A difference is odd exactly when its
+  column holds an odd and an even number; if k odd numbers of the second row stand under even ones, then k even
+  numbers stand under odd ones, so there are 2k odd differences, never 3.
+official: "Non."

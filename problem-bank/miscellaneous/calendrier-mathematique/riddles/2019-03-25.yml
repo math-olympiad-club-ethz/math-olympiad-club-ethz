@@ -1,0 +1,15 @@
+date: 2019-03-25
+review: ai
+
+fr: >-
+  Trouver tous les entiers strictement positifs x et y tels que 6 × (x! + 3) = y^{2} + 5 (où x! désigne le produit
+  1 × 2 × 3 × ··· × x).
+en: >-
+  Find all strictly positive integers x and y such that 6 × (x! + 3) = y^{2} + 5 (where x! denotes the product 1 ×
+  2 × 3 × ··· × x).
+answer: "x = 2, y = 5 and x = 3, y = 7"
+why: >-
+  The equation says y^{2} = 6 × x! + 13. For x ≥ 5, x! is a multiple of 10, so y^{2} would end in 3, which no
+  square does. For x = 1, 2, 3, 4 the right-hand side is 19, 25, 49, 157, and only 25 = 5^{2} and 49 = 7^{2} are
+  squares.
+official: "(x, y) = (2, 5) et (3, 7)."

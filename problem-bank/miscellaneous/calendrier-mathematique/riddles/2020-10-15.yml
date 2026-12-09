@@ -1,0 +1,16 @@
+date: 2020-10-15
+review: ai
+
+fr: >-
+  Nicolas veut ranger ses livres dans sa bibliothèque. Il a quatre livres de mathématiques, trois livres de
+  philosophie, deux d’histoire et un de science-fiction. Il souhaite ranger ensemble les livres traitant du même
+  sujet. De combien de manières peut-il le faire ?
+en: >-
+  Nicolas wants to arrange his books in his bookcase. He has four mathematics books, three philosophy books, two
+  history books and one science-fiction book. He wants to keep the books on the same subject together. In how many
+  ways can he do it?
+answer: "6912"
+why: >-
+  Order the four subjects (4! = 24 ways), then the books inside each subject (4! × 3! × 2! × 1! = 288 ways): 24 ×
+  288 = 6912.
+official: "6912 manières."

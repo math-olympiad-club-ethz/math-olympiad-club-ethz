@@ -1,0 +1,25 @@
+date: 2020-04-01
+review: ai
+
+fr: >-
+  S'il faut relier chacun des huit points avec trois autres points, combien de segments faut-il dessiner ?
+en: >-
+  If each of the eight points must be joined to three other points, how many segments have to be drawn?
+answer: "12 segments"
+why: >-
+  Each of the 8 points is an end of 3 segments, which makes 8 × 3 = 24 ends, and every segment has 2 ends: 24 / 2
+  = 12. It can be done: the 12 edges of a cube join each of its 8 corners to three others.
+official: "12 segments."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 124"><circle cx="146.2" cy="42.9" r="4" class="shade"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="119.1" cy="15.8" r="4" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="80.9" cy="15.8" r="4" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="53.8" cy="42.9" r="4" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="53.8" cy="81.1" r="4" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="80.9" cy="108.2" r="4" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="119.1" cy="108.2" r="4" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="146.2" cy="81.1" r="4" class="shade" stroke="currentColor"
+  stroke-width="1.5"/></svg>
+figure-alt: >-
+  Eight small filled dots, evenly spaced on a circle: the vertices of a regular octagon, with two dots at the top,
+  two on the right, two at the bottom and two on the left. No line is drawn and nothing is labelled.

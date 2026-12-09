@@ -1,0 +1,19 @@
+date: 2014-07, week 28
+review: ai
+
+fr: >-
+  Dans un parallélogramme, on indique par des points les milieux des côtés et le centre du parallélogramme. On
+  considère tous les triangles dont les sommets se trouvent parmi les points repérés précédemment. Dans chaque
+  triangle on indique maintenant par un point les milieux des côtés et les milieux des médianes. Combien de points
+  marqués y aura-t-il au total ?
+en: >-
+  In a parallelogram, the midpoints of the sides and the centre of the parallelogram are marked with points.
+  Consider all the triangles whose vertices are among the points marked so far. In each of these triangles, now
+  mark with a point the midpoints of the sides and the midpoints of the medians. How many marked points will there
+  be in total?
+answer: "25"
+why: >-
+  The centre lies halfway between opposite midpoints, so two of the 10 triples of points are in a straight line
+  and the 5 points make 8 triangles. The four with a vertex at the centre bring 8 new midpoints of sides and 12
+  new midpoints of medians; in the four others every such point is already marked. 5 + 8 + 12 = 25.
+official: "25 points."

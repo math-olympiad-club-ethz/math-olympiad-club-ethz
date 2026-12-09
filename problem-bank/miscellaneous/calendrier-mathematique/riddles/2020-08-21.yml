@@ -1,0 +1,27 @@
+date: 2020-08-21
+review: ai
+
+fr: >-
+  Le petit rectangle passe par les centres de tous les cercles, et son périmètre vaut 60 cm. Combien vaut le
+  périmètre du grand rectangle ?
+en: >-
+  The small rectangle passes through the centres of all the circles, and its perimeter is 60 cm. What is the
+  perimeter of the large rectangle?
+answer: "100 cm"
+why: >-
+  With circles of radius R, the small rectangle measures 4R by 2R, so 12R = 60 cm and R = 5 cm. The large
+  rectangle measures 6R by 4R, that is 30 cm by 20 cm.
+official: "100 cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><rect x="10" y="10" width="180" height="120"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="40" cy="40" r="30" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><circle cx="100" cy="40" r="30" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="160" cy="40" r="30" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="40" cy="100" r="30" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="100" cy="100" r="30" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="160" cy="100" r="30" stroke="currentColor" fill="none" stroke-width="1.5"/><rect
+  x="40" y="40" width="120" height="60" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A large rectangle containing six equal circles in two rows of three; each circle touches its neighbours and the
+  sides of the large rectangle. A smaller rectangle is drawn inside: its corners are the centres of the four
+  corner circles and its long sides pass through the centres of the two middle circles. No labels, nothing shaded.

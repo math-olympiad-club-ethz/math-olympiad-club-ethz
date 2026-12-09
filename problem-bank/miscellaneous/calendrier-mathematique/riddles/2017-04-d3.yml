@@ -1,0 +1,35 @@
+date: 2017-04, week 16
+review: ai
+
+fr: >-
+  On replie une feuille de papier ABCD sur elle-même de sorte que le point A se retrouve au milieu du segment
+  [BC]. Quelle est la longueur de [AX] en fonction de celle de [DY] ?
+en: >-
+  A square sheet of paper ABCD is folded over onto itself so that the point A lands on the midpoint of the segment
+  [BC]. What is the length of [AX] in terms of that of [DY]?
+answer: "AX = 5 × DY"
+why: >-
+  The fold line (XY) is the perpendicular bisector of [AM], where M is the midpoint of [BC]. With B at (0, 0), C
+  at (10, 0) and A at (0, 10), it is the line y = x/2 + 15/4, which meets [AB] at height 15/4 and [DC] at height
+  35/4: AX = 25/4 and DY = 5/4, so AX = 5DY.
+official: "AX = 5DY."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 180"><polyline points="40,107.5 40,20 180,20 180,66.67"
+  stroke="currentColor" fill="none" stroke-width="0.9"/><polyline points="180,66.67 180,160 40,160 40,107.5"
+  stroke="currentColor" fill="none" stroke-width="2.4" stroke-linejoin="round"/><polyline points="40,107.5 110,160
+  194,48 180,37.5" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linejoin="round"/><line x1="40"
+  y1="107.5" x2="180" y2="37.5" stroke="currentColor" fill="none" stroke-width="2" stroke-dasharray="5 3.5"/><text
+  x="30" y="20" font-size="12" fill="currentColor" stroke="none" text-anchor="middle">A</text><text x="192" y="16"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">D</text><text x="171" y="33"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">Y</text><text x="30" y="111"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">X</text><text x="30" y="172"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">B</text><text x="190" y="172"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">C</text></svg>
+figure-alt: >-
+  A square ABCD with A at the top left, D at the top right, B at the bottom left and C at the bottom right. X is a
+  point of the left side [AB], below its middle, and Y a point of the right side [DC], close to D; the fold line
+  [XY] is dashed. The part of the sheet below the fold stays in place: its outline, drawn thick, runs from X down
+  to B, along [BC] to C and up the right side. The part above the fold has been turned over: its outline, drawn
+  thick, runs from X down to the midpoint of [BC] (where A has landed), then up to the folded corner D, which
+  sticks out a little beyond the right side, and back to Y. The rest of the sheet’s original outline (from X up to
+  A, across to D and down the right side) is drawn thin.

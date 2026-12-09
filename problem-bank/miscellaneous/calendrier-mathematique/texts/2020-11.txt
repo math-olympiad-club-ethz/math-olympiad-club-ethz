@@ -1,0 +1,69 @@
+date: 2020-11
+review: ai
+
+ON N’APPREND BIEN QU’EN SE TROMPANT*
+
+Un enfant apprend sa langue maternelle en écoutant les personnes qui parlent autour de lui, en les
+imitant sans rien comprendre, dans un premier temps, à la grammaire, aux conjugaisons et aux
+déclinaisons. Il est incapable d’expliquer pourquoi il ne faut pas dire : “J’ai allé à l’école”,
+mais “je suis allé à l’école” ; il finit par savoir que cela ne se dit pas. De la même façon qu’on
+est souvent incapable de caractériser une phrase correcte, il existe de nombreux problèmes que les
+humains savent résoudre sans vraiment pouvoir en décrire précisément une solution algorithmique. Les
+algorithmes d’apprentissage servent dans ces cas-là. On entraîne d’abord l’algorithme
+d’apprentissage sur des cas particuliers du problème en lui donnant les solutions. L’algorithme
+dégage ensuite un modèle mathématique à partir de ces exemples. Confronté à un nouveau problème de
+la même famille, il essaie de faire au mieux en appliquant le modèle qu’il a élaboré. C’est
+peut-être surprenant, mais cette façon de procéder par imitation fonctionne plutôt bien dans de
+nombreuses situations.
+
+Par exemple, pour la traduction automatique entre l’anglais et le français, on part de tas
+d’exemples de couples “texte-traduction”. On utilise des méthodes basées sur les statistiques de
+traduction de groupes de mots par d’autres groupes de mots. On arrive à améliorer la qualité de la
+traduction en utilisant des réseaux de neurones artificiels, dont le fonctionnement est inspiré
+(d’assez loin) par des processus biologiques. Ils consistent en un empilage de couches de neurones
+artificiels. Chaque neurone traite un petit bout d’information. Tant que le résultat n’est pas
+satisfaisant, on applique entre chaque couche, localement, des traitements correctifs. Le système
+finit par s’adapter à la masse d’exemples qu’on lui fait avaler. Ainsi, ses traductions s’améliorent
+au cours de l’apprentissage, au fil du temps.
+
+Les techniques d’apprentissage, qui combinent toute une gamme d’algorithmes, ont de nombreuses
+applications. Ils ont, par exemple, permis aux programmes qui jouent au go de beaucoup progresser,
+jusqu’à battre les meilleurs joueurs. Dans le cas du jeu de go, l’espace de recherche a une taille
+gigantesque, et les algorithmes d’exploration de cet espace s’y perdent. Des techniques
+d’apprentissage par renforcement leur permettent de favoriser les bons choix, c’est-à-dire ceux qui
+ont conduit à des victoires dans des parties déjà jouées.
+
+* Proverbe turc.
+
+---
+
+You only learn well by making mistakes*
+
+A child learns its mother tongue by listening to the people who speak around it and by imitating
+them, at first without understanding anything about grammar, conjugations or declensions. The child
+is unable to explain why one must not say “J’ai allé à l’école” but “je suis allé à l’école” [in
+French, “I went to school” with the wrong and with the right auxiliary verb]; it ends up knowing
+that the first is not said. Just as we are often unable to characterise a correct sentence, there
+are many problems that humans know how to solve without really being able to describe an algorithmic
+solution precisely. Learning algorithms are used in those cases. The learning algorithm is first
+trained on particular cases of the problem, for which it is given the solutions. The algorithm then
+extracts a mathematical model from these examples. Faced with a new problem of the same family, it
+tries to do its best by applying the model it has built. It may be surprising, but this way of
+proceeding by imitation works rather well in many situations.
+
+For example, for machine translation between English and French, one starts from heaps of examples
+of “text and translation” pairs. Methods are used that rely on the statistics of how groups of words
+are translated by other groups of words. The quality of the translation can be improved by using
+artificial neural networks, whose operation is inspired (rather distantly) by biological processes.
+They consist of a stack of layers of artificial neurons. Each neuron processes a small piece of
+information. As long as the result is not satisfactory, corrections are applied locally between each
+layer. The system ends up adapting to the mass of examples it is fed. In this way its translations
+improve in the course of the learning, as time goes by.
+
+Learning techniques, which combine a whole range of algorithms, have many applications. They have,
+for example, allowed the programs that play go to make great progress, to the point of beating the
+best players. In the game of go, the search space is gigantic, and the algorithms that explore this
+space get lost in it. Reinforcement learning techniques allow them to favour the good choices, that
+is, those that led to wins in games already played.
+
+* Turkish proverb.

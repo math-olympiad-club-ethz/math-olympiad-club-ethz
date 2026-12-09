@@ -1,0 +1,17 @@
+date: 2021-11, week 46
+review: ai
+
+fr: >-
+  On considère un ennéagone (polygone à neuf côtés) régulier A_{1}A_{2}A_{3}A_{4}A_{5}A_{6}A_{7}A_{8}A_{9}.
+  Combien peut-on former de triangles équilatéraux dont au moins deux des trois sommets sont des sommets de
+  l'ennéagone ?
+en: >-
+  Consider a regular nonagon (a polygon with nine sides) A_{1}A_{2}A_{3}A_{4}A_{5}A_{6}A_{7}A_{8}A_{9}. How many
+  equilateral triangles can be formed that have at least two of their three vertices among the vertices of the
+  nonagon?
+answer: "66"
+why: >-
+  Each of the 36 pairs of vertices is a side of two equilateral triangles, one on each side of it: 72. The three
+  triangles A_{1}A_{4}A_{7}, A_{2}A_{5}A_{8} and A_{3}A_{6}A_{9} have all three vertices on the nonagon and were
+  counted three times each, so there are 72 − 2 × 3 = 66.
+official: "66."

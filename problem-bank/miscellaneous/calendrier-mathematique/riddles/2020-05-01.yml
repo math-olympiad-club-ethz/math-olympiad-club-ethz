@@ -1,0 +1,13 @@
+date: 2020-05-01
+review: ai
+
+fr: >-
+  Quand on demande à Marina avec combien de chats elle vit, elle répond mélancoliquement : “Avec les quatre
+  cinquièmes de mes chats plus quatre cinquièmes de chat.” Sachant que Marina vit avec tous ses chats, combien de
+  chats possède Marina ?
+en: >-
+  When Marina is asked how many cats she lives with, she replies wistfully: “With four fifths of my cats plus four
+  fifths of a cat.” Given that Marina lives with all her cats, how many cats does Marina own?
+answer: "4 cats"
+why: "If she has n cats, then n = (4/5)n + 4/5, so n/5 = 4/5 and n = 4."
+official: "Quatre chats."

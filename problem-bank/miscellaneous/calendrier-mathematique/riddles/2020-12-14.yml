@@ -1,0 +1,12 @@
+date: 2020-12-14
+review: ai
+
+fr: >-
+  Soient x et y des entiers positifs tels que 97 + y^{2} = x^{2}. Combien vaut x^{2} + y^{2} ?
+en: >-
+  Let x and y be positive integers such that 97 + y^{2} = x^{2}. What is the value of x^{2} + y^{2}?
+answer: "4705"
+why: >-
+  x^{2} − y^{2} = (x − y)(x + y) = 97, and 97 is prime, so x − y = 1 and x + y = 97: x = 49, y = 48, and 49^{2} +
+  48^{2} = 2401 + 2304 = 4705.
+official: "4705."

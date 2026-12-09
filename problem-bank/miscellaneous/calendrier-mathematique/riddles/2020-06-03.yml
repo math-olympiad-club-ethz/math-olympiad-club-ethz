@@ -1,0 +1,14 @@
+date: 2020-06-03
+review: ai
+
+fr: >-
+  Considérons une planche de bois délimitée par deux cercles concentriques de rayons 1 cm et 6 cm. Quelle est la
+  longueur maximale d’un segment de droite dessiné sur cet anneau de bois ?
+en: >-
+  Consider a wooden board bounded by two concentric circles of radii 1 cm and 6 cm. What is the maximum length of
+  a straight line segment drawn on this wooden ring?
+answer: "2√(35) cm (about 11.8 cm)"
+why: >-
+  The longest segment is a chord of the large circle that just touches the small one. Half of it is the side of a
+  right-angled triangle with hypotenuse 6 and other side 1, i.e. √(36 − 1) = √(35), so its length is 2√(35) cm.
+official: "2√(35) cm."

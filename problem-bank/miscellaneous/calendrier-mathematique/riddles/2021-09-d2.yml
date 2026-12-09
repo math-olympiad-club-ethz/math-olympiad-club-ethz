@@ -1,0 +1,18 @@
+date: 2021-09, week 36
+review: ai
+
+fr: >-
+  1000 nombres réels différents de zéro et de 1 sont placés sur le contour d'un cercle et peints alternativement
+  en blanc et en noir. Chaque nombre noir est la somme de ses deux nombres voisins. Chaque nombre blanc est le
+  produit de ses deux nombres voisins. Quelles sont les valeurs possibles de la somme des 1000 nombres ?
+en: >-
+  1000 real numbers different from 0 and 1 are placed around a circle and painted alternately white and black.
+  Each black number is the sum of its two neighbours. Each white number is the product of its two neighbours. What
+  are the possible values of the sum of the 1000 numbers?
+answer: "Only 375"
+why: >-
+  A black number b lies between the whites ab and bc, where a and c are the blacks on either side, so b = ab + bc
+  and a + c = 1: blacks two places apart add up to 1. The blacks therefore run x, y, 1 − x, 1 − y, x, ..., and
+  each block of 8 numbers adds up to 3 (2 for its four blacks, xy + y(1 − x) + (1 − x)(1 − y) + (1 − y)x = 1 for
+  its four whites). As 1000 = 8 × 125, the sum is 375.
+official: "375."

@@ -1,0 +1,13 @@
+date: 2019-03-19
+review: ai
+
+fr: >-
+  Un vendeur malhonnête escroque ses clients de 12 % en utilisant des poids truqués pour sa balance. Combien pèse
+  réellement son poids de un “kilogramme” ?
+en: >-
+  A dishonest seller gives his customers 12% less than they pay for, by using rigged weights on his scales. How much
+  does his “kilogram” weight really weigh?
+answer: "880 g"
+why: >-
+  A customer who pays for 1 kg gets 12% less, 1000 × 0.88 = 880 g, and that is what the “kilogram” weight really
+  weighs.

@@ -1,0 +1,11 @@
+date: 2020-01-02
+review: ai
+
+fr: >-
+  Trouver tous les nombres à deux chiffres qui augmentent de 75 % quand on échange leurs chiffres.
+en: "Find all the two-digit numbers that increase by 75 % when their digits are swapped."
+answer: "12, 24, 36 and 48"
+why: >-
+  With digits a and b, 10b + a = 1.75 × (10a + b) gives 8.25b = 16.5a, so b = 2a: 12, 24, 36, 48 (for example 21 =
+  1.75 × 12).
+official: "12, 24, 36 et 48."

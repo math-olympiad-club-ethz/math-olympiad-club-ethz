@@ -1,0 +1,15 @@
+date: 2018-10, week 40
+review: ai
+
+fr: >-
+  Si le périmètre d'un triangle rectangle mesure 40 cm et la somme des carrés des longueurs de ses trois côtés est
+  578, combien de centimètres mesure son plus petit côté ?
+en: >-
+  If the perimeter of a right triangle is 40 cm and the sum of the squares of the lengths of its three sides is
+  578, how many centimetres long is its shortest side?
+answer: "8 cm"
+why: >-
+  By Pythagoras the square of the hypotenuse is half of 578, that is 289, so the hypotenuse is 17 cm and the other
+  two sides a and b add up to 23 cm. Then 2ab = 23^{2} − 289 = 240, so ab = 120 and the two sides are 8 cm and 15
+  cm.
+official: "8 cm."

@@ -1,0 +1,15 @@
+date: 2020-11-06
+review: ai
+
+fr: >-
+  En utilisant chacun des chiffres 1, 2, 3, 4, 5, 6, 7, 8 et 9 une seule fois, on forme différents nombres
+  premiers dont on calcule la somme. Quelle est la plus petite valeur que l’on peut obtenir ?
+en: >-
+  Using each of the digits 1, 2, 3, 4, 5, 6, 7, 8 and 9 exactly once, several prime numbers are formed and their
+  sum is computed. What is the smallest value that can be obtained?
+answer: "207"
+why: >-
+  A prime with more than one digit cannot end in 4, 6 or 8, so each of these three digits stands at least in a
+  tens place and counts at least ten times: the sum is at least 45 + 9 × (4 + 6 + 8) = 207. It is reached by 2 + 3
+  + 5 + 41 + 67 + 89 = 207.
+official: "207."

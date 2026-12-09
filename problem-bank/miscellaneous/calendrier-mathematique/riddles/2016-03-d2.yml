@@ -1,0 +1,12 @@
+date: 2016-03, week 11
+review: ai
+
+fr: >-
+  Dans une ferme, Jean dit à Pierre : « Tu dois tondre 30 moutons en quinze jours, en en tondant chaque jour un
+  nombre impair. » Pierre peut-il y arriver ? (Remarque : 0 n'est pas un nombre impair.)
+en: >-
+  On a farm, Jean says to Pierre: “You must shear 30 sheep in fifteen days, shearing an odd number of them every
+  day.” Can Pierre do it? (Note: 0 is not an odd number.)
+answer: "No"
+why: "A sum of fifteen odd numbers is odd, and 30 is even."
+official: "Non."

@@ -1,0 +1,17 @@
+date: 2017-05, week 20
+review: ai
+
+fr: >-
+  On utilise 125 petits cubes pour former un gros cube de taille 5 × 5 × 5. Les petits cubes de l'extérieur sont
+  peints alternativement en noir et blanc, de sorte que les cubes des coins soient tous noirs. Quelle est la
+  différence entre le nombre de cubes ayant des faces noires et le nombre de cubes ayant des faces blanches ?
+en: >-
+  We use 125 small cubes to build a big cube of size 5 × 5 × 5. The small cubes on the outside are painted
+  alternately black and white, so that the corner cubes are all black. What is the difference between the number
+  of cubes with black faces and the number of cubes with white faces?
+answer: "2 (50 black cubes and 48 white ones)"
+why: >-
+  Each face of the big cube shows 13 black and 12 white squares, 78 black and 72 white in all. Each edge has 2
+  white cubes and 1 black one between its corners, each seen twice, and each of the 8 black corner cubes is seen
+  three times, so there are 72 − 24 = 48 white cubes and 78 − 12 − 16 = 50 black ones.
+official: "2."

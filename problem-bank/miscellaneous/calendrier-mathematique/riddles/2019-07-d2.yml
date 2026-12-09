@@ -1,0 +1,25 @@
+date: 2019-07, week 28
+review: ai
+
+fr: >-
+  Les côtés des carrés mesurent 4 et 6 centimètres respectivement, et le sommet du grand carré est sur le centre
+  du petit carré. Combien mesure l'aire colorée ?
+en: >-
+  The sides of the squares measure 4 and 6 centimetres respectively, and the corner of the large square lies on
+  the centre of the small square. What is the area of the coloured region?
+answer: "4 cm^{2}"
+why: >-
+  The two sides of the large square that meet at the centre O of the small square cut off a quarter of it: turning
+  the right angle about O moves a triangle out on one side and an equal triangle in on the other. So the area is a
+  quarter of 4^{2}: 4 cm^{2}.
+official: "4 cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190"><path d="M78 147.9 L113 130.4 L113 112.9 L60.5
+  112.9" class="shade" stroke="none"/><path d="M43 182.9 L113 182.9 L113 112.9 L43 112.9 Z" fill="none"
+  stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M78 147.9 L171.9 100.9 L124.9 7 L31
+  54 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+figure-alt: >-
+  A small square with horizontal and vertical sides, and a larger square tilted at about 27 degrees, one of whose
+  corners sits exactly on the centre of the small square; the large square extends up and to the right, its two
+  sides from that corner crossing the right side and the top side of the small square. The part of the small
+  square covered by the large one, a quadrilateral with the small square’s top right corner, is shaded.

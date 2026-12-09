@@ -1,0 +1,16 @@
+date: 2016-02, week 7
+review: ai
+
+fr: >-
+  Cent balles de ping-pong sont rangées dans 5 boîtes de telle sorte que le nombre de balles dans chaque boîte
+  contienne le chiffre 8. Si seulement deux boîtes contiennent le même nombre de balles, combien de balles y
+  a-t-il dans chaque boîte ?
+en: >-
+  A hundred ping-pong balls are put into 5 boxes so that the number of balls in each box contains the digit 8. If
+  only two boxes hold the same number of balls, how many balls are there in each box?
+answer: "8, 8, 18, 28 and 38"
+why: >-
+  A number from 80 to 89, or 98, would leave at most 20 balls for four boxes holding at least 8 each, so all five
+  numbers end in 8: they are 10k + 8, with the five k adding up to (100 − 40)/10 = 6. Five k, exactly two of them
+  equal, add up to 6 only as 0, 0, 1, 2, 3.
+official: "8, 8, 18, 28 et 38."

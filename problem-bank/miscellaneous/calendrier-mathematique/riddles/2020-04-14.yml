@@ -1,0 +1,16 @@
+date: 2020-04-14
+review: ai
+
+fr: >-
+  Trois boules numérotées 1, 2 et 3 sont dans un sac. On tire une boule au hasard, on note son numéro et on la
+  remet dans le sac. Après avoir fait trois tirages, quelle est la probabilité que la somme des trois nombres
+  notés soit strictement plus petite que 8 ?
+en: >-
+  Three balls numbered 1, 2 and 3 are in a bag. A ball is drawn at random, its number is noted and it is put back
+  in the bag. After three draws, what is the probability that the sum of the three numbers noted is strictly less
+  than 8?
+answer: "23/27"
+why: >-
+  There are 3^{3} = 27 equally likely outcomes. The sum is 8 or 9 only for 3, 3, 3 and for the three orders of 3,
+  3, 2, that is 4 outcomes, so the probability is 1 − 4/27 = 23/27.
+official: "23/27."

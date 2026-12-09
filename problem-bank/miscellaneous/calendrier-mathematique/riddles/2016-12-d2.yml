@@ -1,0 +1,17 @@
+date: 2016-12, week 50
+review: ai
+
+fr: >-
+  Louis tient un sac avec 30 billes blanches, bleues et vertes. Il sait que s'il extrait 25 billes au hasard il y
+  aura parmi elles au moins 3 blanches, 5 bleues et 7 vertes. Quel est le nombre de billes bleues contenues dans
+  le sac de Louis ?
+en: >-
+  Louis is holding a bag of 30 white, blue and green marbles. He knows that if he takes out 25 marbles at random,
+  there will be at least 3 white, 5 blue and 7 green ones among them. How many blue marbles are there in Louis’s
+  bag?
+answer: "10 blue marbles"
+why: >-
+  Any 25 marbles include 5 blue ones only if the white and green ones together number at most 20, so there are at
+  least 10 blue marbles; in the same way there are at least 8 white and 12 green. As 8 + 10 + 12 = 30, there are
+  exactly 10 blue marbles.
+official: "10 billes bleues."

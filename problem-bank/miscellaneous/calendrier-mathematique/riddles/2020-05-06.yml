@@ -1,0 +1,16 @@
+date: 2020-05-06
+review: ai
+
+fr: >-
+  Ana a plus d’argent que Sophie qui a plus que Marie. Sylvie a moins d’argent que Sophie mais plus que Marie.
+  Pauline est la seule à avoir plus d’argent qu’Elsa. La moins riche a 15 euros et les quantités d’argent que
+  possède chacune des six filles sont les multiples consécutifs de 15 euros. Combien d’argent possède Sophie ?
+en: >-
+  Ana has more money than Sophie, who has more than Marie. Sylvie has less money than Sophie but more than Marie.
+  Pauline is the only one who has more money than Elsa. The poorest has 15 euros, and the amounts of money that
+  the six girls have are the consecutive multiples of 15 euros. How much money does Sophie have?
+answer: "45 euros"
+why: >-
+  The amounts are 15, 30, 45, 60, 75 and 90 euros. Pauline is the richest (90) and Elsa the second (75); then Ana
+  > Sophie > Sylvie > Marie take 60, 45, 30 and 15.
+official: "45 euros."

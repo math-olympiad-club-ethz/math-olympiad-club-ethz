@@ -1,0 +1,24 @@
+date: 2021-06-03
+review: ai
+
+fr: >-
+  Un pavé droit est un prisme dont tous les angles sont droits. Celui de la figure est formé de cubes, avec
+  dimensions 3 × 3 × 4. Combien de pavés droits différents peut-on ainsi construire avec 36 cubes ?
+en: >-
+  A cuboid is a prism whose angles are all right angles. The one in the figure is made of cubes, with dimensions 3
+  × 3 × 4. How many different cuboids can be built in this way with 36 cubes?
+answer: "8"
+why: >-
+  A cuboid of 36 cubes has whole sides whose product is 36, in any order: 1 × 1 × 36, 1 × 2 × 18, 1 × 3 × 12, 1 ×
+  4 × 9, 1 × 6 × 6, 2 × 2 × 9, 2 × 3 × 6 and 3 × 3 × 4.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><path d="M92 40L92 144 M118 40L118 144 M144 40L144
+  144 M170 40L170 144 M92 40L170 40 M92 66L170 66 M92 92L170 92 M92 118L170 118 M92 144L170 144 M76.3 32.95L154.3
+  32.95 M60.59 25.91L138.59 25.91 M44.89 18.86L122.89 18.86 M92 40L44.89 18.86 M118 40L70.89 18.86 M144 40L96.89
+  18.86 M170 40L122.89 18.86 M76.3 32.95L76.3 136.95 M60.59 25.91L60.59 129.91 M44.89 18.86L44.89 122.86 M92
+  40L44.89 18.86 M92 66L44.89 44.86 M92 92L44.89 70.86 M92 118L44.89 96.86 M92 144L44.89 122.86"
+  stroke="currentColor" fill="none" stroke-width="1.2" stroke-linecap="round"/></svg>
+figure-alt: >-
+  A rectangular box built of small cubes, 3 cubes wide, 4 cubes high and 3 cubes deep, drawn in perspective: the
+  front face, 3 cubes by 4, is on the right, and the top face (3 by 3) and the left face (3 by 4) go back up to
+  the left. The edges of all the visible cubes are drawn.

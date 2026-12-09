@@ -1,0 +1,11 @@
+date: 2015-09, week 38
+review: ai
+
+fr: >-
+  Déterminer toutes les paires (x, y) de nombres réels telles que xy + 1/x + 1/y = 1/(xy) + x + y.
+en: "Find all pairs (x, y) of real numbers such that xy + 1/x + 1/y = 1/(xy) + x + y."
+answer: "(1, y), (x, 1) and (x, 1/x), for any non-zero x and y"
+why: >-
+  x and y cannot be 0. Multiplying by xy and moving everything to one side gives x^{2}y^{2} − x^{2}y − xy^{2} + x
+  + y − 1 = 0, which factorises as (x − 1)(y − 1)(xy − 1) = 0: so x = 1, y = 1 or xy = 1.
+official: "(1, y), (x, 1) et (x, 1/x), avec x et y non nuls."

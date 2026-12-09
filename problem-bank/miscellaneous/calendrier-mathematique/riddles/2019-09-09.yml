@@ -1,0 +1,31 @@
+date: 2019-09-09
+review: ai
+
+fr: "Combien mesure l'angle x à l'intérieur du parallélogramme ABCD ?"
+en: "What is the size of the angle x inside the parallelogram ABCD?"
+answer: "65°"
+why: >-
+  Through the corner of the broken line, draw the parallel to AD and BC. The upper segment makes 180° − 145° = 35°
+  with AD and the lower one 180° − 150° = 30° with BC, and by alternate angles these are the two parts of x: x =
+  35° + 30° = 65°.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><polygon points="36 16 186 16 170 108 20 108"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><polyline points="86 16 151.69 62
+  72.02 108" stroke="currentColor" fill="none" stroke-width="1.2" stroke-linejoin="round"/><path d="M77 16 A9 9 0
+  0 0 93.37 21.16" stroke="currentColor" fill="none" stroke-width="1"/><path d="M63.02 108 A9 9 0 0 1 79.81 103.5"
+  stroke="currentColor" fill="none" stroke-width="1"/><path d="M144.32 56.84 A9 9 0 0 0 143.9 66.5"
+  stroke="currentColor" fill="none" stroke-width="1"/><text x="79.08" y="42.14" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">145°</text><text x="66.07" y="89.98" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">150°</text><text x="134.71" y="65.46" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">x</text><text x="27" y="19" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">A</text><text x="195" y="19" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">D</text><text x="11" y="114" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">B</text><text x="179" y="114" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">C</text></svg>
+figure-alt: >-
+  A parallelogram ABCD leaning to the right: A top left, D top right, B bottom left, C bottom right, with [AD] and
+  [BC] horizontal. A broken line of two segments goes from a point of the top side [AD] down to a point inside the
+  parallelogram, near the right side, and from there down to a point of the bottom side [BC]. At the top point,
+  the angle between the segment and the direction of A is marked 145°; at the bottom point, the angle between the
+  segment and the direction of B is marked 150°; the angle at the corner of the broken line, on the side facing
+  [AB], is marked x.

@@ -1,0 +1,16 @@
+date: 2020-11-16
+review: ai
+
+fr: >-
+  Adèle, Louis et Camille jouent à un jeu où le perdant triple le solde de ses adversaires. Trois parties ont été
+  jouées et les perdants ont été dans cet ordre, Adèle, Louis et Camille. Si chaque joueur finit avec un solde de
+  27 euros, quelle somme d’argent possédait initialement Adèle ?
+en: >-
+  Adèle, Louis and Camille play a game in which the loser triples the balance of each opponent. Three games were
+  played and the losers were, in this order, Adèle, Louis and Camille. If each player ends with a balance of 27
+  euros, how much money did Adèle have at the start?
+answer: "55 euros"
+why: >-
+  Work backwards, the total staying 81 euros. Writing (Adèle, Louis, Camille): at the end (27, 27, 27), before the
+  third game (9, 9, 63), before the second (3, 57, 21), before the first (55, 19, 7).
+official: "55 euros."

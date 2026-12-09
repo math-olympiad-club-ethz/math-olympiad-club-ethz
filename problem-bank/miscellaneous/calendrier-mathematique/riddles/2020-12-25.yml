@@ -1,0 +1,12 @@
+date: 2020-12-25
+review: ai
+
+fr: >-
+  La somme des 2020 éléments d’un certain ensemble de nombres est 20 202 020. Quelle est la moyenne des éléments
+  de cet ensemble ?
+en: >-
+  The sum of the 2020 elements of a certain set of numbers is 20202020. What is the mean of the elements of this
+  set?
+answer: "10001"
+why: "20202020 = 2020 × 10001, so the mean is 20202020/2020 = 10001."
+official: "10 001."

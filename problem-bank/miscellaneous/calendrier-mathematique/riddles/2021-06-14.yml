@@ -1,0 +1,27 @@
+date: 2021-06-14
+review: ai
+
+fr: "Compléter la multiplication à trous suivante."
+en: "Fill in the gaps in the following multiplication."
+answer: "365 × 72 = 26280"
+why: >-
+  The product lies between 26200 and 26290, so the first factor lies between 26200/72 ≈ 363.9 and 26290/72 ≈
+  365.1: it is 364 or 365. The product ends in 0, which 364 × 72 = 26208 does not, so it is 365 × 72 = 26280.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 104"><text x="100" y="30" font-size="18"
+  text-anchor="middle" fill="currentColor" stroke="none">*</text><text x="124" y="30" font-size="18"
+  text-anchor="middle" fill="currentColor" stroke="none">*</text><text x="148" y="30" font-size="18"
+  text-anchor="middle" fill="currentColor" stroke="none">*</text><text x="76" y="58" font-size="18"
+  text-anchor="middle" fill="currentColor" stroke="none">×</text><text x="124" y="58" font-size="18"
+  text-anchor="middle" fill="currentColor" stroke="none">7</text><text x="148" y="58" font-size="18"
+  text-anchor="middle" fill="currentColor" stroke="none">2</text><line x1="38" y1="68" x2="162" y2="68"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="52" y="94" font-size="18" text-anchor="middle"
+  fill="currentColor" stroke="none">2</text><text x="76" y="94" font-size="18" text-anchor="middle"
+  fill="currentColor" stroke="none">6</text><text x="100" y="94" font-size="18" text-anchor="middle"
+  fill="currentColor" stroke="none">2</text><text x="124" y="94" font-size="18" text-anchor="middle"
+  fill="currentColor" stroke="none">*</text><text x="148" y="94" font-size="18" text-anchor="middle"
+  fill="currentColor" stroke="none">0</text></svg>
+figure-alt: >-
+  A multiplication set out in columns. Top line: three stars, the three digits of the first factor. Second line:
+  the sign × on the left and the number 72 under the last two stars. Under a rule, the result: 2 6 2 * 0, five
+  digits of which the fourth, the tens digit, is a star.

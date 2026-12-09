@@ -1,0 +1,14 @@
+date: 2020-05-04
+review: ai
+
+fr: >-
+  Les aires des différentes faces d’une cage en forme de parallélépipède rectangle ont pour valeurs x, y/5 et 5xy.
+  Quel est le volume de la cage ?
+en: >-
+  The areas of the different faces of a cage in the shape of a cuboid are x, y/5 and 5xy. What is the volume of
+  the cage?
+answer: "xy"
+why: >-
+  If the edges are a, b and c, the three face areas are ab, bc and ca, whose product is (abc)^{2} = x × (y/5) ×
+  5xy = (xy)^{2}. So the volume abc is xy.
+official: "xy."

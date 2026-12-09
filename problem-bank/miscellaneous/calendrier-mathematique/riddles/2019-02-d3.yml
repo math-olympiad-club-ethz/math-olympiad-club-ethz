@@ -1,0 +1,38 @@
+date: 2019-02, week 7
+review: ai
+
+fr: >-
+  Les nombres dans les grands cercles sont la somme des nombres écrits dans les petits cercles adjacents à chacun
+  d'eux. Quelle est la somme des nombres dans les petits cercles ?
+en: >-
+  The number in each large circle is the sum of the numbers written in the small circles next to it. What is the
+  sum of the numbers in the small circles?
+answer: "11"
+why: >-
+  The figure says that x + y = 5, x + z = 7 and y + z = 10. Adding the three gives 2(x + y + z) = 22, so x + y + z
+  = 11 (with x = 1, y = 4, z = 6).
+official: "11."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 168"><line x1="94.6" y1="27.6" x2="70.8" y2="70"
+  stroke="currentColor" stroke-width="1.5"/><line x1="55.2" y1="98" x2="31.4" y2="140.4" stroke="currentColor"
+  stroke-width="1.5"/><line x1="105.4" y1="27.6" x2="129.2" y2="70" stroke="currentColor"
+  stroke-width="1.5"/><line x1="144.8" y1="98" x2="168.6" y2="140.4" stroke="currentColor"
+  stroke-width="1.5"/><line x1="37" y1="150" x2="84" y2="150" stroke="currentColor" stroke-width="1.5"/><line
+  x1="116" y1="150" x2="163" y2="150" stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="18" r="11"
+  fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="26" cy="150" r="11" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="174" cy="150" r="11" fill="none" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="63" cy="84" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><circle
+  cx="137" cy="84" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="150" r="16"
+  fill="none" stroke="currentColor" stroke-width="1.5"/><text x="100" y="18" font-size="13" font-style="italic"
+  text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">x</text><text x="26" y="150"
+  font-size="13" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">y</text><text x="174" y="150" font-size="13" font-style="italic" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">z</text><text x="63" y="84" font-size="14"
+  text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">5</text><text x="137" y="84"
+  font-size="14" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">7</text><text
+  x="100" y="150" font-size="14" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">10</text></svg>
+figure-alt: >-
+  A triangle with circles on it, joined by its sides: a small circle at each corner, holding x (top), y (bottom
+  left) and z (bottom right), and a large circle in the middle of each side, holding 5 (left side, between x and
+  y), 7 (right side, between x and z) and 10 (bottom side, between y and z).

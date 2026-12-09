@@ -1,0 +1,9 @@
+date: 2020-07-30
+review: ai
+
+fr: "Combien y a-t-il d'entiers positifs n tels que 2n divise n + 30 ?"
+en: "How many positive integers n are there such that 2n divides n + 30?"
+answer: "Four: n = 2, 6, 10 and 30."
+why: >-
+  n + 30 = 2nk means 30 = n(2k − 1), so n is 30 divided by one of its odd divisors 1, 3, 5, 15.
+official: "Quatre entiers positifs."

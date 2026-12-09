@@ -1,0 +1,11 @@
+date: 2015-08, week 35
+review: ai
+
+fr: >-
+  Combien de triplets de nombres premiers (p, q, r) satisfont l'équation p + q^{2} + r^{3} = 200 ?
+en: "How many triples of prime numbers (p, q, r) satisfy the equation p + q^{2} + r^{3} = 200?"
+answer: "4"
+why: >-
+  200 is even, so one of p, q, r is 2; also q^{2} < 200 and r^{3} < 200 give q ≤ 13 and r ≤ 5. Going through the
+  cases leaves (71, 2, 5), (167, 5, 2), (71, 11, 2) and (23, 13, 2).
+official: "4 triplets."

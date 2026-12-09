@@ -1,0 +1,23 @@
+date: 2020-02-13
+review: ai
+
+fr: >-
+  Le cercle est tangent aux deux triangles équilatéraux. Sachant que le côté de chaque triangle mesure 1 cm, quel
+  est le rayon du cercle ?
+en: >-
+  The circle is tangent to the two equilateral triangles. Given that the side of each triangle measures 1 cm, what
+  is the radius of the circle?
+answer: "√3/4 cm (about 0.43 cm)"
+why: >-
+  The centre of the circle is the midpoint of the common side, half a centimetre from each of its ends, and the
+  free sides leave those ends at 60° to it: the distance from the centre to a free side is (1/2) × sin 60° = √3/4.
+official: "√3/4 cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><polygon points="40,110 100,6.08 160,110
+  100,213.92" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="110" x2="160" y2="110"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="100" cy="110" r="51.96" stroke="currentColor"
+  fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  Two equal equilateral triangles share a horizontal side: one points up, the other down, and together they form a
+  rhombus. A circle centred at the midpoint of the common side lies inside the rhombus and touches its four sides
+  (the two free sides of each triangle).

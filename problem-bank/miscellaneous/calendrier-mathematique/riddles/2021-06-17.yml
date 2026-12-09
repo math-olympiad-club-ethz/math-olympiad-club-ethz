@@ -1,0 +1,14 @@
+date: 2021-06-17
+review: ai
+
+fr: >-
+  Quel est le plus petit entier naturel qui donne un reste de 1 quand on le divise par 2, de 2 quand on le divise
+  par 3, et, ainsi de suite, de 3 (respectivement 4, 5, 6, 7 et 8) quand on le divise par 4 (respectivement 5, 6,
+  7, 8 et 9) ?
+en: >-
+  What is the smallest natural number that leaves a remainder of 1 when divided by 2, of 2 when divided by 3, and
+  so on, of 3 (respectively 4, 5, 6, 7 and 8) when divided by 4 (respectively 5, 6, 7, 8 and 9)?
+answer: "2519"
+why: >-
+  One more than the number is divisible by 2, 3, …, 9, so it is a multiple of their least common multiple, 2520.
+  The smallest such number is 2520 − 1 = 2519.

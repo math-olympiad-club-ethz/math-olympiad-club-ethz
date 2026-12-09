@@ -1,0 +1,17 @@
+date: 2015-02, week 7
+review: ai
+
+fr: >-
+  Chacun des 100 employés d'une entreprise parle espagnol ou français. On sait aussi que 37,5% de ceux qui parlent
+  espagnol parlent français et que 60% de ceux qui parlent français parlent espagnol. Combien d'employés parlent
+  les deux langues ?
+en: >-
+  Each of the 100 employees of a company speaks Spanish or French. We also know that 37.5% of those who speak
+  Spanish speak French and that 60% of those who speak French speak Spanish. How many employees speak both
+  languages?
+answer: "30 employees"
+why: >-
+  If b employees speak both, they are 3/8 of the Spanish speakers and 3/5 of the French speakers, who are
+  therefore 8b/3 and 5b/3. Counting everyone once, 8b/3 + 5b/3 − b = 10b/3 = 100, so b = 30 (80 speak Spanish and
+  50 French).
+official: "30 personnes."

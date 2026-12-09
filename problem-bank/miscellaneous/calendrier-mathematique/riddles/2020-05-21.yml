@@ -1,0 +1,14 @@
+date: 2020-05-21
+review: ai
+
+fr: >-
+  Notons ⌊x⌋ la partie entière de x, c’est-à-dire le plus grand nombre entier inférieur ou égal à x. Par exemple,
+  ⌊3⌋ = 3 et ⌊2,6⌋ = 2. Si x est positif et que x⌊x⌋ = 17, combien vaut x ?
+en: >-
+  Let ⌊x⌋ denote the integer part of x, that is, the largest integer less than or equal to x. For example, ⌊3⌋ = 3
+  and ⌊2.6⌋ = 2. If x is positive and x⌊x⌋ = 17, what is the value of x?
+answer: "x = 4.25 (that is 17/4)"
+why: >-
+  With n = ⌊x⌋ we have x = 17/n and n ≤ 17/n < n + 1, i.e. n^{2} ≤ 17 < n^{2} + n, which holds only for n = 4. So
+  x = 17/4 = 4.25.
+official: "x = 4,25."

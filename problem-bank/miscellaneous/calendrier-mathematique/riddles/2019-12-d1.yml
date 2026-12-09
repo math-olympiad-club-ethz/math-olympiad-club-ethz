@@ -1,0 +1,38 @@
+date: 2019-12, week 49
+review: ai
+
+fr: "Calculer l'aire de la région colorée."
+en: "Work out the area of the coloured region."
+answer: "290/17 = 17 + 1/17, about 17.06"
+why: >-
+  Each coloured band is a parallelogram with base 2 and height 5, of area 10. The two bands are perpendicular and
+  overlap in a square whose side is 10/√(34) (similar triangles, with 34 = 5^{2} + 3^{2}), of area 50/17, so the
+  coloured area is 20 − 50/17 = 290/17.
+official: "17 + 1/17."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 198"><path d="M30 24 L180 114 L180 174 L30 84"
+  class="shade" stroke="none"/><path d="M30 174 L90 174 L113.8 134.3 L69.7 107.8" class="shade"
+  stroke="none"/><path d="M96.2 63.7 L140.3 90.2 L180 24 L120 24" class="shade" stroke="none"/><path d="M30 174
+  L180 174 L180 24 L30 24 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line
+  x1="30" y1="24" x2="180" y2="114" stroke="currentColor" stroke-width="1.6"/><line x1="30" y1="84" x2="180"
+  y2="174" stroke="currentColor" stroke-width="1.6"/><line x1="30" y1="174" x2="69.7" y2="107.8"
+  stroke="currentColor" stroke-width="1.6"/><line x1="90" y1="174" x2="113.8" y2="134.3" stroke="currentColor"
+  stroke-width="1.6"/><line x1="96.2" y1="63.7" x2="120" y2="24" stroke="currentColor" stroke-width="1.6"/><line
+  x1="140.3" y1="90.2" x2="180" y2="24" stroke="currentColor" stroke-width="1.6"/><text x="75" y="13"
+  font-size="14" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">3</text><text
+  x="150" y="13" font-size="14" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">2</text><text x="193" y="69" font-size="14" text-anchor="middle" dominant-baseline="central"
+  fill="currentColor" stroke="none">3</text><text x="193" y="144" font-size="14" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">2</text><text x="60" y="187" font-size="14"
+  text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">2</text><text x="135" y="187"
+  font-size="14" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">3</text><text
+  x="17" y="54" font-size="14" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">2</text><text x="17" y="129" font-size="14" text-anchor="middle" dominant-baseline="central"
+  fill="currentColor" stroke="none">3</text></svg>
+figure-alt: >-
+  A square whose sides are marked as cut into lengths 3 and 2: the top side 3 then 2 from the left, the right side
+  3 then 2 from the top, the bottom side 2 then 3 from the left, the left side 2 then 3 from the top. Two shaded
+  bands cross the square. One runs from the top left corner and the cut point 2 below it on the left side, down to
+  the cut point 2 above the bottom right corner and that corner. The other runs from the bottom left corner and
+  the cut point 2 to its right on the bottom side, up to the cut point 2 left of the top right corner and that
+  corner. The two bands cross at right angles in the middle; the rest of the square, four triangles, is white.

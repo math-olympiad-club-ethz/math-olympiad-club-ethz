@@ -1,0 +1,14 @@
+date: 2020-09-01
+review: ai
+
+fr: >-
+  Un nombre entier positif m est dit féroce s’il existe un nombre entier positif N tel que la somme des chiffres
+  de N soit égale à m et tel que N soit divisible par m + 2020. Trouver un nombre féroce plus petit que 100.
+en: >-
+  A positive integer m is called fierce if there is a positive integer N such that the sum of the digits of N is
+  equal to m and N is divisible by m + 2020. Find a fierce number less than 100.
+answer: "For example 10 (the calendar’s own example is 28)."
+why: >-
+  2 × 2030 = 4060 has digit sum 10; likewise 29 × 2048 = 59392 has digit sum 28. A number m with m + 2020
+  divisible by 3 (m = 2, 5, 8, ...) can never work: N would be a multiple of 3 while its digit sum m is not.
+official: "28 est une possibilité."

@@ -1,0 +1,14 @@
+date: 2016-01, week 1
+review: ai
+
+fr: >-
+  Dans le triangle ABC, l'angle ABC vaut 118° et les médiatrices de [AB] et de [BC] coupent [AC] en M et N,
+  respectivement. Trouver la valeur de l'angle MBN.
+en: >-
+  In the triangle ABC, the angle ABC measures 118°, and the perpendicular bisectors of [AB] and [BC] meet [AC] at
+  M and N respectively. Find the size of the angle MBN.
+answer: "56°"
+why: >-
+  M is on the perpendicular bisector of [AB], so MA = MB and the angle ABM equals the angle BAC; in the same way
+  the angle NBC equals the angle BCA. These two angles add up to 180° − 118° = 62°, so MBN = 118° − 62° = 56°.
+official: "MBN = 56°."

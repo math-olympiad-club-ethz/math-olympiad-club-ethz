@@ -1,0 +1,9 @@
+date: 2019-09-06
+review: ai
+
+fr: "Combien y a-t-il d'entiers entre 1 et 100 qui ne sont divisibles ni par 3 ni par 7 ?"
+en: "How many whole numbers from 1 to 100 are divisible neither by 3 nor by 7?"
+answer: "57"
+why: >-
+  From 1 to 100 there are 33 multiples of 3 and 14 multiples of 7, and the 4 multiples of 21 are among both. So 33
+  + 14 − 4 = 43 numbers are divisible by 3 or by 7, and 100 − 43 = 57 are not.

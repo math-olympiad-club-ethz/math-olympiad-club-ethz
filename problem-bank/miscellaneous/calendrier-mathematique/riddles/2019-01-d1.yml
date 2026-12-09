@@ -1,0 +1,9 @@
+date: 2019-01, week 1
+review: ai
+
+fr: "Quel est le chiffre des unités de S = 1! + 2! + 3! + ··· + 99! (où n! = 1 × 2 × ... × n) ?"
+en: "What is the units digit of S = 1! + 2! + 3! + ··· + 99! (where n! = 1 × 2 × ... × n)?"
+answer: "3"
+why: >-
+  From 5! = 120 on, every factorial is a multiple of 10 and ends in 0, so S ends like 1! + 2! + 3! + 4! = 33.
+official: "3."

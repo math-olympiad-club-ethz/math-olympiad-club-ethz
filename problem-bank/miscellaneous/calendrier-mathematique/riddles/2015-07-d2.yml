@@ -1,0 +1,18 @@
+date: 2015-07, week 28
+review: ai
+
+fr: >-
+  La suite de nombres 5 ; 5 ; −13 ; 5 ; 5 ; 5 ; −13 ; 5 ; 5 ; −13 ; 5 ; 5 ; 5 ; −13 a la propriété suivante : la
+  somme de sept nombres consécutifs pris dans cette suite est −1 et la somme de onze nombres consécutifs est 1.
+  Combien de nombres 5 ou −13 peut-on rajouter à droite de cette suite de manière que la propriété soit conservée
+  ?
+en: >-
+  The sequence of numbers 5, 5, −13, 5, 5, 5, −13, 5, 5, −13, 5, 5, 5, −13 has the following property: the sum of
+  any seven consecutive numbers taken from it is −1 and the sum of any eleven consecutive numbers is 1. How many
+  numbers, each equal to 5 or −13, can be added to the right of this sequence so that the property still holds?
+answer: "2 (both equal to 5)"
+why: >-
+  The last six numbers add up to −6, so a sum of −1 for seven forces the next number to be 5, and in the same way
+  the one after it. A third number would follow six numbers adding up to 12, so it would have to be −13, while the
+  ten before it add up to −4, so it would have to be 5: impossible.
+official: "Seulement 2 nombres."

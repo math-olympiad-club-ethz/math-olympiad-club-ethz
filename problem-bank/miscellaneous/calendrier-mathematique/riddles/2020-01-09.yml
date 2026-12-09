@@ -1,0 +1,37 @@
+date: 2020-01-09
+review: ai
+
+fr: >-
+  Un carré de côté 3 cm est découpé de la manière suivante. Quel pourcentage de l’aire est colorié ?
+en: "A square of side 3 cm is cut up as shown. What percentage of the area is coloured?"
+answer: "60 %"
+why: >-
+  Opposite cuts are parallel, one being the other moved 2 cm along a side of the square, and they slope at 1 in 3:
+  they are 2 × 3/√10 = 6/√10 cm apart. The white square therefore has area 36/10 = 3.6 cm^{2}, 40 % of the 9
+  cm^{2}, and the other 60 % is coloured.
+official: "60 %."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 195"><path class="shade" d="M30 20 L180 20 L180 170 L30
+  170 Z M75 35 L45 125 L135 155 L165 65 Z" stroke="none"/><polygon points="30,20 180,20 180,170 30,170"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="20" x2="180" y2="70"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="180" y1="20" x2="130" y2="170"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="180" y1="170" x2="30" y2="120"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="170" x2="80" y2="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="55" y="14" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">1</text><text x="130" y="14" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">2</text><text x="191" y="49" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">1</text><text x="191" y="124" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">2</text><text x="80" y="186" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">2</text><text x="155" y="186" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">1</text><text x="19" y="74" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">2</text><text x="19" y="149" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">1</text></svg>
+figure-alt: >-
+  A square of side 3. On each side a point splits the side into lengths 1 and 2, and the two lengths are written
+  outside the square: top side, 1 then 2 from left to right (the point is 1 from the top left corner); right side,
+  1 then 2 from top to bottom (1 from the top right corner); bottom side, 2 then 1 from left to right (1 from the
+  bottom right corner); left side, 2 then 1 from top to bottom (1 from the bottom left corner). Four segments are
+  drawn: from the top left corner to the point of the right side, from the top right corner to the point of the
+  bottom side, from the bottom right corner to the point of the left side, from the bottom left corner to the
+  point of the top side. They enclose a tilted square in the middle, which is white; all the rest of the big
+  square is coloured blue.

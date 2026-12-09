@@ -1,0 +1,12 @@
+date: 2020-12-03
+review: ai
+
+fr: >-
+  Si a, b, c sont trois nombres réels non nuls tels que a + b + c = 1 et bc = a^{2} − a + 1, combien vaut ab + ac
+  + bc ?
+en: >-
+  If a, b, c are three non-zero numbers such that a + b + c = 1 and bc = a^{2} − a + 1, what is the value of ab +
+  ac + bc?
+answer: "ab + ac + bc = 1"
+why: "ab + ac + bc = a(b + c) + bc = a(1 − a) + (a^{2} − a + 1) = 1."
+official: "ab + ac + bc = 1."

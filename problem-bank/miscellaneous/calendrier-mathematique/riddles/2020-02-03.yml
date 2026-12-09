@@ -1,0 +1,19 @@
+date: 2020-02-03
+review: ai
+
+fr: >-
+  Sur une horloge, la somme de trois nombres consécutifs est toujours un multiple de 3. Réordonner les nombres de
+  telle sorte que la somme de trois nombres consécutifs ne soit jamais un multiple de 3.
+en: >-
+  On a clock, the sum of three consecutive numbers is always a multiple of 3. Rearrange the numbers in such a way
+  that the sum of three consecutive numbers is never a multiple of 3.
+answer: >-
+  For example, clockwise from the top: 3, 6, 4, 7, 5, 8, 9, 12, 10, 1, 11, 2 (the calendar’s own example; many
+  other arrangements work)
+why: >-
+  Three numbers have a sum divisible by 3 exactly when their remainders on division by 3 are all equal or all
+  different. Round this dial the remainders run 0, 0, 1, 1, 2, 2, 0, 0, 1, 1, 2, 2, so any three neighbours show
+  exactly two different remainders.
+official: >-
+  [figure : un cadran portant, dans le sens des aiguilles d’une montre à partir du haut, 3, 6, 4, 7, 5, 8, 9, 12,
+  10, 1, 11, 2] est une possibilité.

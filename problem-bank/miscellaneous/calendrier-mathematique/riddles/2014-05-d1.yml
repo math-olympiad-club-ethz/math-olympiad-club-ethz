@@ -1,0 +1,14 @@
+date: 2014-05, week 18
+review: ai
+
+fr: >-
+  Pour chaque couple d’entiers a et b, on définit une opération a ⊗ b qui vérifie les propriétés suivantes : a ⊗ a
+  = a + 2 ; a ⊗ b = b ⊗ a ; (a ⊗ (a + b))/(a ⊗ b) = (a + b)/b. Déterminer la valeur de 8 ⊗ 5.
+en: >-
+  For every pair of integers a and b, an operation a ⊗ b is defined that has the following properties: a ⊗ a = a +
+  2; a ⊗ b = b ⊗ a; (a ⊗ (a + b))/(a ⊗ b) = (a + b)/b. Find the value of 8 ⊗ 5.
+answer: "120"
+why: >-
+  Use the third rule down the chain 8, 5, 3, 2, 1, as in Euclid’s algorithm: 8 ⊗ 5 = (8/3)(5 ⊗ 3), 5 ⊗ 3 = (5/2)(3
+  ⊗ 2), 3 ⊗ 2 = 3(2 ⊗ 1), 2 ⊗ 1 = 2(1 ⊗ 1) and 1 ⊗ 1 = 3. So 8 ⊗ 5 = (8/3) × (5/2) × 3 × 2 × 3 = 120.
+official: "120."

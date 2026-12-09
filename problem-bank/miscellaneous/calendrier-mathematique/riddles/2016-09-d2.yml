@@ -1,0 +1,93 @@
+date: 2016-09, week 37
+review: ai
+
+fr: >-
+  Le plan d'un musée indique le nombre d'œuvres à voir dans chaque salle. Louis désire visiter 6 de ces salles ;
+  quel est le nombre maximum d'œuvres qu'il pourra regarder ?
+en: >-
+  The plan of a museum shows the number of works to be seen in each room. Louis wants to visit 6 of these rooms on
+  his way from the entrance to the exit: what is the largest number of works he can look at?
+answer: "44 works (rooms 2, 6, 12, 8, 9, 7)"
+why: >-
+  The exit room is 3 rooms to the right of the entrance room and 2 rooms below it, so a visit of 6 rooms only ever
+  goes right or down. Of the 10 such routes, the best passes through the rooms with 2, 6, 12, 8, 9 and 7 works:
+  44.
+official: "44 œuvres."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 124"><line x1="62" y1="8" x2="98" y2="8"
+  stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="62" y1="116" x2="98"
+  y2="116" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="98" y1="8"
+  x2="134" y2="8" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="98"
+  y1="116" x2="134" y2="116" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line
+  x1="134" y1="8" x2="170" y2="8" stroke="currentColor" fill="none" stroke-width="2"
+  stroke-linecap="square"/><line x1="134" y1="116" x2="170" y2="116" stroke="currentColor" fill="none"
+  stroke-width="2" stroke-linecap="square"/><line x1="170" y1="8" x2="206" y2="8" stroke="currentColor"
+  fill="none" stroke-width="2" stroke-linecap="square"/><line x1="170" y1="116" x2="206" y2="116"
+  stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="62" y1="8" x2="62" y2="20"
+  stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="62" y1="32" x2="62"
+  y2="44" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="206" y1="8"
+  x2="206" y2="44" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="62"
+  y1="44" x2="62" y2="80" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line
+  x1="206" y1="44" x2="206" y2="80" stroke="currentColor" fill="none" stroke-width="2"
+  stroke-linecap="square"/><line x1="62" y1="80" x2="62" y2="116" stroke="currentColor" fill="none"
+  stroke-width="2" stroke-linecap="square"/><line x1="206" y1="80" x2="206" y2="92" stroke="currentColor"
+  fill="none" stroke-width="2" stroke-linecap="square"/><line x1="206" y1="104" x2="206" y2="116"
+  stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="98" y1="8" x2="98" y2="20"
+  stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="98" y1="32" x2="98"
+  y2="44" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="98" y1="44"
+  x2="98" y2="56" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="98"
+  y1="68" x2="98" y2="80" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line
+  x1="98" y1="80" x2="98" y2="92" stroke="currentColor" fill="none" stroke-width="2"
+  stroke-linecap="square"/><line x1="98" y1="104" x2="98" y2="116" stroke="currentColor" fill="none"
+  stroke-width="2" stroke-linecap="square"/><line x1="134" y1="8" x2="134" y2="20" stroke="currentColor"
+  fill="none" stroke-width="2" stroke-linecap="square"/><line x1="134" y1="32" x2="134" y2="44"
+  stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="134" y1="44" x2="134"
+  y2="56" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="134" y1="68"
+  x2="134" y2="80" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="134"
+  y1="80" x2="134" y2="92" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line
+  x1="134" y1="104" x2="134" y2="116" stroke="currentColor" fill="none" stroke-width="2"
+  stroke-linecap="square"/><line x1="170" y1="8" x2="170" y2="20" stroke="currentColor" fill="none"
+  stroke-width="2" stroke-linecap="square"/><line x1="170" y1="32" x2="170" y2="44" stroke="currentColor"
+  fill="none" stroke-width="2" stroke-linecap="square"/><line x1="170" y1="44" x2="170" y2="56"
+  stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="170" y1="68" x2="170"
+  y2="80" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="170" y1="80"
+  x2="170" y2="92" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="170"
+  y1="104" x2="170" y2="116" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line
+  x1="62" y1="44" x2="74" y2="44" stroke="currentColor" fill="none" stroke-width="2"
+  stroke-linecap="square"/><line x1="86" y1="44" x2="98" y2="44" stroke="currentColor" fill="none"
+  stroke-width="2" stroke-linecap="square"/><line x1="98" y1="44" x2="110" y2="44" stroke="currentColor"
+  fill="none" stroke-width="2" stroke-linecap="square"/><line x1="122" y1="44" x2="134" y2="44"
+  stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="134" y1="44" x2="146"
+  y2="44" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="158" y1="44"
+  x2="170" y2="44" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="170"
+  y1="44" x2="182" y2="44" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line
+  x1="194" y1="44" x2="206" y2="44" stroke="currentColor" fill="none" stroke-width="2"
+  stroke-linecap="square"/><line x1="62" y1="80" x2="74" y2="80" stroke="currentColor" fill="none"
+  stroke-width="2" stroke-linecap="square"/><line x1="86" y1="80" x2="98" y2="80" stroke="currentColor"
+  fill="none" stroke-width="2" stroke-linecap="square"/><line x1="98" y1="80" x2="110" y2="80"
+  stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="122" y1="80" x2="134"
+  y2="80" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="134" y1="80"
+  x2="146" y2="80" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line x1="158"
+  y1="80" x2="170" y2="80" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"/><line
+  x1="170" y1="80" x2="182" y2="80" stroke="currentColor" fill="none" stroke-width="2"
+  stroke-linecap="square"/><line x1="194" y1="80" x2="206" y2="80" stroke="currentColor" fill="none"
+  stroke-width="2" stroke-linecap="square"/><text x="80" y="31" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">2</text><text x="116" y="31" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">4</text><text x="152" y="31" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">3</text><text x="188" y="31" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">1</text><text x="80" y="67" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">6</text><text x="116" y="67" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">12</text><text x="152" y="67" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">5</text><text x="188" y="67" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">11</text><text x="80" y="103" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">10</text><text x="116" y="103" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">8</text><text x="152" y="103" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">9</text><text x="188" y="103" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">7</text><text x="56" y="30" font-size="11" fill="currentColor" stroke="none"
+  text-anchor="end">Entrance</text><text x="212" y="102" font-size="11" fill="currentColor" stroke="none"
+  text-anchor="start">Exit</text></svg>
+figure-alt: >-
+  The plan of a museum: a rectangle divided into 3 rows of 4 rooms, with a door between any two neighbouring
+  rooms. The numbers of works in the rooms are, in the top row from left to right, 2, 4, 3, 1; in the middle row
+  6, 12, 5, 11; in the bottom row 10, 8, 9, 7. The entrance is a door in the left wall of the top left room (2),
+  the exit a door in the right wall of the bottom right room (7).

@@ -1,0 +1,9 @@
+date: 2020-04-10
+review: ai
+
+fr: "Le nombre 10^{100} s'appelle gogol. Exprimer le nombre 1000^{100} en fonction de gogol."
+en: >-
+  The number 10^{100} is called a googol. Express the number 1000^{100} in terms of a googol.
+answer: "googol^{3}, the cube of a googol"
+why: "1000^{100} = (10^{3})^{100} = 10^{300} = (10^{100})^{3}."
+official: "gogol^{3}."

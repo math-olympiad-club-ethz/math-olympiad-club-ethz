@@ -1,0 +1,11 @@
+date: 2019-09-04
+review: ai
+
+fr: >-
+  Si a, b et c sont des nombres réels tels que a + b + c = 14, c^{2} = a^{2} + b^{2} et ab = 14, combien vaut c ?
+en: >-
+  If a, b and c are real numbers such that a + b + c = 14, c^{2} = a^{2} + b^{2} and ab = 14, what is c?
+answer: "c = 6"
+why: >-
+  (a + b)^{2} = a^{2} + b^{2} + 2ab = c^{2} + 28, and a + b = 14 − c, so 196 − 28c + c^{2} = c^{2} + 28, which
+  gives c = 6. Such real numbers exist: a and b are 4 + √(2) and 4 − √(2).

@@ -1,0 +1,16 @@
+date: 2019-01, week 4
+review: ai
+
+fr: >-
+  Ernest est parti en vacances durant quelques jours et il a noté qu'il a plu sept fois durant ses vacances. Quand
+  il pleuvait le matin, le temps était clair l'après-midi. De plus, il n'a pas plu cinq après-midi et six matins.
+  Combien de jours ont duré les vacances d'Ernest ?
+en: >-
+  Ernest went on holiday for a few days and noted that it rained seven times during his holiday. When it rained in
+  the morning, the afternoon was clear. Moreover, there were five afternoons and six mornings without rain. How
+  many days did Ernest’s holiday last?
+answer: "9 days"
+why: >-
+  Over n days it rained on n − 6 mornings and n − 5 afternoons, never both on the same day, so (n − 6) + (n − 5) =
+  7 and n = 9.
+official: "9 jours."

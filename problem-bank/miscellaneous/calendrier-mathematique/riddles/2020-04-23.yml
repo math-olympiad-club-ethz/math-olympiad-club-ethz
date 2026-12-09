@@ -1,0 +1,32 @@
+date: 2020-04-23
+review: ai
+
+fr: >-
+  Les points M et N sont les milieux respectifs des côtés [AD] et [BC]. Si le quadrilatère ABCD est un rectangle,
+  quel est le rapport entre l'aire de MPQD et l'aire de ABCD ?
+en: >-
+  The points M and N are the midpoints of the sides [AD] and [BC] respectively. If the quadrilateral ABCD is a
+  rectangle, what is the ratio of the area of MPQD to the area of ABCD?
+answer: "1/4"
+why: >-
+  MD and BN are parallel and equal, so BNDM is a parallelogram, with half the area of the rectangle (base BN =
+  BC/2, same height). Its centre is the centre of the rectangle, which lies on the diagonal AC, so AC cuts it into
+  two parts of equal area, one of which is MPQD: 1/2 × 1/2 = 1/4.
+official: "1/4."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 128"><rect x="30" y="22" width="140" height="85"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="22" x2="170" y2="107"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="107" x2="100" y2="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="107" x2="170" y2="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="16" y="21" font-size="12" fill="currentColor"
+  stroke="none">A</text><text x="95.5" y="16" font-size="12" fill="currentColor" stroke="none">M</text><text
+  x="175" y="21" font-size="12" fill="currentColor" stroke="none">D</text><text x="16" y="119" font-size="12"
+  fill="currentColor" stroke="none">B</text><text x="95.5" y="122" font-size="12" fill="currentColor"
+  stroke="none">N</text><text x="175" y="119" font-size="12" fill="currentColor" stroke="none">C</text><text
+  x="67" y="44" font-size="12" fill="currentColor" stroke="none">P</text><text x="131" y="78" font-size="12"
+  fill="currentColor" stroke="none">Q</text></svg>
+figure-alt: >-
+  A rectangle, wider than tall, with A at the top left, D at the top right, B at the bottom left and C at the
+  bottom right. M is the midpoint of the top side [AD] and N the midpoint of the bottom side [BC]. Three segments
+  are drawn inside: the diagonal [AC], the segment [BM] and the segment [ND]. P is the point where [AC] meets
+  [BM], Q the point where [AC] meets [ND]. Nothing is shaded.

@@ -1,0 +1,27 @@
+date: 2020-08-03
+review: ai
+
+fr: >-
+  La bissectrice de l'angle CAB forme un angle de 70° avec la hauteur issue de C. Combien mesure l'angle BCA ?
+en: >-
+  The bisector of angle CAB makes an angle of 70° with the altitude from C. What is the size of angle BCA?
+answer: "Angle BCA = 80°"
+why: >-
+  The bisector, the altitude and the side [AB] form a right-angled triangle whose angle where the two lines cross
+  is 70°, so half of angle CAB is 20° and angle CAB = 40°. With the 60° at B, angle BCA = 180° − 40° − 60° = 80°.
+official: "angle BCA = 80°"
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170"><polygon points="15,25 185,25 163.09,149.26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="15" y1="25" x2="174.75" y2="83.14"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="185" y1="25" x2="114.76" y2="108.71"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M152.36 140.26A14 14 0 0 1 165.52 135.47"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="8" y="21" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">A</text><text x="192" y="21" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">C</text><text x="163.09" y="164.26" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">B</text><text x="152" y="127" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">60°</text></svg>
+figure-alt: >-
+  A triangle ABC with A at the top left, C at the top right and B at the bottom, below and a little to the left of
+  C; the side [AC] is horizontal. Two more segments are drawn: one from A to a point of the side [BC] (the
+  bisector of angle CAB) and one from C to a point of the side [AB] (the altitude from C); they cross inside the
+  triangle. The angle at B is marked with a small arc and the value 60°. Nothing is shaded.

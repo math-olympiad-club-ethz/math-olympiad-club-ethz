@@ -1,0 +1,10 @@
+date: 2020-06-25
+review: ai
+
+fr: >-
+  Trouver la valeur de la somme : 2020/(11 × 12) + 2020/(12 × 13) + ··· + 2020/(2019 × 2020).
+en: "Find the value of the sum: 2020/(11 × 12) + 2020/(12 × 13) + ··· + 2020/(2019 × 2020)."
+answer: "2009/11 (about 182.6)"
+why: >-
+  Since 1/(k(k + 1)) = 1/k − 1/(k + 1), the sum telescopes to 2020 × (1/11 − 1/2020) = 2020/11 − 1 = 2009/11.
+official: "2009/11."

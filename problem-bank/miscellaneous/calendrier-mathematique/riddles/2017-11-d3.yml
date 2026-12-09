@@ -1,0 +1,11 @@
+date: 2017-11, week 46
+review: ai
+
+fr: "Combien de nombres réels satisfont l'équation 2x^{2} − 2x = 2x√(x^{2} − 2x) + 1?"
+en: "How many real numbers satisfy the equation 2x^{2} − 2x = 2x√(x^{2} − 2x) + 1?"
+answer: "One (x = −1/4)"
+why: >-
+  Since 2x^{2} − 2x = x^{2} + (x^{2} − 2x), with y = √(x^{2} − 2x) the equation becomes x^{2} + y^{2} − 2xy = 1,
+  that is (y − x)^{2} = 1. Then y = x − 1 would give x^{2} − 2x = x^{2} − 2x + 1, which is impossible, and y = x +
+  1 gives x = −1/4, which works (y = 3/4).
+official: "Un unique nombre."

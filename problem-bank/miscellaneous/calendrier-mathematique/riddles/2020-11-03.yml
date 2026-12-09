@@ -1,0 +1,10 @@
+date: 2020-11-03
+review: ai
+
+fr: "Des deux nombres 1/√(2) + 1/√(3) et 1 + 1/√(6), qui a la plus grande valeur ?"
+en: "Of the two numbers 1/√(2) + 1/√(3) and 1 + 1/√(6), which has the greater value?"
+answer: "1 + 1/√(6)"
+why: >-
+  The difference (1 + 1/√(6)) − (1/√(2) + 1/√(3)) equals (1 − 1/√(2))(1 − 1/√(3)), a product of two positive
+  numbers. Numerically, about 1.408 against 1.284.
+official: "1 + 1/√(6)."

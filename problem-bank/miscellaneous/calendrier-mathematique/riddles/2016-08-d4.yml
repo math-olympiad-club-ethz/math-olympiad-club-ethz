@@ -1,0 +1,14 @@
+date: 2016-08, week 35
+review: ai
+
+fr: >-
+  Le dernier chiffre d'un nombre entier a été effacé, et la différence entre le nombre alors obtenu et le nombre
+  de départ est 2016. Trouver tous les nombres entiers satisfaisant cette condition.
+en: >-
+  The last digit of a whole number has been erased, and the difference between the number thus obtained and the
+  original number is 2016. Find all the whole numbers that satisfy this condition.
+answer: "2239 and 2240"
+why: >-
+  If the number is 10a + d, with d its last digit, erasing d leaves a, and the difference is 10a + d − a = 9a + d
+  = 2016. As 2016 = 9 × 224, either d = 0 and a = 224, or d = 9 and a = 223.
+official: "2240 et 2239."

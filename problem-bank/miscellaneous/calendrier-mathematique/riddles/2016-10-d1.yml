@@ -1,0 +1,38 @@
+date: 2016-10, week 41
+review: ai
+
+fr: >-
+  Dans l'hexagone, l'angle ABC = l'angle DEF = 90° et (MN) est un axe de symétrie. Si les mesures sont en mètres,
+  quelle est l'aire de l'hexagone ?
+en: >-
+  In the hexagon, angle ABC = angle DEF = 90° and (MN) is an axis of symmetry. If the measurements are in metres,
+  what is the area of the hexagon?
+answer: "37 m^{2}"
+why: >-
+  The sides AB = 4 and BC = 3 meet at a right angle, so AC = 5 m, and in the same way DF = 5 m. By the symmetry,
+  [AC] and [DF] are perpendicular to [AF] and [CD], so ACDF is a square of side 5 m, and the hexagon is that
+  square and two right triangles of area 3 × 4/2 = 6 m^{2}: 25 + 12 = 37 m^{2}.
+official: "37 m^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 160"><polygon points="68,28 178,28 230.8,98.4 178,138
+  68,138 15.2,98.4" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="123"
+  y1="28" x2="123" y2="138" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><text
+  x="32.6" y="61.2" font-size="12" fill="currentColor" stroke="none" text-anchor="middle">4</text><text x="34.6"
+  y="130.2" font-size="12" fill="currentColor" stroke="none" text-anchor="middle">3</text><text x="213.4" y="61.2"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">4</text><text x="211.4" y="130.2"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">3</text><text x="95.5" y="22"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">5</text><text x="95.5" y="153"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">5</text><text x="64" y="22" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">A</text><text x="182" y="22" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">F</text><text x="6.2" y="102.4" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">B</text><text x="239.8" y="102.4" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">E</text><text x="64" y="153" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">C</text><text x="182" y="153" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">D</text><text x="114" y="43" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">N</text><text x="132" y="133" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">M</text></svg>
+figure-alt: >-
+  A hexagon ABCDEF, symmetric about a vertical axis. Its top side [AF] and bottom side [CD] are horizontal, both
+  labelled 5. On the left, the sides [AB], labelled 4, and [BC], labelled 3, meet at a right angle at B; on the
+  right, [FE], labelled 4, and [ED], labelled 3, meet at a right angle at E. N is the middle of [AF] and M the
+  middle of [CD], and the segment [MN], the axis of symmetry, is drawn.

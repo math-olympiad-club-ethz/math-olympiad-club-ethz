@@ -30,7 +30,7 @@ Steps (any failure stops the build — nothing deploys):
      tools/busytex-assets.sha256 first.
   6. PDF.js (the npm package pdfjs-dist) into site/static/pdfjs/: it draws the Problems page's previews and the
      Propose page's sheet.
-  7. the riddles of the Miscellaneous corner (problem-bank/miscellaneous/, bank/riddles.py) are checked, and each one
+  7. the riddles of the Miscellaneous corner (problem-bank/miscellaneous/calendrier-mathematique/, bank/riddles.py) are checked, and each one
      that is shown is written to site/static/riddles/: the home page fetches the one of the day.
   8. the HTML pages from templates/ into site/.
 Everything this script writes (site/static/bank/, site/static/riddles/, site/static/busytex/, site/static/pdfjs/, site/*.html) is a build
@@ -351,12 +351,12 @@ def write_riddles():
     """The riddles of the Miscellaneous corner (bank/riddles.py): checked, then each one shown written to
     site/static/riddles/.  Returns them all."""
     try:
-        riddles, _ = R.load()
+        riddles, texts = R.load()
     except ValueError as e:
         fail(str(e))
-    wrong = R.errors(riddles)
+    wrong = R.errors(riddles, texts)
     if wrong:
-        fail("riddles (problem-bank/miscellaneous/):\n" + "\n".join(wrong))
+        fail("riddles (problem-bank/miscellaneous/calendrier-mathematique/):\n" + "\n".join(wrong))
     count = R.write_site(riddles)
     print(f"{count} riddles → site/static/riddles/" + (f" ({len(riddles) - count} on hold)" if count < len(riddles) else ""))
     return riddles

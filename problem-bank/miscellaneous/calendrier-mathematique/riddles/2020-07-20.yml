@@ -1,0 +1,28 @@
+date: 2020-07-20
+review: ai
+
+fr: >-
+  Le segment [DE] est parallèle à [AB], l'aire du triangle DEC est 3/4 de l'aire de ABC, et on a AC = 1 m. Combien
+  mesure CD ?
+en: >-
+  The segment [DE] is parallel to [AB], the area of triangle DEC is 3/4 of the area of ABC, and AC = 1 m. How long
+  is CD?
+answer: "CD = √(3)/2 m, about 0.87 m"
+why: >-
+  Triangles DEC and ABC are similar, so the ratio of their areas is (CD/CA)^{2} = 3/4, and CD = √(3)/2 × 1 m.
+official: "√(3)/2 m."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180"><polygon points="40,155 170,155 40,25"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="137.58" x2="152.58" y2="137.58"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polyline points="40,146 49,146 49,155"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="40" y="17" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">C</text><text x="30" y="170" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">A</text><text x="176" y="170" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">B</text><text x="28" y="141.58" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">D</text><text x="162.58" y="135.58" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">E</text></svg>
+figure-alt: >-
+  A right-angled triangle ABC with the right angle at A, marked by a small square: A at the bottom left, B at the
+  bottom right, C at the top, straight above A. D is on the side [AC], near A, and E is on the side [BC]; the
+  segment [DE] is drawn, parallel to [AB], a little above the right-angle mark. Letters: C above the top vertex, D
+  to the left of [AC], E to the right of [BC], A and B below the base. Nothing is shaded.

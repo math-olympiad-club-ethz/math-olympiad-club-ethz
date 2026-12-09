@@ -1,0 +1,15 @@
+date: 2016-08, week 33
+review: ai
+
+fr: >-
+  Soit ABC un triangle d'aire 1 cm^{2}. Soient X et Y des points du segment [AB] et Z un point du segment [AC]
+  tels que XY = 2AX, (XZ) soit parallèle à (YC) et (YZ) soit parallèle à (BC). Déterminer l'aire du triangle XYZ.
+en: >-
+  Let ABC be a triangle of area 1 cm^{2}. Let X and Y be points of the segment [AB] and Z a point of the segment
+  [AC] such that XY = 2AX, (XZ) is parallel to (YC) and (YZ) is parallel to (BC). Find the area of the triangle
+  XYZ.
+answer: "2/27 cm^{2}"
+why: >-
+  AY = AX + XY = 3AX. As (XZ) is parallel to (YC), AZ/AC = AX/AY = 1/3, and as (YZ) is parallel to (BC), AY/AB =
+  AZ/AC = 1/3. So AYC has area 1/3, AYZ a third of that, 1/9, and XYZ two thirds of AYZ (XY = 2AY/3): 2/27 cm^{2}.
+official: "2/27 cm^{2}."

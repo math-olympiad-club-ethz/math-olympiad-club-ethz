@@ -1,0 +1,9 @@
+date: 2019-09-25
+review: ai
+
+fr: "Quel est le nombre suivant dans la suite 6, 18, 72, 360, 2160, ... ?"
+en: "What is the next number in the sequence 6, 18, 72, 360, 2160, ...?"
+answer: "15120"
+why: >-
+  Each term is the one before multiplied by 3, then 4, then 5, then 6; the next factor is 7, and 2160 × 7 = 15120.
+  (The terms are 3 × 2!, 3 × 3!, 3 × 4!, ..., and 3 × 7! = 15120.)

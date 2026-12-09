@@ -1,0 +1,71 @@
+date: 2020-01
+review: ai
+
+D’AL-KHUWĀRIZMĪ À GÖDEL
+
+Un algorithme est un procédé qui permet de résoudre un problème sans avoir besoin d’inventer une
+solution à chaque fois. Par exemple, quand on a appris un algorithme pour faire un nœud de cravate,
+on ne se pose plus de question quand il s’agit d’en faire un. Les mathématiciens s’intéressent aux
+algorithmes depuis toujours, en particulier quand ils traitent de symboles comme les nombres.
+D’ailleurs, le mot “algorithme” vient du mathématicien perse, de langue arabe, Muhammad Mūsā
+al-Khuwārizmī, qui vécut au IXe siècle.
+
+Pour décrire abstraitement un algorithme, on utilise une mémoire, c’est-à-dire un endroit où stocker
+des symboles. On dispose aussi d’un jeu d’instructions étonnamment simples : (i) aller chercher des
+symboles déjà stockés dans la mémoire, les modifier et faire des opérations dessus (ii) tester le
+contenu d’un endroit particulier de la mémoire, ou (iii) répéter une séquence d’opérations tant que
+certaines conditions restent vraies. Un algorithme est constitué d’une suite de telles instructions.
+
+Pour illustrer cette notion, considérons une méthode attribuée à Euclide (vers 300 av. J.-C.) qui
+permet de calculer le plus grand diviseur commun de deux nombres entiers, leur PGCD. Par exemple, le
+PGCD de 6 et 15 est 3, car 3 divise ces deux nombres et aucun nombre plus grand que 3 ne le fait.
+
+On commence par regarder les deux nombres. Si l’un divise l’autre, c’est gagné : le plus petit est
+le PGCD. Sinon, l’algorithme préconise d’ôter au plus grand nombre, disons a, le plus petit, disons
+b. On se retrouve, comme au départ, avec deux nombres : b et le résultat de la soustraction a-b. On
+reproduit alors la même opération, encore et encore, jusqu’à ce que l’un des deux divise l’autre.
+Quels que soient les nombres de départ, un jour l’algorithme s’arrêtera avec un des deux nombres qui
+divise exactement l’autre. Alors, le PGCD des deux nombres de départ est ce nombre-là.
+
+Pas besoin d’être Euclide ! Il suffit de suivre cet algorithme sans réfléchir pour obtenir le PGCD.
+Encore plus fort, on peut écrire un programme informatique qui réalise cet algorithme.
+
+Nous rencontrerons dans ce calendrier des exemples d’algorithmes qui permettent de résoudre un grand
+nombre de problèmes pratiques. Peut-on, quel que soit le problème, toujours trouver un algorithme
+qui le résolve ? Non ! Les travaux de mathématiciens des années 1930, notamment Kurt Gödel, ont
+montré que, pour certains problèmes, il n’existait pas d’algorithme pour les résoudre.
+
+---
+
+From al-Khuwārizmī to Gödel
+
+An algorithm is a procedure that solves a problem without having to invent a solution each time. For
+example, once you have learnt an algorithm for tying a tie, you no longer have to think when you
+need to tie one. Mathematicians have always been interested in algorithms, especially when they deal
+with symbols such as numbers. Indeed, the word “algorithm” comes from the Persian mathematician
+Muhammad Mūsā al-Khuwārizmī, who wrote in Arabic and lived in the 9th century.
+
+To describe an algorithm in the abstract, we use a memory, that is, a place to store symbols. We
+also have a set of surprisingly simple instructions: (i) fetch symbols already stored in the memory,
+change them and carry out operations on them, (ii) test the contents of a particular place in the
+memory, or (iii) repeat a sequence of operations as long as certain conditions remain true. An
+algorithm is made of a sequence of such instructions.
+
+To illustrate this notion, consider a method attributed to Euclid (around 300 BC) for computing the
+greatest common divisor of two whole numbers, their GCD. For example, the GCD of 6 and 15 is 3,
+because 3 divides both numbers and no number greater than 3 does.
+
+We start by looking at the two numbers. If one divides the other, we are done: the smaller one is
+the GCD. Otherwise, the algorithm tells us to take the smaller number, say b, away from the larger,
+say a. We are left, as at the start, with two numbers: b and the result of the subtraction a − b. We
+then repeat the same operation, again and again, until one of the two divides the other. Whatever
+the starting numbers, the algorithm will stop one day with one of the two numbers dividing the other
+exactly. The GCD of the two starting numbers is then that number.
+
+No need to be Euclid! It is enough to follow this algorithm without thinking to get the GCD. Better
+still, one can write a computer program that carries out this algorithm.
+
+In this calendar we shall meet examples of algorithms that solve a great many practical problems.
+Whatever the problem, can we always find an algorithm that solves it? No! The work of mathematicians
+in the 1930s, Kurt Gödel in particular, showed that for some problems there is no algorithm to solve
+them.

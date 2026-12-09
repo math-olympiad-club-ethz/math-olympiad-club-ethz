@@ -1,0 +1,27 @@
+date: 2020-05-28
+review: ai
+
+fr: >-
+  Le triangle ABC est rectangle en A, AB = 3 m et AC = 4 m. Si (B′C′) et (BC) sont parallèles et distantes de 1 m
+  l’une de l’autre, quelle est l’aire de AB′C′ ?
+en: >-
+  The triangle ABC is right-angled at A, AB = 3 m and AC = 4 m. If (B′C′) and (BC) are parallel and 1 m apart,
+  what is the area of AB′C′?
+answer: "49/24 m^{2} (about 2.04 m^{2})"
+why: >-
+  BC = 5 m, so the height from A is 3 × 4/5 = 2.4 m, and the height of AB′C′ from A is 2.4 − 1 = 1.4 m. The two
+  triangles are similar in the ratio 1.4/2.4 = 7/12, so the area is 6 × (7/12)^{2} = 49/24 m^{2}.
+official: "49/24 m^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 132"><polygon points="84.8,25.6 20,112 200,112"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="47" y1="76" x2="152" y2="76"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="84.8" y="19.6" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">A</text><text x="16" y="125" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">B</text><text x="204" y="125" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">C</text><text x="42" y="78" text-anchor="end" font-size="12"
+  fill="currentColor" stroke="none">B′</text><text x="157" y="74" text-anchor="start" font-size="12"
+  fill="currentColor" stroke="none">C′</text></svg>
+figure-alt: >-
+  Triangle ABC with A at the top, B at the bottom left and C at the bottom right, the side [BC] horizontal. A
+  segment [B′C′] parallel to [BC] is drawn inside the triangle, B′ on the side [AB] and C′ on the side [AC]. No
+  length and no right-angle mark is written on the drawing.

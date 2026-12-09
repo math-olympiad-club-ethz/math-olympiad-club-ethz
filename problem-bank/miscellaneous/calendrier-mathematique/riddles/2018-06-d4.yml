@@ -1,0 +1,19 @@
+date: 2018-06, week 25
+review: ai
+
+fr: >-
+  Dans ce village, les chevaliers disent toujours la vérité, et les artisans mentent toujours. Jean interroge
+  quatre d'entre eux. Louis affirme que Paul est un artisan ; Paul prétend être le seul chevalier parmi eux ;
+  Charles déclare que parmi Louis et Pierre il y a au moins un artisan ; Pierre soutient que tous les quatre sont
+  des chevaliers. Combien y a t-il de chevaliers ?
+en: >-
+  In this village, knights always tell the truth and craftsmen always lie. Jean questions four of them. Louis
+  states that Paul is a craftsman; Paul claims to be the only knight among them; Charles declares that among Louis
+  and Pierre there is at least one craftsman; Pierre maintains that all four are knights. How many knights are
+  there?
+answer: "2 (Louis and Charles)"
+why: >-
+  If all four were knights, Louis would be lying about Paul, so Pierre lies: he is a craftsman. Then what Charles
+  says is true, so Charles is a knight, and Paul, who claims to be the only knight, lies; so Louis, who calls Paul
+  a craftsman, tells the truth. The knights are Louis and Charles.
+official: "2 chevaliers."

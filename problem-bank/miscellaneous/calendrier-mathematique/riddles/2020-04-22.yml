@@ -1,0 +1,16 @@
+date: 2020-04-22
+review: ai
+
+fr: >-
+  Pauline a planté des bulbes de tulipes. Quand les fleurs sortent, elle se rend compte que la moitié des fleurs
+  est jaune, un tiers de celles qui ne sont pas jaunes est rouge et un quart des fleurs qui ne sont ni jaunes ni
+  rouges est rose, le reste des fleurs étant blanc. Quelle fraction de tulipes est blanche ?
+en: >-
+  Pauline has planted tulip bulbs. When the flowers come out, she notices that half of the flowers are yellow, a
+  third of those that are not yellow are red and a quarter of the flowers that are neither yellow nor red are
+  pink, the rest of the flowers being white. What fraction of the tulips is white?
+answer: "1/4"
+why: >-
+  Half are yellow. A third of the other half, 1/6, are red, which leaves 1/3 that are neither. A quarter of these
+  are pink and three quarters are white: 3/4 × 1/3 = 1/4.
+official: "1/4."

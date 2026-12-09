@@ -1,0 +1,10 @@
+date: 2020-11-04
+review: ai
+
+fr: "Si x^{3} + y^{3} = 40 et x^{2}y + xy^{2} = 8, quelle est la valeur de xy ?"
+en: "If x^{3} + y^{3} = 40 and x^{2}y + xy^{2} = 8, what is the value of xy?"
+answer: "xy = 2"
+why: >-
+  (x + y)^{3} = x^{3} + y^{3} + 3(x^{2}y + xy^{2}) = 40 + 24 = 64, so x + y = 4. Then xy(x + y) = 8 gives xy = 2
+  (for example x, y = 2 ± √(2)).
+official: "xy = 2."

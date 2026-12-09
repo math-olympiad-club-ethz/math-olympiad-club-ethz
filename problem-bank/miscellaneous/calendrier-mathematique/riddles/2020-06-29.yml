@@ -1,0 +1,16 @@
+date: 2020-06-29
+review: ai
+
+fr: >-
+  Julien possède un certain nombre de carreaux de 1 cm × 1 cm. Lorsque l’on forme, avec ces carreaux, un carré de
+  côté mesurant n cm, il reste 92 carreaux. Il manque par contre 100 carreaux pour former un carré de côté
+  mesurant (n + 2) cm. Combien de carreaux possède Julien ?
+en: >-
+  Julien has a certain number of 1 cm × 1 cm tiles. When a square with side n cm is formed with these tiles, 92
+  tiles are left over. On the other hand, 100 tiles are missing to form a square with side (n + 2) cm. How many
+  tiles does Julien have?
+answer: "2301 tiles"
+why: >-
+  n^{2} + 92 = (n + 2)^{2} − 100 gives 4n + 4 = 192, so n = 47, and Julien has 47^{2} + 92 = 2301 tiles (which is
+  also 49^{2} − 100).
+official: "2301 carreaux."

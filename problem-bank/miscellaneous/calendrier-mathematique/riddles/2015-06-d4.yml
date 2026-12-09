@@ -1,0 +1,16 @@
+date: 2015-06, week 26
+review: ai
+
+fr: >-
+  Soient p et q deux nombres premiers inférieurs à 100. Si les nombres p + 6, p + 10, q + 4, q + 10 et p + q + 1
+  sont tous premiers, quelle est la plus grande valeur que peut prendre p + q ?
+en: >-
+  Let p and q be two prime numbers less than 100. If the numbers p + 6, p + 10, q + 4, q + 10 and p + q + 1 are
+  all prime, what is the largest value that p + q can take?
+answer: "100 (p = 97, q = 3)"
+why: >-
+  p = 2 and p = 3 fail (p + 6 is 8 or 9), and if p leaves a remainder of 2 when divided by 3, p + 10 is a multiple
+  of 3, so p leaves a remainder of 1. Then a remainder of 1 for q would make p + q + 1 a multiple of 3, a
+  remainder of 2 would make q + 4 one, and q = 2 gives q + 4 = 6, so q = 3. The largest prime below 100 with
+  remainder 1 is 97, and 103, 107, 7, 13 and 101 are all prime, so p + q = 100.
+official: "100."

@@ -1,0 +1,17 @@
+date: 2017-02, week 6
+review: ai
+
+fr: >-
+  Jean possède 4 jetons dont les faces sont numérotées de 1 à 8 et il les lance 3 fois. La première fois, les 4
+  jetons indiquent 6, 1, 4 et 3 ; la deuxième 1, 3, 5 et 7 et la troisième 3, 7, 2 et 6. S'il lance une quatrième
+  fois les 4 jetons, quelle est la valeur maximale de la somme des quatre nombres visibles que Jean peut obtenir ?
+en: >-
+  Jean has 4 tokens whose faces are numbered from 1 to 8, and he throws them 3 times. The first time, the 4 tokens
+  show 6, 1, 4 and 3; the second time 1, 3, 5 and 7; and the third time 3, 7, 2 and 6. If he throws the 4 tokens a
+  fourth time, what is the largest sum of the four visible numbers that Jean can get?
+answer: "23"
+why: >-
+  The first throw puts 1, 3, 4 and 6 on four different tokens; the second shows 1 and 3 with 5 and 7, so 5 and 7
+  are on the backs of 4 and 6, and the third (2, 3, 6, 7) then gives the pairs {1, 2}, {3, 8}, {4, 7} and {5, 6}.
+  The best throw shows 2 + 8 + 7 + 6 = 23.
+official: "23."

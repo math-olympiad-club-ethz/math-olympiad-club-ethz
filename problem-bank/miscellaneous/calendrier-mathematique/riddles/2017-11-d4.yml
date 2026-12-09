@@ -1,0 +1,17 @@
+date: 2017-11, week 47
+review: ai
+
+fr: >-
+  On inscrit dans chaque case d'une grille de 3 × 3 un nombre, de telle sorte que le produit des 4 nombres dans
+  les carrés de taille 2 × 2 soit égal à 2 et le produit des 3 nombres de chaque ligne ou colonne soit égal à 1.
+  Quel est le nombre dans la case centrale de la grille ?
+en: >-
+  A number is written in each cell of a 3 × 3 grid, in such a way that the product of the 4 numbers in each 2 × 2
+  square is equal to 2 and the product of the 3 numbers in each row or column is equal to 1. What is the number in
+  the centre cell of the grid?
+answer: "16"
+why: >-
+  Call b the top middle cell, e the centre and h the bottom middle cell. The two upper 2 × 2 squares together
+  cover the two top rows, with b and e once more, so 2 × 2 = 1 × 1 × b × e and b × e = 4; likewise h × e = 4. As b
+  × e × h = 1 (middle column), e = (b × e) × (h × e) = 16.
+official: "16."

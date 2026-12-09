@@ -1,0 +1,25 @@
+date: 2020-11-02
+review: ai
+
+fr: >-
+  Le point noir, partant du centre, doit visiter tous les carrés sans passer deux fois par le même. Il ne peut
+  passer d’un carré à un autre que s’ils ont un côté en commun. De combien de façons peut-il procéder ?
+en: >-
+  The black dot, starting from the centre, must visit all the squares without passing through the same square
+  twice. It can only move from one square to another if they share a side. In how many ways can it do this?
+answer: "8 ways"
+why: >-
+  The first move goes to one of the 4 squares next to the centre. The 8 outer squares form a ring and the centre
+  cannot be used again, so the dot must then go all the way round the ring, clockwise or anticlockwise: 4 × 2 = 8.
+official: "Huit façons."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><rect x="40" y="10" width="120" height="120"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="80" y1="10" x2="80" y2="130"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="50" x2="160" y2="50"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="120" y1="10" x2="120" y2="130"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="90" x2="160" y2="90"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="100" cy="70" r="4" fill="currentColor"
+  stroke="none"/></svg>
+figure-alt: >-
+  A 3 by 3 grid of nine equal squares. A black dot sits in the middle of the central square. Nothing else is
+  drawn, no labels.

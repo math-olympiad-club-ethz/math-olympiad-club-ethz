@@ -1,0 +1,11 @@
+date: 2021-04-30
+review: ai
+
+fr: "Pour quels entiers n le nombre n^{5} − 5n^{3} + 4n est-il divisible par 120 ?"
+en: "For which integers n is the number n^{5} − 5n^{3} + 4n divisible by 120?"
+answer: "For every integer n"
+why: >-
+  n^{5} − 5n^{3} + 4n = n(n^{2} − 1)(n^{2} − 4) = (n − 2)(n − 1)n(n + 1)(n + 2), a product of five consecutive
+  integers. Among them are a multiple of 3, a multiple of 5, a multiple of 4 and another even number, so the
+  product is divisible by 3 × 5 × 8 = 120.
+official: "Pour tout entier n."

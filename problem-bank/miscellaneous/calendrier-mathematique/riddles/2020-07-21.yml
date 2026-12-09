@@ -1,0 +1,16 @@
+date: 2020-07-21
+review: ai
+
+fr: >-
+  Un panier contient des œufs. Si on sort les œufs deux par deux il en reste un à la fin. La même chose se produit
+  si on les sort trois par trois, quatre par quatre, cinq par cinq, et six par six. Mais si on les sort sept par
+  sept, il n'en reste aucun. Combien y a-t-il d'œufs au minimum dans le panier ?
+en: >-
+  A basket contains eggs. If the eggs are taken out two at a time, one is left at the end. The same thing happens
+  if they are taken out three at a time, four at a time, five at a time, and six at a time. But if they are taken
+  out seven at a time, none is left. What is the smallest number of eggs there can be in the basket?
+answer: "301 eggs"
+why: >-
+  The number is 1 more than a multiple of 60 (the least common multiple of 2, 3, 4, 5 and 6) and is a multiple of
+  7. Of 61, 121, 181, 241, 301, the first multiple of 7 is 301 = 7 × 43.
+official: "301 œufs."

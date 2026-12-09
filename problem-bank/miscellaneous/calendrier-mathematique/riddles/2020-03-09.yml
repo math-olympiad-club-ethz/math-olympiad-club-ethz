@@ -1,0 +1,14 @@
+date: 2020-03-09
+review: ai
+
+fr: >-
+  Soit n un nombre entier, et m le nombre entier que l'on obtient lorsqu'on enlève à n son chiffre des unités. Si
+  n − m = 2020, quelle est la valeur de n ?
+en: >-
+  Let n be a whole number, and m the whole number obtained by removing the units digit of n. If n − m = 2020, what
+  is the value of n?
+answer: "n = 2244"
+why: >-
+  Write n = 10m + u, where u is the units digit: n − m = 9m + u = 2020. As 2020 = 9 × 224 + 4 and u is at most 9,
+  m = 224 and u = 4, so n = 2244 (and indeed 2244 − 224 = 2020).
+official: "n = 2244."

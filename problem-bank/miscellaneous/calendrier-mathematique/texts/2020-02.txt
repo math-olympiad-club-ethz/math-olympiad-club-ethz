@@ -1,0 +1,67 @@
+date: 2020-02
+review: ai
+
+ÇA VA ÊTRE LONG ?
+
+Si vous installez parfois des logiciels, vous avez forcément remarqué que la petite barre qui vous
+indique le temps restant est franchement mensongère. Elle semble avancer à sa guise, sans aucun
+rapport avec le moment écoulé, ou restant à écouler, etc. Connaître le temps qu’un programme met à
+s’exécuter, ce n’est pourtant pas beaucoup demander ! En fait, si. Et en gros, à la louche, à peu
+près, en moyenne ? Même. Connaître le temps d’exécution d’un algorithme est un problème difficile –
+souvent insoluble en l’état actuel des connaissances. Bien souvent, on donne la complexité dans le
+pire des cas d’un algorithme, c’est-à-dire le temps de calcul théorique d’un algorithme sur la pire
+entrée possible, celle qui lui prendra le plus de temps à s’exécuter. On s’intéresse aussi beaucoup
+au temps de calcul en moyenne sur toutes les entrées possibles, qui est encore plus difficile à
+calculer.
+
+Parmi les algorithmes les plus étudiés, on trouve les algorithmes de tri, qui partent d’une suite
+d’objets non triés et s’occupent de la ranger dans un ordre bien défini. Il en existe de nombreux,
+aux noms poétiques : tri à bulles, tri par insertion, tri rapide, etc. C’est une des rares familles
+d’algorithmes dont on connaît bien le temps théorique d’exécution, que ce soit dans le pire des cas
+ou en moyenne. Le tri par sélection, par exemple, fonctionne de manière très simple : on cherche la
+plus petite valeur à trier et on la met devant. Puis on cherche la seconde plus petite dans ce qui
+reste, et on la met en second, etc. Simple, mais pas terrible en complexité ! Pour n valeurs à
+trier, il faut lire une fois toutes les données pour trouver la plus petite valeur, ce qui coûte n
+opérations. Au total, on a de l’ordre de n^{2} opérations à faire dans le pire des cas comme en
+moyenne.
+
+Le tri rapide, ou quicksort, est plus compliqué à comprendre, mais plus efficace : on choisit
+arbitrairement une valeur dans les données à trier et on met d’un côté toutes les valeurs plus
+petites, de l’autre toutes les plus grandes. Ça semble farfelu, c’est pourtant très astucieux : on
+se retrouve avec deux suites de données beaucoup plus petites à trier ! Et on reprend sur ces deux
+suites. La complexité passe à n*log(n), ce qui représente un gain significatif en temps de calcul.
+
+En général, on connaît la complexité dans le pire des cas de beaucoup d’algorithmes courants,
+beaucoup plus rarement la complexité en moyenne. Il reste beaucoup à apprendre.
+
+---
+
+Will It Take Long?
+
+If you sometimes install software, you will surely have noticed that the little bar telling you the
+time left is downright deceitful. It seems to move as it pleases, with no relation to the time gone
+by, or still to go, and so on. Knowing how long a program takes to run is not asking much, surely!
+In fact, it is. And roughly, at a guess, more or less, on average? Even so. Knowing the running time
+of an algorithm is a hard problem, often unsolvable in the present state of knowledge. Very often,
+one gives the worst-case complexity of an algorithm, that is, its theoretical computing time on the
+worst possible input, the one that will take it longest to run. Much attention is also paid to the
+average computing time over all possible inputs, which is even harder to compute.
+
+Among the most studied algorithms are the sorting algorithms, which start from a sequence of
+unsorted objects and set about arranging it in a well-defined order. There are many of them, with
+poetic names: bubble sort, insertion sort, quicksort, and so on. They are one of the rare families
+of algorithms whose theoretical running time is well known, in the worst case as well as on average.
+Selection sort, for example, works very simply: we look for the smallest value to be sorted and put
+it in front. Then we look for the second smallest in what is left, and put it second, and so on.
+Simple, but not great in complexity! For n values to sort, all the data must be read once to find
+the smallest value, which costs n operations. In all, there are of the order of n^{2} operations to
+do, in the worst case as on average.
+
+Quicksort is harder to understand, but more efficient: we choose any value in the data to be sorted
+and put all the smaller values on one side, all the larger ones on the other. It seems far-fetched,
+yet it is very clever: we are left with two much smaller sequences of data to sort! And we start
+again on these two sequences. The complexity falls to n log(n), a significant saving in computing
+time.
+
+In general, we know the worst-case complexity of many common algorithms, but far more rarely their
+average complexity. There is still much to learn.

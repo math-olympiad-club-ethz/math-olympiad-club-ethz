@@ -1,0 +1,12 @@
+date: 2019-04, week 14
+review: ai
+
+fr: >-
+  Trouver tous les entiers strictement positifs n et m vérifiant l'équation 1/m + 1/n − 1/(mn^{2}) = 3/4.
+en: >-
+  Find all strictly positive integers n and m satisfying the equation 1/m + 1/n − 1/(mn^{2}) = 3/4.
+answer: "n = 2 and m = 3"
+why: >-
+  Multiplying by 4mn^{2} gives n(4n + 4m − 3mn) = 4, so n divides 4. n = 1 would give m = 0 and n = 4 gives 8m =
+  15, so only n = 2 is left, with m = 3.
+official: "n = 2 et m = 3."

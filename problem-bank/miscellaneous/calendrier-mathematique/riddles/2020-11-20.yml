@@ -1,0 +1,14 @@
+date: 2020-11-20
+review: ai
+
+fr: >-
+  Pour deux nombres entiers a et b, on définit l’opération ⋆ de la manière suivante : a ⋆ b = ab + 3. Combien de 1
+  doit-on écrire pour avoir l’égalité (((1 ⋆ 1) ⋆ 1) ⋆ ··· ⋆ 1) ⋆ 1 = 2020 ?
+en: >-
+  For two integers a and b, the operation ⋆ is defined as follows: a ⋆ b = ab + 3. How many 1s must be written to
+  obtain the equality (((1 ⋆ 1) ⋆ 1) ⋆ ··· ⋆ 1) ⋆ 1 = 2020?
+answer: "674"
+why: >-
+  x ⋆ 1 = x + 3, so each extra 1 adds 3: with n ones the value is 1 + 3(n − 1) = 3n − 2, and 3n − 2 = 2020 gives n
+  = 674.
+official: "674."

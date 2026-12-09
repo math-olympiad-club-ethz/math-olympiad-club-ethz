@@ -1,0 +1,14 @@
+date: 2020-11-19
+review: ai
+
+fr: >-
+  Choisissons une partie des entiers de 1 à 20 telle que deux entiers quelconques de cette partie aient un plus
+  grand diviseur commun différent de 1. Combien d’éléments contient cette partie au maximum ?
+en: >-
+  Let us choose a subset of the integers from 1 to 20 such that any two integers of this subset have a greatest
+  common divisor different from 1. At most how many elements does this subset contain?
+answer: "10 elements"
+why: >-
+  Two consecutive integers have greatest common divisor 1, so the subset contains at most one number from each of
+  the 10 pairs {1, 2}, {3, 4}, ..., {19, 20}. The ten even numbers reach 10.
+official: "10 nombres."

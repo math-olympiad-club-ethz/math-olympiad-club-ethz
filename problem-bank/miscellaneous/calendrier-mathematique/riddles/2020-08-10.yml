@@ -1,0 +1,71 @@
+date: 2020-08-10
+review: ai
+
+fr: >-
+  Jean et Léa ont les 4 dés représentés. Jean choisit un dé, puis Léa en choisit un autre. Ils les lancent et
+  celui qui obtient le plus grand chiffre gagne. Avec quelle probabilité peut-elle gagner ?
+en: >-
+  Jean and Léa have the 4 dice shown. Jean chooses a die, then Léa chooses another one. They roll them and whoever
+  gets the higher number wins. With what probability can she win?
+answer: "2/3"
+why: >-
+  Whichever die Jean takes, Léa can take one that beats it two times out of three: (5, 5, 5, 1, 1, 1) beats (4, 4,
+  4, 4, 0, 0), which beats (3, 3, 3, 3, 3, 3), which beats (6, 6, 2, 2, 2, 2), which beats (5, 5, 5, 1, 1, 1). No
+  other choice does better.
+official: "2/3."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><rect x="12" y="28" width="20" height="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="22" y="42.5" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">4</text><rect x="32" y="28" width="20" height="20" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><text x="42" y="42.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">4</text><rect x="52" y="28" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="62" y="42.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">0</text><rect x="72" y="28" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="82" y="42.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">0</text><rect x="52" y="8" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="62" y="22.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">4</text><rect x="52" y="48" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="62" y="62.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">4</text><rect x="108" y="28" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="118" y="42.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">3</text><rect x="128" y="28" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="138" y="42.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">3</text><rect x="148" y="28" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="158" y="42.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">3</text><rect x="168" y="28" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="178" y="42.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">3</text><rect x="148" y="8" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="158" y="22.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">3</text><rect x="148" y="48" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="158" y="62.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">3</text><rect x="12" y="102" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="22" y="116.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">6</text><rect x="32" y="102" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="42" y="116.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">6</text><rect x="52" y="102" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="62" y="116.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">2</text><rect x="72" y="102" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="82" y="116.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">2</text><rect x="52" y="82" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="62" y="96.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">2</text><rect x="52" y="122" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="62" y="136.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">2</text><rect x="108" y="102" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="118" y="116.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">5</text><rect x="128" y="102" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="138" y="116.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">5</text><rect x="148" y="102" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="158" y="116.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">1</text><rect x="168" y="102" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="178" y="116.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">5</text><rect x="148" y="82" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="158" y="96.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">1</text><rect x="148" y="122" width="20" height="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="158" y="136.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">1</text></svg>
+figure-alt: >-
+  Four dice drawn unfolded, in two rows of two. Each one is a row of four squares with one more square above and
+  one more below the third square of the row; each square holds a digit. Top left: 4 above, row 4 4 0 0, 4 below
+  (faces 4, 4, 4, 4, 0, 0). Top right: 3 above, row 3 3 3 3, 3 below (six faces 3). Bottom left: 2 above, row 6 6
+  2 2, 2 below (faces 6, 6, 2, 2, 2, 2). Bottom right: 1 above, row 5 5 1 5, 1 below (faces 5, 5, 5, 1, 1, 1).
+  Nothing is shaded.

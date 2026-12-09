@@ -1,0 +1,13 @@
+date: 2020-11-13
+review: ai
+
+fr: >-
+  Considérons tous les nombres, à quatre chiffres, écrits uniquement avec les chiffres 3 ou 5. Quelle est leur
+  somme ?
+en: >-
+  Consider all the four-digit numbers written using only the digits 3 or 5. What is their sum?
+answer: "71104"
+why: >-
+  There are 2^{4} = 16 such numbers. In each position 3 and 5 each appear 8 times, which gives 8 × (3 + 5) = 64
+  per position, so the sum is 64 × 1111 = 71104.
+official: "71 104."

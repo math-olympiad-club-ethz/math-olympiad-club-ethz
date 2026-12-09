@@ -1,0 +1,16 @@
+date: 2020-09-29
+review: ai
+
+fr: >-
+  On cherche à recouvrir complètement un carré de 23 × 23 cm par des carrés de 1 × 1, 2 × 2 et 3 × 3 cm. Quel est
+  le nombre minimal de carrés de 1 × 1 cm qu’il faut utiliser ?
+en: >-
+  We want to cover a 23 × 23 cm square completely with squares of 1 × 1, 2 × 2 and 3 × 3 cm. What is the smallest
+  number of 1 × 1 cm squares that must be used?
+answer: "1"
+why: >-
+  Colour the rows alternately black and white: there are 23 more black cells than white ones. A 2 × 2 square
+  covers as many of each and a 3 × 3 square 3 more of one colour, and 23 is not a multiple of 3, so at least one 1
+  × 1 square is needed. One is enough: put it in the centre and surround it with four 11 × 12 rectangles arranged
+  in a pinwheel, each cut into a 2 × 12 strip of 2 × 2 squares and a 9 × 12 block of 3 × 3 squares.
+official: "Un carré."

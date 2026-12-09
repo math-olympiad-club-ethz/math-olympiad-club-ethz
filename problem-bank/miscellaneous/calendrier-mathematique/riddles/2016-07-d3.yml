@@ -1,0 +1,28 @@
+date: 2016-07, week 29
+review: ai
+
+fr: >-
+  Le demi-cercle a son diamètre sur le côté du triangle et est tangent aux deux autres côtés de ce triangle.
+  Quelle est la longueur de son rayon ?
+en: >-
+  The semicircle has its diameter on the side of the triangle and is tangent to the other two sides of this
+  triangle. What is the length of its radius?
+answer: "1.5 cm"
+why: >-
+  The two tangents from the top corner are equal, so the semicircle touches the 5 cm side 3 cm from that corner
+  and 2 cm from the other end. There the radius makes a small right triangle similar to the big one, so r/3 = 2/4
+  and r = 1.5 cm.
+official: "1,5 cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 176"><polygon points="40,150 40,30 200,150"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><path d="M40 150 A60 60 0 0 1 160
+  150" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><circle cx="100" cy="150"
+  r="3" fill="currentColor" stroke="none"/><text x="34" y="94" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="end">3 cm</text><text x="120" y="167" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">4 cm</text><text x="128" y="82" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="start">5 cm</text></svg>
+figure-alt: >-
+  A right triangle with a vertical side of 3 cm on the left, a horizontal side of 4 cm at the bottom and a
+  hypotenuse of 5 cm; the right angle is at the bottom left. A semicircle stands on the 4 cm side, its centre
+  marked by a dot on that side: it starts at the right-angle corner, where it touches the vertical side, and it
+  touches the hypotenuse.

@@ -1,0 +1,33 @@
+date: 2020-10-21
+review: ai
+
+fr: "Si chaque petit carré mesure 1 cm de côté, quelle est l’aire du quadrilatère ?"
+en: "If each small square has sides of 1 cm, what is the area of the quadrilateral?"
+answer: "9 cm^{2}"
+why: >-
+  The quadrilateral sits in the 4 × 4 square of the dots (area 16) with a right-angled triangle cut off at each
+  corner: 1 + 1.5 + 1.5 + 3 = 7. So its area is 16 − 7 = 9.
+official: "9 cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="20" cy="20" r="2" fill="currentColor"
+  stroke="none"/><circle cx="60" cy="20" r="2" fill="currentColor" stroke="none"/><circle cx="100" cy="20" r="2"
+  fill="currentColor" stroke="none"/><circle cx="140" cy="20" r="2" fill="currentColor" stroke="none"/><circle
+  cx="180" cy="20" r="2" fill="currentColor" stroke="none"/><circle cx="20" cy="60" r="2" fill="currentColor"
+  stroke="none"/><circle cx="60" cy="60" r="2" fill="currentColor" stroke="none"/><circle cx="100" cy="60" r="2"
+  fill="currentColor" stroke="none"/><circle cx="140" cy="60" r="2" fill="currentColor" stroke="none"/><circle
+  cx="180" cy="60" r="2" fill="currentColor" stroke="none"/><circle cx="20" cy="100" r="2" fill="currentColor"
+  stroke="none"/><circle cx="60" cy="100" r="2" fill="currentColor" stroke="none"/><circle cx="100" cy="100" r="2"
+  fill="currentColor" stroke="none"/><circle cx="140" cy="100" r="2" fill="currentColor" stroke="none"/><circle
+  cx="180" cy="100" r="2" fill="currentColor" stroke="none"/><circle cx="20" cy="140" r="2" fill="currentColor"
+  stroke="none"/><circle cx="60" cy="140" r="2" fill="currentColor" stroke="none"/><circle cx="100" cy="140" r="2"
+  fill="currentColor" stroke="none"/><circle cx="140" cy="140" r="2" fill="currentColor" stroke="none"/><circle
+  cx="180" cy="140" r="2" fill="currentColor" stroke="none"/><circle cx="20" cy="180" r="2" fill="currentColor"
+  stroke="none"/><circle cx="60" cy="180" r="2" fill="currentColor" stroke="none"/><circle cx="100" cy="180" r="2"
+  fill="currentColor" stroke="none"/><circle cx="140" cy="180" r="2" fill="currentColor" stroke="none"/><circle
+  cx="180" cy="180" r="2" fill="currentColor" stroke="none"/><polygon points="60,20 180,60 140,180 20,100"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A square array of 5 × 5 dots, evenly spaced (so 4 × 4 small squares, which are not drawn). A quadrilateral in
+  thin red lines has its four vertices on dots. Numbering the columns and the rows from 0 to 4 starting from the
+  top left dot, the vertices are, in order: (column 1, row 0), (column 4, row 1), (column 3, row 4) and (column 0,
+  row 2). No labels.

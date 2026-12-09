@@ -1,0 +1,18 @@
+date: 2020-01-23
+review: ai
+
+fr: >-
+  Un dé magique a les nombres 1, 2, 3, 4, 6 et 8 sur ses faces. Après chaque lancer, les faces changent : si un
+  nombre pair vient de sortir, tous les nombres pairs sont divisés par 2 ; si c’est un nombre impair, les nombres
+  impairs sont multipliés par 2. Quelle est la probabilité d’obtenir un “2” au second lancer (juste avant que les
+  numéros ne rechangent) ?
+en: >-
+  A magic die has the numbers 1, 2, 3, 4, 6 and 8 on its faces. After each roll, the faces change: if an even
+  number has just come up, all the even numbers are divided by 2; if it is an odd number, the odd numbers are
+  multiplied by 2. What is the probability of getting a “2” on the second roll (just before the numbers change
+  again)?
+answer: "2/9"
+why: >-
+  With probability 4/6 the first roll is even and the faces become 1, 1, 3, 2, 3, 4 (one 2); with probability 2/6
+  it is odd and they become 2, 2, 6, 4, 6, 8 (two 2s). So (4/6)(1/6) + (2/6)(2/6) = 8/36 = 2/9.
+official: "2/9."

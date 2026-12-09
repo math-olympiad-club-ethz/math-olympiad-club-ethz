@@ -1,0 +1,14 @@
+date: 2020-09-25
+review: ai
+
+fr: >-
+  Le rapport des longueurs des diagonales d’un losange est de 3/4. Si la somme de ces longueurs est 56 m, quel est
+  le périmètre de ce losange ?
+en: >-
+  The ratio of the lengths of the diagonals of a rhombus is 3/4. If the sum of these lengths is 56 m, what is the
+  perimeter of this rhombus?
+answer: "80 m"
+why: >-
+  The diagonals measure 24 m and 32 m. They cross at right angles at their midpoints, so a side is √(12^{2} +
+  16^{2}) = 20 m and the perimeter is 80 m.
+official: "80 m."

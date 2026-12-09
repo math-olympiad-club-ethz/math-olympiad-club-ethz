@@ -1,0 +1,26 @@
+date: 2020-02-24
+review: ai
+
+fr: >-
+  Le quadrilatère ABCD est un carré, et M est le milieu du côté [DC]. Sachant que l’aire du triangle AMD vaut 4
+  m^{2}, quelle est l’aire du carré ?
+en: >-
+  The quadrilateral ABCD is a square, and M is the midpoint of the side [DC]. Given that the area of the triangle
+  AMD is 4 m^{2}, what is the area of the square?
+answer: "16 m^{2}"
+why: >-
+  The triangle AMD is right-angled at D with legs AD = s and DM = s/2: its area s^{2}/4 is a quarter of the
+  square, so the square is 4 × 4 = 16 m^{2}.
+official: "16 m^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 162"><polygon points="40,22 160,22 160,142 40,142"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="142" x2="100" y2="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="30" y="18" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">D</text><text x="100" y="14" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">M</text><text x="170" y="18" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">C</text><text x="30" y="156" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">A</text><text x="170" y="156" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">B</text></svg>
+figure-alt: >-
+  Square ABCD with D top left, C top right, B bottom right and A bottom left. M is the midpoint of the top side
+  [DC]. The segment [AM] is drawn.

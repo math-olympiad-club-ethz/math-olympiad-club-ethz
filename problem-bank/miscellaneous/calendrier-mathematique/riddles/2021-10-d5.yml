@@ -1,0 +1,16 @@
+date: 2021-10, week 43
+review: ai
+
+fr: >-
+  Avec huit couleurs différentes, de combien de manières peut-on colorier les huit sommets d'un cube ? Chaque
+  sommet doit avoir une couleur différente, toutes les configurations qui sont équivalentes par rotation du cube
+  ne seront comptées qu'une seule fois.
+en: >-
+  With eight different colours, in how many ways can the eight vertices of a cube be coloured? Each vertex must
+  have a different colour, and colourings that are the same up to a rotation of the cube count only once.
+answer: "1680"
+why: >-
+  A cube that does not move can be coloured in 8! = 40320 ways, and the cube has 24 rotations. With all colours
+  different, no rotation other than the identity leaves a colouring unchanged, so the colourings come in groups of
+  24: 40320/24 = 1680.
+official: "1680."

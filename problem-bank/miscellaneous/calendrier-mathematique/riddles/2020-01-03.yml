@@ -1,0 +1,36 @@
+date: 2020-01-03
+review: ai
+
+fr: >-
+  Chaque case du tableau contient la somme des nombres apparaissant dans les deux cases inférieures. Par exemple,
+  la case marquée ★ contient la somme 6 + 3. Quel nombre contient la case au sommet ?
+en: >-
+  Each cell of the table contains the sum of the numbers in the two cells below it. For example, the cell marked ★
+  contains the sum 6 + 3. What number is in the cell at the top?
+answer: "46"
+why: >-
+  The empty cell of the bottom row is 11 − 4 = 7. The second row is then 11, 13, 9, the third 24, 22, and the top
+  24 + 22 = 46.
+official: "46."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><rect x="40" y="100" width="30" height="30"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="70" y="100" width="30" height="30"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="100" y="100" width="30" height="30"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="130" y="100" width="30" height="30"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="55" y="70" width="30" height="30"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="85" y="70" width="30" height="30"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="115" y="70" width="30" height="30"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="70" y="40" width="30" height="30"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="100" y="40" width="30" height="30"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="85" y="10" width="30" height="30"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="55" y="119" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">4</text><text x="115" y="119" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">6</text><text x="145" y="119" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">3</text><text x="70" y="89" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">11</text><polygon points="130,78 131.7,82.65 136.66,82.84 132.76,85.9 134.11,90.66 130,87.9
+  125.89,90.66 127.24,85.9 123.34,82.84 128.3,82.65" fill="currentColor" stroke="none"/></svg>
+figure-alt: >-
+  A pyramid of square cells in four rows of 4, 3, 2 and 1 cells, each row centred on the one below, so that every
+  cell rests on two cells of the row beneath. Bottom row, from left to right: 4, an empty cell, 6, 3. Second row:
+  11, an empty cell, ★ (the star is in the cell that rests on 6 and 3). The two cells of the third row and the
+  cell at the top are empty.

@@ -1,0 +1,17 @@
+date: 2020-08-05
+review: ai
+
+fr: >-
+  Deux amis ont un bidon d'eau de 2 litres, et ils souhaitent partager cette eau en deux parts égales. Ils ont à
+  leur disposition deux autres récipients, l'un de capacité 5/4 litre et l'autre de 3/4 litre. Peuvent-ils
+  répartir l'eau correctement ?
+en: >-
+  Two friends have a 2-litre can of water, and they wish to share this water into two equal parts. They have two
+  other containers at their disposal, one with a capacity of 5/4 litre and the other of 3/4 litre. Can they share
+  out the water correctly?
+answer: "Yes."
+why: >-
+  In quarter-litres the three containers hold 8, 5 and 3, and seven pourings are enough: (8, 0, 0) → (3, 5, 0) →
+  (3, 2, 3) → (6, 2, 0) → (6, 0, 2) → (1, 5, 2) → (1, 4, 3) → (4, 4, 0). One litre is left in the can and one
+  litre in the 5/4-litre container.
+official: "Oui."

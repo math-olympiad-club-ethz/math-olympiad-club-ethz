@@ -1,0 +1,32 @@
+date: 2020-04-09
+review: ai
+
+fr: >-
+  Nous dirons que deux cubes se touchent s'ils ont une face en commun. Si au total il y a 11 cubes, combien de
+  cubes touchent trois autres cubes ?
+en: >-
+  We say that two cubes touch if they have a face in common. If there are 11 cubes in total, how many cubes touch
+  three other cubes?
+answer: "3 cubes"
+why: >-
+  Three cubes touch exactly three others: the middle cube of the bar of three at the left end (the two ends of the
+  bar and the row), the cube at the foot of the tower (its two neighbours in the row and the cube above it) and
+  the cube just above that one (the cubes below, above and beside it). Every other cube touches only one or two
+  cubes.
+official: "Trois cubes."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><path d="M4 114L30 114 M30 88L30 114 M4 88L30 88
+  M4 88L4 114 M46 99L72 99 M72 73L72 99 M46 73L72 73 M46 73L46 99 M72 99L98 99 M98 73L98 99 M72 73L98 73 M98
+  99L124 99 M124 73L124 99 M98 73L124 73 M124 99L150 99 M150 73L150 99 M124 73L150 73 M150 99L176 99 M176 73L176
+  99 M150 73L176 73 M150 47L150 73 M124 47L150 47 M124 47L124 73 M150 21L150 47 M124 21L150 21 M124 21L124 47 M176
+  47L176 73 M150 47L176 47 M30 88L46 73 M20 73L46 73 M4 88L20 73 M46 73L62 58 M36 58L62 58 M20 73L36 58 M62 58L78
+  43 M52 43L78 43 M36 58L52 43 M72 73L88 58 M62 58L88 58 M98 73L114 58 M88 58L114 58 M150 21L166 6 M140 6L166 6
+  M124 21L140 6 M176 47L192 32 M166 32L192 32 M150 47L166 32 M30 114L46 99 M166 6L166 32 M176 99L192 84 M192
+  58L192 84 M176 73L192 58 M192 32L192 58 M114 58L124 58 M78 43L78 58" stroke="currentColor" fill="none"
+  stroke-width="1.5" stroke-linecap="round"/></svg>
+figure-alt: >-
+  Eleven identical cubes drawn in perspective (seen from the front, slightly from above and from the right), glued
+  face to face; all eleven are visible. A straight row of six cubes lies on the ground from left to right. At its
+  left end one more cube is attached in front of the first cube and one more behind it, so that the left end is a
+  bar of three cubes going from front to back. Two more cubes stand on the fifth cube of the row (a tower three
+  cubes high) and one more cube stands on the sixth, last cube (two high), beside the middle cube of the tower.

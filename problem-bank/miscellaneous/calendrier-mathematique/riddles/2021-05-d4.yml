@@ -1,0 +1,15 @@
+date: 2021-05, week 21
+review: ai
+
+fr: >-
+  Le nombre entier M est le cube d'un entier naturel et c'est un multiple de 810. Quelle est la valeur minimale de
+  M/810 ?
+en: >-
+  The whole number M is the cube of a natural number, and it is a multiple of 810. What is the smallest possible
+  value of M/810?
+answer: "900 (M = 90^{3} = 729000)"
+why: >-
+  810 = 2 × 3^{4} × 5, and in a cube every prime factor appears to a power that is a multiple of 3. So, leaving
+  out M = 0, the smallest cube that is a multiple of 810 is 2^{3} × 3^{6} × 5^{3} = 90^{3}, and M/810 = 2^{2} ×
+  3^{2} × 5^{2} = 900.
+official: "900."

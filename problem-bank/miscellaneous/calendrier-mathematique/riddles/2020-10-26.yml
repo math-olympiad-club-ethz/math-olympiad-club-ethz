@@ -1,0 +1,14 @@
+date: 2020-10-26
+review: ai
+
+fr: >-
+  Soient a, b et c des entiers strictement positifs. Si (a/c + a/b + 1)/(b/a + b/c + 1) = 11, combien existe-t-il
+  de triplets (a, b, c) vérifiant a + 2b + c ≤ 40 ?
+en: >-
+  Let a, b and c be strictly positive integers. If (a/c + a/b + 1)/(b/a + b/c + 1) = 11, how many triples (a, b,
+  c) are there satisfying a + 2b + c ≤ 40?
+answer: "42"
+why: >-
+  The numerator is (ab + bc + ca)/(bc) and the denominator (ab + bc + ca)/(ac), so the quotient is a/b = 11 and a
+  = 11b. Then 13b + c ≤ 40 gives 27 triples for b = 1, 14 for b = 2 and 1 for b = 3.
+official: "42 triplets."

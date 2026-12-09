@@ -1,0 +1,10 @@
+date: 2021-04-12
+review: ai
+
+fr: "Combien de couples de nombres réels (x, y) satisfont : 1 + x = y^{2} ; 1 + y = x^{2} ?"
+en: "How many pairs of real numbers (x, y) satisfy both 1 + x = y^{2} and 1 + y = x^{2}?"
+answer: "4 pairs"
+why: >-
+  Subtracting one equation from the other gives x − y = y^{2} − x^{2}, that is (x − y)(1 + x + y) = 0. If x = y,
+  then x^{2} − x − 1 = 0, which gives the two pairs x = y = (1 ± √(5))/2; if x + y = −1, then 1 + x = (1 + x)^{2},
+  which gives (0, −1) and (−1, 0).

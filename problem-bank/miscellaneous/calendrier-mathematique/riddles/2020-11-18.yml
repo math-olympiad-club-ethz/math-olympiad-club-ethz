@@ -1,0 +1,31 @@
+date: 2020-11-18
+review: ai
+
+fr: >-
+  Le cercle a pour centre le point C et la droite (AD) est tangente à ce cercle au point D. Si AD = 10 cm et AB =
+  7 cm, quelle est la longueur BC ?
+en: >-
+  The circle has centre C and the line AD is tangent to this circle at the point D. If AD = 10 cm and AB = 7 cm,
+  what is the length BC?
+answer: "BC = 51/14 cm (about 3.64 cm)"
+why: >-
+  Let r = BC = CD. The triangle ADC is right-angled at D and AC = 7 + r, so (7 + r)^{2} = 10^{2} + r^{2}, that is
+  49 + 14r = 100 and r = 51/14.
+official: "51/14 cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 150"><circle cx="145" cy="74.64" r="47.36"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="15" y1="122" x2="200" y2="122"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="15" y1="122" x2="145" y2="74.64"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="145" cy="74.64" r="2" fill="currentColor"
+  stroke="none"/><circle cx="100.5" cy="90.85" r="2" fill="currentColor" stroke="none"/><circle cx="145" cy="122"
+  r="2" fill="currentColor" stroke="none"/><text x="5" y="138" font-size="12" fill="currentColor"
+  stroke="none">A</text><text x="145" y="139" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">D</text><text x="86.5" y="85.85" font-size="12" fill="currentColor"
+  stroke="none">B</text><text x="145" y="66.64" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">C</text></svg>
+figure-alt: >-
+  A circle with centre C, marked by a dot. A horizontal line touches the circle at its lowest point D (marked by a
+  dot); it starts at A, to the left of the circle, and goes on a little to the right of D. A segment goes from A
+  up to the right to the centre C; it meets the circle at B (marked by a dot), which lies between A and C. Labels:
+  A below the left end of the tangent, D below the point of tangency, B above and to the left of its point, C
+  above the centre. No length is written on the drawing.

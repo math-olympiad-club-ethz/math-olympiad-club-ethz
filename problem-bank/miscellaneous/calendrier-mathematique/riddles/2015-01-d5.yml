@@ -1,0 +1,10 @@
+date: 2015-01, week 5
+review: ai
+
+fr: "Combien de nombres qui sont des cubes divisent 3! × 5! × 7! ? (n! = 1 × 2 × … × n.)"
+en: "How many numbers that are cubes divide 3! × 5! × 7!? (n! = 1 × 2 × … × n.)"
+answer: "6"
+why: >-
+  3! × 5! × 7! = 2^{8} × 3^{4} × 5^{2} × 7. A cube that divides it has exponents that are multiples of 3: 0, 3 or
+  6 for 2, 0 or 3 for 3, and 0 for 5 and 7, which makes 3 × 2 = 6 cubes (1, 8, 27, 64, 216 and 1728).
+official: "6."

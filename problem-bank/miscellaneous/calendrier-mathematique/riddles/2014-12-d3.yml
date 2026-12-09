@@ -1,0 +1,18 @@
+date: 2014-12, week 51
+review: ai
+
+fr: >-
+  Jean et Louis ont chacun un plateau de jeu de type échiquier, avec L lignes, C colonnes et P pièces. Jean place
+  toutes ses pièces, pas plus d’une par case, de sorte que 8 lignes soient vides et que chacune des autres ait 9
+  cases vides. Louis dispose toutes ses pièces de façon que 12 lignes soient vides et chacune des autres ait 6
+  cases vides. Combien vaut le rapport C/L ?
+en: >-
+  Jean and Louis each have a game board like a chessboard, with L rows and C columns, and P pieces. Jean places
+  all his pieces, at most one per square, so that 8 rows are empty and each of the other rows has 9 empty squares.
+  Louis places all his pieces so that 12 rows are empty and each of the other rows has 6 empty squares. What is
+  the ratio C/L?
+answer: "C/L = 3/4"
+why: >-
+  Counting the occupied squares both ways, P = (L − 8)(C − 9) = (L − 12)(C − 6). Expanding, −9L − 8C = −6L − 12C,
+  so 4C = 3L.
+official: "C/L = 3/4."

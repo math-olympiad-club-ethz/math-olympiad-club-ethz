@@ -1,0 +1,15 @@
+date: 2017-12, week 48
+review: ai
+
+fr: >-
+  La somme des m premiers entiers positifs impairs vaut 212 de plus que la somme des n premiers entiers positifs
+  pairs. Quelle est la somme de toutes les valeurs possibles des entiers n vérifiant cette condition ?
+en: >-
+  The sum of the first m positive odd integers is 212 more than the sum of the first n positive even integers.
+  What is the sum of all the possible values of the integer n satisfying this condition?
+answer: "255"
+why: >-
+  The two sums are m^{2} and n(n + 1), so m^{2} = n^{2} + n + 212, which can be written (2m − 2n − 1)(2m + 2n + 1)
+  = 847 = 7 × 11^{2}. The factorisations 1 × 847, 7 × 121 and 11 × 77 give n = 211, 28 and 16, and 211 + 28 + 16 =
+  255.
+official: "255."

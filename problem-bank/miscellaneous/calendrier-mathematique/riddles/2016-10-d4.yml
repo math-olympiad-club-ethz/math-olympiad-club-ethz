@@ -1,0 +1,10 @@
+date: 2016-10, week 44
+review: ai
+
+fr: "Résoudre l'équation 3^{x+2} + 3^{2−x} = 82."
+en: "Solve the equation 3^{x+2} + 3^{2−x} = 82."
+answer: "x = 2 or x = −2"
+why: >-
+  With t = 3^{x}, the equation is 9t + 9/t = 82, that is 9t^{2} − 82t + 9 = (9t − 1)(t − 9) = 0. So 3^{x} = 9 or
+  3^{x} = 1/9, and x = 2 or x = −2.
+official: "x = −2 et x = 2."

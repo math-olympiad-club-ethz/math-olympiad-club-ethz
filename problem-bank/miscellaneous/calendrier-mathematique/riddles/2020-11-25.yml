@@ -1,0 +1,14 @@
+date: 2020-11-25
+review: ai
+
+fr: >-
+  Trouver tous les nombres premiers à deux chiffres tels que le reste de leur division par 3 soit 1 et celui de
+  leur division par 5 soit 4.
+en: >-
+  Find all the two-digit prime numbers that leave a remainder of 1 when divided by 3 and a remainder of 4 when
+  divided by 5.
+answer: "19 and 79"
+why: >-
+  The two conditions say that the number is 4 more than a multiple of 15: 19, 34, 49, 64, 79, 94. Only 19 and 79
+  are prime.
+official: "19 et 79."

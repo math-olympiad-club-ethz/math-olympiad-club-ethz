@@ -1,0 +1,38 @@
+date: 2021-04-05
+review: ai
+
+fr: >-
+  Combien peut-on former de carrés dont les sommets se trouvent sur la grille et dont les côtés sont parallèles
+  aux bords de la grille ?
+en: >-
+  How many squares can be formed whose vertices lie on the grid and whose sides are parallel to the edges of the
+  grid?
+answer: "55 squares"
+why: >-
+  On a grid of 6 × 6 points, a square of side k (k = 1 to 5) can be placed in (6 − k)^{2} ways: 25 + 16 + 9 + 4 +
+  1 = 55.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160"><circle cx="40" cy="20" r="5" fill="currentColor"
+  stroke="none"/><circle cx="64" cy="20" r="5" fill="currentColor" stroke="none"/><circle cx="88" cy="20" r="5"
+  fill="currentColor" stroke="none"/><circle cx="112" cy="20" r="5" fill="currentColor" stroke="none"/><circle
+  cx="136" cy="20" r="5" fill="currentColor" stroke="none"/><circle cx="160" cy="20" r="5" fill="currentColor"
+  stroke="none"/><circle cx="40" cy="44" r="5" fill="currentColor" stroke="none"/><circle cx="64" cy="44" r="5"
+  fill="currentColor" stroke="none"/><circle cx="88" cy="44" r="5" fill="currentColor" stroke="none"/><circle
+  cx="112" cy="44" r="5" fill="currentColor" stroke="none"/><circle cx="136" cy="44" r="5" fill="currentColor"
+  stroke="none"/><circle cx="160" cy="44" r="5" fill="currentColor" stroke="none"/><circle cx="40" cy="68" r="5"
+  fill="currentColor" stroke="none"/><circle cx="64" cy="68" r="5" fill="currentColor" stroke="none"/><circle
+  cx="88" cy="68" r="5" fill="currentColor" stroke="none"/><circle cx="112" cy="68" r="5" fill="currentColor"
+  stroke="none"/><circle cx="136" cy="68" r="5" fill="currentColor" stroke="none"/><circle cx="160" cy="68" r="5"
+  fill="currentColor" stroke="none"/><circle cx="40" cy="92" r="5" fill="currentColor" stroke="none"/><circle
+  cx="64" cy="92" r="5" fill="currentColor" stroke="none"/><circle cx="88" cy="92" r="5" fill="currentColor"
+  stroke="none"/><circle cx="112" cy="92" r="5" fill="currentColor" stroke="none"/><circle cx="136" cy="92" r="5"
+  fill="currentColor" stroke="none"/><circle cx="160" cy="92" r="5" fill="currentColor" stroke="none"/><circle
+  cx="40" cy="116" r="5" fill="currentColor" stroke="none"/><circle cx="64" cy="116" r="5" fill="currentColor"
+  stroke="none"/><circle cx="88" cy="116" r="5" fill="currentColor" stroke="none"/><circle cx="112" cy="116" r="5"
+  fill="currentColor" stroke="none"/><circle cx="136" cy="116" r="5" fill="currentColor" stroke="none"/><circle
+  cx="160" cy="116" r="5" fill="currentColor" stroke="none"/><circle cx="40" cy="140" r="5" fill="currentColor"
+  stroke="none"/><circle cx="64" cy="140" r="5" fill="currentColor" stroke="none"/><circle cx="88" cy="140" r="5"
+  fill="currentColor" stroke="none"/><circle cx="112" cy="140" r="5" fill="currentColor" stroke="none"/><circle
+  cx="136" cy="140" r="5" fill="currentColor" stroke="none"/><circle cx="160" cy="140" r="5" fill="currentColor"
+  stroke="none"/></svg>
+figure-alt: "Thirty-six dots, equally spaced in a square grid of 6 rows and 6 columns."

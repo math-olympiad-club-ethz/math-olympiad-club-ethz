@@ -1,0 +1,12 @@
+date: 2019-09-24
+review: ai
+
+fr: >-
+  Trouver le plus petit nombre divisible par 999 qui ne contient pas de 9 parmi ses chiffres.
+en: "Find the smallest number divisible by 999 that has no 9 among its digits."
+answer: "111888 (= 999 × 112)"
+why: >-
+  999k = 1000(k − 1) + (1000 − k): for k up to 1000 it is written as k − 1 followed by the three digits of 1000 −
+  k. For k up to 111, 1000 − k lies between 889 and 999 and always contains a 9; k = 112 gives 111 followed by
+  888.
+official: "111 888."

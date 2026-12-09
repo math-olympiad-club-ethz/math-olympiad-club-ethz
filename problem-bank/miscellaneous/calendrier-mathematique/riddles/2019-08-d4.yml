@@ -1,0 +1,12 @@
+date: 2019-08, week 34
+review: ai
+
+fr: >-
+  Combien peut-on trouver de nombres à deux chiffres vérifiant que la somme de leurs chiffres soit divisible par 6
+  ?
+en: "How many two-digit numbers are there whose digit sum is divisible by 6?"
+answer: "14"
+why: >-
+  The digit sum must be 6, 12 or 18. A sum of 6 gives 15, 24, 33, 42, 51, 60; a sum of 12 gives 39, 48, 57, 66,
+  75, 84, 93; and a sum of 18 gives 99: 6 + 7 + 1 = 14.
+official: "14."

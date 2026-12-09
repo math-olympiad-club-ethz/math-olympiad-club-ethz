@@ -1,0 +1,14 @@
+date: 2019-02, week 8
+review: ai
+
+fr: >-
+  Deux nombres positifs sont tels que leur somme est inférieure ou égale à leur produit. Quelle est la valeur
+  minimale de leur somme ?
+en: >-
+  Two positive numbers are such that their sum is less than or equal to their product. What is the smallest
+  possible value of their sum?
+answer: "4"
+why: >-
+  Since ab ≤ ((a + b)/2)^{2}, the condition a + b ≤ ab gives a + b ≤ (a + b)^{2}/4, so a + b ≥ 4. The value 4 is
+  reached with a = b = 2.
+official: "4."

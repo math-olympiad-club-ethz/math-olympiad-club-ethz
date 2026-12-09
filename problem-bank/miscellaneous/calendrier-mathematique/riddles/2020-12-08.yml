@@ -1,0 +1,11 @@
+date: 2020-12-08
+review: ai
+
+fr: >-
+  Quelle est la somme de tous les nombres de quatre chiffres formés uniquement des chiffres 3, 5 et 7 ?
+en: "What is the sum of all the four-digit numbers formed only with the digits 3, 5 and 7?"
+answer: "449955"
+why: >-
+  There are 3^{4} = 81 such numbers. In each position each of the three digits appears 27 times, which gives 27 ×
+  (3 + 5 + 7) = 405 per position, so the sum is 405 × 1111 = 449955.
+official: "449 955."

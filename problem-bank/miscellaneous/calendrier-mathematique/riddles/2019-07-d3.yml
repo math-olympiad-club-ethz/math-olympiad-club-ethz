@@ -1,0 +1,17 @@
+date: 2019-07, week 29
+review: ai
+
+fr: >-
+  Anne souhaite distribuer tous ses bonbons à plusieurs enfants de la manière suivante : le premier enfant aura 1
+  bonbon, le second 2 bonbons, le troisième le double du précédent et ainsi de suite. Si Anne possède 2019
+  bonbons, quel est le nombre minimum de bonbons lui manquant afin de pouvoir distribuer ses bonbons de cette
+  manière ?
+en: >-
+  Anne wants to give all her sweets to several children in the following way: the first child gets 1 sweet, the
+  second 2 sweets, the third twice as many as the one before, and so on. If Anne has 2019 sweets, what is the
+  smallest number of sweets she is missing to be able to give out her sweets in this way?
+answer: "28 sweets"
+why: >-
+  The children get 1, 2, 4, 8, ..., and the first k children get 2^{k} − 1 sweets in all. The smallest such total
+  that is at least 2019 is 2^{11} − 1 = 2047, so she is missing 2047 − 2019 = 28.
+official: "28 bonbons."

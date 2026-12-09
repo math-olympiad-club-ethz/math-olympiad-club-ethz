@@ -1,0 +1,69 @@
+date: 2021-04
+review: ai
+
+Notre système solaire va-t-il s'effondrer ?
+
+Cette question est loin d'être théorique ! Le système solaire compte huit planètes qui tournent
+autour du Soleil. Chacun de ces neuf astres, ou corps, exerce une force de gravité sur les autres
+corps, et chacun est attiré par les huit autres. Les lois de la mécanique de Newton permettent
+d'écrire des équations gouvernant le mouvement de l'ensemble. On parle de “problème à neuf corps”
+car il y a neuf astres en interaction. Le mot “problème” vient du fait que la connaissance des
+forces qui gouvernent le système n'implique pas que l'on puisse résoudre les équations et, donc,
+décrire le mouvement des astres.
+
+Pour pouvoir en dire quelque chose, il faut simplifier le problème. Le Soleil est très massif, les
+forces de gravitation entre lui et chacune des huit planètes dominent les autres forces. Le problème
+à neuf corps se transforme alors en huit problèmes à deux corps. On fait comme si chacune des
+planètes n'interagissait qu'avec le Soleil en tournant selon une orbite elliptique autour de lui.
+
+Ainsi, il est mathématiquement possible de déterminer où seront les planètes dans un, dix ou cent
+ans… mais pas dans 10 millions d'années ! À cette échelle de temps, le système solaire ne se
+comporte plus comme huit problèmes à deux corps indépendants, car les petites interactions entre les
+planètes ne sont plus négligeables. Il est aussi impossible de prédire la position exacte des
+planètes à cette échelle de temps que de prévoir exactement la météo en France dans un mois. À cause
+de cette imprévisibilité, on parle de système chaotique. Cela ne signifie pas que nous ne pouvons
+rien savoir du futur astronomique de notre planète, mais une autre approche est nécessaire, par
+exemple en faisant appel aux statistiques pour décrire en moyenne le comportement des planètes.
+
+Jacques Laskar, astronome à l'Observatoire de Paris, a fait calculer par un ordinateur le futur du
+système solaire sur cinq milliards d'années. Pour cela, il a remplacé le problème initial par le
+problème moyennisé, pour lequel les méthodes de calcul numérique sont mille fois plus rapides. Les
+calculs ont été faits non pas une fois, mais 2 500 fois. À chaque fois, les positions des planètes,
+à partir desquelles le futur est calculé, diffèrent de presque rien (environ un mètre). Ces
+disparités sont invisibles à l'œil nu mais donnent des trajectoires divergeant drastiquement à
+partir de dix millions d'années. Parmi ces trajectoires, environ 1 % comporte une collision entre
+des planètes. C'est donc peu probable mais 1 % ce n'est quand même pas rien !
+
+---
+
+Is our solar system going to collapse?
+
+This question is far from theoretical! The solar system has eight planets that go round the Sun.
+Each of these nine heavenly objects, or bodies, exerts a gravitational force on the other bodies,
+and each is attracted by the eight others. The laws of Newton’s mechanics make it possible to write
+down equations that govern the motion of the whole. We speak of a “nine-body problem” because there
+are nine bodies interacting. The word “problem” comes from the fact that knowing the forces that
+govern the system does not mean that the equations can be solved, and so that the motion of the
+bodies can be described.
+
+To be able to say anything about it, the problem has to be simplified. The Sun is very massive, and
+the gravitational forces between it and each of the eight planets outweigh the other forces. The
+nine-body problem then turns into eight two-body problems: we act as if each planet interacted only
+with the Sun, going round it on an elliptical orbit.
+
+In this way it is mathematically possible to work out where the planets will be in one, ten or a
+hundred years… but not in 10 million years! On that timescale the solar system no longer behaves
+like eight independent two-body problems, because the small interactions between the planets are no
+longer negligible. It is as impossible to predict the exact position of the planets on that
+timescale as to forecast the exact weather in France a month ahead. Because of this
+unpredictability, the system is called chaotic. This does not mean that we can know nothing about
+the astronomical future of our planet, but another approach is needed, for example using statistics
+to describe the behaviour of the planets on average.
+
+Jacques Laskar, an astronomer at the Paris Observatory, had a computer calculate the future of the
+solar system over five billion years. To do so, he replaced the original problem by the averaged
+problem, for which numerical methods are a thousand times faster. The calculations were done not
+once but 2500 times. Each time, the positions of the planets from which the future is calculated
+differ by almost nothing (about a metre). These differences are invisible to the naked eye, but they
+give trajectories that diverge drastically after ten million years. Among these trajectories, about
+1% include a collision between planets. So it is unlikely, but 1% is still not nothing!

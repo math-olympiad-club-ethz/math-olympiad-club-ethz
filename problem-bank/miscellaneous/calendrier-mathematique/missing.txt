@@ -1,0 +1,18 @@
+WHAT WE DO NOT HAVE OF THE CALENDRIER MATHÉMATIQUE (7 December 2026)
+
+A calendar has a riddle for each weekday (262 in 2020) and a text that opens each month. Images des
+Mathématiques (CNRS) published one riddle a week of each calendar, with the authors' solution: those
+weekly challenges are riddles of the calendar, but their day in it is not known, only their week.
+The counts of missing riddles are rough: they assume a riddle for each weekday, as in 2020.
+
+Year   Riddles we have                            Riddles missing   Month texts missing
+2014   34 weekly challenges                       about 227         all 12
+2015   52 weekly challenges                       about 209         all 12
+2016   52 weekly challenges                       about 209         all 12
+2017   52 weekly challenges                       about 208         all 12
+2018   52 weekly challenges                       about 209         all 12
+2019   March and September (42), 43 challenges    about 176         10 (all but March and September)
+2020   all 262                                    none              none
+2021   April and June (44), 44 challenges         about 173         10 (all but April and June)
+
+In all, of 2014 to 2021: about 1,411 riddles and 80 month texts.

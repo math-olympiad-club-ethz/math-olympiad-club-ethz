@@ -1,0 +1,14 @@
+date: 2020-12-10
+review: ai
+
+fr: >-
+  Si deux clous, cinq vis et huit chevilles pèsent 150 grammes, et si un clou, trois vis et cinq chevilles pèsent
+  80 grammes, combien pèsent un clou, une vis et une cheville ?
+en: >-
+  If two nails, five screws and eight wall plugs weigh 150 grams, and if one nail, three screws and five wall
+  plugs weigh 80 grams, how much do one nail, one screw and one wall plug weigh?
+answer: "60 grams"
+why: >-
+  Twice the first weighing minus three times the second leaves 4 − 3 = 1 nail, 10 − 9 = 1 screw and 16 − 15 = 1
+  wall plug: 2 × 150 − 3 × 80 = 60 grams.
+official: "60 grammes."

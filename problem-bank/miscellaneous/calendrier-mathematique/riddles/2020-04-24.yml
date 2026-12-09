@@ -1,0 +1,14 @@
+date: 2020-04-24
+review: ai
+
+fr: >-
+  Si une brique s'équilibre, sur une balance à deux plateaux, avec les trois quarts d'une brique et une masse de
+  trois quarts de kilogramme, quelle est la masse d'une brique ?
+en: >-
+  If a brick balances, on a two-pan balance, against three quarters of a brick and a mass of three quarters of a
+  kilogram, what is the mass of a brick?
+answer: "3 kg"
+why: >-
+  Take three quarters of a brick off each pan: a quarter of a brick balances 3/4 kg, so a whole brick has a mass
+  of 4 × 3/4 = 3 kg.
+official: "3 kg."

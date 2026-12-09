@@ -1,0 +1,32 @@
+date: 2014-11, week 46
+review: ai
+
+fr: >-
+  Chaque quart de cercle est divisé par un segment de droite en deux parties ayant des aires égales. Lequel des
+  segments est le plus long ?
+en: >-
+  Each quarter circle is divided by a straight segment into two parts of equal area. Which of the segments is the
+  longest?
+answer: "Segment (2)"
+why: >-
+  Segment (1) is a radius. Segment (3) is a leg of a right triangle whose hypotenuse is a radius (from the centre
+  to its top end), so it is shorter than a radius. Segment (2) is the hypotenuse of a right triangle whose legs
+  are the vertical radius and part of the horizontal one, so it is longer than a radius.
+official: "(2)."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 100"><path d="M12 20L12 70L62 70A50 50 0 0 0 12 20Z"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="12" y1="70" x2="47.36"
+  y2="34.64" stroke="currentColor" fill="none" stroke-width="1.5"/><text x="37.0" y="94" font-size="14"
+  text-anchor="middle" fill="currentColor" stroke="none">(1)</text><path d="M87 20L87 70L137 70A50 50 0 0 0 87
+  20Z" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="87" y1="20"
+  x2="126.27" y2="70" stroke="currentColor" fill="none" stroke-width="1.5"/><text x="112.0" y="94" font-size="14"
+  text-anchor="middle" fill="currentColor" stroke="none">(2)</text><path d="M162 20L162 70L212 70A50 50 0 0 0 162
+  20Z" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="182.2" y1="70"
+  x2="182.2" y2="24.26" stroke="currentColor" fill="none" stroke-width="1.5"/><text x="187.0" y="94"
+  font-size="14" text-anchor="middle" fill="currentColor" stroke="none">(3)</text></svg>
+figure-alt: >-
+  Three equal quarter discs side by side, labelled (1), (2) and (3) underneath. Each has its right angle at the
+  bottom left: a vertical straight side, a horizontal straight side and the arc joining their ends. In (1) a
+  segment goes from the corner of the right angle to the middle of the arc. In (2) a segment goes from the top end
+  of the vertical side down to a point of the horizontal side about four fifths of the way along it. In (3) a
+  vertical segment goes from the horizontal side, about two fifths of the way along it, up to the arc.

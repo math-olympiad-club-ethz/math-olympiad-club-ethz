@@ -1,0 +1,15 @@
+date: 2017-08, week 34
+review: ai
+
+fr: >-
+  Soient a et b des nombres entiers tels que 15 > a > b > 0 et (a^{3} − b^{3})/(a − b)^{3} = 73/3. Trouver la
+  valeur de a − b.
+en: >-
+  Let a and b be integers such that 15 > a > b > 0 and (a^{3} − b^{3})/(a − b)^{3} = 73/3. Find the value of a −
+  b.
+answer: "a − b = 3 (a = 10, b = 7)"
+why: >-
+  The fraction is (a^{2} + ab + b^{2})/(a − b)^{2}, so a^{2} + ab + b^{2} = 73n and (a − b)^{2} = 3n for a whole
+  number n. As a^{2} + ab + b^{2} ≤ 14^{2} + 14 × 13 + 13^{2} = 547, n < 8, and 3n is a square only for n = 3: (a
+  − b)^{2} = 9, so a − b = 3 (a = 10, b = 7 works).
+official: "a − b = 3."

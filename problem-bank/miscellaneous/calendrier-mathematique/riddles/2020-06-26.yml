@@ -1,0 +1,25 @@
+date: 2020-06-26
+review: ai
+
+fr: >-
+  On remplit les cases avec les nombres 1, 4, 7, 10 et 13 de telle sorte que la somme des nombres en colonne soit
+  égale à la somme des nombres en ligne. Quelle est la plus grande valeur possible de cette somme ?
+en: >-
+  The squares are filled with the numbers 1, 4, 7, 10 and 13 in such a way that the sum of the numbers in the
+  column is equal to the sum of the numbers in the row. What is the largest possible value of this sum?
+answer: "24"
+why: >-
+  Column sum + row sum = 35 + the centre number, so each sum is (35 + centre)/2 and the centre must be odd. The
+  largest choice, 13 in the centre, gives 24, and it works: 1 + 13 + 10 one way and 4 + 13 + 7 the other.
+official: "24."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136"><rect x="82" y="14" width="36" height="36"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="46" y="50" width="36" height="36"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="82" y="50" width="36" height="36"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="118" y="50" width="36" height="36"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="82" y="86" width="36" height="36"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  Five equal empty squares forming a plus sign: a central square with one square above it, one below it, one on
+  its left and one on its right. So there is a column of three squares and a row of three squares that share the
+  central square.

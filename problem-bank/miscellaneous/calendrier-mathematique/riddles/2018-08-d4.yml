@@ -1,0 +1,19 @@
+date: 2018-08, week 34
+review: ai
+
+fr: >-
+  À Piedsrares, les hommes ont le pied gauche deux pointures plus grandes que le droit et les femmes une pointure
+  plus grande. Cependant, on vend des paires de chaussures de la même pointure. Un groupe d'amis a acheté une
+  collection de chaussures et il leur en est resté seulement deux : une de taille 21 et une autre de taille 30.
+  Quel est le plus petit nombre de personnes dans le groupe ?
+en: >-
+  In Piedsrares, men’s left feet are two sizes larger than their right feet, and women’s one size larger. However,
+  shoes are sold in pairs of the same size. A group of friends bought a collection of shoes, and only two of them
+  were left over: one of size 21 and another of size 30. What is the smallest number of people in the group?
+answer: "5 people (4 men and 1 woman)"
+why: >-
+  Each person wears a left shoe one or two sizes larger than the right one, so the pairs bought link up into a
+  chain climbing from the pair of size 21, whose left shoe is left over, to the pair of size 30, whose right shoe
+  is left over, each person climbing 1 or 2 sizes. Climbing 9 sizes takes at least 5 people, and 5 suffice: pairs
+  of sizes 21, 22, 24, 26, 28 and 30, with a woman wearing 21 and 22 and four men.
+official: "Au moins 5 personnes : 4 hommes et une femme."

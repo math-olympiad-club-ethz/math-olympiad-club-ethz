@@ -1,0 +1,15 @@
+date: 2020-01-24
+review: ai
+
+fr: >-
+  Déterminer les cinq nombres entiers tels que les sommes de ces entiers pris deux par deux soient 0, 2, 4, 4, 6,
+  8, 9, 11, 13 et 15.
+en: >-
+  Find the five integers such that the sums of these integers taken two at a time are 0, 2, 4, 4, 6, 8, 9, 11, 13
+  and 15.
+answer: "−1, 1, 3, 5 and 10"
+why: >-
+  Call them a ≤ b ≤ c ≤ d ≤ e: the ten sums add up to 72 = 4(a + b + c + d + e), so the total is 18, and a + b = 0
+  with d + e = 15 gives c = 3. Then a + c = 2 gives a = −1 and b = 1, c + e = 13 gives e = 10 and d = 5, and the
+  ten sums are the ones given.
+official: "−1, 1, 3, 5 et 10."

@@ -1,0 +1,14 @@
+date: 2018-01, week 3
+review: ai
+
+fr: >-
+  Dans l'expression |1 ○ 2 ○ 3 ○ ··· ○ 806 ○ 807| il faut remplacer chaque symbole ○ par un + ou par un −. Quel
+  est le plus petit nombre qu'on peut obtenir ? (|x| indique la valeur absolue de x.)
+en: >-
+  In the expression |1 ○ 2 ○ 3 ○ ··· ○ 806 ○ 807|, each symbol ○ must be replaced by a + or by a −. What is the
+  smallest number that can be obtained? (|x| denotes the absolute value of x.)
+answer: "0"
+why: >-
+  An absolute value is never negative, and 0 can be reached: 1 + 2 − 3 = 0, and the remaining 804 numbers, from 4
+  to 807, fall into 201 blocks of four consecutive numbers, each signed as +n − (n + 1) − (n + 2) + (n + 3) = 0.
+official: "0."

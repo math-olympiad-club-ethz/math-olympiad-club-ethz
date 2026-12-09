@@ -1,0 +1,15 @@
+date: 2021-11, week 47
+review: ai
+
+fr: >-
+  Deux personnes marchent sur un escalator en fonctionnement. L'une des deux marche trois fois plus vite que
+  l'autre. Lors de la montée, l'une des personnes compte 75 marches alors que l'autre en compte 50. Combien de
+  marches de l'escalator faudrait-il monter s'il était à l'arrêt ?
+en: >-
+  Two people walk up a moving escalator. One of them walks three times as fast as the other. On the way up, one of
+  them counts 75 steps and the other 50. How many steps would have to be climbed if the escalator were not moving?
+answer: "100 steps"
+why: >-
+  The faster walker counts 75 steps in the time the slower one counts 25, so the slower one rides twice as long
+  and is carried twice as many steps. With x steps in all, x − 50 = 2(x − 75), so x = 100.
+official: "100 marches."

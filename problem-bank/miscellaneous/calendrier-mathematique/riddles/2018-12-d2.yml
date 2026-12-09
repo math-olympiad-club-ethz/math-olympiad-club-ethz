@@ -1,0 +1,14 @@
+date: 2018-12, week 50
+review: ai
+
+fr: >-
+  Sur une table sont posés 15 bâtonnets en bois de 1, 2, 3, …, 15 cm de longueur. Si on en prend trois au hasard,
+  quelle est la probabilité que l'on puisse former un triangle rectangle avec ces trois bâtonnets ?
+en: >-
+  On a table lie 15 wooden sticks, 1, 2, 3, …, 15 cm long. If three of them are picked at random, what is the
+  probability that a right triangle can be formed with these three sticks?
+answer: "4/455"
+why: >-
+  There are 15 × 14 × 13/6 = 455 ways to pick three sticks, and only four of them make a right triangle: 3, 4, 5;
+  6, 8, 10; 5, 12, 13 and 9, 12, 15.
+official: "4/455."

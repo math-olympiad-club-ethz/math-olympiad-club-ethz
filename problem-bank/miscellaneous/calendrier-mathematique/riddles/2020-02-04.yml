@@ -1,0 +1,33 @@
+date: 2020-02-04
+review: ai
+
+fr: >-
+  Chaque côté de l’hexagone est découpé en trois parties égales. Quelle est la proportion de l’aire de l’hexagone
+  qui est coloriée ?
+en: >-
+  Each side of the hexagon is divided into three equal parts. What proportion of the area of the hexagon is
+  coloured?
+answer: "2/9"
+why: >-
+  Cut the hexagon into the 54 small equilateral triangles whose side is a third of its side. The star is the
+  middle hexagon (6 of them) and its six points: 12 triangles, and 12/54 = 2/9.
+official: "2/9."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170"><polygon class="shade" points="100,33.04 115,59.02
+  145,59.02 130,85 145,110.98 115,110.98 100,136.96 85,110.98 55,110.98 70,85 55,59.02 85,59.02"
+  stroke="none"/><polygon points="10,85 55,7.06 145,7.06 190,85 145,162.94 55,162.94" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="25" y1="59.02" x2="175" y2="59.02" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="25" y1="110.98" x2="175" y2="110.98" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="85" y1="7.06" x2="160" y2="136.96" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="115" y1="7.06" x2="40" y2="136.96" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="85" y1="162.94" x2="160" y2="33.04" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="115" y1="162.94" x2="40" y2="33.04" stroke="currentColor" fill="none"
+  stroke-width="1.5"/></svg>
+figure-alt: >-
+  A regular hexagon with a horizontal side at the top and at the bottom. The two points that divide each side into
+  three equal parts are joined across the hexagon by six segments, two parallel to each pair of opposite sides:
+  each segment runs from a division point of one side to a division point of another, parallel to a side, at one
+  third of the way from the centre to that side. The six segments are the sides, prolonged, of the small regular
+  hexagon in the middle (its side is one third of the big one’s). They draw a six-pointed star: that small hexagon
+  and the six small equilateral triangles standing on its sides. The star is coloured yellow; the rest of the big
+  hexagon is white.

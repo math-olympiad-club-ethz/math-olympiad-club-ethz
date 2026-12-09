@@ -1,0 +1,11 @@
+date: 2016-05, week 20
+review: ai
+
+fr: "Trouver tous les triplets de nombres premiers (p, q, r) tels que 15p + 7pq + qr = pqr."
+en: "Find all triples of prime numbers (p, q, r) such that 15p + 7pq + qr = pqr."
+answer: "(2, 2, 29), (13, 3, 13) and (11, 5, 11)"
+why: >-
+  qr = p(qr − 15 − 7q), so p divides qr and p = q or p = r. If p = q, the equation becomes (q − 1)(r − 7) = 22,
+  whose only solution in primes is q = 2, r = 29. If p = r, dividing by r gives q(r − 8) = 15, so q = 3 and r =
+  13, or q = 5 and r = 11.
+official: "(2, 2, 29), (13, 3, 13), (11, 5, 11)."

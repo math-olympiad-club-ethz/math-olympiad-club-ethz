@@ -1,0 +1,33 @@
+date: 2014-03, week 11
+review: ai
+
+fr: >-
+  On a 9 boutons lumineux de couleur verte ou rouge. En appuyant sur un bouton, les couleurs des boutons adjacents
+  changent, mais pas ceux adjacents en diagonale. Si tous les boutons sont verts, est-il possible d’appuyer sur
+  certains boutons pour qu’ils deviennent tous rouges ?
+en: >-
+  There are 9 light-up buttons, each green or red. When a button is pressed, the colours of the adjacent buttons
+  change, but not those of the buttons diagonally adjacent to it. If all the buttons are green, is it possible to
+  press some of the buttons so that they all turn red?
+answer: "No"
+why: >-
+  A corner button changes only when one of the two buttons in the middle of the sides next to it is pressed. To
+  turn the top left and bottom right corners red, the buttons in the middle of the top and left sides must be
+  pressed an odd number of times in all, and so must those in the middle of the bottom and right sides: the four
+  of them an even number of times. The centre button changes exactly when one of those four is pressed, so it ends
+  green.
+official: "On ne pourra pas faire en sorte que tous les boutons soient rouges."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="40" cy="40" r="16" class="shade"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="40" r="16" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="160" cy="40" r="16" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="40" cy="100" r="16" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="100" cy="100" r="16" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="160" cy="100" r="16" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="40" cy="160" r="16" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="100" cy="160" r="16" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="160" cy="160" r="16" class="shade" stroke="currentColor"
+  stroke-width="1.5"/></svg>
+figure-alt: >-
+  Nine identical round buttons arranged in a square of three rows and three columns, evenly spaced (in the
+  calendar they are all green).

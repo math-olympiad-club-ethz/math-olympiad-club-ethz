@@ -1,0 +1,15 @@
+date: 2018-03, week 13
+review: ai
+
+fr: >-
+  Trouver le plus grand entier positif d qui divise tous les nombres n(n + 1)(2n + 1996), où n est un entier
+  positif.
+en: >-
+  Find the largest positive integer d that divides all the numbers n(n + 1)(2n + 1996), where n is a positive
+  integer.
+answer: "12"
+why: >-
+  For n = 1 and n = 2 the numbers are 3996 = 2^{2} × 3^{3} × 37 and 12000 = 2^{5} × 3 × 5^{3}, whose greatest
+  common divisor is 12. Conversely, n(n + 1)(2n + 1996) = 2n(n + 1)(n + 998) is a multiple of 4, since n(n + 1) is
+  even, and of 3, since n, n + 1 and n + 998 leave three different remainders when divided by 3.
+official: "d = 12."

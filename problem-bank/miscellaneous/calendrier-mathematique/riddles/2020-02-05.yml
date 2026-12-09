@@ -1,0 +1,16 @@
+date: 2020-02-05
+review: ai
+
+fr: >-
+  Si l’on écrit à l’envers le nombre 123, on obtient 321, qui est plus grand. En revanche, le nombre 121 ne change
+  pas. Combien de nombres de trois chiffres ont la propriété qu’ils augmentent (strictement) quand on les écrit à
+  l’envers ?
+en: >-
+  If we write the number 123 backwards, we get 321, which is larger. The number 121, on the other hand, does not
+  change. How many three-digit numbers have the property that they increase (strictly) when they are written
+  backwards?
+answer: "360"
+why: >-
+  The number increases exactly when its last digit is larger than its first. The first digit is at least 1, so
+  there are 36 pairs (first, last) with 1 ≤ first < last ≤ 9, and 10 choices for the middle digit.
+official: "360 nombres."

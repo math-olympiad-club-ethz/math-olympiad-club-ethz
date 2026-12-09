@@ -1,0 +1,31 @@
+date: 2020-01-21
+review: ai
+
+fr: >-
+  Placer les nombres de 2 à 8 dans les cases du tableau suivant, de telle sorte à ce que la somme des nombres
+  placés dans la ligne et celle des nombres placés dans la colonne vaillent 21.
+en: >-
+  Place the numbers from 2 to 8 in the cells of the following table, in such a way that the sum of the numbers
+  placed in the row and the sum of the numbers placed in the column are both 21.
+answer: >-
+  7 in the shared cell; 3, 5 and 6 in the three other cells of one line, 2, 4 and 8 in those of the other, in any
+  order
+why: >-
+  Row plus column is 42 and counts the shared cell twice, while 2 + 3 + ... + 8 = 35: the shared cell is 7. The
+  six other numbers must split into two triples of sum 14, and the only way is 3 + 5 + 6 and 2 + 4 + 8.
+official: >-
+  [figure : colonne, de haut en bas, 3, 6, 7, 5 ; ligne, de gauche à droite, 8, 7, 4, 2 ; le 7 dans la case
+  commune] est une possibilité.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 132"><rect x="72" y="10" width="28" height="28"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="72" y="38" width="28" height="28"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="72" y="66" width="28" height="28"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="72" y="94" width="28" height="28"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="44" y="66" width="28" height="28"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="100" y="66" width="28" height="28"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="128" y="66" width="28" height="28"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A cross-shaped table of seven equal square cells: a vertical column of four cells and a horizontal row of four
+  cells that share one cell. The shared cell is the third of the column from the top and the second of the row
+  from the left: two cells above it, one below, one to its left, two to its right. All the cells are empty.

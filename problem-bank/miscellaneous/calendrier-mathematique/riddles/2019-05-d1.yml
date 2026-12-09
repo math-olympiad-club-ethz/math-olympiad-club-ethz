@@ -1,0 +1,42 @@
+date: 2019-05, week 18
+review: ai
+
+fr: >-
+  L'arête du cube mesure 3 cm. Placer X à une distance de 1 cm de A sur [AD], Z à 1 cm de G sur [GF] et Y à 2 cm
+  de B sur [BE]. Quelle est l'aire du triangle XYZ ?
+en: >-
+  The edge of the cube is 3 cm long. Place X on [AD] at a distance of 1 cm from A, Z on [GF] at 1 cm from G, and Y
+  on [BE] at 2 cm from B. What is the area of triangle XYZ?
+answer: "7√(3)/2 cm^{2}, about 6.06 cm^{2}"
+why: >-
+  A third of a turn about the diagonal HC of the cube takes X to Z, Z to Y and Y to X, so the triangle is
+  equilateral. Its side is XZ, with XZ^{2} = XG^{2} + GZ^{2} = (2^{2} + 3^{2}) + 1 = 14, so its area is (√(3)/4) ×
+  14 = 7√(3)/2 cm^{2}.
+official: "7√(3)/2 cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190"><path d="M32 60 L138 60 L138 166 L32 166 Z"
+  fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><line x1="68" y1="24" x2="174"
+  y2="24" stroke="currentColor" stroke-width="2.2"/><line x1="68" y1="24" x2="32" y2="60" stroke="currentColor"
+  stroke-width="2.2"/><line x1="174" y1="24" x2="138" y2="60" stroke="currentColor" stroke-width="2.2"/><line
+  x1="174" y1="24" x2="174" y2="130" stroke="currentColor" stroke-width="2.2"/><line x1="174" y1="130" x2="138"
+  y2="166" stroke="currentColor" stroke-width="2.2"/><line x1="68" y1="24" x2="68" y2="130" stroke="currentColor"
+  stroke-width="1"/><line x1="68" y1="130" x2="174" y2="130" stroke="currentColor" stroke-width="1"/><line x1="68"
+  y1="130" x2="32" y2="166" stroke="currentColor" stroke-width="1"/><text x="59" y="17" font-size="13"
+  font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">A</text><text x="183" y="19" font-size="13" font-style="italic" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">D</text><text x="21" y="62" font-size="13"
+  font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">B</text><text x="128" y="73" font-size="13" font-style="italic" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">C</text><text x="58" y="123" font-size="13"
+  font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">H</text><text x="184" y="133" font-size="13" font-style="italic" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">G</text><text x="22" y="175" font-size="13"
+  font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">E</text><text x="146" y="177" font-size="13" font-style="italic" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">F</text></svg>
+figure-alt: >-
+  A cube in perspective, seen from the front, slightly from above and from the right. Front face: B top left, C
+  top right, F bottom right, E bottom left. Back face, up and to the right of it: A behind B, D behind C, G behind
+  F, H behind E. The three edges at H (to A, to G and to E) are hidden and drawn thinner. So [AD] is the back edge
+  of the top face, [GF] the edge from the back bottom right corner to the front bottom right corner, and [BE] the
+  left edge of the front face.

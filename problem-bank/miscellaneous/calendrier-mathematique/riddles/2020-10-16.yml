@@ -1,0 +1,15 @@
+date: 2020-10-16
+review: ai
+
+fr: >-
+  Supposons que les droites d’équation y = x + 1, y = mx − 1 et y = −4x + 2m se croisent en un même point.
+  Déterminer toutes les valeurs possibles de m.
+en: >-
+  Suppose that the lines with equations y = x + 1, y = mx − 1 and y = −4x + 2m meet at a single point. Find all
+  the possible values of m.
+answer: "m = 3 or m = −3/2"
+why: >-
+  The first and third lines meet where x + 1 = −4x + 2m, at x = (2m − 1)/5, y = (2m + 4)/5. Putting this point on
+  y = mx − 1 gives 2m^{2} − 3m − 9 = 0, that is (m − 3)(2m + 3) = 0. The common point is (1, 2) for m = 3 and
+  (−4/5, 1/5) for m = −3/2.
+official: "3 ou −3/2."

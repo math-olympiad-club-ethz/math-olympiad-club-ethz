@@ -1,0 +1,20 @@
+date: 2020-05-18
+review: ai
+
+fr: >-
+  Un carré est divisé en neuf petits carrés égaux. Chaque petit carré est peint en noir ou blanc avec la même
+  probabilité. On fait une rotation du grand carré de 90° autour de son centre et on peint en noir chaque petit
+  carré se retrouvant à la place d’un carré noir. Quelle est la probabilité que le grand carré soit tout noir à
+  l’issue de cette opération ?
+en: >-
+  A square is divided into nine equal small squares. Each small square is painted black or white with the same
+  probability. The large square is rotated by 90° about its centre, and every small square that ends up in the
+  place of a black square is painted black. What is the probability that the large square is entirely black at the
+  end of this operation?
+answer: "49/512"
+why: >-
+  The centre square must be black (probability 1/2). The four corners follow one another under the rotation, and
+  they all end up black exactly when no two consecutive corners are white: 7 of the 16 colourings (no white
+  corner: 1, one: 4, two opposite ones: 2); the same holds for the four side squares. So the probability is (1/2)
+  × (7/16) × (7/16) = 49/512.
+official: "49/512."

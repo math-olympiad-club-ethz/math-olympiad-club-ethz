@@ -1,0 +1,10 @@
+date: 2016-04, week 18
+review: ai
+
+fr: "Pour quels nombres entiers positifs n le nombre 3^{n} − 2n − 1 est-il divisible par 4 ?"
+en: "For which positive integers n is the number 3^{n} − 2n − 1 divisible by 4?"
+answer: "For every positive integer n"
+why: >-
+  Modulo 4, 3^{n} is 1 when n is even and 3 when n is odd. For even n, 3^{n} − 2n − 1 leaves the same remainder as
+  −2n, a multiple of 4; for odd n, as 2 − 2n = −2(n − 1), also a multiple of 4 since n − 1 is even.
+official: "Pour tout n entier positif."

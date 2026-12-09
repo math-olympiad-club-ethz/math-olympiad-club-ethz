@@ -1,0 +1,14 @@
+date: 2020-02-07
+review: ai
+
+fr: >-
+  Si on ajoute à un nombre de deux chiffres le carré de la somme de ses chiffres, on obtient le nombre original,
+  une fois échangés ses deux chiffres. Quelle est la somme de tous les nombres qui vérifient cette condition ?
+en: >-
+  If we add to a two-digit number the square of the sum of its digits, we get the original number with its two
+  digits swapped. What is the sum of all the numbers that satisfy this condition?
+answer: "27"
+why: >-
+  For the number 10a + b the condition is (a + b)^{2} = 9(b − a), so a + b = 3k and b − a = k^{2}. Only k = 1 and
+  k = 2 give two-digit numbers, 12 (12 + 9 = 21) and 15 (15 + 36 = 51), and 12 + 15 = 27; k = 3 would give 09.
+official: "27."

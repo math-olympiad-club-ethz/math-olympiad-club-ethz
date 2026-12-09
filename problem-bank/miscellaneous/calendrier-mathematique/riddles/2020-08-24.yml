@@ -1,0 +1,11 @@
+date: 2020-08-24
+review: ai
+
+fr: >-
+  Déterminer tous les nombres réels x tels que (√(x))^{2019} + (√(1 − x))^{2020} soit un nombre entier.
+en: "Determine all real numbers x such that (√(x))^{2019} + (√(1 − x))^{2020} is an integer."
+answer: "x = 0 and x = 1"
+why: >-
+  We need 0 ≤ x ≤ 1. For 0 < x < 1 the sum is positive and less than x + (1 − x) = 1, so it is not an integer; for
+  x = 0 and x = 1 it equals 1.
+official: "x = 0 et x = 1."

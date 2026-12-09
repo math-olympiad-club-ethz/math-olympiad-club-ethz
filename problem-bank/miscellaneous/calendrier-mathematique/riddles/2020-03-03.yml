@@ -1,0 +1,67 @@
+date: 2020-03-03
+review: ai
+
+fr: >-
+  Des villages A, B, C, D et E se trouvent le long d'une route. Le tableau indique la distance entre chacun d'eux.
+  Quel est l'ordre de ces villages le long de la route ?
+en: >-
+  The villages A, B, C, D and E lie along a road. The table gives the distance between each two of them. In what
+  order are these villages along the road?
+answer: "C, A, D, B, E (or the same order read from the other end: E, B, D, A, C)"
+why: >-
+  C and E are 9 apart, the largest distance, so they are the two ends. Measured from C, A is at 3, D at 4, B at 6
+  and E at 9, and every other distance in the table is the difference of two of these (AD = 1, DB = 2, AB = BE =
+  3, DE = 5, AE = 6).
+official: "EBDAC ou CADBE."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><line x1="40" y1="4" x2="40" y2="136"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="26" x2="190" y2="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="70" y1="4" x2="70" y2="136"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="48" x2="190" y2="48"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="4" x2="100" y2="136"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="70" x2="190" y2="70"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="130" y1="4" x2="130" y2="136"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="92" x2="190" y2="92"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="160" y1="4" x2="160" y2="136"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="114" x2="190" y2="114"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="55" y="19.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">A</text><text x="25" y="41.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">A</text><text x="85" y="19.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">B</text><text x="25" y="63.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">B</text><text x="115" y="19.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">C</text><text x="25" y="85.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">C</text><text x="145" y="19.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">D</text><text x="25" y="107.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">D</text><text x="175" y="19.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">E</text><text x="25" y="129.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">E</text><text x="55" y="41.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">0</text><text x="85" y="41.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">3</text><text x="115" y="41.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">3</text><text x="145" y="41.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">1</text><text x="175" y="41.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">6</text><text x="55" y="63.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">3</text><text x="85" y="63.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">0</text><text x="115" y="63.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">6</text><text x="145" y="63.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">2</text><text x="175" y="63.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">3</text><text x="55" y="85.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">3</text><text x="85" y="85.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">6</text><text x="115" y="85.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">0</text><text x="145" y="85.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">4</text><text x="175" y="85.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">9</text><text x="55" y="107.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">1</text><text x="85" y="107.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">2</text><text x="115" y="107.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">4</text><text x="145" y="107.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">0</text><text x="175" y="107.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">5</text><text x="55" y="129.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">6</text><text x="85" y="129.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">3</text><text x="115" y="129.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">9</text><text x="145" y="129.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">5</text><text x="175" y="129.3" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">0</text></svg>
+figure-alt: >-
+  A table of distances, 6 rows by 6 columns, with no outer frame: the first row names the columns A, B, C, D, E
+  and the first column names the rows A, B, C, D, E; vertical rules separate the columns and horizontal rules the
+  rows. Row by row from the top, in the order of the columns A, B, C, D, E: row A: 0, 3, 3, 1, 6; row B: 3, 0, 6,
+  2, 3; row C: 3, 6, 0, 4, 9; row D: 1, 2, 4, 0, 5; row E: 6, 3, 9, 5, 0.

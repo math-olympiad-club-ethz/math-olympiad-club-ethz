@@ -1,0 +1,14 @@
+date: 2019-07, week 27
+review: ai
+
+fr: >-
+  Quel est le plus petit entier strictement positif pouvant s'écrire de deux manières différentes comme la somme
+  de nombres premiers distincts ?
+en: >-
+  What is the smallest strictly positive integer that can be written in two different ways as the sum of two
+  distinct prime numbers?
+answer: "16 = 13 + 3 = 11 + 5"
+why: >-
+  An odd sum of two primes must contain 2, so it can be written only one way; among the even numbers, 8 = 5 + 3,
+  10 = 7 + 3, 12 = 7 + 5 and 14 = 11 + 3 have one way each, and 16 = 13 + 3 = 11 + 5 is the first with two.
+official: "16."

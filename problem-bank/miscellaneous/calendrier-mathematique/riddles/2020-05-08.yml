@@ -1,0 +1,16 @@
+date: 2020-05-08
+review: ai
+
+fr: >-
+  Une piscine est alimentée en eau à l’aide de trois tuyaux numérotés de 1 à 3. Lorsque l’on remplit la piscine
+  avec les tuyaux 1 et 2 cela prend trois jours, avec le 2 et le 3 quatre jours, et enfin avec le 1 et le 3 six
+  jours. Combien d’heures faudrait-il pour remplir la piscine en utilisant les trois tuyaux en même temps ?
+en: >-
+  A swimming pool is supplied with water by three pipes numbered 1 to 3. Filling the pool with pipes 1 and 2 takes
+  three days, with pipes 2 and 3 four days, and lastly with pipes 1 and 3 six days. How many hours would it take
+  to fill the pool using the three pipes at the same time?
+answer: "64 hours"
+why: >-
+  Adding the three rates counts every pipe twice: 1/3 + 1/4 + 1/6 = 3/4 of the pool per day, so the three pipes
+  together fill 3/8 of the pool per day. That takes 8/3 days, i.e. 64 hours.
+official: "64 heures."

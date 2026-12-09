@@ -1,0 +1,24 @@
+date: 2021-04-14
+review: ai
+
+fr: >-
+  Les côtés des carrés mesurent 1 cm. En utilisant exactement 16 figures comme celles-ci, trouver une manière de
+  paver un carré de taille 8 × 8 cm.
+en: >-
+  The sides of the squares measure 1 cm. Using exactly 16 shapes like this one, find a way to tile a square of
+  size 8 × 8 cm.
+answer: "Cut the square into four 4 × 4 squares and tile each with four pieces"
+why: >-
+  In a 4 × 4 square, rows counted from the top, one piece covers the first three cells of row 1 and the second
+  cell of row 2; one the last cell of rows 1 to 3 and the third cell of row 2; one the first cell of rows 2 to 4
+  and the second cell of row 3; one the last three cells of row 4 and the third cell of row 3. Four such squares
+  make the 8 × 8 square with 16 pieces.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110"><rect x="80" y="10" width="40" height="40"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="40" y="50" width="40" height="40"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="80" y="50" width="40" height="40"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="120" y="50" width="40" height="40"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A piece made of four squares: three squares side by side in a row, and a fourth square on top of the middle one,
+  like a T upside down.

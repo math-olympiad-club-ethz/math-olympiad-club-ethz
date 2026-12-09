@@ -1,0 +1,12 @@
+date: 2020-12-04
+review: ai
+
+fr: >-
+  Parmi 25 calculettes, il y en a cinq qui sont défectueuses. Si on en prend quatre au hasard, quelle est la
+  probabilité qu’aucune ne soit défectueuse ?
+en: >-
+  Among 25 calculators, five are faulty. If four are taken at random, what is the probability that none of them is
+  faulty?
+answer: "969/2530 (about 0.383)"
+why: "(20/25) × (19/24) × (18/23) × (17/22) = C(20, 4)/C(25, 4) = 4845/12650 = 969/2530."
+official: "969/2530."

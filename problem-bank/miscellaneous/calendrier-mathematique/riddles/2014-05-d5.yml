@@ -1,0 +1,14 @@
+date: 2014-05, week 22
+review: ai
+
+fr: >-
+  Si on sait que l’entier positif a a 2 chiffres, l’entier positif b a a chiffres et l’entier positif c a b
+  chiffres. Quelle est la plus petite valeur possible de c ?
+en: >-
+  Suppose that the positive integer a has 2 digits, the positive integer b has a digits and the positive integer c
+  has b digits. What is the smallest possible value of c?
+answer: "10^{999999999}, a 1 followed by 999999999 zeros"
+why: >-
+  Fewer digits make a smaller number: a is at least 10, so b has at least 10 digits and is at least 10^{9}, so c
+  has at least 10^{9} digits and is at least 10^{10^{9} − 1} = 10^{999999999}, which a = 10 and b = 10^{9} allow.
+official: "10^{999 999 999}."

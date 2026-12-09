@@ -1,0 +1,74 @@
+date: 2021-06
+review: ai
+
+Et si les mathématiques nous payaient un voyage ?
+
+Les voyages interplanétaires nous semblent chers et gourmands en énergie. Mais, depuis une trentaine
+d'années, les agences spatiales découvrent le low cost spatial, grâce (surprise ?) aux théorèmes
+mathématiques. À la base de ces théorèmes, rien d'autre que les lois de gravitation de Newton
+établies au XVIIe siècle !
+
+En mécanique céleste, ce que l'on appelle “le problème à trois corps restreint” consiste à étudier
+le mouvement d'un corps de petite masse soumis aux forces d'attraction gravitationnelle de deux
+corps massifs (par exemple, un satellite dans le système Soleil-Terre ou le système Terre-Lune).
+Pour étudier ce problème, les équations peuvent être écrites dans un référentiel tournant : les deux
+corps massifs sont fixes et il faut considérer une force centrifuge. Ce système a cinq points
+d'équilibre, dits “points de Lagrange”. À ces endroits, les forces d'attraction dues aux deux corps
+massifs et à la force centrifuge se compensent. C'est pour cela que ces points constituent
+d'excellents sites pour l'observation du cosmos et que l'on y place de nombreux engins spatiaux. Par
+exemple, le télescope spatial James-Webb, successeur du télescope Hubble, sera lancé en mars 2021
+vers le point de Lagrange L-2 du système Soleil-Terre.
+
+Ces points de Lagrange ont d'autres propriétés. À partir de chacun des cinq points de Lagrange, il
+existe des trajectoires bien comprises, chacune engendrant des “courants de gravité”. Comme des
+courants marins, ils sont capables de transporter un vaisseau spatial de manière totalement
+“gratuite”, c'est-à-dire sans l'aide d'un moteur. Les courants de gravité se propagent dans des
+sortes de “tubes” invisibles qui traversent notre système solaire et relient les corps célestes les
+uns aux autres – et qui bougent sans cesse au gré des éphémérides. L'existence de ces tubes a pu
+être découverte par une étude purement mathématique des voisinages des points de Lagrange.
+
+La cartographie des courants de gravité permet d'envisager des missions spatiales interplanétaires
+(robotisées, car lentes) ne nécessitant presque pas d'énergie. En ce moment, les agences spatiales
+planifient des missions cargo vers la Lune en utilisant ces courants, dans le but de construire une
+base lunaire qui servira de point de départ pour de futures missions vers Mars.
+
+Mais n'oublions pas qu'aucun télescope ne révélera ces courants : ce n'est que l'esprit scientifique
+qui les apprivoise ! Pour ne pas être d'ignorants touristes spatiaux vers les étoiles à venir,
+continuons donc à faire des mathématiques !
+
+---
+
+What if mathematics treated us to a trip?
+
+Interplanetary travel seems expensive to us, and hungry for energy. But for some thirty years now,
+space agencies have been discovering low-cost space travel, thanks (surprise?) to mathematical
+theorems. At the root of these theorems lie nothing other than Newton’s laws of gravitation,
+established in the 17th century!
+
+In celestial mechanics, what is called “the restricted three-body problem” is the study of the
+motion of a body of small mass under the gravitational pull of two massive bodies (for example, a
+satellite in the Sun-Earth system or in the Earth-Moon system). To study this problem, the equations
+can be written in a rotating frame of reference: the two massive bodies stand still, and a
+centrifugal force has to be taken into account. This system has five points of equilibrium, called
+“Lagrange points”. At these places, the attraction of the two massive bodies and the centrifugal
+force cancel each other out. That is why these points are excellent sites for observing the cosmos,
+and why many spacecraft are placed there. For example, the James Webb space telescope, the successor
+of the Hubble telescope, will be launched in March 2021 towards the Lagrange point L2 of the
+Sun-Earth system.
+
+These Lagrange points have other properties. From each of the five Lagrange points there are
+well-understood trajectories, each of which gives rise to “gravity currents”. Like ocean currents,
+they can carry a spacecraft entirely “for free”, that is, without the help of an engine. The gravity
+currents run along invisible “tubes” of a sort, which cross our solar system and connect the
+celestial bodies to one another, and which never stop moving as the bodies move along their courses.
+The existence of these tubes was discovered by a purely mathematical study of the neighbourhoods of
+the Lagrange points.
+
+Mapping the gravity currents makes it possible to plan interplanetary space missions (robotic ones,
+since they are slow) that need almost no energy. At present, space agencies are planning cargo
+missions to the Moon that use these currents, with the aim of building a lunar base that will serve
+as a starting point for future missions to Mars.
+
+But let us not forget that no telescope will ever reveal these currents: only the scientific mind
+can tame them! So as not to be ignorant space tourists on the way to the stars in times to come, let
+us keep doing mathematics!

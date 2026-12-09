@@ -1,0 +1,16 @@
+date: 2020-12-16
+review: ai
+
+fr: >-
+  Sur un bureau il y a trois piles de cinq dossiers chacune. Ève et Bob jouent chacun leur tour, Ève commençant.
+  Ils choisissent une pile et retirent autant de dossiers qu’ils le veulent dans cette pile. Celui qui ne peut
+  plus jouer perd. L’un des deux joueurs a-t-il une stratégie gagnante ?
+en: >-
+  On a desk there are three piles of five files each. Ève and Bob take turns, Ève going first. On a turn, the
+  player chooses a pile and removes as many files as they like from that pile. The one who can no longer play
+  loses. Does one of the two players have a winning strategy?
+answer: "Yes: Ève, who plays first"
+why: >-
+  Ève removes one whole pile, which leaves two piles of five. After that she copies each move of Bob in the other
+  pile: she can always answer, so Bob is the one who ends up unable to play.
+official: "Ève."

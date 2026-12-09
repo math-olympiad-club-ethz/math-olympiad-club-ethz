@@ -1,0 +1,40 @@
+date: 2020-05-20
+review: ai
+
+fr: "Placer les nombres de 1 à 11 de telle manière que la somme de chaque droite vaille 18."
+en: "Place the numbers from 1 to 11 in such a way that the sum along each straight line is 18."
+answer: >-
+  6 in the centre, and on each line two numbers that add up to 12: 1 and 11, 2 and 10, 3 and 9, 4 and 8, 5 and 7
+  (in any order of the lines).
+why: >-
+  The five lines all contain the centre c, so 5 × 18 = 90 = (1 + 2 + ... + 11) + 4c = 66 + 4c, which gives c = 6.
+  The two outer numbers of each line then add up to 12.
+official: >-
+  [figure : 6 au centre ; autour, à partir du haut et dans le sens des aiguilles d’une montre : 1, 10, 7, 8, 3,
+  11, 2, 5, 4, 9] est une possibilité.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="11"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="89" x2="100" y2="39"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="100" cy="28" r="11" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="106.5" y1="91.1" x2="135.9" y2="50.6" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><circle cx="142.3" cy="41.8" r="11" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="110.5" y1="96.6" x2="158" y2="81.1" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="168.5" cy="77.8" r="11" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="110.5" y1="103.4" x2="158" y2="118.9" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="168.5" cy="122.2" r="11" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="106.5" y1="108.9" x2="135.9" y2="149.4" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="142.3" cy="158.2" r="11" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="100" y1="111" x2="100" y2="161" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="100" cy="172" r="11" stroke="currentColor" fill="none" stroke-width="1.5"/><line
+  x1="93.5" y1="108.9" x2="64.1" y2="149.4" stroke="currentColor" fill="none" stroke-width="1.5"/><circle
+  cx="57.7" cy="158.2" r="11" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="89.5" y1="103.4"
+  x2="42" y2="118.9" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="31.5" cy="122.2" r="11"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="89.5" y1="96.6" x2="42" y2="81.1"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="31.5" cy="77.8" r="11" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="93.5" y1="91.1" x2="64.1" y2="50.6" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="57.7" cy="41.8" r="11" stroke="currentColor" fill="none"
+  stroke-width="1.5"/></svg>
+figure-alt: >-
+  A small central circle joined by ten straight segments (spokes) to ten small circles placed evenly around it,
+  one at the top and then one every 36°. The spokes form five straight lines through the centre; each line passes
+  through three circles: two opposite outer circles and the central one. All eleven circles are empty.

@@ -1,0 +1,18 @@
+date: 2016-07, week 28
+review: ai
+
+fr: >-
+  Chaque sommet d'un pentagone doit être mis en couleur. Nous disposons de 6 couleurs différentes. Chaque
+  diagonale doit avoir deux couleurs différentes à ses extrémités. Si nous ne prenons pas en compte les coloriages
+  qui s'obtiennent l'un de l'autre par rotation, de combien de manières différentes peut-on colorier les sommets
+  du pentagone ?
+en: >-
+  Each vertex of a pentagon must be coloured. We have 6 different colours. Each diagonal must have two different
+  colours at its ends. If colourings that can be obtained from one another by a rotation are not counted as
+  different, in how many different ways can the vertices of the pentagon be coloured?
+answer: "624"
+why: >-
+  Two vertices joined by a diagonal must differ, so a colour can be repeated only on neighbouring vertices of the
+  pentagon. Up to rotation this leaves the patterns aabcc (6 × 5 × 4 = 120 colourings), aabcd (6 × 5 × 4 × 3 =
+  360) and abcde (6!/5 = 144), 624 in all.
+official: "624 coloriages."

@@ -1,0 +1,15 @@
+date: 2018-05, week 18
+review: ai
+
+fr: >-
+  Un tonneau est plein d'eau. On vide un tiers de son contenu et on ajoute un litre. Si après avoir fait 6 fois
+  ces deux opérations, il reste 3 litres, combien de litres y avait-il initialement dans le tonneau ?
+en: >-
+  A barrel is full of water. A third of its contents is poured out and one litre is added. If, after these two
+  operations have been done 6 times, 3 litres are left, how many litres were in the barrel at the start?
+answer: "3 litres"
+why: >-
+  With 3 litres in the barrel, pouring out a third leaves 2 litres and adding one gives 3 again, so 3 litres stay
+  3 litres. Each round takes x litres to 2x/3 + 1, and two different amounts never give the same result, so six
+  rounds ending at 3 litres must have started from 3 litres.
+official: "3 litres."

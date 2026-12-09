@@ -1,0 +1,13 @@
+date: 2018-11, week 45
+review: ai
+
+fr: >-
+  Trouver le nombre de couples d'entiers positifs (a, b) satisfaisant a + b < 100 et a + 1/b = 13(b + 1/a).
+en: >-
+  Find the number of pairs of positive integers (a, b) satisfying a + b < 100 and a + 1/b = 13(b + 1/a).
+answer: "7"
+why: >-
+  a + 1/b = (ab + 1)/b and b + 1/a = (ab + 1)/a, so after dividing by ab + 1, which is positive, the equation
+  becomes 1/b = 13/a, that is a = 13b. Then a + b = 14b < 100 leaves b = 1 to 7: the pairs (13, 1), (26, 2), …,
+  (91, 7).
+official: "7 paires."

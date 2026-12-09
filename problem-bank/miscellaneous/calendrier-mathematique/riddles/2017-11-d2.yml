@@ -1,0 +1,15 @@
+date: 2017-11, week 45
+review: ai
+
+fr: >-
+  Soit ABC un triangle équilatéral et soient D, E et F les milieux de ses côtés. Combien de triangles non
+  superposables peut-on obtenir en choisissant leurs sommets parmi les points A, B, C, D, E et F ?
+en: >-
+  Let ABC be an equilateral triangle and let D, E and F be the midpoints of its sides. How many non-congruent
+  triangles can be obtained by choosing their vertices among the points A, B, C, D, E and F?
+answer: "4 triangles"
+why: >-
+  Of the 20 triples of points, 3 lie on a side, which leaves 17 triangles of four shapes: ABC itself, a small
+  equilateral triangle such as AFE or DEF, half of ABC cut along a median such as ABD (angles 30°, 60° and 90°),
+  and an isosceles triangle with a 120° angle such as ADE.
+official: "4 triangles."

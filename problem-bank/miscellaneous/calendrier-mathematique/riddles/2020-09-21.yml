@@ -1,0 +1,14 @@
+date: 2020-09-21
+review: ai
+
+fr: >-
+  Une expédition au sommet de l’Everest découvre un papier où est écrit : si 3x^{2} − 25x − 66 = 0 alors x = 4 ou
+  x = 9. Dans quelle base est écrite cette équation pour que les solutions données soient les bonnes ?
+en: >-
+  An expedition to the summit of Everest discovers a piece of paper on which is written: if 3x^{2} − 25x + 66 = 0
+  then x = 4 or x = 9. In which base is this equation written for the given solutions to be the right ones?
+answer: "Base 17"
+why: >-
+  With roots 4 and 9 the equation is 3(x − 4)(x − 9) = 3x^{2} − 39x + 108 = 0 in base ten. So “25” must mean 39
+  and “66” must mean 108: 2b + 5 = 39 and 6b + 6 = 108 both give b = 17.
+official: "En base 17."

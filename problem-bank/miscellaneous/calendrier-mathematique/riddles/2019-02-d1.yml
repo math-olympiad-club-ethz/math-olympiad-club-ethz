@@ -1,0 +1,16 @@
+date: 2019-02, week 5
+review: ai
+
+fr: >-
+  Deux bulles de savon, assimilées à des sphères, ont leurs centres séparés de 50 mm et leurs rayons mesurent
+  respectivement 40 mm et 30 mm. Les deux bulles sont collées et leur intersection forme un cercle. Quel est le
+  rayon de ce cercle ?
+en: >-
+  Two soap bubbles, taken to be spheres, have their centres 50 mm apart, and their radii measure 40 mm and 30 mm
+  respectively. The two bubbles are stuck together and their intersection forms a circle. What is the radius of
+  this circle?
+answer: "24 mm"
+why: >-
+  A cut through the two centres shows a triangle with sides 30, 40 and 50 mm, right-angled since 30^{2} + 40^{2} =
+  50^{2}. The radius of the circle is the height of this triangle onto the side of 50 mm: 30 × 40/50 = 24 mm.
+official: "24 mm."

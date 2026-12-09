@@ -1,0 +1,15 @@
+date: 2016-06, week 25
+review: ai
+
+fr: >-
+  De combien de façons différentes peut-on ranger les nombres {1, 2, 3, 4, 5, 6} si l'on veut que le produit de
+  deux nombres voisins soit toujours pair ?
+en: >-
+  In how many different ways can the numbers {1, 2, 3, 4, 5, 6} be arranged in a row if the product of two
+  neighbouring numbers must always be even?
+answer: "144"
+why: >-
+  No two odd numbers may be neighbours, which leaves four patterns of even (E) and odd (O) places: EOEOEO, OEOEOE,
+  OEOEEO and OEEOEO. In each, the even numbers can be placed in 3! = 6 ways and the odd numbers in 6 ways: 4 × 6 ×
+  6 = 144.
+official: "144 façons."

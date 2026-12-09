@@ -1,0 +1,17 @@
+date: 2015-04, week 17
+review: ai
+
+fr: >-
+  Un point P est à l'intérieur d'un triangle équilatéral ABC. Soient Q, R et S les pieds respectifs des
+  perpendiculaires aux côtés [AB], [BC] et [AC] et passant par P. Si PQ = 1 cm, PR = 2 cm et PS = 3 cm, combien
+  mesure un côté du triangle ABC ?
+en: >-
+  A point P lies inside an equilateral triangle ABC. Let Q, R and S be the feet of the perpendiculars through P to
+  the sides [AB], [BC] and [AC] respectively. If PQ = 1 cm, PR = 2 cm and PS = 3 cm, what is the length of a side
+  of the triangle ABC?
+answer: "4√(3) cm (about 6.93 cm)"
+why: >-
+  The segments PA, PB and PC cut ABC into three triangles with heights 1, 2 and 3 cm on sides equal to the side a
+  of ABC, so the area of ABC is a × (1 + 2 + 3)/2 and its height is 6 cm. By Pythagoras in half of ABC, (a/2)^{2}
+  + 6^{2} = a^{2}, so a^{2} = 48 and a = 4√(3) cm.
+official: "4√(3) cm."

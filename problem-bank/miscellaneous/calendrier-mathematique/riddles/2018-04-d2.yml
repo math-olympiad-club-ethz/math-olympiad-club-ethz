@@ -1,0 +1,30 @@
+date: 2018-04, week 15
+review: ai
+
+fr: "Combien de carrés peut-on former en utilisant les points de la croix comme sommets ?"
+en: "How many squares can be formed using the points of the cross as vertices?"
+answer: "21 squares"
+why: >-
+  Tilted squares count too: there are 9 small squares of side 1, 4 squares of side √(2) around a single dot, 2
+  squares of side √(5) around the four central dots, 4 squares of side √(8) around five dots and 2 large squares
+  of side √(13) around twelve dots, 21 in all.
+official: "21."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 144"><circle cx="89" cy="17" r="3.2"
+  fill="currentColor" stroke="none"/><circle cx="111" cy="17" r="3.2" fill="currentColor" stroke="none"/><circle
+  cx="89" cy="39" r="3.2" fill="currentColor" stroke="none"/><circle cx="111" cy="39" r="3.2" fill="currentColor"
+  stroke="none"/><circle cx="45" cy="61" r="3.2" fill="currentColor" stroke="none"/><circle cx="67" cy="61"
+  r="3.2" fill="currentColor" stroke="none"/><circle cx="89" cy="61" r="3.2" fill="currentColor"
+  stroke="none"/><circle cx="111" cy="61" r="3.2" fill="currentColor" stroke="none"/><circle cx="133" cy="61"
+  r="3.2" fill="currentColor" stroke="none"/><circle cx="155" cy="61" r="3.2" fill="currentColor"
+  stroke="none"/><circle cx="45" cy="83" r="3.2" fill="currentColor" stroke="none"/><circle cx="67" cy="83"
+  r="3.2" fill="currentColor" stroke="none"/><circle cx="89" cy="83" r="3.2" fill="currentColor"
+  stroke="none"/><circle cx="111" cy="83" r="3.2" fill="currentColor" stroke="none"/><circle cx="133" cy="83"
+  r="3.2" fill="currentColor" stroke="none"/><circle cx="155" cy="83" r="3.2" fill="currentColor"
+  stroke="none"/><circle cx="89" cy="105" r="3.2" fill="currentColor" stroke="none"/><circle cx="111" cy="105"
+  r="3.2" fill="currentColor" stroke="none"/><circle cx="89" cy="127" r="3.2" fill="currentColor"
+  stroke="none"/><circle cx="111" cy="127" r="3.2" fill="currentColor" stroke="none"/></svg>
+figure-alt: >-
+  Twenty dots on a square grid, forming a plus-shaped cross: a 6 × 6 array of dots from which the 2 × 2 block of
+  dots in each of the four corners has been removed. The two middle rows and the two middle columns have six dots
+  each, and they cross in a block of four dots in the centre.

@@ -1,0 +1,13 @@
+date: 2015-10, week 43
+review: ai
+
+fr: >-
+  Trouver tous les triplets d'entiers strictement positifs (x, y, z) tels que xyz + xy + +yz + zx + x + y + z =
+  243.
+en: >-
+  Find all triples of positive integers (x, y, z) such that xyz + xy + yz + zx + x + y + z = 243.
+answer: "(1, 1, 60), (1, 60, 1) and (60, 1, 1)"
+why: >-
+  Adding 1 to both sides gives (x + 1)(y + 1)(z + 1) = 244 = 2 × 2 × 61. Each factor is at least 2 and 61 is
+  prime, so the factors are 2, 2 and 61 in some order.
+official: "(1, 1, 60), (1, 60, 1), (60, 1, 1)."

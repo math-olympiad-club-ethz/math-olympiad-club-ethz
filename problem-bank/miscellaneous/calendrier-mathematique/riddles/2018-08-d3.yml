@@ -1,0 +1,14 @@
+date: 2018-08, week 33
+review: ai
+
+fr: >-
+  Est-il possible de diviser l'ensemble {1, 2, 3, …, 32, 33} en 11 sous-ensembles disjoints, qui contiennent trois
+  éléments chacun dont l'un est égal à la somme des deux autres ?
+en: >-
+  Is it possible to divide the set {1, 2, 3, …, 32, 33} into 11 disjoint subsets of three elements each, one of
+  which is the sum of the other two?
+answer: "No"
+why: >-
+  In a set {a, b, a + b} the three numbers add up to 2(a + b), an even number, so the 11 sets together would add
+  up to an even number. But 1 + 2 + ··· + 33 = 33 × 17 = 561 is odd.
+official: "Ce n'est pas possible."

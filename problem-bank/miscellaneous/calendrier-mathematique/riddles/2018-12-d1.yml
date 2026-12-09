@@ -1,0 +1,13 @@
+date: 2018-12, week 49
+review: ai
+
+fr: >-
+  Combien d'entiers n entre 1 et 100 sont tels que n^{2} + 4 et n + 3 ont un diviseur commun plus grand que 1 ?
+en: >-
+  How many integers n between 1 and 100 are such that n^{2} + 4 and n + 3 have a common divisor greater than 1?
+answer: "7"
+why: >-
+  A common divisor of n^{2} + 4 and n + 3 also divides n^{2} + 4 − (n + 3)(n − 3) = 13, so it is 13, and 13 does
+  divide n^{2} + 4 whenever it divides n + 3. So n + 3 must be a multiple of 13: n = 10, 23, 36, 49, 62, 75 and
+  88.
+official: "7."

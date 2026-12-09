@@ -1,0 +1,15 @@
+date: 2018-10, week 41
+review: ai
+
+fr: >-
+  Déterminer l'entier n le plus petit pour lequel (2^{2} − 1)(3^{2} − 1)(4^{2} − 1)···(n^{2} − 1) est le carré
+  d'un nombre entier.
+en: >-
+  Find the smallest integer n for which (2^{2} − 1)(3^{2} − 1)(4^{2} − 1)···(n^{2} − 1) is the square of an
+  integer.
+answer: "n = 8"
+why: >-
+  Since k^{2} − 1 = (k − 1)(k + 1), the product is (n − 1)! × (n + 1)!/2 = (n!)^{2} × (n + 1)/(2n), a square
+  exactly when (n + 1)/(2n) is the square of a fraction. For n from 2 to 7 that fraction is 3/4, 2/3, 5/8, 3/5,
+  7/12 and 4/7, none of them a square, and for n = 8 it is 9/16: the product is then 30240^{2}.
+official: "n = 8."

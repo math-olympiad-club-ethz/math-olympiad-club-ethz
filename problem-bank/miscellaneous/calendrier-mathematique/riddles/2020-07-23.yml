@@ -1,0 +1,14 @@
+date: 2020-07-23
+review: ai
+
+fr: >-
+  Un grand-père distribue 120 cerises à ses petits-enfants, Alice qui a 4 ans, Mélissa qui en a 7 et Djibril qui
+  en a 9. Chacun reçoit un nombre de cerises qui est égal à son âge multiplié par un entier k. Combien de cerises
+  reçoit Mélissa ?
+en: >-
+  A grandfather shares out 120 cherries among his grandchildren: Alice, who is 4, Mélissa, who is 7, and Djibril,
+  who is 9. Each receives a number of cherries equal to his or her age multiplied by an integer k. How many
+  cherries does Mélissa receive?
+answer: "42 cherries"
+why: "(4 + 7 + 9) × k = 120 gives k = 6, so Mélissa receives 7 × 6 = 42 cherries."
+official: "42 cerises."

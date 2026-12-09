@@ -1,0 +1,13 @@
+date: 2018-09, week 38
+review: ai
+
+fr: >-
+  Trouver tous les nombres réels a, b, c, d, tels que a + b + c + d = 20, ab + ac + ad + bc + bd + cd = 150.
+en: >-
+  Find all the real numbers a, b, c, d such that a + b + c + d = 20 and ab + ac + ad + bc + bd + cd = 150.
+answer: "a = b = c = d = 5"
+why: >-
+  Squaring the sum, 400 = a^{2} + b^{2} + c^{2} + d^{2} + 2 × 150, so the squares add up to 100. Then the six
+  squares (a − b)^{2}, (a − c)^{2}, …, (c − d)^{2} add up to 3 × 100 − 2 × 150 = 0, so the four numbers are equal,
+  each 20/4 = 5.
+official: "a = b = c = d = 5."

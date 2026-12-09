@@ -1,0 +1,14 @@
+date: 2020-07-02
+review: ai
+
+fr: >-
+  Si a, b, c sont trois nombres qui satisfont a^{3} + b^{3} + c^{3} = a^{2} + b^{2} + c^{2} = a + b + c = 1,
+  trouver la valeur du produit abc.
+en: >-
+  If a, b, c are three numbers that satisfy a^{3} + b^{3} + c^{3} = a^{2} + b^{2} + c^{2} = a + b + c = 1, find
+  the value of the product abc.
+answer: "abc = 0"
+why: >-
+  (a + b + c)^{2} = a^{2} + b^{2} + c^{2} + 2(ab + bc + ca) gives ab + bc + ca = 0. Then a^{3} + b^{3} + c^{3} −
+  3abc = (a + b + c)(a^{2} + b^{2} + c^{2} − ab − bc − ca) reads 1 − 3abc = 1, so abc = 0.
+official: "abc = 0."

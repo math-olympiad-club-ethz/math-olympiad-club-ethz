@@ -1,0 +1,18 @@
+date: 2020-11-30
+review: ai
+
+fr: >-
+  Olivia fabrique une tresse à quatre brins, nommés de gauche à droite a, b, c, d, et 20 rangs : (1) à chaque rang
+  impair, elle fait passer le brin de gauche sur les deux brins du milieu ; (2) à chaque rang pair, elle fait
+  passer le brin de droite sur les deux du milieu. Dans quel ordre, de gauche à droite, se trouvent les brins à la
+  fin ?
+en: >-
+  Olivia makes a braid with four strands, named a, b, c, d from left to right, and 20 rows: (1) at each odd row,
+  she passes the left strand over the two middle strands; (2) at each even row, she passes the right strand over
+  the two middle ones. In what order, from left to right, are the strands at the end?
+answer: "b, d, c, a"
+why: >-
+  An odd row moves the left strand to the third place and an even row moves the right strand to the second place.
+  After rows 1 to 6 the order is bcad, bdca, dcba, dacb, acdb, abcd: it repeats every 6 rows, and 20 = 18 + 2, so
+  the final order is the one after row 2.
+official: "b, d, c, a."

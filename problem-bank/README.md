@@ -10,8 +10,9 @@ problems/_template.tex          ← copy this to add a problem
 problems/_preview.tex           ← wrapper used by VS Code to compile a single problem (or a shared result)
 appendix/<name>.tex             ← a shared result (theorem + proof), cited from solutions with \appendixref{<name>}
 appendix/_template.tex          ← copy this to add a shared result
-miscellaneous/calendar-YYYY/    ← the riddles of the website's Miscellaneous corner, a file per month (see below)
-miscellaneous/notes-from-the-math-calendar.txt  ← the calendar's texts that open each month, all in one file
+miscellaneous/calendrier-mathematique/riddles/  ← the riddles of the website's Miscellaneous corner, one file per riddle (see below)
+miscellaneous/calendrier-mathematique/texts/    ← the calendar's texts that open each month, one file per month
+miscellaneous/calendrier-mathematique/missing.txt  ← what we do not have of the calendars
 tags.yml                        ← the ONLY list of allowed tags (areas as a tree, methods, difficulty, origins)
 preamble.tex                    ← shared preamble (author/CI mode with TikZ + biblatex; stitched browser mode)
 references.bib                  ← shared bibliography for \cite
@@ -78,22 +79,28 @@ A result that several solutions use (a theorem with its proof: Cauchy's theorem,
 
 ## The riddles (Miscellaneous)
 
-The home page shows a riddle a day, to be done in one's head; the block's title, which does not look like a link, leads to a hidden page that lists them all. They are the riddles of a wall calendar, the *Calendrier mathématique*: all of 2020, the months of 2019 and 2021 that the publisher shows online, and, for 2014 to 2021, the challenge of each week that Images des Mathématiques published with the authors' solution (`miscellaneous/calendar-YYYY/defis.yml`: no day of its own, a `month` and its rank `n` in the month instead, otherwise written as below). One file per month in `miscellaneous/calendar-YYYY/` (`MM.yml`), with the month's text (`title`, `text`, kept for a later page) and one riddle for each weekday:
+The home page shows a riddle a day, to be done in one's head; the block's title, which does not look like a link, leads to a hidden page that lists them all. They are the riddles of a wall calendar, the *Calendrier mathématique* (Presses universitaires de Grenoble): all of 2020, the months of 2019 and 2021 that the publisher shows online (pug.fr/extract/3996 for 2019, 4422 for 2021), and, for 2014 to 2021, the challenge of each week that Images des Mathématiques (CNRS) published with the authors' solution (images.math.cnrs.fr/billets/defis-du-calendrier-YYYY/). The statements in French are as printed; the English, the answers, the justifications and the figures were written by AI on 2026-12-05, each answer compared with the printed one or the authors' one.
+
+In `miscellaneous/calendrier-mathematique/`, one file per riddle in `riddles/`, named after its date in the calendar: `2020-01-06.yml`, or `2016-06-d4.yml` for the 4th weekly challenge of June 2016, whose day is not known. Every file starts with the same two-line header:
 
 ```yaml
-  - day: 7
-    fr: the statement as printed
-    en: the statement in English (what the website shows)
-    answer: the answer, short
-    why: a sentence or two that justify it        # optional
-    official: the answer as the calendar prints it # optional, for checking
-    figure: <svg ...>...</svg>                     # optional: the drawing the statement needs
-    figure-alt: what the drawing shows, in words   # optional: read out to a visitor who cannot see it
-    hold: why it is not shown yet                  # optional: a riddle on hold stays here, off the website
+date: 2020-01-06       # the date in the calendar; a weekly challenge: 2016-06, week 26
+review: ai             # ai, or human once a person has checked it
+
+fr: the statement as printed
+en: the statement in English (what the website shows)
+answer: the answer, short
+why: a sentence or two that justify it        # optional
+official: the answer as the calendar prints it # optional, for checking
+figure: <svg ...>...</svg>                     # optional: the drawing the statement needs
+figure-alt: what the drawing shows, in words   # optional: read out to a visitor who cannot see it
+hold: why it is not shown yet                  # optional: a riddle on hold stays here, off the website
 ```
 
+The texts that open the months are in `texts/`, one file per month (`2020-01.txt`), kept for a later page: the same header (`date: 2020-01`), then the French as printed (its title, then its paragraphs), a line `---`, and the English in the same way.
+
 - Text is plain, with `^{...}` for an exponent and `_{...}` for an index. A figure is one `<svg>` of plain shapes, `stroke="currentColor"`, with no style or colour of its own (`class="shade"` for what the calendar shades): the website colours it in both themes.
-- A riddle is shown as soon as it has no `hold:`. To check the files: `python3 -m bank.riddles` in `website-code/` (the build runs the same check and stops on an error).
+- A riddle is shown as soon as it has no `hold:`. A riddle that a calendar prints again in a later year is kept once only. To check the files: `python3 -m bank.riddles` in `website-code/` (the build runs the same check and stops on an error).
 - Which riddle a day gets is not chosen by anyone: the build mixes them once and for all, and the page takes the one whose turn it is (`website-code/bank/riddles.py`, `site/static/js/riddle.js`).
 
 ## Rules

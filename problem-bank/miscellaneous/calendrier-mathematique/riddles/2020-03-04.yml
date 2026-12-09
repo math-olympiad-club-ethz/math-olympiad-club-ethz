@@ -1,0 +1,29 @@
+date: 2020-03-04
+review: ai
+
+fr: >-
+  Une droite est tracée à une distance de √(2)/2 cm du centre d'un cercle de rayon 1 cm, et divise ce cercle en
+  deux parties. Quelle est l'aire de la partie la plus petite ?
+en: >-
+  A straight line is drawn at a distance of √(2)/2 cm from the centre of a circle of radius 1 cm, and divides this
+  circle into two parts. What is the area of the smaller part?
+answer: "(π/4 − 1/2) cm^{2}, about 0.285 cm^{2}"
+why: >-
+  Since cos 45° = √(2)/2, the ends of the chord make an angle of 2 × 45° = 90° at the centre. The smaller part is
+  then a quarter of the disc, π/4, minus the right-angled triangle formed by the centre and the ends of the chord,
+  of area 1/2.
+official: "(π/4 − 1/2) cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><circle cx="100" cy="70" r="60"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="142.43" y1="27.57" x2="142.43" y2="112.43"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="70" x2="142.43" y2="70"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polyline points="136.43,70 136.43,64 142.43,64"
+  stroke="currentColor" fill="none" stroke-width="1"/><circle cx="100" cy="70" r="2" fill="currentColor"
+  stroke="none"/><text x="123.33" y="85" font-size="11" fill="currentColor" stroke="none"
+  text-anchor="middle">√2</text><line x1="115.33" y1="88.5" x2="131.33" y2="88.5" stroke="currentColor"
+  fill="none" stroke-width="1"/><text x="123.33" y="99" font-size="11" fill="currentColor" stroke="none"
+  text-anchor="middle">2</text></svg>
+figure-alt: >-
+  A circle with its centre marked by a dot. To the right of the centre a vertical chord is drawn, and a horizontal
+  segment joins the centre to the middle of the chord, meeting it at a right angle (marked by a small square). The
+  segment is labelled with the fraction √(2)/2.

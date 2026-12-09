@@ -1,0 +1,14 @@
+date: 2020-03-20
+review: ai
+
+fr: >-
+  Si on continue cette suite de symboles, quels seront les symboles en positions 100 et 101 de la suite ? ♡ ♢ ♡ ♣
+  ♡ ♠ ♡ ♢ ♡ ♣ ♡ ♠ ...
+en: >-
+  If this sequence of symbols is continued, which symbols will be in positions 100 and 101 of the sequence? ♡ ♢ ♡
+  ♣ ♡ ♠ ♡ ♢ ♡ ♣ ♡ ♠ ...
+answer: "♣ (a club) in position 100 and ♡ (a heart) in position 101"
+why: >-
+  The symbols repeat in blocks of six, ♡ ♢ ♡ ♣ ♡ ♠. As 100 = 6 × 16 + 4 and 101 = 6 × 16 + 5, positions 100 and
+  101 hold the 4th and 5th symbols of a block: ♣ and ♡.
+official: "♣ ♡."

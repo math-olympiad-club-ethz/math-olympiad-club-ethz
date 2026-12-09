@@ -1,0 +1,44 @@
+date: 2017-01, week 4
+review: ai
+
+fr: >-
+  Trouvez un chemin allant de A vers B passant par tous les sommets sans jamais repasser par le même endroit.
+en: >-
+  Find a path from A to B that passes through every vertex without ever going through the same place twice.
+answer: >-
+  From A: down, left, down, right, down, right, right, up, left, up, up, right, down, right, down (to B)
+why: >-
+  Each of the 15 steps goes to a new dot, and the path ends at B after all 16 dots. The dots with only two
+  neighbours (the corners of the plus sign) force most of the steps, and this path is in fact the only one.
+official: >-
+  Une possibilité est [dessin du chemin : depuis A, bas, gauche, bas, droite, bas, droite, droite, haut, gauche,
+  haut, haut, droite, bas, droite, bas].
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="16 6 196 156"><line x1="70" y1="30" x2="150" y2="30"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="70" x2="190" y2="70"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="110" x2="190" y2="110"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="70" y1="150" x2="150" y2="150"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="70" x2="30" y2="110"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="70" y1="30" x2="70" y2="150"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="110" y1="30" x2="110" y2="150"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="150" y1="30" x2="150" y2="150"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="190" y1="70" x2="190" y2="110"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="70" cy="30" r="3.5" fill="currentColor"
+  stroke="none"/><circle cx="110" cy="30" r="3.5" fill="currentColor" stroke="none"/><circle cx="150" cy="30"
+  r="3.5" fill="currentColor" stroke="none"/><circle cx="30" cy="70" r="3.5" fill="currentColor"
+  stroke="none"/><circle cx="70" cy="70" r="3.5" fill="currentColor" stroke="none"/><circle cx="110" cy="70"
+  r="3.5" fill="currentColor" stroke="none"/><circle cx="150" cy="70" r="3.5" fill="currentColor"
+  stroke="none"/><circle cx="190" cy="70" r="3.5" fill="currentColor" stroke="none"/><circle cx="30" cy="110"
+  r="3.5" fill="currentColor" stroke="none"/><circle cx="70" cy="110" r="3.5" fill="currentColor"
+  stroke="none"/><circle cx="110" cy="110" r="3.5" fill="currentColor" stroke="none"/><circle cx="150" cy="110"
+  r="3.5" fill="currentColor" stroke="none"/><circle cx="190" cy="110" r="3.5" fill="currentColor"
+  stroke="none"/><circle cx="70" cy="150" r="3.5" fill="currentColor" stroke="none"/><circle cx="110" cy="150"
+  r="3.5" fill="currentColor" stroke="none"/><circle cx="150" cy="150" r="3.5" fill="currentColor"
+  stroke="none"/><text x="65" y="22" font-size="12" fill="currentColor" stroke="none" font-style="italic"
+  text-anchor="middle">A</text><text x="197" y="120" font-size="12" fill="currentColor" stroke="none"
+  font-style="italic">B</text></svg>
+figure-alt: >-
+  Sixteen dots joined by the segments of a square grid shaped like a plus sign: a row of 3 dots at the top, two
+  rows of 5 dots in the middle and a row of 3 dots at the bottom, the rows of 3 lying above and below the middle
+  three dots of the rows of 5. Each dot is joined to its nearest neighbours to the left, right, above and below. A
+  is the left dot of the top row; B is the right end of the lower row of 5.

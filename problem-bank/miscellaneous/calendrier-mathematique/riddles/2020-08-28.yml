@@ -1,0 +1,16 @@
+date: 2020-08-28
+review: ai
+
+fr: >-
+  Une suite de nombres a_{0}, a_{1}, a_{2}, ..., a_{n}, ... est définie de la manière suivante : les deux premiers
+  termes sont égaux à 1 puis pour tout entier n supérieur ou égal à 1, a_{n+1} = n(a_{n−1} + a_{n}). Quel est le
+  chiffre des unités de a_{2020} ?
+en: >-
+  A sequence of numbers a_{0}, a_{1}, a_{2}, ..., a_{n}, ... is defined as follows: the first two terms are equal
+  to 1, then for every integer n greater than or equal to 1, a_{n+1} = n(a_{n−1} + a_{n}). What is the units digit
+  of a_{2020}?
+answer: "0"
+why: >-
+  The sequence is a_{n} = n! (1, 1, 2, 6, 24, 120, ...), because n((n − 1)! + n!) = (n + 1)!. And 2020! is a
+  multiple of 10.
+official: "0."

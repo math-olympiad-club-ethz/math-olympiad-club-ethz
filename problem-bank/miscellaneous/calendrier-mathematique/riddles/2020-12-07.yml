@@ -1,0 +1,13 @@
+date: 2020-12-07
+review: ai
+
+fr: >-
+  Combien de nombres entre 1 et 1000 sont multiples de 3 mais pas de 4, de 5 mais pas de 6, et de 7 mais pas de 8
+  ?
+en: >-
+  How many numbers between 1 and 1000 are multiples of 3 but not of 4, of 5 but not of 6, and of 7 but not of 8?
+answer: "5 numbers (105, 315, 525, 735 and 945)"
+why: >-
+  Such a number is a multiple of 3 × 5 × 7 = 105. Being a multiple of 3 but not of 6, it is odd, and an odd number
+  is a multiple of neither 4 nor 8. The odd multiples of 105 up to 1000 are 105, 315, 525, 735 and 945.
+official: "Cinq nombres."

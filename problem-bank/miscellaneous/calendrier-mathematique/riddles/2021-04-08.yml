@@ -1,0 +1,15 @@
+date: 2021-04-08
+review: ai
+
+fr: >-
+  On tire au hasard une carte dans un jeu de 40 cartes distinctes, puis on la remet immédiatement dans le paquet.
+  On mélange les cartes, puis on en choisit de nouveau une au hasard. Quelle est la probabilité de choisir la même
+  carte que celle choisie la première fois ?
+en: >-
+  A card is drawn at random from a pack of 40 different cards, then it is put straight back into the pack. The
+  cards are shuffled, then one is chosen at random again. What is the probability of choosing the same card as the
+  one chosen the first time?
+answer: "1/40"
+why: >-
+  Whatever the first card was, the second draw is a new random choice among the same 40 cards, one of which is
+  that card: 1/40. Counting pairs of draws gives the same, 40 favourable pairs out of 40 × 40.

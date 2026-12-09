@@ -1,0 +1,16 @@
+date: 2020-06-05
+review: ai
+
+fr: >-
+  Un groupe de 24 amis va dîner et s’assoit à une table ronde. Chaque femme du groupe dit : “Je suis assise à côté
+  d’un homme.” Si l’on sait qu’il y a deux fois plus de femmes que d’hommes, quel est le nombre minimum de femmes
+  qui mentent ?
+en: >-
+  A group of 24 friends goes out to dinner and sits down at a round table. Each woman in the group says: “I am
+  sitting next to a man.” Given that there are twice as many women as men, what is the minimum number of women who
+  are lying?
+answer: "0"
+why: >-
+  There are 16 women and 8 men. Seating them woman, man, woman, eight times round the table, puts every woman next
+  to a man, so it is possible that no woman lies.
+official: "0."

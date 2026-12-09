@@ -1,0 +1,14 @@
+date: 2015-11, week 48
+review: ai
+
+fr: >-
+  On considère les 120 nombres à quatre chiffres distincts formés uniquement à l'aide des chiffres 1, 2, 3, 4 et
+  5. La somme de ces 120 nombres donne un résultat S. Calculer la somme des chiffres de S.
+en: >-
+  Consider the 120 numbers with four different digits made only from the digits 1, 2, 3, 4 and 5. Adding these 120
+  numbers gives a result S. Find the sum of the digits of S.
+answer: "36"
+why: >-
+  In each of the four places, each of the digits 1 to 5 appears 24 times, which makes 24 × 15 = 360 per place. So
+  S = 360 × 1111 = 399960, whose digits add up to 36.
+official: "36."

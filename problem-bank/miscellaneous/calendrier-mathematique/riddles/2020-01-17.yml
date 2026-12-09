@@ -1,0 +1,14 @@
+date: 2020-01-17
+review: ai
+
+fr: >-
+  Trois nombres premiers p, q et r sont tels que leur somme soit paire. Déterminer la valeur de pqr − 2(pq + qr +
+  rp) + 4(p + q + r).
+en: >-
+  Three prime numbers p, q and r are such that their sum is even. Find the value of pqr − 2(pq + qr + rp) + 4(p +
+  q + r).
+answer: "8"
+why: >-
+  The expression is (p − 2)(q − 2)(r − 2) + 8. Three odd primes would have an odd sum, so one of the three is 2:
+  the product is 0 and the value is 8.
+official: "8."

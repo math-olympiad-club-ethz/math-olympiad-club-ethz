@@ -1,0 +1,14 @@
+date: 2020-08-04
+review: ai
+
+fr: >-
+  Soient a, b et c trois nombres réels positifs tels que a(b + c) = 152, b(c + a) = 162 et c(a + b) = 170. Combien
+  vaut le produit abc ?
+en: >-
+  Let a, b and c be three positive real numbers such that a(b + c) = 152, b(c + a) = 162 and c(a + b) = 170. What
+  is the value of the product abc?
+answer: "abc = 720"
+why: >-
+  Adding the three equations gives ab + bc + ca = 242, so bc = 90, ca = 80 and ab = 72. Then (abc)^{2} = 90 × 80 ×
+  72 = 518400 = 720^{2}.
+official: "abc = 720."

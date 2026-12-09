@@ -1,0 +1,24 @@
+date: 2019-05, week 20
+review: ai
+
+fr: >-
+  Deux rectangles identiques de côtés 3 cm et 9 cm se superposent comme sur la figure. Quelle est l'aire de la
+  partie commune à ces deux rectangles ?
+en: >-
+  Two identical rectangles with sides 3 cm and 9 cm overlap as in the figure. What is the area of the part common
+  to the two rectangles?
+answer: "15 cm^{2}"
+why: >-
+  The two rectangles share a diagonal, and the parts outside the common region are four equal right triangles with
+  legs 3 and 9 − x and hypotenuse x. So x^{2} = (9 − x)^{2} + 3^{2}, x = 5, and the common part is a parallelogram
+  with base 5 cm and height 3 cm: 15 cm^{2}.
+official: "15 cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 176"><path d="M10 118 L190 118 L190 58 L10 58 Z"
+  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 118 L46 166 L190 58
+  L154 10 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+figure-alt: >-
+  A long rectangle lying flat, three times as long as it is high, and an identical rectangle tilted upwards to the
+  right that shares its diagonal from the bottom left corner to the top right corner: the two rectangles have
+  those two corners in common and cross each other, their common part a slanted band across the middle. Nothing is
+  labelled or shaded.

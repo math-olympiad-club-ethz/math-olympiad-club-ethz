@@ -1,0 +1,10 @@
+date: 2020-12-28
+review: ai
+
+fr: "Déterminer tous les nombres premiers p tels que p − 10 et p + 10 soient aussi premiers."
+en: "Find all the prime numbers p such that p − 10 and p + 10 are also prime."
+answer: "p = 13"
+why: >-
+  p − 10, p and p + 10 leave three different remainders when divided by 3, so one of them is a multiple of 3 and,
+  being prime, equals 3. It can only be p − 10, the smallest: p = 13, and 3, 13, 23 are indeed prime.
+official: "p = 13."

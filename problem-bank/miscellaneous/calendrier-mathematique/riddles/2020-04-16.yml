@@ -1,0 +1,37 @@
+date: 2020-04-16
+review: ai
+
+fr: >-
+  Dans cette table, les facteurs des multiplications sont manquants. Combien vaut A + B + C + D + E ?
+en: "In this table, the factors of the multiplications are missing. What is A + B + C + D + E?"
+answer: "500"
+why: >-
+  The table fits the row factors 4, 8, 12, 16, 20 and the column factors 3, 5, 7, 9, 11, which gives A = 12, B =
+  40, C = 84, D = 144 and E = 220, of sum 500. These five products are forced whatever the factors: for example A
+  = (36 × 36) / 108, since 36, 36 and 108 are in the rows and columns of A.
+official: "500."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 144"><path d="M10 6L10 138 M10 6L190 6 M40 6L40 138 M10
+  28L190 28 M70 6L70 138 M10 50L190 50 M100 6L100 138 M10 72L190 72 M130 6L130 138 M10 94L190 94 M160 6L160 138
+  M10 116L190 116 M190 6L190 138 M10 138L190 138 M42.5 6L42.5 138 M10 30.5L190 30.5" stroke="currentColor"
+  fill="none" stroke-width="1"/><text x="25" y="21.3" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">×</text><text x="56.2" y="44.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">A</text><text x="86.2" y="44.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">20</text><text x="146.2" y="44.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">36</text><text x="56.2" y="66.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">24</text><text x="86.2" y="66.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">B</text><text x="116.2" y="66.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">56</text><text x="56.2" y="88.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">36</text><text x="116.2" y="88.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">C</text><text x="146.2" y="88.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">108</text><text x="86.2" y="110.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">80</text><text x="146.2" y="110.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">D</text><text x="176.2" y="110.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">176</text><text x="116.2" y="132.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">140</text><text x="176.2" y="132.5" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">E</text></svg>
+figure-alt: >-
+  A multiplication table of 6 rows and 6 columns. The top left cell holds the sign ×. The other five cells of the
+  first row (the column factors) and of the first column (the row factors) are empty; a double rule separates them
+  from the 5 × 5 body. Body, row by row from the top, with a dash for an empty cell: A, 20, -, 36, - / 24, B, 56,
+  -, - / 36, -, C, 108, - / -, 80, -, D, 176 / -, -, 140, -, E. The letters A, B, C, D, E are on the diagonal.

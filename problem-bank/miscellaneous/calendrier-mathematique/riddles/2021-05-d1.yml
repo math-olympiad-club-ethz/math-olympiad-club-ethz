@@ -1,0 +1,17 @@
+date: 2021-05, week 18
+review: ai
+
+fr: >-
+  En marchant le long d'une rue, Pauline passe devant quatre maisons, toutes de couleurs différentes. Elle passe
+  devant la maison orange avant la rouge et devant la bleue avant la jaune. La maison bleue n'est pas voisine de
+  la jaune. De combien de manières différentes les maisons peuvent-elles être disposées ?
+en: >-
+  Walking along a street, Pauline passes four houses, all of different colours. She passes the orange house before
+  the red one, and the blue one before the yellow one. The blue house is not next to the yellow one. In how many
+  different ways can the houses be arranged?
+answer: "3: blue, orange, yellow, red; blue, orange, red, yellow; orange, blue, red, yellow"
+why: >-
+  The blue house comes before the yellow one without touching it, so the yellow one is third or fourth. If it is
+  third, the order is blue, orange, yellow, red; if it is fourth, blue and orange take the first two places in
+  either order and red is third.
+official: "Trois."

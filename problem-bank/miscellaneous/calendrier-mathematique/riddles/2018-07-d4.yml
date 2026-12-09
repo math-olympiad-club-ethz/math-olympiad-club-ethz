@@ -1,0 +1,11 @@
+date: 2018-07, week 30
+review: ai
+
+fr: "Trouver tous les nombres premiers p, q, r tels que p/q − 4/(r + 1) = 1."
+en: "Find all the prime numbers p, q, r such that p/q − 4/(r + 1) = 1."
+answer: "(p, q, r) = (3, 2, 7), (5, 3, 5) and (7, 3, 2)"
+why: >-
+  The equation gives r + 1 = 4q/(p − q), so p − q divides 4q; it cannot be q, 2q or 4q (p would not be prime), so
+  it is 1, 2 or 4. p − q = 1 gives q = 2, p = 3, r = 7; p − q = 4 gives r = q − 1, so r = 2, q = 3, p = 7; p − q =
+  2 gives r = 2q − 1, and remainders modulo 3 then leave only q = 3, p = 5, r = 5.
+official: "(p, q, r) = (3, 2, 7), (5, 3, 5) ou (7, 3, 2)."

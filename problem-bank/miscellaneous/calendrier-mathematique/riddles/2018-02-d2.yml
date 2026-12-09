@@ -1,0 +1,12 @@
+date: 2018-02, week 6
+review: ai
+
+fr: >-
+  Combien de paires d'entiers strictement positifs (m, n) vérifient la condition m^{4} + n = 100 000 001 ?
+en: >-
+  How many pairs of strictly positive integers (m, n) satisfy the condition m^{4} + n = 100000001?
+answer: "100 pairs"
+why: >-
+  100000001 = 10^{8} + 1. Since n ≥ 1, m^{4} ≤ 10^{8}, so m ≤ 100, and each m from 1 to 100 gives exactly one
+  pair, with n = 10^{8} + 1 − m^{4}.
+official: "100 paires."

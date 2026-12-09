@@ -1,0 +1,10 @@
+date: 2020-11-17
+review: ai
+
+fr: >-
+  Combien de nombres à trois chiffres sont tels que le produit de leurs chiffres est égal à 12 ?
+en: "How many three-digit numbers are such that the product of their digits is equal to 12?"
+answer: "15 numbers"
+why: >-
+  The digits are 1, 2, 6 (6 orders), 1, 3, 4 (6 orders) or 2, 2, 3 (3 orders): 6 + 6 + 3 = 15.
+official: "15 nombres."

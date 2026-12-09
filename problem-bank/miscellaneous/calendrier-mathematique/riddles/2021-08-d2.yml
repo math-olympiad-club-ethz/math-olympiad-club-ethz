@@ -1,0 +1,14 @@
+date: 2021-08, week 32
+review: ai
+
+fr: >-
+  Quelle est la probabilité qu'en choisissant au hasard deux entiers compris entre 0 et 9 inclus, pas forcément
+  distincts, leur moyenne soit un nombre entier ?
+en: >-
+  If two whole numbers from 0 to 9 inclusive, not necessarily different, are chosen at random, what is the
+  probability that their average is a whole number?
+answer: "1/2"
+why: >-
+  The average is a whole number when the sum is even, that is when the two numbers have the same parity. Whatever
+  the first number, 5 of the 10 possible second numbers have its parity.
+official: "1/2."

@@ -1,0 +1,33 @@
+date: 2017-11, week 44
+review: ai
+
+fr: >-
+  Les sept pièces du dessin sont soit sur pile, soit sur face. Colorier celles qui sont sur pile, en sachant que
+  le nombre au centre de chaque pièce indique combien de ses voisines le sont.
+en: >-
+  The seven coins in the drawing each lie either tails up or heads up. Colour the ones that are tails up, knowing
+  that the number in the middle of each coin says how many of its neighbours are tails up.
+answer: "Tails up: the coin marked 0 and the two coins of the bottom row"
+why: >-
+  The coin marked 0 has no neighbour tails up, so the middle coin, the top 1 and the 2 are heads up. The 2 then
+  needs its two other neighbours, the 0 and the bottom left coin, tails up. The top 1 already has the 0, so the
+  right-hand 1 is heads up, and that 1 can only get its tails-up neighbour from the bottom right coin.
+official: >-
+  La réponse est [dessin : sont coloriées la pièce marquée 0 et les deux pièces du bas].
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170"><circle cx="70" cy="32.04" r="29.25"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="130" cy="32.04" r="29.25"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="40" cy="84" r="29.25" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><circle cx="100" cy="84" r="29.25" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="160" cy="84" r="29.25" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="70" cy="135.96" r="29.25" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="130" cy="135.96" r="29.25" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="70" y="38.04" font-size="17" fill="currentColor" stroke="none"
+  text-anchor="middle">0</text><text x="130" y="38.04" font-size="17" fill="currentColor" stroke="none"
+  text-anchor="middle">1</text><text x="40" y="90" font-size="17" fill="currentColor" stroke="none"
+  text-anchor="middle">2</text><text x="160" y="90" font-size="17" fill="currentColor" stroke="none"
+  text-anchor="middle">1</text></svg>
+figure-alt: >-
+  Seven equal coins drawn as circles packed together: one in the middle, touching the six others, which surround
+  it in a hexagon and touch their neighbours. Top row, two coins: 0 on the left, 1 on the right. Middle row, three
+  coins: 2 on the left, the middle coin blank, 1 on the right. Bottom row, two coins, both blank.

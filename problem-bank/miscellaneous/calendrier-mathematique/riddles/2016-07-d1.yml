@@ -1,0 +1,15 @@
+date: 2016-07, week 27
+review: ai
+
+fr: >-
+  Soient a et b deux nombres réels tels que a ≠ b et (a + b)/(a − b) + (a − b)/(a + b) = 6. Trouver la valeur de :
+  (a^{3} + b^{3})/(a^{3} − b^{3}) + (a^{3} − b^{3})/(a^{3} + b^{3}).
+en: >-
+  Let a and b be two real numbers such that a ≠ b and (a + b)/(a − b) + (a − b)/(a + b) = 6. Find the value of
+  (a^{3} + b^{3})/(a^{3} − b^{3}) + (a^{3} − b^{3})/(a^{3} + b^{3}).
+answer: "18/7"
+why: >-
+  Over a common denominator the condition reads (2a^{2} + 2b^{2})/(a^{2} − b^{2}) = 6, so a^{2} = 2b^{2}. In the
+  same way the expression asked for is (2a^{6} + 2b^{6})/(a^{6} − b^{6}), and with a^{6} = 8b^{6} it equals
+  18b^{6}/(7b^{6}) = 18/7.
+official: "18/7."

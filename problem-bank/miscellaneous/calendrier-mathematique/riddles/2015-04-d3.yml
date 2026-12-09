@@ -1,0 +1,15 @@
+date: 2015-04, week 16
+review: ai
+
+fr: >-
+  Jean souhaite faire des briques en forme de parallélépipèdes, toutes différentes et telles que les mesures de
+  leurs arêtes soient des nombres entiers inférieurs ou égaux à 7. Combien de briques pourra faire Jean ?
+en: >-
+  Jean wants to make bricks in the shape of cuboids, all different, and such that the lengths of their edges are
+  whole numbers less than or equal to 7. How many bricks can Jean make?
+answer: "84 bricks"
+why: >-
+  A brick is fixed by its three edge lengths, in any order, each from 1 to 7. There are 7 bricks with three equal
+  edges, 7 × 6 = 42 with exactly two equal edges and (7 × 6 × 5)/6 = 35 with three different edges: 7 + 42 + 35 =
+  84.
+official: "84 briques."

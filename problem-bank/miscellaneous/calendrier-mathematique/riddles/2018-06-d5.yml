@@ -1,0 +1,23 @@
+date: 2018-06, week 26
+review: ai
+
+fr: "Le grand cercle a une aire de 1 cm^{2}. Quelle est l'aire du petit cercle ?"
+en: "The large circle has an area of 1 cm^{2}. What is the area of the small circle?"
+answer: "4/9 cm^{2}"
+why: >-
+  Call P the point where the two chords meet and S the opposite end of the diameter through P. The two chords and
+  the tangent at S make an equilateral triangle of height PS, whose inscribed circle is the small circle, so its
+  radius is PS/3 = 2/3 of the radius of the large circle. Its area is (2/3)^{2} = 4/9 of the large circle’s.
+official: "4/9 cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 144"><circle cx="100" cy="72" r="62"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="120.67" cy="72" r="41.33"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="38" y1="72" x2="131" y2="18.31"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="38" y1="72" x2="131" y2="125.69"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M47.53 66.5 A11 11 0 0 1 47.53 77.5"
+  stroke="currentColor" fill="none" stroke-width="1"/><text x="52" y="75.8" font-size="10" fill="currentColor"
+  stroke="none" text-anchor="start">60°</text></svg>
+figure-alt: >-
+  A large circle. From its leftmost point two chords go out to the right, one upwards and one downwards, symmetric
+  about the horizontal diameter; the angle of 60° between them is marked. A smaller circle lies between the two
+  chords: it touches both of them and touches the large circle at its rightmost point.

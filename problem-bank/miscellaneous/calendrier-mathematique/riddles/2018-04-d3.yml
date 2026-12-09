@@ -1,0 +1,15 @@
+date: 2018-04, week 16
+review: ai
+
+fr: >-
+  Charles a choisi 5 chiffres distincts et a formé un nombre de 5 chiffres. Sophie a formé un nombre avec les 5
+  chiffres restants. La somme des deux nombres peut-elle être égale à 122 222 ?
+en: >-
+  Charles chose 5 different digits and formed a 5-digit number. Sophie formed a number with the 5 remaining
+  digits. Can the sum of the two numbers be equal to 122222?
+answer: "No"
+why: >-
+  Between them the two numbers use each digit from 0 to 9 once, so their digits add up to 45. A number leaves the
+  same remainder as its digit sum when divided by 9, so the sum of the two numbers is a multiple of 9, but 122222,
+  of digit sum 11, is not.
+official: "Non."

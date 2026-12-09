@@ -1,0 +1,15 @@
+date: 2015-07, week 27
+review: ai
+
+fr: >-
+  Dans un triangle isocèle ABC, les côtés [AB] et [AC] sont égaux. Un point D appartenant au côté [AC] est placé
+  de façon que les triangles ABD et DBC soient aussi isocèles. Si BD = BC, déterminer la mesure de l'angle BCA.
+en: >-
+  In an isosceles triangle ABC, the sides [AB] and [AC] are equal. A point D on the side [AC] is placed so that
+  the triangles ABD and DBC are isosceles too. If BD = BC, find the size of the angle BCA.
+answer: "72°"
+why: >-
+  Call c the angle BCA. Since BD = BC, the angle BDC is also c, so in triangle ABD the angles are 180° − 2c at A,
+  3c − 180° at B and 180° − c at D. Making two of them equal gives c = 0°, c = 90° or c = 72°, and only 72° is
+  possible (ABC then has angles 36°, 72° and 72°).
+official: "BCA = 72°."

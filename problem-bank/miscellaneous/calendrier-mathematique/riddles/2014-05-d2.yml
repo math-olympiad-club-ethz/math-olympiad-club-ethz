@@ -1,0 +1,15 @@
+date: 2014-05, week 19
+review: ai
+
+fr: >-
+  Les côtés AD et BC d’un rectangle ABCD mesurent 21 cm. F et E sont des points sur les côtés BC et CD,
+  respectivement, tels que AB = AE, CE = CF et FB = FE. Combien mesure AB ?
+en: >-
+  The sides AD and BC of a rectangle ABCD measure 21 cm. F and E are points on the sides BC and CD respectively,
+  such that AB = AE, CE = CF and FB = FE. How long is AB?
+answer: "21√(2) cm, about 29.7 cm"
+why: >-
+  The triangles ABF and AEF have the same three sides (AB = AE, FB = FE, AF in common), so the angle AEF is a
+  right angle like ABF. The triangle CEF is right-angled and isosceles, so CEF = 45°, which leaves 45° for the
+  angle AED: the triangle ADE is isosceles, DE = AD = 21 cm, and AB = AE = 21√(2) cm.
+official: "21√(2) cm."

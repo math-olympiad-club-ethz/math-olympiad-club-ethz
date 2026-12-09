@@ -1,0 +1,73 @@
+date: 2020-10
+review: ai
+
+POUR QUELQUES OCTETS DE MOINS
+
+Un fichier contenant du texte, du son ou une image, fait facilement plusieurs mégaoctets (10^{6}).
+Pourtant, on arrive à le compresser en un fichier de quelques kilos (10^{3}), gagnant ainsi espace
+mémoire, temps, énergie, quand on transfère le fichier par exemple. Après décompression, on peut
+lire, écouter, voir le fichier de départ. Les fichiers contiendraient-ils du vide ?
+
+En fait, la longueur du fichier ne mesure pas forcément la quantité d’information contenue dedans.
+Comparons un fichier qui contient 50 000 000 fois “ga bu zo meu”, et un autre qui contient toutes
+les pièces de Molière. Le second fait moins de signes que le premier, et pourtant, il contient plus
+d’information ! Pour compresser le premier, il suffit de stocker quelque part le motif “ga bu zo
+meu” et de prévenir qu’il faut le répéter 50 000 000 fois. Pour le second, c’est une autre paire de
+manches, etc. On peut remplacer chaque occurrence d’un mot fréquent, comme “femme”, par un code plus
+court, comme #34#, et se souvenir que #34# = femme. On gagne un peu... Peut-on faire mieux ?
+
+Un des algorithmes les plus classiques de compression est celui de Lempel-Ziv-Welch (LZW), qui date
+de 1984. Comprimons l’extrait : “Un sot savant est sot plus qu’un sot ignorant.” D’abord, on stocke
+une table, appelée dictionnaire, contenant tout l’alphabet. Ensuite, il faut imaginer lire le texte,
+lettre par lettre. La première lettre, “U”, est déjà dans la table : on écrit dans le nouveau
+fichier sa place dans le dictionnaire. On procède ainsi tant qu’on lit de nouvelles lettres. Un jour
+ou l’autre, on lit une lettre qu’on avait déjà vue : cela arrive au “s” de savant. Alors, on regarde
+la lettre suivante, “a”, et on rajoute au dictionnaire la combinaison “sa”. On écrit dans le nouveau
+fichier la place de cette nouvelle combinaison. On continue ! À chaque fois qu’on découvre une
+nouvelle suite de caractères, on étend le dictionnaire. Si on applique cet algorithme à la phrase
+considérée, on arrive ainsi à factoriser parfaitement le mot “sot”. Et, plus le texte est long, plus
+on en factorise de gros morceaux.
+
+Il est relativement simple, à partir du fichier compressé, de retrouver le fichier de départ. Les
+deux fichiers contiennent exactement la même information. Et, pourtant, ils n’ont pas le même nombre
+de caractères !
+
+L’algorithme de LZW que nous venons de décrire est encore de nos jours au cœur d’algorithmes de
+compression de textes (gzip) ou d’images (gif). Vous avez sans doute rencontré ces termes comme
+suffixe de fichiers. Et oui, ils viennent des algorithmes de compression utilisés.
+
+---
+
+FOR A FEW BYTES LESS
+
+A file containing text, sound or an image easily takes up several megabytes (10^{6}). Yet we manage
+to compress it into a file of a few kilobytes (10^{3}), thereby saving memory space, time and
+energy, for example when the file is transferred. After decompression, the original file can be
+read, listened to or viewed. Could it be that files contain emptiness?
+
+In fact, the length of a file does not necessarily measure the amount of information it contains.
+Compare a file that contains “ga bu zo meu” 50000000 times with another that contains all of
+Molière’s plays. The second has fewer characters than the first, and yet it contains more
+information! To compress the first, it is enough to store the pattern “ga bu zo meu” somewhere and
+to say that it must be repeated 50000000 times. For the second, it is a different kettle of fish,
+etc. Each occurrence of a frequent word, such as “femme” [woman], can be replaced by a shorter code,
+such as #34#, remembering that #34# = femme. A little is gained... Can we do better?
+
+One of the most classic compression algorithms is that of Lempel-Ziv-Welch (LZW), which dates from
+1984. Let us compress the extract: “Un sot savant est sot plus qu’un sot ignorant.” [“A learned fool
+is more of a fool than an ignorant fool.”] First, we store a table, called a dictionary, containing
+the whole alphabet. Next, imagine reading the text letter by letter. The first letter, “U”, is
+already in the table: we write its position in the dictionary in the new file. We carry on in this
+way as long as we read new letters. Sooner or later, we read a letter that we have already seen:
+this happens at the “s” of savant. Then we look at the next letter, “a”, and add the combination
+“sa” to the dictionary. We write the position of this new combination in the new file. And so on!
+Each time we discover a new sequence of characters, we extend the dictionary. If we apply this
+algorithm to the sentence in question, we thus manage to factor out the word “sot” perfectly. And
+the longer the text, the larger the pieces that are factored out.
+
+It is relatively simple to recover the original file from the compressed file. The two files contain
+exactly the same information. And yet they do not have the same number of characters!
+
+The LZW algorithm that we have just described is still, today, at the heart of algorithms for
+compressing text (gzip) or images (gif). You have no doubt come across these terms as file suffixes.
+And yes, they come from the compression algorithms used.

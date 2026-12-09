@@ -1,0 +1,17 @@
+date: 2017-07, week 29
+review: ai
+
+fr: >-
+  Une vache est à 5 m de la moitié d'un tunnel. Un train se dirige vers ce tunnel à une vitesse constante. La
+  vache entend le train lorsque celui-ci se situe à 3 km du tunnel. Quelle que soit sa direction, la vache arrive
+  au bout du tunnel au même moment que le train. Quelle est la longueur du tunnel ?
+en: >-
+  A cow is 5 m from the halfway point of a tunnel. A train is heading for this tunnel at a constant speed. The cow
+  hears the train when it is 3 km from the tunnel. Whichever way it goes, the cow reaches the end of the tunnel at
+  the same moment as the train. How long is the tunnel?
+answer: "250 m"
+why: >-
+  Call the length of the tunnel 2l; the cow can only be in the half nearer the train. Running towards the train it
+  covers l − 5 m while the train covers 3000 m; running away it covers l + 5 m while the train covers 3000 + 2l m.
+  So (l − 5)/(l + 5) = 3000/(3000 + 2l), which gives l(l − 5) = 15000, l = 125, and the tunnel is 250 m long.
+official: "250 m."

@@ -1,0 +1,15 @@
+date: 2016-03, week 13
+review: ai
+
+fr: >-
+  Sur un tableau sont inscrits 16 entiers positifs consécutifs. Olga calcule leur produit et Ivan leur somme.
+  Est-il possible que les deux nombres aient leurs trois derniers chiffres en commun ?
+en: >-
+  Sixteen consecutive positive integers are written on a board. Olga computes their product and Ivan their sum. Is
+  it possible for the two numbers to have the same last three digits?
+answer: "Yes, for example with the numbers from 55 to 70"
+why: >-
+  Among 16 consecutive integers at least 8 are even and 3 are multiples of 5, so the product ends in 000. The sum
+  of a, a + 1, ..., a + 15 is 8(2a + 15), which ends in 000 too when 2a + 15 is a multiple of 125: from 55 to 70
+  the sum is 1000.
+official: "Oui."

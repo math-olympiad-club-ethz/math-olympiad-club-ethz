@@ -1,0 +1,14 @@
+date: 2014-09, week 39
+review: ai
+
+fr: >-
+  Soit S un sous-ensemble de {1, 2, ..., 9} tel que toutes les sommes de deux éléments de S soient distinctes.
+  Quel est le nombre maximal d’éléments qu’il peut y avoir dans S ?
+en: >-
+  Let S be a subset of {1, 2, ..., 9} such that all the sums of two elements of S are different. What is the
+  largest number of elements that S can have?
+answer: "5, for example {1, 2, 3, 5, 8}"
+why: >-
+  {1, 2, 3, 5, 8} works. With 6 elements there would be 15 different sums among the 15 values from 3 to 17, so
+  both 3 = 1 + 2 and 17 = 8 + 9 would occur: 1, 2, 8 and 9 would be in S, and 1 + 9 = 2 + 8.
+official: "5 éléments."

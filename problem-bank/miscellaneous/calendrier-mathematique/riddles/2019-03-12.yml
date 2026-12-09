@@ -1,0 +1,12 @@
+date: 2019-03-12
+review: ai
+
+fr: >-
+  Combien peut-on former de triangles isocèles dont les sommets sont des sommets d'un pentagone régulier ?
+en: >-
+  How many isosceles triangles can be formed whose vertices are vertices of a regular pentagon?
+answer: "10"
+why: >-
+  There are 10 ways to choose three of the five vertices, and each gives an isosceles triangle: three consecutive
+  vertices give two equal sides of the pentagon, and two neighbouring vertices with the one opposite them give two
+  equal diagonals.

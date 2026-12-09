@@ -1,4 +1,4 @@
-"""The riddles of the Miscellaneous corner (bank/riddles.py): reading a month's file, what is refused, the mixed order,
+"""The riddles of the Miscellaneous corner (bank/riddles.py): reading a riddle's file, what is refused, the mixed order,
 what the build writes for the pages.
 Run:  python3 -m unittest discover -s tests/python -v
 """
@@ -12,31 +12,44 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 from bank import riddles as R  # noqa: E402
 
-JANUARY = """month: 1
-title: {fr: Un titre, en: A title}
-text:
-  fr: >-
-    Premier paragraphe,
-    sur deux lignes.
+FIRST = """date: 2020-01-01
+review: ai
 
-    Second paragraphe.
-riddles:
-  - day: 1
-    fr: >-
-      Combien font
-      deux et deux ?
-    en: >-
-      How much is
-      two and two?
-    answer: "4"
-    why: Because 2 + 2 = 4.
-  - day: 2
-    en: Is 2^{10} < 10^{3}, with x_{1} = 2?
-    answer: No
-    why: 9:57 is not 597, and 7.50 keeps its zero
-  - day: 3
-    en: A riddle nobody has checked.
-    hold: the statement was hard to read
+fr: >-
+  Combien font
+  deux et deux ?
+en: >-
+  How much is
+  two and two?
+answer: "4"
+why: Because 2 + 2 = 4.
+"""
+SECOND = """date: 2020-01-02
+review: human
+
+en: Is 2^{10} < 10^{3}, with x_{1} = 2?
+answer: No
+why: 9:57 is not 597, and 7.50 keeps its zero
+"""
+THIRD = """date: 2020-01-03
+review: ai
+
+en: A riddle nobody has checked.
+hold: the statement was hard to read
+"""
+TEXT = """date: 2020-01
+review: ai
+
+UN TITRE
+
+Premier paragraphe,
+sur deux lignes.
+
+---
+
+A title
+
+First paragraph.
 """
 FIGURE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><rect x="10" y="10" width="80" height="60" stroke="currentColor" fill="none"/><polygon class="shade" points="10,10 90,10 90,70"/><text x="5" y="8" font-size="12" fill="currentColor" stroke="none">A</text></svg>'
 
@@ -47,68 +60,92 @@ def month(folder, number, text, year=2020):
         f.write(text)
 
 
+def riddle(folder, name, text):
+    os.makedirs(os.path.join(folder, "riddles"), exist_ok=True)
+    with open(os.path.join(folder, "riddles", name), "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def month_text(folder, name, text):
+    os.makedirs(os.path.join(folder, "texts"), exist_ok=True)
+    with open(os.path.join(folder, "texts", name), "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def plain(date, more="en: a riddle\nanswer: x\n", review="ai"):
+    return f"date: {date}\nreview: {review}\n\n{more}"
+
+
 class Reading(unittest.TestCase):
-    def test_a_month(self):
+    def test_a_riddle_per_file(self):
         with tempfile.TemporaryDirectory() as d:
-            month(d, 1, JANUARY)
-            riddles, months = R.load(d)
+            for name, text in (("2020-01-03.yml", THIRD), ("2020-01-01.yml", FIRST), ("2020-01-02.yml", SECOND)):
+                riddle(d, name, text)
+            month_text(d, "2020-01.txt", TEXT)
+            riddles, texts = R.load(d)
         self.assertEqual([r["id"] for r in riddles], ["2020-01-01", "2020-01-02", "2020-01-03"])
         self.assertEqual(riddles[0]["en"], "How much is two and two?")           # one paragraph, whatever the file's lines
         self.assertEqual(riddles[0]["fr"], "Combien font deux et deux ?")
         self.assertEqual((riddles[0]["answer"], riddles[0]["why"]), ("4", "Because 2 + 2 = 4."))
         # what YAML would read as false, as a number of minutes and as 7.5 stays the text that was written
         self.assertEqual((riddles[1]["answer"], riddles[1]["why"]), ("No", "9:57 is not 597, and 7.50 keeps its zero"))
-        self.assertEqual(months[(2020, 1)]["title"], {"fr": "Un titre", "en": "A title"})
-        self.assertEqual(months[(2020, 1)]["text"]["fr"], "Premier paragraphe, sur deux lignes.\nSecond paragraphe.")
-        self.assertEqual(R.errors(riddles), [])
+        self.assertEqual([(r["date"], r["review"]) for r in riddles[:2]], [("2020-01-01", "ai"), ("2020-01-02", "human")])
+        self.assertEqual(texts, {(2020, 1): {"date": "2020-01", "review": "ai"}})
+        self.assertEqual(R.errors(riddles, texts), [])
         self.assertEqual([r["id"] for r in R.shown(riddles)], ["2020-01-01", "2020-01-02"])      # the one on hold stays off the site
 
     def test_several_years(self):
         with tempfile.TemporaryDirectory() as d:
-            month(d, 1, JANUARY)
-            month(d, 3, "month: 3\nriddles:\n  - {day: 1, en: a Friday in 2019, answer: x}\n", year=2019)
-            riddles, months = R.load(d)
-        self.assertEqual([r["id"] for r in riddles], ["2019-03-01", "2020-01-01", "2020-01-02", "2020-01-03"])
-        self.assertEqual(sorted(months), [(2019, 3), (2020, 1)])
+            riddle(d, "2020-01-01.yml", FIRST)
+            riddle(d, "2019-03-01.yml", plain("2019-03-01"))
+            riddles, _ = R.load(d)
+        self.assertEqual([r["id"] for r in riddles], ["2019-03-01", "2020-01-01"])
         self.assertEqual(R.errors(riddles), [])                     # 1 March 2019 was a Friday (a Sunday in 2020)
 
     def test_the_weeks_challenges(self):
         with tempfile.TemporaryDirectory() as d:
-            month(d, 1, JANUARY)
-            with open(os.path.join(d, "calendar-2020", "defis.yml"), "w", encoding="utf-8") as f:
-                f.write("defis:\n  - {month: 3, n: 2, week: 10, en: a challenge, answer: x}\n  - {month: 13, n: 1, en: no such month, answer: x}\n")
+            riddle(d, "2020-01-01.yml", FIRST)
+            riddle(d, "2020-03-d2.yml", plain("2020-03, week 10"))
+            riddle(d, "2020-01-d1.yml", plain("2020-01, week 2"))
+            riddle(d, "2020-13-d1.yml", plain("2020-13, week 60"))
             riddles, _ = R.load(d)
-        ids = [r["id"] for r in riddles]
-        self.assertEqual(ids[-2:], ["2020-03-d2", "2020-13-d1"])                 # a month and a rank: no day of its own
-        wrong = R.errors(riddles)
-        self.assertEqual(wrong, ["challenge 1 of 13 2020: no such challenge"])   # and no weekday to check
+        self.assertEqual([r["id"] for r in riddles], ["2020-01-01", "2020-01-d1", "2020-03-d2", "2020-13-d1"])   # a month and a rank: no day of its own
+        self.assertEqual((riddles[2]["day"], riddles[2]["n"], riddles[2]["date"]), (None, 2, "2020-03, week 10"))
+        self.assertEqual(R.errors(riddles), ["challenge 1 of 13 2020: no such challenge"])   # and no weekday to check
         by = R.by_month(riddles[:-1])
-        self.assertEqual([(m["name"], [r["id"] for r in m["riddles"]]) for m in by], [("January", ["2020-01-01", "2020-01-02"]), ("March", ["2020-03-d2"])])
+        self.assertEqual([(m["name"], [r["id"] for r in m["riddles"]]) for m in by], [("January", ["2020-01-01", "2020-01-d1"]), ("March", ["2020-03-d2"])])
 
-    def test_a_file_that_is_not_a_month(self):
+    def test_a_file_that_is_not_a_riddle(self):
+        for name, text, why in (("2020-1-6.yml", FIRST, "named after its date"), ("2020-01-06.yaml", FIRST, "named after its date"),
+                                ("2020-01-06.yml", "just words", "header")):
+            with tempfile.TemporaryDirectory() as d:
+                riddle(d, name, text)
+                with self.assertRaisesRegex(ValueError, why):
+                    R.load(d)
         with tempfile.TemporaryDirectory() as d:
-            month(d, 2, "month: 3\nriddles: []\n")
-            with self.assertRaisesRegex(ValueError, "month: 2"):
-                R.load(d)
-            month(d, 2, "month: 2\nriddles:\n  - en: no day\n")
-            with self.assertRaisesRegex(ValueError, "day"):
+            month_text(d, "January-2020.txt", TEXT)
+            with self.assertRaisesRegex(ValueError, "YYYY-MM.txt"):
                 R.load(d)
 
     def test_what_is_refused(self):
         with tempfile.TemporaryDirectory() as d:
-            month(d, 1, "month: 1\nriddles:\n"
-                        "  - {day: 4, en: A Saturday, answer: x}\n"
-                        "  - {day: 6, en: once, answer: x}\n"
-                        "  - {day: 6, en: twice, answer: x}\n"
-                        "  - {day: 7, answer: no statement}\n"
-                        "  - {day: 8, en: no answer and not on hold}\n"
-                        "  - {day: 9, en: 'n^2 + 1', answer: x}\n"
-                        "  - {day: 10, en: '2^{2^{n}} is fine', answer: 'x_{1}'}\n"
-                        "  - {day: 32, en: no such day, answer: x}\n")
-            wrong = R.errors(R.load(d)[0])
-        for part in ("4 January 2020: a Saturday", "6 January 2020: twice", "7 January 2020: no statement", "8 January 2020: no answer", "9 January 2020: in en, ^ and _", "32 January 2020: no such day"):
+            for name, text in (("2020-01-04.yml", plain("2020-01-04")),
+                               ("2020-01-07.yml", plain("2020-01-07", "answer: no statement\n")),
+                               ("2020-01-08.yml", plain("2020-01-08", "en: no answer and not on hold\n")),
+                               ("2020-01-09.yml", plain("2020-01-09", "en: 'n^2 + 1'\nanswer: x\n")),
+                               ("2020-01-10.yml", plain("2020-01-10", "en: '2^{2^{n}} is fine'\nanswer: 'x_{1}'\n")),
+                               ("2020-01-13.yml", plain("2020-01-14")),
+                               ("2020-01-14.yml", plain("2020-01-14", review="nobody")),
+                               ("2020-01-32.yml", plain("2020-01-32")),
+                               ("2020-02-d1.yml", plain("2020-03, week 9"))):
+                riddle(d, name, text)
+            month_text(d, "2020-01.txt", TEXT.replace("date: 2020-01", "date: 2020-02").replace("review: ai", "review: ok"))
+            wrong = R.errors(*R.load(d))
+        for part in ("4 January 2020: a Saturday", "7 January 2020: no statement", "8 January 2020: no answer", "9 January 2020: in en, ^ and _",
+                     "13 January 2020: its header says date: '2020-01-14'", "14 January 2020: review: ai or human", "32 January 2020: no such day",
+                     "challenge 1 of February 2020: its header says date", "the text of January 2020: its header says date", "the text of January 2020: review"):
             self.assertTrue(any(part in w for w in wrong), f"{part!r} not in {wrong}")
-        self.assertEqual(len(wrong), 6)
+        self.assertEqual(len(wrong), 10)
 
 
 class Figures(unittest.TestCase):
@@ -174,11 +211,11 @@ class ForThePages(unittest.TestCase):
 
 
 class TheClubsOwn(unittest.TestCase):
-    def test_every_month_file_is_sound(self):
-        riddles, months = R.load()
-        self.assertEqual(R.errors(riddles), [])
+    def test_every_file_is_sound(self):
+        riddles, texts = R.load()
+        self.assertEqual(R.errors(riddles, texts), [])
         self.assertTrue(R.shown(riddles), "no riddle to show")
-        self.assertEqual(sorted(months), sorted({(r["year"], r["month"]) for r in riddles if r["day"] is not None}))   # a month's file has its text; the weeks' challenges have none
+        self.assertEqual(sorted(texts), sorted({(r["year"], r["month"]) for r in riddles if r["day"] is not None}))   # a month we have day by day has its text; the weeks' challenges have none
         # a figure the statement needs is also said in words, for a visitor who cannot see it
         self.assertEqual([r["id"] for r in riddles if r["figure"] and not r["alt"]], [])
 

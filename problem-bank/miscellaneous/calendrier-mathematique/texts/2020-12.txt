@@ -1,0 +1,77 @@
+date: 2020-12
+review: ai
+
+ON PEUT SE PASSER DES PATRONS
+
+Un algorithme superbe scientifiquement peut avoir un intérêt social contrasté. C’est le cas de
+l’algorithme blockchain (chaîne de blocs) inventé vers 2008 par un informaticien connu sous le nom
+de Satoshi Nakamoto.
+
+Cet algorithme permet de maintenir un registre numérique unique de transactions sans aucune autorité
+centrale. N’importe qui peut lire le registre, écrire dedans, ou même maintenir localement une copie
+du registre. La garantie que la réalisation des transactions est correcte est obtenue
+collectivement. Le problème est d’arriver à assurer que les copies restent identiques. Plus
+précisément, on veut éviter que Bob puisse acheter sur une des copies du registre une pomme à Alice
+avec tout l’argent qu’il possède, et, en même temps, échanger cet argent contre une orange avec
+Suzanne. La solution de Nakamoto est de décider à un instant particulier quelle est la copie de
+référence unique ; elle seule a le droit de rajouter un bloc de transactions. L’algorithme résout
+ainsi un des problèmes les plus complexes d’algorithmique distribuée : le problème du consensus, qui
+consiste à élire un membre parmi une communauté de pairs.
+
+Pour devenir patron pour un instant, un pair doit résoudre un problème supercomplexe, comme un
+sudoku gigantesque. Le premier pair ayant trouvé la solution gagne le droit d’enregistrer la
+transaction, ce qui est rémunéré. Le problème étant complexe, il est quasi impossible que deux pairs
+le résolvent en même temps. La victoire doit être reconnue par le plus grand nombre de pairs et ceci
+force Bob à attendre un certain temps avant de manger la pomme.
+
+Cette technologie s’est d’abord fait connaître avec une cryptomonnaie, le bitcoin, un mécanisme
+monétaire tout à fait fonctionnel, sans autorités centrales. Comme tout se fait anonymement, des
+bitcoins sont utilisés, entre autres, sur le dark web.
+
+La résolution de ce problème nécessite une puissance de calcul informatique énorme. L’avantage
+social de pouvoir se passer d’une autorité de gestion du registre se paie avec un coût écologique
+discutable.
+
+Scientifiquement, l’algorithme blockchain pose des défis fantastiques à l’algorithmique : on
+continue à chercher des algorithmes de blockchain peu coûteux en énergie, ajouter des preuves que
+ces algorithmes ne sont pas buggés, réfléchir à d’autres utilisations comme les smart contracts qui
+simplifient les échanges commerciaux entre des entreprises sans avoir à choisir de leader ni à fixer
+à l’avance de liste de participants, etc.
+
+---
+
+We can do without bosses
+
+An algorithm that is superb scientifically can be of mixed benefit to society. This is the case of
+the blockchain (chain of blocks) algorithm, invented around 2008 by a computer scientist known under
+the name of Satoshi Nakamoto.
+
+This algorithm makes it possible to maintain a single digital ledger of transactions without any
+central authority. Anyone can read the ledger, write in it, or even keep a copy of the ledger
+locally. The guarantee that the transactions are carried out correctly is obtained collectively. The
+problem is to manage to ensure that the copies remain identical. More precisely, one wants to
+prevent Bob from buying an apple from Alice, on one of the copies of the ledger, with all the money
+he owns and, at the same time, exchanging that money for an orange with Suzanne. Nakamoto’s solution
+is to decide, at a particular moment, which copy is the single reference copy; it alone has the
+right to add a block of transactions. The algorithm thus solves one of the most complex problems of
+distributed algorithmics: the consensus problem, which consists in electing one member among a
+community of peers.
+
+To become boss for a moment, a peer must solve a super-complex problem, like a gigantic sudoku. The
+first peer to have found the solution wins the right to record the transaction, which is paid. As
+the problem is complex, it is almost impossible for two peers to solve it at the same time. The
+victory must be recognised by the greatest number of peers, and this forces Bob to wait a certain
+time before eating the apple.
+
+This technology first became known through a cryptocurrency, bitcoin, a fully functional monetary
+mechanism without central authorities. As everything is done anonymously, bitcoins are used, among
+other places, on the dark web.
+
+Solving this problem requires enormous computing power. The social advantage of being able to do
+without an authority that manages the ledger is paid for with a debatable ecological cost.
+
+Scientifically, the blockchain algorithm poses fantastic challenges to algorithmics: people keep
+looking for blockchain algorithms that cost little energy, adding proofs that these algorithms are
+not buggy, and thinking about other uses such as smart contracts, which simplify commercial
+exchanges between companies without having to choose a leader or to fix a list of participants in
+advance, and so on.

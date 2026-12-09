@@ -1,0 +1,15 @@
+date: 2016-04, week 16
+review: ai
+
+fr: >-
+  Est-il possible d'écrire le nombre 1^{2} + 2^{2} + 3^{2} + ... + 12^{2} comme la somme des carrés de 11 nombres
+  entiers distincts ?
+en: >-
+  Is it possible to write the number 1^{2} + 2^{2} + 3^{2} + ... + 12^{2} as the sum of the squares of 11 distinct
+  integers?
+answer: >-
+  Yes: 1^{2} + 2^{2} + 3^{2} + 4^{2} + 6^{2} + 7^{2} + 8^{2} + 9^{2} + 10^{2} + 11^{2} + 13^{2}
+why: >-
+  Since 5^{2} + 12^{2} = 13^{2}, the two terms 5^{2} and 12^{2} of the sum can be replaced by the single square
+  13^{2}, which leaves the squares of 11 distinct integers.
+official: "Oui."

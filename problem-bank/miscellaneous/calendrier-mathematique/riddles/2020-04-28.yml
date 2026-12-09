@@ -1,0 +1,17 @@
+date: 2020-04-28
+review: ai
+
+fr: >-
+  Six amis partent en vacances et décident de voyager par deux, en utilisant trois moyens de transport : l'avion,
+  le train et la voiture. Nous savons qu'Alexandre n'utilise pas la voiture et accompagne Benoît, que Benoît ne
+  prend pas l'avion et qu'André voyage en avion. Si Charles ne prend pas l'avion, quel moyen de transport
+  utilise-t-il ?
+en: >-
+  Six friends go on holiday and decide to travel in pairs, using three means of transport: the plane, the train
+  and the car. We know that Alexandre does not use the car and travels with Benoît, that Benoît does not take the
+  plane and that André travels by plane. If Charles does not take the plane, which means of transport does he use?
+answer: "The car"
+why: >-
+  Alexandre and Benoît travel together, not by car (Alexandre) and not by plane (Benoît): they take the train,
+  which is then full. Charles does not fly, so only the car is left for him.
+official: "Voiture."

@@ -1,0 +1,17 @@
+date: 2020-09-23
+review: ai
+
+fr: >-
+  Nous dirons qu’un nombre entier positif n est parent du nombre à deux chiffres ab si son chiffre des unités est
+  b et si ses autres chiffres sont différents de 0 et que leur somme est a. Par exemple, les parents de 31 sont
+  31, 121, 211 et 1111. Combien de nombres à deux chiffres sont diviseurs de tous leurs parents ?
+en: >-
+  We say that a positive integer n is a parent of the two-digit number ab if its units digit is b and if its other
+  digits are different from 0 and add up to a. For example, the parents of 31 are 31, 121, 211 and 1111. How many
+  two-digit numbers are divisors of all their parents?
+answer: "13"
+why: >-
+  If a = 1 the only parent is the number itself, so 10 to 19 all qualify. If a ≥ 2, the number with digits 1, a −
+  1, b is a parent and exceeds ab by 90, so ab must divide 90: that leaves 30, 45 and 90, and each does divide all
+  its parents (their last digit and digit sum force divisibility by 10 and 3, by 5 and 9, by 10 and 9).
+official: "13 nombres."

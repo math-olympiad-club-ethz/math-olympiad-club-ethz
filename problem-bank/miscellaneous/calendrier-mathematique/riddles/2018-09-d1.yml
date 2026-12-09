@@ -1,0 +1,14 @@
+date: 2018-09, week 36
+review: ai
+
+fr: >-
+  Si on dessine quatre cercles dans le plan, quel est le nombre maximal de points d'intersection qu'on peut
+  obtenir ?
+en: >-
+  If four circles are drawn in the plane, what is the largest number of intersection points that can be obtained?
+answer: "12 points"
+why: >-
+  Two circles meet in at most 2 points, and four circles make 6 pairs, so there are at most 2 × 6 = 12 points.
+  Twelve can be reached, for instance with four equal circles of radius 1 centred at the corners of a square of
+  side 1/2: every two of them cross, and no point lies on three of them.
+official: "12 points."

@@ -1,0 +1,52 @@
+date: 2015-03, week 10
+review: ai
+
+fr: >-
+  Les points d'une grille sont numérotés suivant la trajectoire. Quel est le numéro se trouvant à la gauche de
+  2015 ?
+en: >-
+  The points of a grid are numbered following the path. What is the number to the left of 2015?
+answer: "1860"
+why: >-
+  The path completes an n × n square of points at n^{2}, on the bottom edge when n is odd and on the left edge
+  when n is even. So 2015 lies on the column that runs down to 45^{2} = 2025, 10 points above the bottom edge, and
+  the column to its left runs up from 43^{2} + 1 = 1850, which gives 1850 + 10 = 1860.
+official: "1860."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 186"><line x1="32" y1="166" x2="32" y2="10"
+  stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="58" y1="166" x2="58" y2="10"
+  stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="84" y1="166" x2="84" y2="10"
+  stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="110" y1="166" x2="110" y2="10"
+  stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="136" y1="166" x2="136" y2="10"
+  stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="162" y1="166" x2="162" y2="10"
+  stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="32" y1="166" x2="188" y2="166"
+  stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="32" y1="140" x2="188" y2="140"
+  stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="32" y1="114" x2="188" y2="114"
+  stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="32" y1="88" x2="188" y2="88"
+  stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="32" y1="62" x2="188" y2="62"
+  stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><line x1="32" y1="36" x2="188" y2="36"
+  stroke="currentColor" fill="none" stroke-width="0.6" opacity="0.45"/><polyline points="32,166 58,166 58,140
+  32,140 32,114 84,114 84,166 110,166 110,88 32,88 32,62 136,62 136,166 162,166 162,36 32,36 32,10"
+  stroke="currentColor" fill="none" stroke-width="2.6" stroke-linejoin="miter" stroke-linecap="butt"/><text x="32"
+  y="181" font-size="12" fill="currentColor" stroke="none" text-anchor="middle">1</text><text x="58" y="181"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">2</text><text x="84" y="181"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">9</text><text x="110" y="181"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">10</text><text x="61.5" y="136"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="start">3</text><text x="26" y="144.5"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="end">4</text><text x="26" y="118.5" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="end">5</text><text x="61.5" y="110" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="start">6</text><text x="87.5" y="110" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="start">7</text><text x="87.5" y="136" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="start">8</text><text x="113.5" y="136" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="start">11</text><text x="113.5" y="110" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="start">12</text><text x="113.5" y="84" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="start">13</text><text x="87.5" y="84" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="start">14</text></svg>
+figure-alt: >-
+  The bottom left corner of a square grid of light lines, which goes on to the right and upwards. A thick path
+  runs along the grid lines through the grid points, numbered in the order the path visits them: 1 is the bottom
+  left corner; the path goes right to 2, up to 3, left to 4 on the left edge, up to 5, right through 6 to 7, down
+  through 8 to 9 on the bottom edge, right to 10, up through 11 and 12 to 13, then left through 14 to the left
+  edge. It goes on in the same way: up one step, right four steps, down four steps to the bottom edge, right one
+  step, up five steps, left five steps to the left edge, and up out of the drawing. Only the numbers 1 to 14 are
+  written, each beside its point.

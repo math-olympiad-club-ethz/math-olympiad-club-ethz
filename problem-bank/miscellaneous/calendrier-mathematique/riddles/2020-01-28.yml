@@ -1,0 +1,17 @@
+date: 2020-01-28
+review: ai
+
+fr: >-
+  Une fourmi se trouve au sommet d’un cube. Elle souhaite se promener sur les arêtes du cube de telle sorte que
+  trois arêtes parcourues consécutivement ne se trouvent jamais sur une même face. Combien d’arêtes
+  parcourra-t-elle avant de se retrouver à son point de départ ?
+en: >-
+  An ant is at a vertex of a cube. It wants to walk along the edges of the cube in such a way that three edges
+  travelled one after the other are never on the same face. How many edges will it travel along before it is back
+  at its starting point?
+answer: "6 edges"
+why: >-
+  Two edges walked one after the other lie on one face, and the next edge must leave that face: once the first two
+  edges are chosen there is no more choice. The walk closes after 6 edges, for example (0,0,0), (1,0,0), (1,1,0),
+  (1,1,1), (0,1,1), (0,0,1), (0,0,0).
+official: "Six arêtes."

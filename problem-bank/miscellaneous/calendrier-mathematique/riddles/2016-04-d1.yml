@@ -1,0 +1,14 @@
+date: 2016-04, week 14
+review: ai
+
+fr: >-
+  Soit ABCD un rectangle et soit E un point sur [CD]. On sait que l'aire du triangle ADE est égale à un cinquième
+  de l'aire du trapèze ABCE. Quel est le rapport entre les longueurs CD et ED ?
+en: >-
+  Let ABCD be a rectangle and let E be a point on [CD]. The area of the triangle ADE is known to be one fifth of
+  the area of the trapezium ABCE. What is the ratio of the lengths CD and ED?
+answer: "CD/ED = 3"
+why: >-
+  The triangle and the trapezium make up the rectangle, which therefore has 6 times the area of ADE. The
+  rectangle’s area is AD × CD, and twice the triangle’s is AD × ED, so CD/ED = 6/2 = 3.
+official: "CD/ED = 3."

@@ -1,0 +1,16 @@
+date: 2014-03, week 13
+review: ai
+
+fr: >-
+  On a 19 poids différents de 1 gr, 2 gr, 3 gr, ..., 19 gr. Neuf sont en acier, neuf sont en bronze et un est en
+  or. Si on sait que les poids en acier pèsent au total 90 gr de plus que le poids total de ceux en bronze,
+  combien de grammes pèse le poids en or ?
+en: >-
+  There are 19 different weights of 1 g, 2 g, 3 g, ..., 19 g. Nine are made of steel, nine of bronze and one of
+  gold. If the steel weights weigh 90 g more in total than the bronze ones, how many grams does the gold weight
+  weigh?
+answer: "10 g"
+why: >-
+  Nine of the weights weigh at least 1 + 2 + ... + 9 = 45 g and at most 11 + 12 + ... + 19 = 135 g, so a
+  difference of 90 g forces the bronze to be 1 to 9 g and the steel 11 to 19 g, which leaves 10 g for the gold.
+official: "10 gr."

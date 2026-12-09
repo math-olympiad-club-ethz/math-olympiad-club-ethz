@@ -1,0 +1,15 @@
+date: 2020-12-22
+review: ai
+
+fr: >-
+  Un groupe de personnes assiste à une fête. Chacune connaît au plus trois personnes et si deux personnes ne se
+  connaissent pas, elles ont au moins une connaissance commune. Combien y a-t-il de personnes au maximum ?
+en: >-
+  A group of people is at a party. Each person knows at most three people, and if two people do not know each
+  other, they have at least one acquaintance in common. What is the largest possible number of people?
+answer: "10 people"
+why: >-
+  Take one person: they know at most 3 people, each of whom knows at most 2 others, and everybody else must be
+  among these, so there are at most 1 + 3 + 6 = 10 people. Ten is possible: the Petersen graph (the people are the
+  10 pairs taken from 5 objects, and two people know each other when their pairs have no object in common).
+official: "10 personnes."

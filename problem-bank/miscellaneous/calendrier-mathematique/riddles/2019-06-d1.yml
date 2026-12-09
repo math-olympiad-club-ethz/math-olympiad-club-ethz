@@ -1,0 +1,17 @@
+date: 2019-06, week 23
+review: ai
+
+fr: >-
+  La population d'une ville est un nombre entier au carré. Avec 100 personnes de plus, la nouvelle population
+  devient le carré d'un nombre entier plus 1. Et avec une autre augmentation de 100 personnes, la nouvelle
+  population est à nouveau un carré. Quelle est la population initiale de cette ville ?
+en: >-
+  The population of a town is the square of a whole number. With 100 more people, the new population becomes the
+  square of a whole number plus 1. And with another increase of 100 people, the new population is a square again.
+  What is the initial population of the town?
+answer: "2401 people"
+why: >-
+  If the populations are a^{2}, b^{2} + 1 and c^{2}, then (c − a)(c + a) = 200, with both factors even, which
+  gives a = 49, 23 or 5. Only a = 49 also makes a^{2} + 99 a square (49^{2} + 99 = 50^{2}), so the town had 49^{2}
+  = 2401 people.
+official: "2401 personnes."

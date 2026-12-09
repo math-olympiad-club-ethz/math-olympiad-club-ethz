@@ -1,0 +1,13 @@
+date: 2020-02-17
+review: ai
+
+fr: >-
+  Combien de nombres à quatre chiffres ont à la fois le nombre 1 comme chiffre des milliers et au moins trois
+  chiffres égaux ?
+en: >-
+  How many four-digit numbers have both the number 1 as their thousands digit and at least three equal digits?
+answer: "37"
+why: >-
+  At least three 1s: 1111 and the 3 × 9 numbers with a single other digit, 28 in all. Three equal digits other
+  than 1 after the leading 1: 1000, 1222, 1333, ..., 1999, 9 more.
+official: "37 nombres."

@@ -1,0 +1,22 @@
+date: 2020-01-15
+review: ai
+
+fr: >-
+  On souhaite colorier les cases du tableau en vert, rouge et bleu, de telle sorte que deux cases contiguës ne
+  soient pas de la même couleur. Combien y a-t-il de coloriages possibles ?
+en: >-
+  We want to colour the cells of the table green, red and blue, in such a way that two adjacent cells are not the
+  same colour. How many possible colourings are there?
+answer: "48"
+why: >-
+  3 choices for the first cell, then 2 for each of the four others (any colour but that of the cell before): 3 × 2
+  × 2 × 2 × 2 = 48.
+official: "48."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 54"><rect x="15" y="10" width="34" height="34"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="49" y="10" width="34" height="34"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="83" y="10" width="34" height="34"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="117" y="10" width="34" height="34"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="151" y="10" width="34" height="34"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: "A table of five equal square cells in a single row, all empty."

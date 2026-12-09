@@ -1,0 +1,10 @@
+date: 2015-10, week 42
+review: ai
+
+fr: "Si 2^{2015} a m chiffres et que 5^{2015} en a n, déterminer la valeur de m + n."
+en: "If 2^{2015} has m digits and 5^{2015} has n digits, find the value of m + n."
+answer: "m + n = 2016"
+why: >-
+  Neither power is a power of 10, so 10^{m−1} < 2^{2015} < 10^{m} and 10^{n−1} < 5^{2015} < 10^{n}. Multiplying,
+  10^{m+n−2} < 10^{2015} < 10^{m+n}, so m + n − 1 = 2015.
+official: "m + n = 2016."

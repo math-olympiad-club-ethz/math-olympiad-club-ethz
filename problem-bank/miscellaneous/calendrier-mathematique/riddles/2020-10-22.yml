@@ -1,0 +1,16 @@
+date: 2020-10-22
+review: ai
+
+fr: >-
+  Un nombre est dit intéressant s’il est composé de quatre chiffres et si le nombre formé par ses deux chiffres de
+  gauche est égal au double du nombre formé par ses deux chiffres de droite. Quel est le plus grand entier positif
+  d qui divise tous les nombres intéressants ?
+en: >-
+  A number is called interesting if it has four digits and if the number formed by its two left-hand digits is
+  equal to twice the number formed by its two right-hand digits. What is the largest positive integer d that
+  divides all the interesting numbers?
+answer: "201"
+why: >-
+  If the two right-hand digits form the number k, the whole number is 100 × 2k + k = 201k, with k from 5 to 49
+  (1005, 1206, ..., 9849). Consecutive values of k have no common factor, so the largest common divisor is 201.
+official: "d = 201."

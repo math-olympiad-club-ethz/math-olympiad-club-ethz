@@ -1,0 +1,13 @@
+date: 2020-12-30
+review: ai
+
+fr: >-
+  Combien peut-on choisir de nombres entre 1 et 20 de sorte que deux quelconques d’entre eux n’aient pas d’autre
+  diviseur commun que 1 ?
+en: >-
+  How many numbers between 1 and 20 can be chosen so that any two of them have no common divisor other than 1?
+answer: "9 numbers"
+why: >-
+  Each chosen number other than 1 has a prime factor, and no prime can serve twice. There are 8 primes up to 20,
+  so at most 8 such numbers, plus the number 1: 9 in all, for example 1, 2, 3, 5, 7, 11, 13, 17, 19.
+official: "Neuf nombres."

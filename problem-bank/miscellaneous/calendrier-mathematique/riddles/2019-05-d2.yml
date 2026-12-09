@@ -1,0 +1,14 @@
+date: 2019-05, week 19
+review: ai
+
+fr: >-
+  Dans une boîte, il y a 10 cartes présentant chacune un nombre distinct entre 1 et 10. Si l'on pioche 3 cartes au
+  hasard, quelle est la probabilité que l'on sorte ces cartes dans l'ordre croissant ?
+en: >-
+  A box holds 10 cards, each showing a different number from 1 to 10. If 3 cards are drawn at random, what is the
+  probability that they come out in increasing order?
+answer: "1/6"
+why: >-
+  Whichever three cards are drawn, the 3! = 6 orders in which they can come out are equally likely, and only one
+  of them is increasing.
+official: "1/6."

@@ -1,0 +1,22 @@
+date: 2021-06-16
+review: ai
+
+fr: >-
+  Une piscine a une forme de croix. La diagonale indiquée sur le schéma mesure 8 m. Quelle est l'aire de la
+  piscine, en mètres carrés ?
+en: >-
+  A swimming pool is shaped like a cross. The diagonal shown in the diagram measures 8 m. What is the area of the
+  pool, in square metres?
+answer: "64 m^{2}"
+why: >-
+  The cross is made of five equal squares of side c, and the diagonal shown spans two squares across and one
+  square up, so 8^{2} = (2c)^{2} + c^{2} = 5c^{2}. The area is 5c^{2} = 64 m^{2}.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 154"><rect x="77" y="8" width="46" height="138"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="31" y="54" width="138" height="46"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="77" y1="100" x2="169" y2="54"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A cross made of five equal squares: a centre square with one more square on each of its four sides. One segment
+  is drawn, from the bottom left corner of the centre square to the top right corner of the square on its right:
+  the diagonal of a rectangle two squares wide and one square high.

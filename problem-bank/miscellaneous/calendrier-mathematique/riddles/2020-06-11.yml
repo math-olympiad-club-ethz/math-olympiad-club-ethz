@@ -1,0 +1,11 @@
+date: 2020-06-11
+review: ai
+
+fr: "Combien de nombres réels x vérifient l’équation |x − 2| − 4 = 1/|x − 3| ?"
+en: "How many real numbers x satisfy the equation |x − 2| − 4 = 1/|x − 3|?"
+answer: "2"
+why: >-
+  The right-hand side is positive, so |x − 2| > 4, i.e. x > 6 or x < −2. For x > 6 the equation becomes (x − 6)(x
+  − 3) = 1, which has exactly one root above 6, (9 + √(13))/2; for x < −2 it becomes (x + 2)(x − 3) = 1, which has
+  exactly one root below −2, (1 − √(29))/2.
+official: "Deux nombres réels."

@@ -1,0 +1,17 @@
+date: 2020-02-26
+review: ai
+
+fr: >-
+  Jean dispose de 40 kg de pommes à 3,3 euros le kilo et 50 kg de poires à 2,5 euros le kilo. S’il souhaite faire
+  des paniers qui contiennent chacun 6 kg de pommes, combien doit-il rajouter de poires pour arriver à un mélange
+  coûtant 3,1 euros le kilo ?
+en: >-
+  Jean has 40 kg of apples at 3.3 euros a kilo and 50 kg of pears at 2.5 euros a kilo. If he wants to make up
+  baskets that each contain 6 kg of apples, what quantity of pears must he add to arrive at a mixture costing 3.1
+  euros a kilo?
+answer: "2 kg of pears in each basket"
+why: >-
+  A kilo of apples is 0.2 euro above the target price and a kilo of pears 0.6 euro below it, so the mixture needs
+  three times as much apple as pear: 2 kg of pears for 6 kg of apples (19.80 + 5 = 24.80 euros for 8 kg, 3.10 a
+  kilo).
+official: "2 kg."

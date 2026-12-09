@@ -1,0 +1,13 @@
+date: 2019-03-15
+review: ai
+
+fr: >-
+  Combien y a-t-il de nombres entiers à deux chiffres tels que la différence entre le nombre lui-même et le
+  produit de ses deux chiffres soit 12 ?
+en: >-
+  How many two-digit whole numbers are there such that the difference between the number itself and the product of
+  its two digits is 12?
+answer: "2 (28 and 39)"
+why: >-
+  With digits a and b, 10a + b − ab = 12 can be written (a − 1)(10 − b) = 2. So either a = 2 and b = 8, giving 28
+  (28 − 16 = 12), or a = 3 and b = 9, giving 39 (39 − 27 = 12).

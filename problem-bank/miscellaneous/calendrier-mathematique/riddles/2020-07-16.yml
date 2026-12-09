@@ -1,0 +1,16 @@
+date: 2020-07-16
+review: ai
+
+fr: >-
+  Sur une calculette, la touche A transforme un nombre x en son inverse 1/x et la touche B multiplie par 2. Si on
+  part du nombre 2 et qu'on appuie successivement sur les touches A, B, A, B, ..., au total 2020 fois
+  (c'est-à-dire 1010 fois sur chaque touche), quel nombre sera finalement affiché ?
+en: >-
+  On a calculator, key A turns a number x into its reciprocal 1/x and key B multiplies by 2. If we start from the
+  number 2 and press the keys A, B, A, B, ... in turn, 2020 times in all (that is, 1010 times on each key), what
+  number will be displayed at the end?
+answer: "2"
+why: >-
+  2 → 1/2 → 1 → 1 → 2: four presses (A, B, A, B) bring back the starting number, and 2020 presses are 505 such
+  rounds.
+official: "2."

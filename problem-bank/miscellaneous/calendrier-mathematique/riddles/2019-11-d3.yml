@@ -1,0 +1,10 @@
+date: 2019-11, week 46
+review: ai
+
+fr: "Si p et p^{2} + 8 sont des nombres premiers, quelle est la valeur de p^{3} + 4 ?"
+en: "If p and p^{2} + 8 are prime numbers, what is the value of p^{3} + 4?"
+answer: "31"
+why: >-
+  A prime p other than 3 is of the form 3n ± 1, and then p^{2} + 8 = 9n^{2} ± 6n + 9 is a multiple of 3 greater
+  than 3, so not prime. So p = 3 (and 3^{2} + 8 = 17 is prime), which gives p^{3} + 4 = 31.
+official: "31."

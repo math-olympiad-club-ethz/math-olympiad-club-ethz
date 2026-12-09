@@ -1,0 +1,16 @@
+date: 2018-07, week 29
+review: ai
+
+fr: >-
+  On place 30 points à l'intérieur d'un carré. On a divisé le carré en triangles qui ne se superposent pas, dont
+  les sommets sont les 30 points intérieurs ainsi que les 4 sommets du carré. Si aucun triplet parmi ces 34 points
+  n'est formé de points colinéaires, combien de triangles y a-t-il ?
+en: >-
+  Thirty points are placed inside a square. The square has been divided into non-overlapping triangles whose
+  vertices are the 30 interior points and the 4 corners of the square. If no three of these 34 points are
+  collinear, how many triangles are there?
+answer: "62 triangles"
+why: >-
+  The angles of all the triangles together fill 360° around each of the 30 inner points and 90° at each corner of
+  the square: 30 × 360° + 4 × 90° = 62 × 180°. Each triangle has 180° of angles, so there are 62 triangles.
+official: "62 triangles."

@@ -1,0 +1,13 @@
+date: 2018-06, week 24
+review: ai
+
+fr: >-
+  Combien existe-t-il de suites d'entiers positifs consécutifs et de longueur au moins 2, dont la somme est égale
+  à 105 ?
+en: >-
+  How many sequences of consecutive positive integers, of length at least 2, have a sum equal to 105?
+answer: "7"
+why: >-
+  k consecutive numbers starting at a add up to k(2a + k − 1)/2, so k(2a + k − 1) = 210 with 2a + k − 1 > k. This
+  allows k = 2, 3, 5, 6, 7, 10 and 14: 52 + 53, 34 + 35 + 36, 19 to 23, 15 to 20, 12 to 18, 6 to 15 and 1 to 14.
+official: "7 suites."

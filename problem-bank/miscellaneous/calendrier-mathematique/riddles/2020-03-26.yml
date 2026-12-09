@@ -1,0 +1,32 @@
+date: 2020-03-26
+review: ai
+
+fr: >-
+  Sur cette figure est représenté un mur à cinq niveaux construit avec 13 briques. Combien de briques faut-il pour
+  construire un mur sur le même modèle mais à 100 niveaux ?
+en: >-
+  This figure shows a wall of five levels built with 13 bricks. How many bricks are needed to build a wall on the
+  same pattern but with 100 levels?
+answer: "250 bricks"
+why: >-
+  The levels alternate between 3 bricks and 2 bricks, so 100 levels make 50 of each: 50 × 3 + 50 × 2 = 250 bricks.
+official: "250 briques."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><rect x="34" y="5" width="44" height="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="78" y="5" width="44" height="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="122" y="5" width="44" height="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="56" y="27" width="44" height="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="100" y="27" width="44" height="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="34" y="49" width="44" height="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="78" y="49" width="44" height="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="122" y="49" width="44" height="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="56" y="71" width="44" height="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="100" y="71" width="44" height="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="34" y="93" width="44" height="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="78" y="93" width="44" height="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="122" y="93" width="44" height="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A wall of five rows of bricks of the same size. The bottom, middle and top rows each have 3 bricks side by side;
+  the second and fourth rows each have 2 bricks, shifted by half a brick, with an empty half-brick space at each
+  end. 13 bricks in all.

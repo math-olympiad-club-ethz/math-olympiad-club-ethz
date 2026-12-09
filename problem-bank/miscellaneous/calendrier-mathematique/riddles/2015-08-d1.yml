@@ -1,0 +1,17 @@
+date: 2015-08, week 32
+review: ai
+
+fr: >-
+  Un cube d'arête n cm est peint, puis découpé en n^{3} petits cubes d'arête 1 cm. Ainsi certains de ces petits
+  cubes n'ont aucune face peinte, d'autres en ont une, deux ou trois. Pour quel nombre n le nombre de cubes qui
+  n'ont pas de face peinte est-il égal à celui des cubes qui n'ont qu'une seule face peinte ?
+en: >-
+  A cube with edges n cm long is painted, then cut into n^{3} small cubes with edges 1 cm long. So some of these
+  small cubes have no painted face, and others have one, two or three. For which number n is the number of cubes
+  with no painted face equal to the number of cubes with only one painted face?
+answer: "n = 8"
+why: >-
+  The cubes with no painted face form the inner cube, (n − 2)^{3} of them; those with exactly one painted face lie
+  in the middle of the six faces, 6(n − 2)^{2} of them. These are equal when n − 2 = 6, that is n = 8 (216 of
+  each).
+official: "n = 8."

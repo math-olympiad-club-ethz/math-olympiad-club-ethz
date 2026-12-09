@@ -1,31 +1,35 @@
 """The riddles of the website's Miscellaneous corner: one small problem a day, to be done in one's head.
 
-They are those of a wall calendar, the Calendrier mathématique, of several years: problem-bank/miscellaneous/calendar-YYYY/
-MM.yml, one file per month that we have (the month's text, then a riddle for each weekday): all of 2020, and the months
-of 2019 and 2021 that the publisher shows online.  And calendar-YYYY/defis.yml: the challenge of each week of that year's
-calendar, as Images des Mathématiques published it with the authors' solution (one a week, no day of its own: a month and
-its rank in the month, n), those not already in a month's file.  The home page shows one a day, the same for every visitor: the build puts the
-riddles in an order mixed once and for all (in_order) and writes each to site/static/riddles/<place>.json; the page
-takes the one whose place is the number of the day, modulo how many there are (site/static/js/riddle.js), so none comes
-back before all have been shown.  riddles.html lists them all, month by month, the years of a month together.
+They are those of a wall calendar, the Calendrier mathématique, of several years, in problem-bank/miscellaneous/
+calendrier-mathematique/: riddles/, one file per riddle, named after its date (2020-01-06.yml; 2016-06-d4.yml for the 4th
+weekly challenge of June 2016, whose day in the calendar is not known), and texts/, the text that opens each month
+(2020-01.txt).  Each file starts with the same two-line header:
 
-A riddle in a month's file:
+    date: 2020-01-06            the riddle's date in the calendar (a challenge: 2016-06, week 26; a text: 2020-01)
+    review: ai                  ai, or human once a person has checked it
 
-    - day: 7
-      fr: the statement as printed
-      en: the statement in English, which is what the website shows
-      answer: the answer, short
-      why: a sentence or two that justify it        (optional)
-      official: the answer as the calendar prints it (optional: kept for checking, not shown)
-      note: where "en" departs from the print, and why (optional, not shown: a misprint put right, a word the answer needs)
-      figure: <svg ...>...</svg>                     (optional: the drawing the statement needs)
-      figure-alt: what the drawing shows, in words   (optional: read out to a visitor who cannot see it)
-      hold: why it is not shown yet                  (optional: a riddle on hold stays in its file, off the website)
+then, in a riddle's file:
+
+    fr: the statement as printed
+    en: the statement in English, which is what the website shows
+    answer: the answer, short
+    why: a sentence or two that justify it        (optional)
+    official: the answer as the calendar prints it (optional: kept for checking, not shown)
+    figure: <svg ...>...</svg>                     (optional: the drawing the statement needs)
+    figure-alt: what the drawing shows, in words   (optional: read out to a visitor who cannot see it)
+    hold: why it is not shown yet                  (optional: a riddle on hold stays in its file, off the website)
+
+and in a text's file the French (its title, then its paragraphs), a line "---", and the English in the same way.
 
 Text may carry ^{...} for an exponent and _{...} for an index, nothing else: no HTML.  A figure is one <svg> element
 of plain shapes, with no style of its own (the pages forbid inline styles): site.css gives it its colours.
 
-    python3 -m bank.riddles          checks every month's file and says how many riddles are shown, how many on hold
+The home page shows one a day, the same for every visitor: the build puts the riddles in an order mixed once and for
+all (in_order) and writes each to site/static/riddles/<place>.json; the page takes the one whose place is the number of
+the day, modulo how many there are (site/static/js/riddle.js), so none comes back before all have been shown.
+riddles.html lists them all, month by month, the years of a month together.
+
+    python3 -m bank.riddles          checks every file and says how many riddles are shown, how many on hold
 """
 import datetime
 import glob
@@ -48,55 +52,46 @@ FIGURE_ATTRIBUTES = {"xmlns", "viewBox", "x", "y", "x1", "y1", "x2", "y2", "cx",
                      "font-size", "font-style", "font-weight", "text-anchor", "dominant-baseline", "dx", "dy", "opacity", "fill-opacity"}
 FIGURE_CLASSES = {"shade", "shade2"}
 PAINTS = {"none", "currentColor"}
+REVIEWS = {"ai", "human"}                 # who has checked a file: an AI, or a person
 
 
 def load(folder=None):
-    """Every riddle of the calendars in `folder` (calendar-YYYY/MM.yml), year after year and in the order of each year:
-    [{id, year, month, day, fr, en, answer, why, figure, alt, hold}], and the months' texts: {(year, month): {title: {fr,
-    en}, text: {fr, en}}}.  ValueError when a file cannot be read as the shape above (what is wrong in a riddle that was
-    read is said by errors())."""
+    """Every riddle in `folder`/riddles, in the calendars' order: [{id, year, month, day, n, date, review, fr, en, answer,
+    why, figure, alt, hold}] (day None for a weekly challenge, n None for a day's riddle); and the months' texts in
+    `folder`/texts: {(year, month): {date, review}}.  ValueError when a file is misnamed or cannot be read as above
+    (what is wrong in a file that was read is said by errors())."""
     folder = folder or paths.RIDDLES_DIR
-    riddles, months = [], {}
-    for path in sorted(glob.glob(os.path.join(folder, "calendar-[0-9][0-9][0-9][0-9]", "[0-9][0-9].yml"))):
+    riddles, texts = [], {}
+    for path in sorted(glob.glob(os.path.join(folder, "riddles", "*"))):
         name = os.path.relpath(path, paths.REPO)
-        year, month = int(os.path.basename(os.path.dirname(path))[-4:]), int(os.path.basename(path)[:2])
+        got = re.fullmatch(r"(\d{4})-(\d\d)-(?:(\d\d)|d(\d))\.yml", os.path.basename(path))
+        if not got:
+            raise ValueError(f"{name}: a riddle's file is named after its date, YYYY-MM-DD.yml (YYYY-MM-dN.yml for the n-th weekly challenge of a month)")
         try:
             with open(path, encoding="utf-8") as f:
                 # every value as the text it is written as: YAML would otherwise read the answer "No" as false, "9:57"
                 # as 597 (minutes) and "7.50" as 7.5
-                data = yaml.load(f, Loader=yaml.BaseLoader)
+                r = yaml.load(f, Loader=yaml.BaseLoader)
         except (OSError, yaml.YAMLError) as err:
             raise ValueError(f"{name}: {err}")
-        if not isinstance(data, dict) or not isinstance(data.get("riddles"), list) or data.get("month") != str(month):
-            raise ValueError(f"{name}: needs \"month: {month}\" and a list \"riddles:\"")
-        paragraphs = lambda value: "\n".join(" ".join(p.split()) for p in str(value or "").split("\n") if p.strip())
-        both = lambda value: {k: paragraphs(v) for k, v in value.items()} if isinstance(value, dict) else {}
-        months[(year, month)] = {"title": both(data.get("title")), "text": both(data.get("text"))}
-        for r in data["riddles"]:
-            if not isinstance(r, dict) or not str(r.get("day", "")).isdigit():
-                raise ValueError(f"{name}: every riddle needs its \"day:\", a number")
-            day = int(r["day"])
-            text = lambda key: " ".join(str(r.get(key) or "").split()) if isinstance(r.get(key), (str, type(None))) else ""   # one paragraph, whatever the file's line breaks
-            riddles.append({"id": f"{year}-{month:02d}-{day:02d}", "year": year, "month": month, "day": day, "fr": text("fr"), "en": text("en"),
-                            "answer": text("answer"), "why": text("why"), "figure": text("figure"), "alt": text("figure-alt"), "hold": text("hold")})
-    for path in sorted(glob.glob(os.path.join(folder, "calendar-[0-9][0-9][0-9][0-9]", "defis.yml"))):
+        if not isinstance(r, dict):
+            raise ValueError(f"{name}: needs its header (date:, review:) and its keys (en:, answer:, ...)")
+        text = lambda key: " ".join(str(r.get(key) or "").split()) if isinstance(r.get(key), (str, type(None))) else ""   # one paragraph, whatever the file's line breaks
+        year, month = int(got[1]), int(got[2])
+        day, n = (int(got[3]), None) if got[3] else (None, int(got[4]))
+        riddles.append({"id": os.path.basename(path)[:-4], "year": year, "month": month, "day": day, "n": n, "date": text("date"),
+                        "review": text("review"), "fr": text("fr"), "en": text("en"), "answer": text("answer"), "why": text("why"),
+                        "figure": text("figure"), "alt": text("figure-alt"), "hold": text("hold")})
+    riddles.sort(key=lambda r: (r["year"], r["month"], r["day"] or 40 + r["n"]))
+    for path in sorted(glob.glob(os.path.join(folder, "texts", "*"))):
         name = os.path.relpath(path, paths.REPO)
-        year = int(os.path.basename(os.path.dirname(path))[-4:])
-        try:
-            with open(path, encoding="utf-8") as f:
-                data = yaml.load(f, Loader=yaml.BaseLoader)
-        except (OSError, yaml.YAMLError) as err:
-            raise ValueError(f"{name}: {err}")
-        if not isinstance(data, dict) or not isinstance(data.get("defis"), list):
-            raise ValueError(f"{name}: needs a list \"defis:\"")
-        for r in data["defis"]:
-            if not isinstance(r, dict) or not str(r.get("month", "")).isdigit() or not str(r.get("n", "")).isdigit():
-                raise ValueError(f"{name}: every challenge needs its \"month:\" and its rank \"n:\", numbers")
-            month, n = int(r["month"]), int(r["n"])
-            text = lambda key: " ".join(str(r.get(key) or "").split()) if isinstance(r.get(key), (str, type(None))) else ""
-            riddles.append({"id": f"{year}-{month:02d}-d{n}", "year": year, "month": month, "day": None, "n": n, "fr": text("fr"), "en": text("en"),
-                            "answer": text("answer"), "why": text("why"), "figure": text("figure"), "alt": text("figure-alt"), "hold": text("hold")})
-    return riddles, months
+        got = re.fullmatch(r"(\d{4})-(\d\d)\.txt", os.path.basename(path))
+        if not got:
+            raise ValueError(f"{name}: a month's text is named after its month, YYYY-MM.txt")
+        with open(path, encoding="utf-8") as f:
+            head = dict(re.findall(r"^(date|review): *(.*)$", f.read().split("\n\n", 1)[0], re.M))
+        texts[(int(got[1]), int(got[2]))] = {"date": head.get("date", "").strip(), "review": head.get("review", "").strip()}
+    return riddles, texts
 
 
 def figure_errors(svg):
@@ -121,15 +116,24 @@ def figure_errors(svg):
     return errors
 
 
-def errors(riddles):
-    """[message] for every riddle that cannot be shown as it is (one on hold is not checked for its answer)."""
+def errors(riddles, texts=None):
+    """[message] for every riddle that cannot be shown as it is (one on hold is not checked for its answer), and every
+    month's text whose header is wrong."""
     out, seen = [], set()
+    for (year, month), t in sorted((texts or {}).items()):
+        where = f"the text of {MONTHS[month - 1] if 1 <= month <= 12 else month} {year}"
+        if t["date"] != f"{year}-{month:02d}":
+            out.append(f"{where}: its header says date: {t['date']!r}, its file {year}-{month:02d}")
+        if t["review"] not in REVIEWS:
+            out.append(f"{where}: review: ai or human")
     for r in riddles:
         where = _date(r)
         if r["day"] is None:                                   # a week's challenge: a month and its rank in it
             if not 1 <= r["month"] <= 12 or not 1 <= r["n"] <= 5:
                 out.append(f"{where}: no such challenge")
                 continue
+            if not re.fullmatch(rf"{r['year']}-{r['month']:02d}, week ([1-9]|[1-4]\d|5[0-3])", r["date"]):
+                out.append(f"{where}: its header says date: {r['date']!r}, its file {r['id']} (a challenge: {r['year']}-{r['month']:02d}, week W)")
         else:
             try:
                 weekday = datetime.date(r["year"], r["month"], r["day"]).weekday()
@@ -138,6 +142,10 @@ def errors(riddles):
                 continue
             if weekday > 4:
                 out.append(f"{where}: a Saturday or a Sunday, which have no riddle")
+            if r["date"] != r["id"]:
+                out.append(f"{where}: its header says date: {r['date']!r}, its file {r['id']}")
+        if r["review"] not in REVIEWS:
+            out.append(f"{where}: review: ai or human")
         if r["id"] in seen:
             out.append(f"{where}: twice")
         seen.add(r["id"])
@@ -219,11 +227,11 @@ def by_month(riddles):
 
 def main():
     try:
-        riddles, _ = load()
+        riddles, texts = load()
     except ValueError as err:
         print(err)
         return 1
-    wrong = errors(riddles)
+    wrong = errors(riddles, texts)
     for e in wrong:
         print(e)
     held = [r for r in riddles if r["hold"]]

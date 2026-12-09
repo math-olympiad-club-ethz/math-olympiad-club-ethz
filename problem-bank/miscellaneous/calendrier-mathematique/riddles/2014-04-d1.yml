@@ -1,0 +1,14 @@
+date: 2014-04, week 14
+review: ai
+
+fr: >-
+  Si a, b, c, d et e représentent les âges de 5 personnes et qu’on a a = 2b = 3c = 4d = 6e, quelle est la plus
+  petite valeur possible de a + b + c + d + e ?
+en: >-
+  If a, b, c, d and e are the ages of 5 people and a = 2b = 3c = 4d = 6e, what is the smallest possible value of a
+  + b + c + d + e?
+answer: "27 (ages 12, 6, 4, 3 and 2)"
+why: >-
+  a is a multiple of 2, 3, 4 and 6, hence of 12: a = 12k gives b = 6k, c = 4k, d = 3k, e = 2k and a sum of 27k,
+  smallest for k = 1.
+official: "27."

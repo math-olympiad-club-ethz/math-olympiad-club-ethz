@@ -1,0 +1,76 @@
+date: 2019-03
+review: ai
+
+Le générateur aléatoire
+
+Les tirages aléatoires de nombres interviennent dans de très nombreux domaines : les simulations
+numériques de phénomènes physiques, la cryptographie ou encore les méthodes de Monte-Carlo (voir le
+mois de février). Le procédé qui, à chaque tirage aléatoire, associe un nombre s'appelle une
+variable aléatoire. Avant le tirage, on ne peut pas connaître la valeur qui va sortir.
+
+La loi de probabilité d'une variable aléatoire est l'outil mathématique qui décrit les valeurs que
+peut prendre cette variable, ainsi que la fréquence à laquelle ces valeurs apparaissent. Une
+variable aléatoire peut suivre différentes lois de probabilité, comme une loi uniforme, une loi de
+Poisson, une loi gaussienne, etc. Théoriquement, si l'on sait simuler selon la loi uniforme, on sait
+le faire selon toute autre loi. Concentrons-nous donc sur le tirage de valeurs selon la loi uniforme
+continue sur [0;1]. Le cerveau humain n'est pas du tout performant lorsqu'il s'agit de simuler des
+valeurs selon une loi uniforme. Faisons donc appel à l'ordinateur. A priori cela peut paraître
+absurde, puisque par construction un ordinateur est complètement déterministe (c'est-à-dire dépourvu
+d'aléatoire). L'ordinateur produit en réalité des nombres dits pseudo-aléatoires, au sens où ils
+sont générés de façon déterministe par un programme informatique, mais imitent de façon
+satisfaisante les résultats de tirages aléatoires. Voyons comment sont générés ces nombres
+pseudo-aléatoires.
+
+Il existe différentes méthodes. La plus simple est celle des « générateurs linéaires congruentiels
+». On découpe l'intervalle [0;1] en m morceaux, avec m très grand. On se contente de simuler des
+entiers compris entre 0 et m, puisqu'en divisant chacun de ces entiers par m on obtient les nombres
+souhaités entre 0 et 1. On construit pour cela une suite d'entiers (S_{n}) par récurrence à partir
+d'une graine S_{0}. La valeur S_{n+1} s'obtient en calculant le reste de la division euclidienne de
+aS_{n} + b par m, avec a et b astucieusement choisis. Ce reste est forcément compris entre 0 et m.
+
+Comment évaluer la qualité du générateur pseudo-aléatoire ? Pour cela on utilise des critères
+statistiques afin de s'assurer que l'on ne parvient pas à distinguer le comportement statistique des
+nombres ainsi générés de celui de variables aléatoires uniformes. Parmi les propriétés pertinentes,
+on pourra ainsi vérifier que la densité des points est uniforme ou encore que les tirages ne sont
+pas corrélés (autrement dit, que le fait de savoir où se trouve un point ne donne pas d'information
+sur la place d'un autre). En fait, le comportement statistique des générateurs congruentiels n'est
+pas très satisfaisant car ils sont périodiques. Une perspective d'avenir ? L'aléatoire étant
+intrinsèquement présent en physique quantique, pour générer des nombres vraiment aléatoires,
+pourquoi ne pas utiliser un ordinateur quantique ?
+
+---
+
+The Random Generator
+
+Random draws of numbers come into a great many fields: numerical simulations of physical phenomena,
+cryptography, or Monte Carlo methods (see the month of February). The process that assigns a number
+to each random draw is called a random variable. Before the draw, the value that will come out
+cannot be known.
+
+The probability distribution of a random variable is the mathematical tool that describes the values
+this variable can take, and how often these values appear. A random variable can follow different
+probability distributions, such as a uniform distribution, a Poisson distribution, a Gaussian
+distribution, and so on. In theory, if we know how to simulate the uniform distribution, we know how
+to simulate any other distribution. So let us concentrate on drawing values according to the
+continuous uniform distribution on [0;1]. The human brain is not at all good at simulating values
+according to a uniform distribution, so let us call on the computer. At first sight this may seem
+absurd, since by construction a computer is completely deterministic (that is, devoid of
+randomness). In fact the computer produces so-called pseudo-random numbers, in the sense that they
+are generated deterministically by a computer program, but imitate the results of random draws
+satisfactorily. Let us see how these pseudo-random numbers are generated.
+
+There are various methods. The simplest is that of “linear congruential generators”. The interval
+[0;1] is cut into m pieces, with m very large. It is enough to simulate integers between 0 and m,
+since dividing each of these integers by m gives the desired numbers between 0 and 1. To do so, a
+sequence of integers (S_{n}) is built by recurrence from a seed S_{0}. The value S_{n+1} is obtained
+by computing the remainder of the Euclidean division of aS_{n} + b by m, with a and b cleverly
+chosen. This remainder necessarily lies between 0 and m.
+
+How can the quality of the pseudo-random generator be assessed? Statistical criteria are used to
+make sure that the statistical behaviour of the numbers generated in this way cannot be told apart
+from that of uniform random variables. Among the relevant properties, we can thus check that the
+density of the points is uniform, or that the draws are not correlated (in other words, that knowing
+where one point lies gives no information about the position of another). In fact, the statistical
+behaviour of congruential generators is not very satisfactory, because they are periodic. A prospect
+for the future? Since randomness is intrinsically present in quantum physics, why not use a quantum
+computer to generate truly random numbers?

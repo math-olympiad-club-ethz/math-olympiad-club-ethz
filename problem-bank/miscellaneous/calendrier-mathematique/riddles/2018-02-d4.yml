@@ -1,0 +1,15 @@
+date: 2018-02, week 8
+review: ai
+
+fr: >-
+  Soit p = 2 × 3 × 5 × 7 × … le produit de tous les nombres premiers inférieurs ou égaux à 2018 et q = 3 × 5 × 7 ×
+  9 × … le produit de tous les nombres impairs inférieurs ou égaux à 2017. Quel est le chiffre des dizaines du
+  produit pq ?
+en: >-
+  Let p = 2 × 3 × 5 × 7 × … be the product of all the prime numbers less than or equal to 2018, and q = 3 × 5 × 7
+  × 9 × … the product of all the odd numbers less than or equal to 2017. What is the tens digit of the product pq?
+answer: "5"
+why: >-
+  p and q are both multiples of 5, so pq is a multiple of 25; it is even, because of the 2 in p, but not a
+  multiple of 4, since q is odd. So pq is a multiple of 50 but not of 100: it ends in 50, and its tens digit is 5.
+official: "5."

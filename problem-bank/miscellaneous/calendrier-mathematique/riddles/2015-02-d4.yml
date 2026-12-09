@@ -1,0 +1,34 @@
+date: 2015-02, week 9
+review: ai
+
+fr: "L'hexagone et le pentagone sont réguliers. Trouver la mesure de l'angle FAG."
+en: "The hexagon and the pentagon are regular. Find the size of the angle FAG."
+answer: "24°"
+why: >-
+  The two polygons share the side EF, so FA = FE = FG. At F the hexagon’s angle of 120° and the pentagon’s angle
+  of 108° leave 360° − 120° − 108° = 132° for the angle AFG, so the two equal angles of the isosceles triangle AFG
+  measure (180° − 132°)/2 = 24°.
+official: "FAG = 24°."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204.3 164.71"><polygon points="48,108.07 22,63.03 48,18
+  100,18 126,63.03 100,108.07" stroke="currentColor" fill="none" stroke-width="1.5"
+  stroke-linejoin="round"/><polyline points="126,63.03 176.86,73.84 182.3,125.56 134.79,146.71 100,108.07"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="48" y1="108.07"
+  x2="134.79" y2="146.71" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M69 108.07 A21 21 0 0 1
+  67.18 116.61" stroke="currentColor" fill="none" stroke-width="1"/><text x="40" y="118.07" font-size="12"
+  font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">A</text><text x="13" y="67.03"
+  font-size="12" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">B</text><text x="42"
+  y="13" font-size="12" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">C</text><text
+  x="106" y="13" font-size="12" font-style="italic" fill="currentColor" stroke="none"
+  text-anchor="middle">D</text><text x="134" y="57.03" font-size="12" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="middle">E</text><text x="109" y="111.07" font-size="12" font-style="italic"
+  fill="currentColor" stroke="none" text-anchor="middle">F</text><text x="134.79" y="160.71" font-size="12"
+  font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">G</text><text x="191.3" y="133.56"
+  font-size="12" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">H</text><text
+  x="185.86" y="73.84" font-size="12" font-style="italic" fill="currentColor" stroke="none"
+  text-anchor="middle">I</text></svg>
+figure-alt: >-
+  A regular hexagon ABCDEF with its side AF horizontal at the bottom: A bottom left, B on the left, C top left, D
+  top right, E on the right, F bottom right. A regular pentagon EIHGF is built outside the hexagon on its side EF:
+  I to the right of E, H further down on the right, and G at the bottom, below and to the right of F. The segment
+  AG is drawn, and the angle FAG at A, between AF and AG, is marked with a small arc.

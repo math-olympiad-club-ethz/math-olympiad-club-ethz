@@ -1,0 +1,26 @@
+date: 2014-02, week 8
+review: ai
+
+fr: "Les points L, M et N sont les milieux des arêtes du cube. Combien mesure l’angle LMN ?"
+en: >-
+  The points L, M and N are the midpoints of the edges of the cube. What is the size of the angle LMN?
+answer: "120°"
+why: >-
+  L, M and N are three consecutive corners of the regular hexagon cut out of the cube by the plane through its
+  centre perpendicular to a long diagonal (this plane passes through the midpoints of six edges), and the angles
+  of a regular hexagon are 120°.
+official: "120°."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 238"><path d="M30 90L150 90M150 90L150 210M150 210L30
+  210M30 210L30 90M90 15L210 15M210 15L210 135M210 135L90 135M90 135L90 15M30 90L90 15M150 90L210 15M150 210L210
+  135M30 210L90 135" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round"/><circle cx="90"
+  cy="210" r="3" fill="currentColor" stroke="none"/><circle cx="150" cy="150" r="3" fill="currentColor"
+  stroke="none"/><circle cx="180" cy="52.5" r="3" fill="currentColor" stroke="none"/><text x="90" y="231"
+  font-size="16" font-style="italic" text-anchor="middle" fill="currentColor" stroke="none">L</text><text x="162"
+  y="156" font-size="16" font-style="italic" fill="currentColor" stroke="none">M</text><text x="171" y="53.5"
+  font-size="16" font-style="italic" text-anchor="end" fill="currentColor" stroke="none">N</text></svg>
+figure-alt: >-
+  A cube drawn in oblique perspective, with all twelve edges drawn as full lines: the front face is a square at
+  the bottom left, and the back face is the same square shifted up and to the right. Three points are marked with
+  dots: L, the midpoint of the bottom edge of the front face; M, the midpoint of the right-hand vertical edge of
+  the front face; N, the midpoint of the top edge that runs back from the top right corner of the front face.

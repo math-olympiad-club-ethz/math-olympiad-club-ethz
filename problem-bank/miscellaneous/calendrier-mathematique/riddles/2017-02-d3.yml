@@ -1,0 +1,18 @@
+date: 2017-02, week 7
+review: ai
+
+fr: >-
+  Les pieuvres de la cour de Poséidon ont 6, 7 ou 8 tentacules. Celles qui ont 7 tentacules mentent toujours, les
+  autres disent la vérité. Un jour, 4 des pieuvres discutent entre elles. La pieuvre bleue a dit qu'à elles
+  quatre, elles possèdent 28 tentacules. La verte a dit qu'elles en ont 27, la jaune 26 et la rouge 25. Si l'on
+  sait que l'une d'entre elles dit la vérité, de quelle couleur est-elle ?
+en: >-
+  The octopuses of Poseidon’s court have 6, 7 or 8 tentacles. Those with 7 tentacles always lie; the others tell
+  the truth. One day, 4 of the octopuses are talking together. The blue octopus said that the four of them have 28
+  tentacles in all. The green one said that they have 27, the yellow one 26 and the red one 25. If we know that
+  one of them is telling the truth, what colour is it?
+answer: "Green"
+why: >-
+  The four claims differ, so only one octopus tells the truth and the other three have 7 tentacles each, 21 in
+  all. The truthful one has 6 or 8, which makes 27 or 29 in total, and only 27 was claimed, by the green octopus.
+official: "Verte."

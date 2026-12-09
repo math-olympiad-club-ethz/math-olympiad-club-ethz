@@ -1,0 +1,15 @@
+date: 2015-03, week 12
+review: ai
+
+fr: >-
+  Neuf nombres sont écrits en ordre croissant. Le nombre du milieu est la moyenne des neuf nombres. La moyenne des
+  cinq plus grands est 80 et celle des cinq plus petits est 50. Quelle est la valeur de la somme de tous les
+  nombres ?
+en: >-
+  Nine numbers are written in increasing order. The middle number is the mean of the nine numbers. The mean of the
+  five largest is 80 and that of the five smallest is 50. What is the sum of all the numbers?
+answer: "585"
+why: >-
+  The five largest add up to 400 and the five smallest to 250. Together they count each number once and the middle
+  number m twice, and the nine add up to 9m, so 650 = 10m, m = 65 and the sum is 9 × 65 = 585.
+official: "585."

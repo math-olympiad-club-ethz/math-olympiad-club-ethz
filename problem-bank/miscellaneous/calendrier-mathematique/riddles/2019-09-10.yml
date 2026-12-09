@@ -1,0 +1,14 @@
+date: 2019-09-10
+review: ai
+
+fr: >-
+  En sommant puis en soustrayant 44 et 18, on obtient deux nombres positifs s'écrivant avec les mêmes chiffres
+  mais en inversant leur ordre. Combien de paires d'entiers positifs vérifient cette propriété ?
+en: >-
+  Adding and then subtracting 44 and 18 gives 62 and 26, two two-digit numbers written with the same digits in reverse
+  order. How many pairs of positive integers do the same?
+answer: "16"
+why: >-
+  If a + b = 10p + q and a − b = 10q + p, then a = 11(p + q)/2 and b = 9(p − q)/2, so p > q ≥ 1 with p − q even.
+  That leaves 7 + 5 + 3 + 1 = 16 choices (p − q = 2, 4, 6 or 8), from 22 and 9 (31 and 13) to 88 and 9 (97 and
+  79), with 44 and 18 among them.

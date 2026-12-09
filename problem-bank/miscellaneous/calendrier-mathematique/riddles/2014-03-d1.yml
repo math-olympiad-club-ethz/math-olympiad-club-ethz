@@ -1,0 +1,11 @@
+date: 2014-03, week 10
+review: ai
+
+fr: >-
+  Déterminer tous les couples (a, b) d’entiers positifs qui satisfont l’équation a^{2} + 10b = 2010.
+en: "Find all pairs (a, b) of positive integers that satisfy the equation a^{2} + 10b = 2010."
+answer: "(10, 191), (20, 161), (30, 111) and (40, 41)"
+why: >-
+  a^{2} = 10(201 − b) is a multiple of 10, so a is a multiple of 10: a = 10x and b = 201 − 10x^{2}. Since b ≥ 1,
+  x^{2} ≤ 20, so x = 1, 2, 3 or 4.
+official: "(10, 191), (20, 161), (30, 111) et (40, 41)."

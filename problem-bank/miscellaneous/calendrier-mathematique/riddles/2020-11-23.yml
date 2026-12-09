@@ -1,0 +1,14 @@
+date: 2020-11-23
+review: ai
+
+fr: >-
+  Le pentagone ABECD est formé d’un carré ABCD dont les côtés mesurent 8 cm et d’un triangle BEC tel que EB = EC.
+  Si ce pentagone a une aire égale à 90 cm^{2}, quelle est l’aire du triangle ECA ?
+en: >-
+  The pentagon ABECD is made up of a square ABCD whose sides measure 8 cm and a triangle BEC such that EB = EC. If
+  this pentagon has an area of 90 cm^{2}, what is the area of the triangle ECA?
+answer: "42 cm^{2}"
+why: >-
+  The triangle BEC has area 90 − 64 = 26, so E is 6.5 cm from the side BC; being on the perpendicular bisector of
+  BC, it is 4 cm from the line AB. Then area(ECA) = area(ABC) + area(BEC) − area(ABE) = 32 + 26 − 16 = 42.
+official: "42 cm^{2}."

@@ -1,0 +1,16 @@
+date: 2019-03, week 9
+review: ai
+
+fr: >-
+  Nous disposons de 9 pièces de monnaie à première vue toutes identiques. En réalité huit sont authentiques et de
+  poids égal mais une est fausse et plus légère que les autres. Est-il possible d'identifier la fausse pièce en
+  n'effectuant que deux pesées sur une balance à plateaux ?
+en: >-
+  We have 9 coins that at first sight all look the same. In fact eight are genuine and of equal weight, but one is
+  fake and lighter than the others. Is it possible to find the fake coin with only two weighings on a pan balance?
+answer: "Yes"
+why: >-
+  Put three coins in each pan: the fake coin is in the lighter pan or, if they balance, among the three left
+  aside. Then weigh two of those three against each other: the lighter one is fake or, if they balance, it is the
+  third.
+official: "Oui."

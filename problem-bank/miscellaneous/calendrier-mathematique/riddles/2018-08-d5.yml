@@ -1,0 +1,19 @@
+date: 2018-08, week 35
+review: ai
+
+fr: >-
+  Pendant ses vacances, Pierre a nagé 12 fois, a joué au football 8 fois le matin, 9 fois l'après-midi et a fait
+  du vélo 15 fois. Il a toujours réalisé une activité le matin et une autre différente l'après-midi. Il n'a jamais
+  fait de natation le matin et de cyclisme l'après-midi, ni de football le matin et de natation l'après-midi.
+  Combien de jours de vacances a eu Pierre ?
+en: >-
+  During his holidays, Pierre swam 12 times, played football 8 times in the morning and 9 times in the afternoon,
+  and went cycling 15 times. He always did one activity in the morning and a different one in the afternoon. He
+  never swam in the morning and cycled in the afternoon, nor played football in the morning and swam in the
+  afternoon. How many days of holiday did Pierre have?
+answer: "22 days"
+why: >-
+  Every day holds exactly two activities, and there were 12 + 8 + 9 + 15 = 44 of them, so there were 22 days. Such
+  holidays exist: 8 days of football then cycling, 7 of swimming then football, 5 of cycling then swimming and 2
+  of cycling then football.
+official: "22 jours."

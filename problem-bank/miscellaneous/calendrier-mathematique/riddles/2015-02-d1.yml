@@ -1,0 +1,17 @@
+date: 2015-02, week 6
+review: ai
+
+fr: >-
+  Mon numéro de téléphone est ABCDEFGHIJ. Chaque lettre représente un chiffre différent, de sorte que : A > B > C,
+  D > E > F et G > H > I > J. De plus, D, E, F sont des chiffres pairs consécutifs, G, H, I, J sont des chiffres
+  impairs consécutifs et A + B + C = 9. Combien vaut A ?
+en: >-
+  My telephone number is ABCDEFGHIJ. Each letter stands for a different digit, so that A > B > C, D > E > F and G
+  > H > I > J. Moreover, D, E, F are consecutive even digits, G, H, I, J are consecutive odd digits, and A + B + C
+  = 9. What is A?
+answer: "A = 8"
+why: >-
+  The ten letters use all ten digits. The odd digit that G, H, I, J leave over is 1 or 9, and it must be 1 since A
+  + B + C = 9; the two even digits that D, E, F leave over then add up to 8, and of the pairs they can leave (6
+  and 8, 0 and 8, 0 and 2) only 0 and 8 do. So A, B, C are 8, 1, 0.
+official: "A = 8."

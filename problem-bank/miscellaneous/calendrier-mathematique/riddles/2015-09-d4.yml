@@ -1,0 +1,14 @@
+date: 2015-09, week 39
+review: ai
+
+fr: >-
+  Trois nombres premiers ont les formes suivantes : AA, BAB et AAAC. En sachant que chaque lettre représente un
+  chiffre différent, quelles sont les valeurs possibles pour B ?
+en: >-
+  Three prime numbers have the following forms: AA, BAB and AAAC. Given that each letter stands for a different
+  digit, what are the possible values of B?
+answer: "B = 3 or B = 9"
+why: >-
+  AA = 11 × A is prime only for A = 1. Among 1110 to 1119 only 1117 is prime, so C = 7, and among the numbers B1B
+  only 313 and 919 are prime.
+official: "B = 3 ou B = 9."

@@ -1,0 +1,14 @@
+date: 2020-08-19
+review: ai
+
+fr: >-
+  Combien de nombres premiers de la forme 2^{2^{n}} + 9 existe-t-il, avec n un entier positif ? (Note : a^{b^{c}}
+  signifie a^{(b^{c})}.)
+en: >-
+  How many prime numbers of the form 2^{2^{n}} + 9 are there, with n a non-negative integer? (Note: a^{b^{c}}
+  means a^{(b^{c})}.)
+answer: "Two: 11 (n = 0) and 13 (n = 1)."
+why: >-
+  For n ≥ 2, 2^{2^{n}} is a power of 16 and ends in 6, so 2^{2^{n}} + 9 ends in 5 and is a multiple of 5 larger
+  than 5. That leaves n = 0 (2 + 9 = 11) and n = 1 (4 + 9 = 13), both prime.
+official: "Seulement deux nombres."

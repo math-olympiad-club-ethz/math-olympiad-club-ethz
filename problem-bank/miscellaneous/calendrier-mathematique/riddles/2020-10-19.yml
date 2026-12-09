@@ -1,0 +1,15 @@
+date: 2020-10-19
+review: ai
+
+fr: >-
+  Quel est le plus petit nombre entier positif à trois chiffres vérifiant que la somme de ce nombre avec le nombre
+  obtenu en inversant l’ordre de ses chiffres, soit un nombre composé uniquement de chiffres impairs ?
+en: >-
+  What is the smallest three-digit positive integer such that the sum of this number and the number obtained by
+  reversing the order of its digits is a number made up only of odd digits?
+answer: "209"
+why: >-
+  Write the number with digits a, b, c. The tens digit of the sum is 2b plus a carry, so the units must carry: a +
+  c is odd and at least 11. Then b ≤ 4, so that no carry reaches the hundreds. The smallest choice is a = 2, c =
+  9, b = 0: 209 + 902 = 1111.
+official: "209."

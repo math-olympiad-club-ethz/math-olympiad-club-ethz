@@ -1,0 +1,17 @@
+date: 2014-01, week 2
+review: ai
+
+fr: >-
+  Ecrire les entiers de 1 à 2014 dans une liste. Ensuite, remplacer chacun de ces nombres par la somme de ses
+  chiffres. Effectuer ces substitutions jusqu’à avoir 2014 nombres à un seul chiffre. Entre le nombre 1 et le
+  nombre 2, lequel apparaît le plus de fois dans la liste finale ?
+en: >-
+  Write the integers from 1 to 2014 in a list. Then replace each of these numbers by the sum of its digits. Keep
+  making these replacements until you have 2014 one-digit numbers. Of the numbers 1 and 2, which one appears more
+  often in the final list?
+answer: "Neither: they appear the same number of times (224 each)"
+why: >-
+  Replacing a number by the sum of its digits keeps its remainder on division by 9, so the final 1s come from 1,
+  10, 19, ..., 2008 and the final 2s from 2, 11, 20, ..., 2009. Since 2007 = 9 × 223, each of these lists has 224
+  numbers.
+official: "Les deux nombres apparaissent le même nombre de fois."

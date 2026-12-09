@@ -1,0 +1,11 @@
+date: 2020-05-29
+review: ai
+
+fr: >-
+  Combien existe-t-il de nombres entiers positifs à six chiffres multiples de 154 et se terminant par 154 ?
+en: "How many positive six-digit integers are there that are multiples of 154 and end in 154?"
+answer: "11"
+why: >-
+  Such a number is 1000k + 154 with 100 ≤ k ≤ 999, and it is a multiple of 154 = 2 × 7 × 11 exactly when 1000k is,
+  i.e. when 77 divides k. The multiples of 77 from 154 = 77 × 2 to 924 = 77 × 12 give 11 numbers.
+official: "11 nombres."

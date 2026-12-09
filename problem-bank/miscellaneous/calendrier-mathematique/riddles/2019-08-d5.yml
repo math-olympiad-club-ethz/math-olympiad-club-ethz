@@ -1,0 +1,12 @@
+date: 2019-08, week 35
+review: ai
+
+fr: >-
+  Trouver le plus petit entier n tel que si on lui rajoute un 2 à gauche et un 1 à droite, on obtienne 33 × n.
+en: >-
+  Find the smallest integer n such that writing a 2 on its left and a 1 on its right gives 33 × n.
+answer: "87 (2871 = 33 × 87)"
+why: >-
+  If n has m digits, the new number is 2 × 10^{m+1} + 10n + 1, so 23n = 2 × 10^{m+1} + 1. For m = 1 this is 201,
+  not a multiple of 23; for m = 2 it is 2001 = 23 × 87, and 87 has two digits.
+official: "n = 87."

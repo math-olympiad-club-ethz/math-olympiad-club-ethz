@@ -1,0 +1,27 @@
+date: 2019-03-01
+review: ai
+
+fr: "Si BAD = α, AB = AC et AD = AE. Combien mesure l'angle CDE ?"
+en: "If angle BAD = α, AB = AC and AD = AE, what is the size of angle CDE?"
+answer: "α/2"
+why: >-
+  Let β be the equal angles at B and C, and γ the equal angles ADE and AED. The exterior angle ADC of triangle ABD
+  is α + β, and it is also γ + CDE; the exterior angle AED of triangle DEC gives γ = CDE + β. So α + β = CDE + β +
+  CDE, and CDE = α/2.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 132"><polygon points="100 18 36 114 164 114"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="100" y1="18" x2="110.24"
+  y2="114" stroke="currentColor" fill="none" stroke-width="1"/><line x1="110.24" y1="114" x2="153.55" y2="98.33"
+  stroke="currentColor" fill="none" stroke-width="1"/><path d="M91.12 31.31 A16 16 0 0 0 101.7 33.91"
+  stroke="currentColor" fill="none" stroke-width="1"/><text x="93.56" y="48.42" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">α</text><text x="100" y="12" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">A</text><text x="28" y="118" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">B</text><text x="172" y="118" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">C</text><text x="110.24" y="129" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">D</text><text x="162.55" y="97.33" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">E</text></svg>
+figure-alt: >-
+  A triangle ABC with A at the top and the side BC horizontal at the bottom, B on the left and C on the right,
+  with AB = AC. D is a point of [BC] a little to the right of its midpoint, and E a point of [AC] near C, with AE
+  = AD. The segments [AD] and [DE] are drawn. The angle BAD, between AB and AD, is marked with an arc and labelled
+  α.

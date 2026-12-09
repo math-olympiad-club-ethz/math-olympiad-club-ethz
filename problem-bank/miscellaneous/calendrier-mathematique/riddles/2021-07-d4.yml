@@ -1,0 +1,12 @@
+date: 2021-07, week 29
+review: ai
+
+fr: >-
+  Est-il possible que le carré d'un nombre entier se termine par deux fois le même chiffre impair ?
+en: "Can the square of a whole number end in the same odd digit twice?"
+answer: "No"
+why: >-
+  A square ends in 0, 1, 4, 5, 6 or 9, so the endings to rule out are 11, 55 and 99. An odd square is (2n + 1)^{2}
+  = 4(n^{2} + n) + 1, one more than a multiple of 4, whereas a number ending in 11, 55 or 99 is 3 more than a
+  multiple of 4.
+official: "C'est impossible."

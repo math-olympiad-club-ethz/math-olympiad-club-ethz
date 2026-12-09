@@ -1,0 +1,33 @@
+date: 2020-11-27
+review: ai
+
+fr: "Déterminer l’aire de la zone coloriée."
+en: "Find the area of the coloured region."
+answer: "8 − 8π + 4√(2)π cm^{2} (about 0.64 cm^{2})"
+why: >-
+  The diagonal AC is 4 cm long, so the circle centred at A, which touches the arc of radius 2√(2) centred at C,
+  has radius 4 − 2√(2). The coloured region is the square without the quarter disc centred at C and without the
+  quarter of the small disc that lies in the square: 8 − 2π − π(4 − 2√(2))^{2}/4 = 8 − 8π + 4√(2)π.
+official: "8 − 8π + 4√(2)π cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 175"><path class="shade" d="M 96.42 50 L 155 50 A 100
+  100 0 0 0 84.29 79.29 A 41.42 41.42 0 0 0 96.42 50 Z" stroke="none"/><path class="shade" d="M 55 91.42 L 55 150
+  A 100 100 0 0 1 84.29 79.29 A 41.42 41.42 0 0 1 55 91.42 Z" stroke="none"/><rect x="55" y="50" width="100"
+  height="100" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="55" cy="50" r="41.42"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M 55 150 A 100 100 0 0 1 155 50"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="55" cy="50" r="2" fill="currentColor"
+  stroke="none"/><text x="41" y="45" font-size="12" fill="currentColor" stroke="none">A</text><text x="159" y="46"
+  font-size="12" fill="currentColor" stroke="none">D</text><text x="159" y="164" font-size="12"
+  fill="currentColor" stroke="none">C</text><text x="41" y="164" font-size="12" fill="currentColor"
+  stroke="none">B</text><text x="105" y="166" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">2√2 cm</text><text x="161" y="104" font-size="12" fill="currentColor" stroke="none">2√2
+  cm</text></svg>
+figure-alt: >-
+  A square ABCD with A at the top left, D at the top right, C at the bottom right and B at the bottom left. The
+  right side DC and the bottom side BC each carry the label 2√2 cm (in the print the label of DC is turned to run
+  along the side). A quarter circle with centre C and radius the side of the square is drawn inside the square,
+  from B to D. A full circle is drawn with centre A (A is marked by a dot); it touches the quarter circle at one
+  point, on the diagonal AC, and three quarters of it lie outside the square. The coloured region is the part of
+  the square that lies outside the quarter disc centred at C and outside the disc centred at A: two thin
+  three-cornered pieces with curved sides, one along the side AD with its tip at D, the other along the side AB
+  with its tip at B; they meet at the point where the two circles touch.

@@ -1,0 +1,12 @@
+date: 2016-08, week 32
+review: ai
+
+fr: >-
+  Étant donné un nombre réel x, on note ⌊x⌋ le plus grand entier inférieur ou égal à x, et {x} = x − ⌊x⌋ la partie
+  décimale de x. Trouver tous les nombres non négatifs x pour lesquels ⌊x⌋ × {x} = x.
+en: >-
+  For a real number x, let ⌊x⌋ be the largest integer less than or equal to x, and {x} = x − ⌊x⌋ the fractional
+  part of x. Find all the non-negative numbers x for which ⌊x⌋ × {x} = x.
+answer: "x = 0"
+why: "x = 0 works. If x > 0, then 0 ≤ ⌊x⌋ ≤ x and 0 ≤ {x} < 1, so ⌊x⌋ × {x} < x."
+official: "x = 0."

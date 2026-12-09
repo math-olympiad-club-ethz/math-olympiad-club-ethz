@@ -1,0 +1,30 @@
+date: 2014-01, week 5
+review: ai
+
+fr: >-
+  Les deux arcs de cercle sont égaux. En utilisant seulement deux droites, diviser la figure en deux parties
+  d’aires égales.
+en: >-
+  The two arcs of circles are equal. Using only two straight lines, divide the figure into two parts of equal
+  area.
+answer: >-
+  Call A the top corner, B and C the left and right ends of the base, and D the midpoint of the straight segment
+  from B to A. Cut along BD, then straight from D to C: the triangle DBC is one half of the figure, the rest is
+  the other.
+why: >-
+  The arcs are equal, so what the left arc adds outside the segment BA has the same area as what the right arc
+  takes away inside the segment AC: the figure has the area of the equilateral triangle ABC. The median CD cuts
+  this triangle into two halves, and the half DBC lies inside the figure.
+official: >-
+  Soit D le point milieu de AB, il s’ensuit que l’aire coloriée et celle qui n’est pas coloriée sont égales.
+  [figure : A le sommet, B et C les extrémités de la base ; le triangle DBC est colorié]
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190"><path d="M20 170L180 170A160 160 0 0 1 100
+  31.44A160 160 0 0 0 20 170Z" stroke="currentColor" fill="none" stroke-width="1.5"
+  stroke-linejoin="round"/></svg>
+figure-alt: >-
+  A shape like a sail, with three corners. Its base is a straight horizontal segment. From the left end of the
+  base an arc of a circle rises, bulging outwards, to the top corner, which is above the middle of the base; from
+  the top corner an arc of the same size comes down to the right end of the base, bulging inwards. The three
+  corners are those of an equilateral triangle, and each arc is a sixth of a circle whose radius is a side of that
+  triangle. Nothing is labelled.

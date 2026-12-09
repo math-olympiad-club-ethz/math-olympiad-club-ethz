@@ -1,0 +1,26 @@
+date: 2017-10, week 40
+review: ai
+
+fr: >-
+  Chaque case contient un nombre. Dans les trois cases centrales, le nombre est égal à la moyenne de ses deux
+  voisins. Combien vaut x ?
+en: >-
+  Each cell contains a number. In the three middle cells, the number is equal to the mean of its two neighbours.
+  What is x?
+answer: "32"
+why: >-
+  Since each middle number is the mean of its two neighbours, the five numbers go up by a constant step d: 8, 8 +
+  d, 8 + 2d, 8 + 3d, 8 + 4d. From 8 + 3d = 26, d = 6, so x = 8 + 4 × 6 = 32.
+official: "32."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 52"><rect x="10" y="7" width="38" height="38"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="48" y="7" width="38" height="38"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="86" y="7" width="38" height="38"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="124" y="7" width="38" height="38"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="162" y="7" width="38" height="38"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="29" y="31" font-size="14" fill="currentColor"
+  stroke="none" text-anchor="middle">8</text><text x="143" y="31" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">26</text><text x="181" y="31" font-size="14" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="middle">x</text></svg>
+figure-alt: >-
+  A row of five equal square cells. From left to right they hold 8, nothing, nothing, 26 and x.

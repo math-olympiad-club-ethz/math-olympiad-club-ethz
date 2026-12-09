@@ -1,0 +1,29 @@
+date: 2020-12-15
+review: ai
+
+fr: "Combien vaut x ?"
+en: "What is the value of x?"
+answer: "x = 30°"
+why: >-
+  The angles of a pentagon add up to 540°. The five expressions add up to 450° + 3x (y and z cancel), so 3x = 90°
+  and x = 30°.
+official: "x = 30°."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 235 198"><polygon points="85.35,15.9 223.9,82.2
+  154.2,188.45 49.65,191 15.65,87.3" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M 74.17 27.35
+  A 16 16 0 0 0 99.78 22.81" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M 209.47 75.29 A 16 16
+  0 0 0 215.12 95.58" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M 162.98 175.07 A 16 16 0 0 0
+  138.2 188.84" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M 65.65 190.61 A 16 16 0 0 0 44.67
+  175.8" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M 20.63 102.5 A 16 16 0 0 0 26.83 75.85"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="103.35" y="55.9" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">100° + x − y</text><text x="37.65" y="95.3"
+  font-size="12" fill="currentColor" stroke="none">80° + x − z</text><text x="201.9" y="85.2" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="end">50° + x + z</text><text x="43.65" y="170" font-size="12"
+  fill="currentColor" stroke="none">100° + x + y</text><text x="170.2" y="151.45" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="end">120° − x</text></svg>
+figure-alt: >-
+  A convex pentagon with one vertex at the top, one on the left, one on the right and a horizontal side at the
+  bottom. Each of the five interior angles is marked with a small arc and has its size written next to it, inside
+  the pentagon: top vertex 100° + x − y; left vertex 80° + x − z; right vertex 50° + x + z; bottom left vertex
+  100° + x + y; bottom right vertex 120° − x. The drawing is schematic, in the print as in the redrawing: its
+  angles are not those of the answer (the bottom right angle is drawn obtuse).

@@ -1,0 +1,15 @@
+date: 2018-03, week 9
+review: ai
+
+fr: >-
+  Diviser 48 en quatre parties de telle sorte qu'en divisant par 3 la première, en multipliant par 3 la deuxième,
+  en ajoutant 3 à la troisième et en enlevant 3 à la quatrième, on obtienne le même nombre. Quel nombre obtient-on
+  ?
+en: >-
+  Divide 48 into four parts so that dividing the first by 3, multiplying the second by 3, adding 3 to the third
+  and taking 3 away from the fourth all give the same number. What number is obtained?
+answer: "9"
+why: >-
+  If the common number is N, the four parts are 3N, N/3, N − 3 and N + 3, which add up to 16N/3 = 48. So N = 9,
+  and the parts are 27, 3, 6 and 12.
+official: "9."

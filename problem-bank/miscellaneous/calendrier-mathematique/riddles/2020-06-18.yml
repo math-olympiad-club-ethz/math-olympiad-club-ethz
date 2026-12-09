@@ -1,0 +1,10 @@
+date: 2020-06-18
+review: ai
+
+fr: >-
+  Combien existe-t-il de nombres entiers n tels que la fraction (5n − 23)/(n − 7) soit un nombre entier ?
+en: "How many integers n are there such that the fraction (5n − 23)/(n − 7) is an integer?"
+answer: "12"
+why: >-
+  (5n − 23)/(n − 7) = 5 + 12/(n − 7), so n − 7 must be one of the twelve divisors of 12: ±1, ±2, ±3, ±4, ±6, ±12.
+official: "12 nombres."

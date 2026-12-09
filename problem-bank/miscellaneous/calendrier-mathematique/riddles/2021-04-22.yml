@@ -1,0 +1,15 @@
+date: 2021-04-22
+review: ai
+
+fr: >-
+  Trouver tous les triplets (a, b, c) d'entiers positifs, avec a ≤ b ≤ c, qui ne soient pas tous les trois
+  multiples d'un même nombre premier mais tels que a divise b + c, b divise a + c et c divise a + b.
+en: >-
+  Find all the triples (a, b, c) of positive integers, with a ≤ b ≤ c, that are not all three multiples of the
+  same prime number but such that a divides b + c, b divides a + c and c divides a + b.
+answer: "(1, 1, 1), (1, 1, 2) and (1, 2, 3)"
+why: >-
+  As a + b ≤ 2c and c divides a + b, either a + b = 2c, which forces a = b = c and so (1, 1, 1), or a + b = c.
+  Then b divides a + c = 2a + b, so b divides 2a ≤ 2b: either b = a, giving (a, a, 2a) and so (1, 1, 2), or b =
+  2a, giving (a, 2a, 3a) and so (1, 2, 3).
+official: "(1, 1, 1), (1, 1, 2) et (1, 2, 3)."

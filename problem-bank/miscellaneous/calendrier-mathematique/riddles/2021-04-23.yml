@@ -1,0 +1,29 @@
+date: 2021-04-23
+review: ai
+
+fr: >-
+  Combien peut-on construire de triangles dont les trois sommets sont placés sur des points de la même couleur ?
+en: "How many triangles can be made whose three vertices are on points of the same colour?"
+answer: "129 triangles"
+why: >-
+  The 6 dark points make 20 triples, 2 of them in a straight line (the first column and a diagonal): 18 triangles.
+  The 10 light points make 120 triples, 9 of them in a straight line (4 in the last column, the first and the last
+  row, the second column and two diagonals): 111 triangles. In all, 129.
+official: "129 triangles."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><circle cx="46" cy="21" r="8" fill="currentColor"
+  stroke="none"/><circle cx="82" cy="21" r="7.25" class="shade" stroke="currentColor" stroke-width="1.5"/><circle
+  cx="118" cy="21" r="7.25" class="shade" stroke="currentColor" stroke-width="1.5"/><circle cx="154" cy="21"
+  r="7.25" class="shade" stroke="currentColor" stroke-width="1.5"/><circle cx="46" cy="57" r="8"
+  fill="currentColor" stroke="none"/><circle cx="82" cy="57" r="7.25" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="118" cy="57" r="8" fill="currentColor" stroke="none"/><circle cx="154" cy="57"
+  r="7.25" class="shade" stroke="currentColor" stroke-width="1.5"/><circle cx="46" cy="93" r="8"
+  fill="currentColor" stroke="none"/><circle cx="82" cy="93" r="8" fill="currentColor" stroke="none"/><circle
+  cx="118" cy="93" r="7.25" class="shade" stroke="currentColor" stroke-width="1.5"/><circle cx="154" cy="93"
+  r="7.25" class="shade" stroke="currentColor" stroke-width="1.5"/><circle cx="46" cy="129" r="7.25" class="shade"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="82" cy="129" r="7.25" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="118" cy="129" r="8" fill="currentColor" stroke="none"/><circle cx="154" cy="129"
+  r="7.25" class="shade" stroke="currentColor" stroke-width="1.5"/></svg>
+figure-alt: >-
+  Sixteen dots in a square grid of 4 rows and 4 columns, in two colours: six are drawn dark and ten light. Row by
+  row from the top, D for dark and L for light: D L L L / D L D L / D D L L / L L D L.

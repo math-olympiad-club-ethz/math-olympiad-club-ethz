@@ -1,0 +1,16 @@
+date: 2021-04-15
+review: ai
+
+fr: >-
+  Dans un carré ABCD, on trace deux segments partageant l'angle DAB en trois angles égaux et construisant ainsi
+  deux triangles égaux et un quadrilatère. Quel est le rapport de l'aire de ce quadrilatère sur l'aire d'un des
+  triangles égaux ?
+en: >-
+  In a square ABCD, two segments are drawn that divide the angle DAB into three equal angles, so making two equal
+  triangles and a quadrilateral. What is the ratio of the area of this quadrilateral to the area of one of the
+  equal triangles?
+answer: "2√(3) − 2, about 1.46"
+why: >-
+  Take a side of 1. The segments make 30° with [AB] and with [AD] and end on [BC] and [CD] at a distance tan 30° =
+  1/√(3) from B and from D, so each triangle has area 1/(2√(3)) = √(3)/6. The quadrilateral has area 1 − √(3)/3,
+  and the ratio is (1 − √(3)/3)/(√(3)/6) = 2√(3) − 2.

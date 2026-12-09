@@ -1,0 +1,18 @@
+date: 2014-08, week 35
+review: ai
+
+fr: >-
+  On veut faire des cartes pour représenter les nombres de 000 à 999. Chaque carte a un numéro, et certaines
+  cartes représentent 2 nombres à la fois. Par exemple, en tournant la carte avec le 618 on obtient la carte 819.
+  Si seules les cartes formées à partir des chiffres 0, 1, 6, 8 et 9 peuvent être lues dans les deux sens, combien
+  de cartes doit-on faire ?
+en: >-
+  We want to make cards showing the numbers from 000 to 999. Each card has a number, and some cards show 2 numbers
+  at once. For example, turning the card with 618 upside down gives the card 819. If only the cards made of the
+  digits 0, 1, 6, 8 and 9 can be read both ways, how many cards must be made?
+answer: "945"
+why: >-
+  125 of the 1000 numbers use only the digits 0, 1, 6, 8 and 9. Turned upside down, 15 of them read the same
+  (middle digit 0, 1 or 8; outer digits 0 and 0, 1 and 1, 8 and 8, 6 and 9, or 9 and 6), and the other 110 pair up
+  on 55 cards. So 1000 − 55 = 945 cards are enough.
+official: "945."

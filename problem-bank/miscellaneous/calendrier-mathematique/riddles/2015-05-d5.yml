@@ -1,0 +1,17 @@
+date: 2015-05, week 22
+review: ai
+
+fr: >-
+  Si l'on choisit un point P dans un plan cartésien contenu dans un rectangle dont les sommets sont les points de
+  coordonnées (0, 0), (2, 0), (2, 1) et (0, 1), quelle est la probabilité que P soit plus proche de l'origine que
+  du point de coordonnées (3, 1) ?
+en: >-
+  If a point P is chosen in a Cartesian plane, inside a rectangle whose vertices are the points with coordinates
+  (0, 0), (2, 0), (2, 1) and (0, 1), what is the probability that P is closer to the origin than to the point with
+  coordinates (3, 1)?
+answer: "3/4"
+why: >-
+  The points as far from the origin as from (3, 1) form the line 6x + 2y = 10, that is y = 5 − 3x, which cuts the
+  rectangle into two trapeziums. The one on the side of the origin has parallel sides 5/3 and 4/3 and height 1, so
+  its area is 3/2 out of the rectangle’s 2: the probability is 3/4.
+official: "3/4."

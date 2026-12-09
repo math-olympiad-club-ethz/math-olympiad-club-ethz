@@ -1,0 +1,14 @@
+date: 2018-11, week 48
+review: ai
+
+fr: >-
+  Trouver le plus grand nombre premier à deux chiffres tel que tant le produit de ses chiffres que le nombre
+  obtenu en échangeant ses chiffres soient aussi des nombres premiers.
+en: >-
+  Find the largest two-digit prime number such that both the product of its digits and the number obtained by
+  swapping its digits are also prime numbers.
+answer: "71"
+why: >-
+  For the product of the two digits to be prime, one digit must be 1 and the other a prime, 2, 3, 5 or 7. The
+  largest number made that way is 71, which is prime, as are 17 and 7 × 1 = 7.
+official: "71."

@@ -1,0 +1,16 @@
+date: 2016-05, week 21
+review: ai
+
+fr: >-
+  On choisit 8 points sur un cercle. On trace ensuite les cordes qui connectent chaque paire de points (on suppose
+  que l'on n'a jamais trois cordes concourantes). Combien forme-t-on ainsi de triangles à l'intérieur du cercle ?
+en: >-
+  Eight points are chosen on a circle. Then the chords joining each pair of points are drawn (we assume that no
+  three chords ever meet at one point). How many triangles with all three vertices inside the circle are formed in
+  this way?
+answer: "28 triangles"
+why: >-
+  Such a triangle has its sides on three chords that cross one another inside the circle. For six of the points,
+  A, B, C, D, E, F in this order around the circle, only the chords AD, BE and CF all cross one another, so each
+  choice of 6 of the 8 points gives exactly one triangle: 28 in all.
+official: "28 triangles."

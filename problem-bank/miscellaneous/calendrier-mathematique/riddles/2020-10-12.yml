@@ -1,0 +1,12 @@
+date: 2020-10-12
+review: ai
+
+fr: >-
+  Trouver les nombres réels x vérifiant x^{3} − 6x^{2} + 6x − 5 = 0 et x^{3} − 5x^{2} + 6x − 30 = 0.
+en: >-
+  Find the real numbers x satisfying x^{3} − 6x^{2} + 6x − 5 = 0 and x^{3} − 5x^{2} + 6x − 30 = 0.
+answer: "x = 5"
+why: >-
+  Subtracting the two equations gives x^{2} − 25 = 0, so x = 5 or x = −5, and only 5 satisfies both (125 − 150 +
+  30 − 5 = 0 and 125 − 125 + 30 − 30 = 0).
+official: "x = 5."

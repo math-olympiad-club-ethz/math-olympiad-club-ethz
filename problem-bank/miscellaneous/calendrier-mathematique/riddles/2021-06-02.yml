@@ -1,0 +1,13 @@
+date: 2021-06-02
+review: ai
+
+fr: >-
+  La moyenne de cinq entiers consécutifs, dont le premier est a, vaut b. Quelle est la moyenne des cinq entiers
+  consécutifs dont le premier est b ?
+en: >-
+  The mean of five consecutive integers, the first of which is a, is b. What is the mean of the five consecutive
+  integers whose first is b?
+answer: "a + 4 (that is, b + 2)"
+why: >-
+  The mean of five consecutive integers is the middle one, so b = a + 2. In the same way the five integers
+  starting at b have the mean b + 2 = a + 4.

@@ -1,0 +1,10 @@
+date: 2020-12-24
+review: ai
+
+fr: "Combien y a-t-il de nombres à deux chiffres dont l’un est pair et l’autre impair ?"
+en: "How many two-digit numbers are there in which one digit is even and the other is odd?"
+answer: "45 numbers"
+why: >-
+  Odd tens digit (5 choices) with even units digit (5 choices, 0 included): 25. Even tens digit (2, 4, 6 or 8: 4
+  choices) with odd units digit (5 choices): 20. In all 45.
+official: "45 nombres."

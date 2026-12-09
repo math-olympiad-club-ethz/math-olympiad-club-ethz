@@ -1,0 +1,25 @@
+date: 2020-04-30
+review: ai
+
+fr: >-
+  La figure est formée par 12 demi-cercles de rayon 1 cm de telle sorte que, pour trois demi-cercles consécutifs,
+  deux ont un diamètre sur la même droite. Quelle est l'aire de la figure ?
+en: >-
+  The figure is made of 12 semicircles of radius 1 cm in such a way that, of any three consecutive semicircles,
+  two have their diameters on the same straight line. What is the area of the figure?
+answer: "24√(3) cm^{2}, about 41.6 cm^{2}"
+why: >-
+  Two diameters of 2 cm lie on each side of a regular hexagon of side 4 cm. On every side one semicircle bulges
+  outwards and the other inwards, so what is added equals what is removed, and the area is that of the hexagon: 6
+  × (√(3)/4) × 4^{2} = 24√(3).
+official: "24√(3) cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 145.9"><path d="M70 21 A15 15 0 0 0 100 21 A15 15 0 0 1
+  130 21 A15 15 0 0 0 145 47 A15 15 0 0 1 160 73 A15 15 0 0 0 145 98.9 A15 15 0 0 1 130 124.9 A15 15 0 0 0 100
+  124.9 A15 15 0 0 1 70 124.9 A15 15 0 0 0 55 98.9 A15 15 0 0 1 40 73 A15 15 0 0 0 55 47 A15 15 0 0 1 70 21 Z"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A closed curve made of 12 semicircles of the same radius, with no straight part. It follows a regular hexagon
+  whose top side is horizontal (the hexagon itself is not drawn), two semicircles on each side: going clockwise,
+  the first half of each side carries a semicircle that bulges inwards and the second half a semicircle that
+  bulges outwards. The result looks like a wheel with six rounded teeth all leaning the same way.

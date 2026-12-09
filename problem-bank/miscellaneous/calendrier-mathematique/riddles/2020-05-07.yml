@@ -1,0 +1,15 @@
+date: 2020-05-07
+review: ai
+
+fr: >-
+  Considérons deux cercles de rayons respectifs 1 cm et 2 cm. Le grand cercle passe par le centre du petit. Les
+  deux cercles se rencontrent donc en deux points. Déterminer la distance entre ces deux points.
+en: >-
+  Consider two circles of radii 1 cm and 2 cm respectively. The large circle passes through the centre of the
+  small one. The two circles therefore meet at two points. Find the distance between these two points.
+answer: "√(15)/2 cm (about 1.94 cm)"
+why: >-
+  Let O and C be the centres of the large and the small circle and P a meeting point: triangle OCP has sides OC =
+  OP = 2 and CP = 1, so its area is √(15)/4 and P is at distance √(15)/4 from the line (OC). The two points are
+  symmetric about (OC), hence √(15)/2 cm apart.
+official: "√(15)/2 cm."

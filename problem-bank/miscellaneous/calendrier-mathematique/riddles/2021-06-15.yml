@@ -1,0 +1,9 @@
+date: 2021-06-15
+review: ai
+
+fr: "Combien y a-t-il de nombres à cinq chiffres dont la somme des chiffres se termine par 7 ?"
+en: "How many five-digit numbers are there whose digit sum ends in 7?"
+answer: "9000"
+why: >-
+  Whatever the first four digits (9 × 10 × 10 × 10 = 9000 choices), the ten possible last digits give ten
+  consecutive sums, exactly one of which ends in 7.

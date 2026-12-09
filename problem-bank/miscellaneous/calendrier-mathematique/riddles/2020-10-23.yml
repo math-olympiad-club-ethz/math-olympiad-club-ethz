@@ -1,0 +1,15 @@
+date: 2020-10-23
+review: ai
+
+fr: >-
+  225 garçons et 105 filles participent à un championnat de football. On voudrait constituer des équipes, chacune
+  comportant le même nombre de garçons et le même nombre de filles. Quel est le nombre maximal d’équipes que l’on
+  va pouvoir former ?
+en: >-
+  225 boys and 105 girls are taking part in a football championship. We would like to form teams, each with the
+  same number of boys and the same number of girls. What is the largest number of teams that can be formed?
+answer: "15"
+why: >-
+  The number of teams must divide both 225 and 105, and their greatest common divisor is 15: 15 teams of 15 boys
+  and 7 girls.
+official: "15 équipes."

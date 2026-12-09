@@ -1,0 +1,13 @@
+date: 2017-08, week 32
+review: ai
+
+fr: >-
+  Trouver le nombre de racines réelles distinctes de l'équation : x^{6} + 2x^{5} + 2x^{4} + 2x^{3} + 2x^{2} + 2x +
+  1 = 0.
+en: >-
+  Find the number of distinct real roots of the equation: x^{6} + 2x^{5} + 2x^{4} + 2x^{3} + 2x^{2} + 2x + 1 = 0.
+answer: "One root (x = −1)"
+why: >-
+  The left-hand side is (x + 1)(x^{5} + x^{4} + x^{3} + x^{2} + x + 1), and x^{5} + x^{4} + x^{3} + x^{2} + x + 1
+  = (x^{6} − 1)/(x − 1) has −1 as its only real root. So the only real root is −1 (a double root).
+official: "Une racine."

@@ -1,0 +1,15 @@
+date: 2020-06-23
+review: ai
+
+fr: >-
+  Comme Alexandre n’a pas fait ses devoirs, il a pour punition d’écrire sur une feuille tous les entiers de 1 à
+  2020. Si Alexandre exécute sa punition correctement, combien de 1 devra-t-il écrire ?
+en: >-
+  As Alexandre has not done his homework, his punishment is to write on a sheet of paper all the integers from 1
+  to 2020. If Alexandre carries out his punishment correctly, how many 1s will he have to write?
+answer: "1612"
+why: >-
+  From 0 to 1999, each of the last three places shows a 1 in 200 numbers (600 in all) and the thousands place in
+  1000 numbers, which makes 1600. From 2000 to 2020 there are 12 more (units: 2001 and 2011; tens: 2010 to 2019).
+  Total: 1612.
+official: "1612 fois."

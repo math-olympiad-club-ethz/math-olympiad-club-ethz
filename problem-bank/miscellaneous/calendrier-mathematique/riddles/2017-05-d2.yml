@@ -1,0 +1,11 @@
+date: 2017-05, week 19
+review: ai
+
+fr: "Déterminer le plus petit entier positif x tel que 2x soit un carré et 3x soit un cube."
+en: "Find the smallest positive integer x such that 2x is a square and 3x is a cube."
+answer: "72"
+why: >-
+  Write x = 2^{a} × 3^{b} × m with m prime to 6. Since 2x is a square, a + 1 and b are even; since 3x is a cube, a
+  and b + 1 are multiples of 3; and m is both a square and a cube. The least choice is a = 3, b = 2, m = 1, so x =
+  72: then 2x = 144 = 12^{2} and 3x = 216 = 6^{3}.
+official: "x = 72."

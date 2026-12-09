@@ -1,0 +1,17 @@
+date: 2016-09, week 40
+review: ai
+
+fr: >-
+  Considérons cinq nombres ordonnés du plus petit au plus grand, a < b < c < d < e. Après avoir fait les 10
+  additions possibles de deux de ces nombres, on remarque que les trois plus petites sommes sont 32, 36 et 37
+  alors que les deux plus grandes sont 48 et 51. Quelle est la valeur de e ?
+en: >-
+  Consider five numbers in order from smallest to largest, a < b < c < d < e. After doing the 10 possible
+  additions of two of these numbers, we notice that the three smallest sums are 32, 36 and 37, while the two
+  largest are 48 and 51. What is the value of e?
+answer: "e = 55/2 = 27.5"
+why: >-
+  The two smallest sums are a + b = 32 and a + c = 36, the two largest d + e = 51 and c + e = 48. Then a + d = 36
+  + 51 − 48 = 39 > 37, so the third smallest is b + c = 37, and 2e = 2(c + e) − (a + c) − (b + c) + (a + b) = 96 −
+  36 − 37 + 32 = 55.
+official: "e = 55/2."

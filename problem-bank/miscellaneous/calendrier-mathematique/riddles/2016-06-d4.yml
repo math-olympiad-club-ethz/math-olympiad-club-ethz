@@ -1,0 +1,19 @@
+date: 2016-06, week 26
+review: ai
+
+fr: >-
+  Daniel a 4 feuilles, avec sur chacune d'elles un chiffre écrit, différent de 0. On lui demande de former un
+  nombre à quatre chiffres, et ensuite d'échanger deux des feuilles pour former un autre nombre à quatre chiffres.
+  Déterminer s'il peut former deux nombres dont le plus grand diviseur commun soit supérieur à 1, quels que soient
+  les chiffres de départ.
+en: >-
+  Daniel has 4 sheets of paper, each with a digit other than 0 written on it. He is asked to form a four-digit number,
+  and then to swap two of the sheets to form a second one (the same number again if the two sheets carry the same
+  digit). Determine whether he can form two numbers whose greatest common divisor is greater than 1, whatever the
+  digits he starts with.
+answer: "Yes"
+why: >-
+  With an even digit or a 5, he puts it last and swaps two of the other sheets: both numbers end in that digit and
+  share the factor 2 or 5. If two digits are equal, he swaps those two sheets and gets the same number twice, which
+  divides itself. Otherwise the digits are 1, 3, 7 and 9, and 1397 = 11 × 127 and 1793 = 11 × 163 share the factor 11.
+official: "Oui."

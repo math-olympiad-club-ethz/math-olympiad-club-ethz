@@ -1,0 +1,12 @@
+date: 2020-03-30
+review: ai
+
+fr: >-
+  Dans un rectangle PQRS, le rapport entre les angles PSQ et PQS est de 1/5. Combien mesure l'angle RSQ ?
+en: >-
+  In a rectangle PQRS, the ratio of the angle PSQ to the angle PQS is 1/5. What is the size of the angle RSQ?
+answer: "75°"
+why: >-
+  The triangle PQS has a right angle at P, so PSQ + PQS = 90°, and PQS = 5 × PSQ: PSQ = 15° and PQS = 75°. Then
+  RSQ = 90° − PSQ = 75°, which is also PQS, as SR is parallel to PQ.
+official: "angle RSQ = 75°."

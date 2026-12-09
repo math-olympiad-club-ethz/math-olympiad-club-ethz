@@ -1,0 +1,16 @@
+date: 2019-06, week 26
+review: ai
+
+fr: >-
+  Deux fourmis marchent autour d'un cercle dans la même direction, et l'une d'entre elles marche treize fois plus
+  vite que l'autre. La fourmi la plus lente met une heure à faire un tour complet. Si les deux fourmis commencent
+  à marcher à partir d'un même point du cercle, au bout de combien de temps vont-elles se retrouver ?
+en: >-
+  Two ants walk round a circle in the same direction, and one of them walks thirteen times as fast as the other.
+  The slower ant takes an hour to go once round. If the two ants start walking from the same point of the circle,
+  after how long will they meet again?
+answer: "5 minutes"
+why: >-
+  The fast ant gains 13 − 1 = 12 laps an hour on the slow one, and they meet again when it has gained a whole lap:
+  after 1/12 of an hour, 5 minutes.
+official: "5 minutes."

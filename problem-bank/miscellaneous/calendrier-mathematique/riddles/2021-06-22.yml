@@ -1,0 +1,16 @@
+date: 2021-06-22
+review: ai
+
+fr: >-
+  Deux palmiers de 9 m et 6 m de hauteur sont situés de part et d'autre d'une rivière à 15 m de distance. Deux
+  mouettes, perchées sur les deux arbres, s'élancent simultanément en direction d'un poisson qui nage entre les
+  deux palmiers. Elles l'atteignent en même temps. Quelle est la distance entre le poisson et le palmier le plus
+  haut ?
+en: >-
+  Two palm trees, 9 m and 6 m tall, stand on either side of a river, 15 m apart. Two gulls perched on the two
+  trees take off at the same moment and fly at the same speed towards a fish swimming between the two palm trees.
+  They reach it at the same time. What is the distance between the fish and the taller palm tree?
+answer: "6 m (from the foot of the 9 m palm)"
+why: >-
+  Flying at the same speed for the same time, the gulls cover the same distance. If the fish is x m from the foot
+  of the taller palm, 9^{2} + x^{2} = 6^{2} + (15 − x)^{2}, so 81 = 261 − 30x and x = 6.

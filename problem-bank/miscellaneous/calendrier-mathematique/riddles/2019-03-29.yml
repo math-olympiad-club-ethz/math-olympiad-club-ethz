@@ -1,0 +1,17 @@
+date: 2019-03-29
+review: ai
+
+fr: >-
+  Un village comporte 70 % de “pires” et 30 % de “purs”. Les “pires” disent la vérité 5 fois sur 100 alors que les
+  “purs” le font 90 fois sur 100. Si l'on demande à un habitant : “Es-tu un pire ?” et qu'il répond “Oui”, quelle
+  est la probabilité qu'il soit un “pire” ?
+en: >-
+  A village is made up of 70% “pires” and 30% “purs”. The “pires” tell the truth 5 times out of 100, whereas the
+  “purs” do so 90 times out of 100. If an inhabitant is asked “Are you a pire?” and answers “Yes”, what is the
+  probability that he is a “pire”?
+answer: "7/13, about 0.54"
+why: >-
+  A pire answers “Yes” when he tells the truth, which makes 0.7 × 0.05 = 0.035 of the village; a pur answers “Yes”
+  when he lies, 0.3 × 0.1 = 0.03 of the village. Among those who answer “Yes”, the share of pires is 0.035/0.065 =
+  7/13.
+official: "7/13 ≈ 0,538."

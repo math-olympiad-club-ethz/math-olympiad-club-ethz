@@ -1,0 +1,13 @@
+date: 2020-03-27
+review: ai
+
+fr: >-
+  Trouver tous les nombres entiers positifs à quatre chiffres, qui sont égaux au cube de la somme des chiffres qui
+  les constituent.
+en: >-
+  Find all the four-digit positive integers that are equal to the cube of the sum of their digits.
+answer: "4913 and 5832"
+why: >-
+  Such a number is a cube between 1000 and 9999, the cube of one of 10, 11, ..., 21, and that number must be its
+  digit sum. Only 4913 = 17^{3} (4 + 9 + 1 + 3 = 17) and 5832 = 18^{3} (5 + 8 + 3 + 2 = 18) pass.
+official: "4913 et 5832."

@@ -1,0 +1,18 @@
+date: 2019-03-21
+review: ai
+
+fr: >-
+  Soient D et D′ deux droites parallèles. On fixe 4 points sur D et 5 points sur D′ et on trace tous les segments
+  joignant ceux-ci à ceux-là. Combien y aura-t-il d'intersections entre ces segments ? (On ne compte pas les
+  points d'intersection sur D et D′ et on suppose que trois de ces segments ne s'intersectent jamais en un même
+  point).
+en: >-
+  Let D and D′ be two parallel lines. 4 points are fixed on D and 5 points on D′, and all the segments joining the
+  former to the latter are drawn. How many intersections will there be between these segments? (The points of
+  intersection on D and D′ are not counted, and it is assumed that no three of these segments ever meet at the
+  same point.)
+answer: "60"
+why: >-
+  Two segments can cross only if they join two different points of D to two different points of D′, and of the two
+  ways of pairing such points exactly one crosses. So each choice of 2 of the 4 points (6 ways) and 2 of the 5
+  points (10 ways) gives one intersection: 6 × 10 = 60.

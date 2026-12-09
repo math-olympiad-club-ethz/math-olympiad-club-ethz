@@ -1,0 +1,16 @@
+date: 2020-05-27
+review: ai
+
+fr: >-
+  Nico donne à Léa autant d’argent qu’elle en a déjà. Quand Léa reçoit l’argent, elle demande à Nico combien
+  d’argent il lui reste et lui donne cette somme. Puis Nico donne à Léa autant d’argent qu’elle en a déjà et il se
+  retrouve sans monnaie. Sachant qu’entre les deux ils ont 80 euros, combien d’argent avait Nico au début ?
+en: >-
+  Nico gives Léa as much money as she already has. When Léa receives the money, she asks Nico how much money he
+  has left and gives him that amount. Then Nico gives Léa as much money as she already has, and he is left with no
+  money. Given that between the two of them they have 80 euros, how much money did Nico have at the start?
+answer: "50 euros"
+why: >-
+  Work backwards from (Nico, Léa) = (0, 80): before the last gift Léa had half as much, (40, 40); before Léa’s
+  gift Nico had half as much, (20, 60); before the first gift Léa had half as much, (50, 30).
+official: "50 euros."

@@ -1,0 +1,17 @@
+date: 2020-07-17
+review: ai
+
+fr: >-
+  Trois pas d'Abdoul sont aussi longs que cinq pas de son fils. Quand Abdoul fait six pas, son fils a le temps
+  d'en faire sept. Si son fils a déjà marché 30 pas devant lui et continue de marcher, combien de pas doit faire
+  Abdoul pour le rattraper ?
+en: >-
+  Three of Abdoul’s steps are as long as five of his son’s. In the time Abdoul takes six steps, his son takes
+  seven. If his son has already walked 30 steps ahead of him and keeps walking, how many steps must Abdoul take to
+  catch him up?
+answer: "60 steps"
+why: >-
+  Count a step of the son as 3 units and a step of Abdoul as 5. While Abdoul takes 6 steps (30 units) the son
+  takes 7 (21 units), so Abdoul gains 9 units; the lead of 30 × 3 = 90 units is made up after 10 such rounds, that
+  is 60 steps.
+official: "60 pas."

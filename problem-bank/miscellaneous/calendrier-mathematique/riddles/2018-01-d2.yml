@@ -1,0 +1,16 @@
+date: 2018-01, week 2
+review: ai
+
+fr: >-
+  Rose et Charles ont coupé en deux parties égales deux rectangles identiques, mais ils l'ont fait de manière
+  différente. Rose a obtenu deux rectangles de 70 cm de périmètre chacun et Charles a obtenu deux rectangles de 80
+  cm de périmètre chacun. Quel était le périmètre des rectangles originaux ?
+en: >-
+  Rose and Charles each cut one of two identical rectangles into two equal parts, but they did it in different
+  ways. Rose obtained two rectangles with a perimeter of 70 cm each, and Charles obtained two rectangles with a
+  perimeter of 80 cm each. What was the perimeter of the original rectangles?
+answer: "100 cm"
+why: >-
+  For an a by b rectangle, the two ways of halving it give pieces of perimeter 2a + b and a + 2b. So 2a + b = 80
+  and a + 2b = 70; adding them, 3(a + b) = 150, and the perimeter 2(a + b) is 100 cm (a = 30 cm, b = 20 cm).
+official: "100 cm."

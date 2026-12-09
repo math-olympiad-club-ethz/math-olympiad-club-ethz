@@ -1,0 +1,33 @@
+date: 2020-12-23
+review: ai
+
+fr: >-
+  Les triangles rectangles ABC et BDE sont égaux et BD = 20 cm. Quelle est la distance entre A et E ?
+en: >-
+  The right-angled triangles ABC and BDE are congruent and BD = 20 cm. What is the distance between A and E?
+answer: "5√(17) cm (about 20.6 cm)"
+why: >-
+  The congruent triangles have right angles at B and D, with AB = BD = 20 and BC = DE = 15. So E is 20 cm to the
+  right of A and 5 cm lower: AE = √(20^{2} + 5^{2}) = √(425) = 5√(17).
+official: "5√(17) cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 185"><line x1="52" y1="25" x2="52" y2="165"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="52" y1="165" x2="192" y2="165"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="192" y1="165" x2="192" y2="60"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="52" y1="25" x2="157" y2="165"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="52" y1="165" x2="192" y2="60"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="52" y1="25" x2="192" y2="60"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-dasharray="4 3"/><text x="46" y="27" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="end">A</text><text x="46" y="175" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="end">B</text><text x="157" y="180" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">C</text><text x="197" y="177" font-size="12"
+  fill="currentColor" stroke="none">D</text><text x="197" y="61" font-size="12" fill="currentColor"
+  stroke="none">E</text><text x="45" y="99" font-size="12" fill="currentColor" stroke="none" text-anchor="end">20
+  cm</text><text x="198" y="116.5" font-size="12" fill="currentColor" stroke="none">15 cm</text></svg>
+figure-alt: >-
+  Two right-angled triangles standing on the same horizontal line. B is at the bottom left, D at the bottom right,
+  and C lies on the segment BD, nearer to D. A is straight above B and E is straight above D, lower than A.
+  Triangle ABC: vertical side AB, labelled 20 cm, base BC, hypotenuse AC. Triangle BDE: base BD, vertical side DE,
+  labelled 15 cm, hypotenuse BE. The two hypotenuses AC and BE cross. A dashed segment joins A to E. The right
+  angles at B and D are not marked. In the print the two labels 20 cm and 15 cm are turned to run along their
+  sides, outside the figure.

@@ -1,0 +1,14 @@
+date: 2017-09, week 38
+review: ai
+
+fr: >-
+  Les nombres réels x, y et z satisfont aux équations x + y + z = 18 et 1/x + 1/y + 1/z = 23. Quelle est la valeur
+  de x/y + y/z + z/x + x/z + z/y + y/x ?
+en: >-
+  The real numbers x, y and z satisfy the equations x + y + z = 18 and 1/x + 1/y + 1/z = 23. What is the value of
+  x/y + y/z + z/x + x/z + z/y + y/x?
+answer: "411"
+why: >-
+  Multiplying out (x + y + z)(1/x + 1/y + 1/z) = 18 × 23 = 414 gives three terms equal to 1 plus the six ratios,
+  so the sum of the ratios is 414 − 3 = 411.
+official: "411."

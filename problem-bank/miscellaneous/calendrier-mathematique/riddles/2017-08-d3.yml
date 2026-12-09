@@ -1,0 +1,15 @@
+date: 2017-08, week 33
+review: ai
+
+fr: >-
+  En plaçant dans les cases des nombres premiers distincts et inférieurs à 20, quel est le plus grand résultat
+  entier possible ? (□ + □ + □ + □ + □ + □ + □)/□.
+en: >-
+  Placing distinct prime numbers less than 20 in the boxes, what is the largest whole-number result possible? (□ +
+  □ + □ + □ + □ + □ + □)/□.
+answer: "10"
+why: >-
+  There are exactly eight primes below 20 (2, 3, 5, 7, 11, 13, 17 and 19, which add up to 77), so all of them are
+  used and the result is (77 − p)/p = 77/p − 1 for the prime p below the line. It is a whole number only for p = 7
+  or p = 11, and p = 7 gives the larger, 70/7 = 10.
+official: "10."

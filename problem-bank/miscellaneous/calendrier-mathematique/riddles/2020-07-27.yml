@@ -1,0 +1,12 @@
+date: 2020-07-27
+review: ai
+
+fr: >-
+  Soit a, b, c, d quatre entiers positifs tels que 11/42 = 1/(a + 1/(b + 1/(c + 1/d))). Calculer la somme a + b +
+  c + d.
+en: >-
+  Let a, b, c, d be four positive integers such that 11/42 = 1/(a + 1/(b + 1/(c + 1/d))). Calculate the sum a + b
+  + c + d.
+answer: "a + b + c + d = 10"
+why: "42/11 = 3 + 9/11, then 11/9 = 1 + 2/9, then 9/2 = 4 + 1/2, so a = 3, b = 1, c = 4, d = 2."
+official: "a + b + c + d = 10."

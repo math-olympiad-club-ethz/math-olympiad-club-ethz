@@ -1,0 +1,17 @@
+date: 2017-07, week 27
+review: ai
+
+fr: >-
+  Un train longe Alex et Anne. Ceux-ci se mettent à marcher (à la même vitesse) au moment où le train arrive à
+  leur hauteur et s'arrêtent quand la fin du dernier wagon passe à leur hauteur. Si, dans cet intervalle, Alex a
+  marché 45 m et Anne 30 m, et le train voyage à vitesse constante, quelle est la longueur du train ?
+en: >-
+  A train runs past Alex and Anne. They start walking (at the same speed) at the moment the train draws level with
+  them, and stop when the end of the last carriage passes them. If, during that time, Alex walked 45 m and Anne 30
+  m, and the train travels at a constant speed, how long is the train?
+answer: "180 m"
+why: >-
+  The distances differ, so Alex walks in the train’s direction and Anne against it. With walking speed w, train
+  speed v and length L, 45 = wL/(v − w) and 30 = wL/(v + w); dividing, (v + w)/(v − w) = 3/2, so v = 5w and L = 45
+  × 4 = 180 m.
+official: "180 m."

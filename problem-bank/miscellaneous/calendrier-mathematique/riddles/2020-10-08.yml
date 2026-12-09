@@ -1,0 +1,9 @@
+date: 2020-10-08
+review: ai
+
+fr: "Si 10 ≤ x ≤ 20 et 40 ≤ y ≤ 60, quelle est la plus grande valeur possible pour x^{2}/(2y) ?"
+en: "If 10 ≤ x ≤ 20 and 40 ≤ y ≤ 60, what is the largest possible value of x^{2}/(2y)?"
+answer: "5"
+why: >-
+  The fraction is largest when x is as large and y as small as possible: 20^{2}/(2 × 40) = 400/80 = 5.
+official: "5."

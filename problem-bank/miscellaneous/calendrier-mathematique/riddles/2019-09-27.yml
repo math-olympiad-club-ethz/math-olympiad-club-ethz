@@ -1,0 +1,33 @@
+date: 2019-09-27
+review: ai
+
+fr: >-
+  Si AB = BC = CD = DE, quel est le rapport entre la somme de l'aire des demi-cercles situés au-dessus du segment
+  [AE] et la somme de l'aire des demi-cercles situés en dessous ?
+en: >-
+  If AB = BC = CD = DE, what is the ratio of the sum of the areas of the semicircles above the segment [AE] to the
+  sum of the areas of the semicircles below it?
+answer: "4/5"
+why: >-
+  Take AB = 1. Above are the semicircles on [AC] and [CE], each of diameter 2; below, those on [AD] and [DE], of
+  diameters 3 and 1. A semicircle’s area is π/8 times the square of its diameter, so the ratio is (4 + 4)/(9 + 1)
+  = 8/10 = 4/5.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 108"><line x1="32" y1="50" x2="168" y2="50"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M32 50 A34 34 0 0 1 100 50" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><path d="M100 50 A34 34 0 0 1 168 50" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><path d="M32 50 A51 51 0 0 0 134 50" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><path d="M134 50 A17 17 0 0 0 168 50" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="32" cy="50" r="2.2" fill="currentColor" stroke="none"/><circle cx="66" cy="50"
+  r="2.2" fill="currentColor" stroke="none"/><circle cx="100" cy="50" r="2.2" fill="currentColor"
+  stroke="none"/><circle cx="134" cy="50" r="2.2" fill="currentColor" stroke="none"/><circle cx="168" cy="50"
+  r="2.2" fill="currentColor" stroke="none"/><text x="22" y="54" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">A</text><text x="66" y="66" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">B</text><text x="101" y="66" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">C</text><text x="135" y="43" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">D</text><text x="178" y="54" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">E</text></svg>
+figure-alt: >-
+  Five points A, B, C, D, E, equally spaced in this order on a horizontal segment [AE] and marked by dots. Above
+  the segment: a semicircle on [AC] and a semicircle on [CE]. Below it: a large semicircle on [AD] and a small
+  semicircle on [DE].

@@ -1,0 +1,16 @@
+date: 2019-07, week 30
+review: ai
+
+fr: >-
+  On définit le « miroir » d'un nombre entier à deux chiffres comme le nombre obtenu en permutant ses deux
+  chiffres (par exemple, le « miroir » de 34 est 43). Combien de nombres entiers à deux chiffres sont tels que que
+  si l'on ajoute le nombre à son « miroir », on obtient un nombre entier au carré ?
+en: >-
+  The “mirror” of a two-digit whole number is the number obtained by swapping its two digits (for example, the
+  “mirror” of 34 is 43). How many two-digit whole numbers are such that adding the number to its “mirror” gives
+  the square of a whole number?
+answer: "8 numbers: 29, 38, 47, 56, 65, 74, 83 and 92"
+why: >-
+  With digits a and b, the number plus its mirror is (10a + b) + (10b + a) = 11(a + b). For this to be a square,
+  11 must divide a + b, which is at most 18: a + b = 11, which gives the eight numbers 29, 38, ..., 92.
+official: "8 nombres."

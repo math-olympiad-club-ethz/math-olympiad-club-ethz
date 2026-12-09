@@ -1,0 +1,13 @@
+date: 2020-01-01
+review: ai
+
+fr: >-
+  Un passant à qui l’on demande l’heure répond : “dans 20 minutes, il sera 10 heures 32 à ma montre.” Sachant que
+  la montre du passant avance de 5 minutes, quelle heure était-il il y a 10 minutes ?
+en: >-
+  A passer-by who is asked the time replies: “In 20 minutes, it will be 10:32 by my watch.” Given that the
+  passer-by’s watch is 5 minutes fast, what time was it 10 minutes ago?
+answer: "9:57"
+why: >-
+  His watch shows 10:12 now. It is 5 minutes fast, so the real time is 10:07, and ten minutes ago it was 9:57.
+official: "9 heures 57."

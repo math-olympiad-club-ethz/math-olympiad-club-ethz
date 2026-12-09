@@ -1,0 +1,15 @@
+date: 2020-11-11
+review: ai
+
+fr: >-
+  Pierre doit se rendre chez André, Bruno, Charles et Denis. Il décide qu’avant de se rendre chez Bruno, il se
+  rendra chez André et qu’avant de se rendre chez Denis, il se rendra chez Charles. De combien de manières peut-il
+  procéder ?
+en: >-
+  Pierre has to visit André, Bruno, Charles and Denis. He decides that he will go to André’s before going to
+  Bruno’s, and to Charles’s before going to Denis’s. In how many ways can he do this?
+answer: "6 ways"
+why: >-
+  Of the 4! = 24 possible orders, half have André before Bruno, and half of those have Charles before Denis: 24/4
+  = 6.
+official: "Six manières."

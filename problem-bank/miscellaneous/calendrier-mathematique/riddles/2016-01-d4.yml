@@ -1,0 +1,31 @@
+date: 2016-01, week 4
+review: ai
+
+fr: "Considérons les trois carrés suivants : quelle est la valeur de x + y + z ?"
+en: "Consider the following three squares: what is the value of x + y + z?"
+answer: "90°"
+why: >-
+  With squares of side 1, z = 45° (its line is a diagonal of a square), and x and y have tangents 1/3 and 1/2.
+  Then tan(x + y) = (1/3 + 1/2)/(1 − 1/6) = 1, so x + y = 45° too.
+official: "x + y + z = 90°."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 84"><polygon points="10,12 190,12 190,72 10,72"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="70" y1="12" x2="70"
+  y2="72" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="130" y1="12"
+  x2="130" y2="72" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line x1="10"
+  y1="72" x2="190" y2="12" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line
+  x1="70" y1="72" x2="190" y2="12" stroke="currentColor" fill="none" stroke-width="1.5"
+  stroke-linejoin="round"/><line x1="130" y1="72" x2="190" y2="12" stroke="currentColor" fill="none"
+  stroke-width="1.5" stroke-linejoin="round"/><path d="M36 72 A26 26 0 0 0 34.67 63.78" stroke="currentColor"
+  fill="none" stroke-width="1.5" stroke-linejoin="round"/><path d="M90 72 A20 20 0 0 0 87.89 63.06"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><path d="M146 72 A16 16 0 0 0
+  141.31 60.69" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><text x="48" y="68"
+  font-size="13" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">x</text><text x="101"
+  y="68" font-size="13" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">y</text><text
+  x="157" y="67" font-size="13" font-style="italic" fill="currentColor" stroke="none"
+  text-anchor="middle">z</text></svg>
+figure-alt: >-
+  A row of three equal squares forming a 3 by 1 rectangle. From the top right corner of the rectangle, three
+  straight lines go to the bottom left corners of the three squares. At each of these corners an arc marks the
+  angle between the bottom side and the line: x in the left square (the smallest angle), y in the middle square
+  and z in the right square, where the line is the square’s diagonal.

@@ -1,0 +1,14 @@
+date: 2016-11, week 48
+review: ai
+
+fr: >-
+  Soit une suite a, b, c, d, e, f, g, h formée avec tous les nombres de l'ensemble {−7, −5, −3, −2, 2, 4, 6, 13}.
+  Quelle est la valeur minimale que peut prendre la somme (a + b + c + d)^{2} + (e + f + g + h)^{2} ?
+en: >-
+  Let a, b, c, d, e, f, g, h be a sequence formed with all the numbers of the set {−7, −5, −3, −2, 2, 4, 6, 13}.
+  What is the smallest value that the sum (a + b + c + d)^{2} + (e + f + g + h)^{2} can take?
+answer: "34"
+why: >-
+  The eight numbers add up to 8, so the two sums are s and 8 − s, and s^{2} + (8 − s)^{2} = 2(s − 4)^{2} + 32. No
+  four of the numbers add up to 4, but 13 − 7 − 5 + 2 = 3 does, so the minimum is 3^{2} + 5^{2} = 34.
+official: "34."

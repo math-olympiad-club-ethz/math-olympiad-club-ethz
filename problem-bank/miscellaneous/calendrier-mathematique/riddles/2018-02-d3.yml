@@ -1,0 +1,16 @@
+date: 2018-02, week 7
+review: ai
+
+fr: >-
+  Considérer la suite définie par a_{0} = 0, a_{1} = 1, et pour tout nombre naturel k, a_{k+1} = 3a_{k} + 1. Quel
+  reste obtient-on en divisant a_{155} par 33 ?
+en: >-
+  Consider the sequence defined by a_{0} = 0, a_{1} = 1 and, for every natural number k, a_{k+1} = 3a_{k} + 1.
+  What remainder is obtained when a_{155} is divided by 33?
+answer: "22"
+why: >-
+  Five steps give a_{k+5} = 3^{5}a_{k} + 121, and 121 = 11 × 11, so starting from a_{0} = 0 every a_{5n} is a
+  multiple of 11, a_{155} included. Also a_{155} = 3a_{154} + 1 leaves remainder 1 when divided by 3, and of the
+  remainders 0, 11 and 22 that a multiple of 11 can leave when divided by 33, only 22 is 1 more than a multiple of
+  3.
+official: "22."

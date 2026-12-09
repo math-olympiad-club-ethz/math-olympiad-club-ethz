@@ -1,0 +1,14 @@
+date: 2019-03-27
+review: ai
+
+fr: >-
+  Soit ABC un triangle équilatéral. On note L et M les milieux des côtés [AB] et [AC] et N le point d'intersection
+  de la demi-droite [LM) avec le cercle circonscrit à ABC. Calculer LM/MN.
+en: >-
+  Let ABC be an equilateral triangle. Let L and M be the midpoints of the sides [AB] and [AC], and N the point
+  where the ray from L through M meets the circle circumscribed about ABC. Calculate LM/MN.
+answer: "(1 + √(5))/2, the golden ratio, about 1.618"
+why: >-
+  Take sides of length 2, so LM = 1. The line LM meets the circle at N beyond M and at P beyond L, with PL = MN =
+  x by symmetry. The chords through M give MA × MC = MN × MP, that is 1 = x(x + 1), so x = (√(5) − 1)/2 and LM/MN
+  = 1/x = (1 + √(5))/2.

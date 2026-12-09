@@ -1,0 +1,13 @@
+date: 2020-11-26
+review: ai
+
+fr: >-
+  Trouver tous les couples (x, y) formés de nombres entiers positifs ou nuls vérifiant l’équation x^{3}y + x + y =
+  xy + 2xy^{2}.
+en: >-
+  Find all the pairs (x, y) of non-negative integers satisfying the equation x^{3}y + x + y = xy + 2xy^{2}.
+answer: "(0, 0), (1, 1) and (2, 2)"
+why: >-
+  If x or y is 0, then both are. Otherwise the equation shows that x divides y and that y divides x, so x = y, and
+  it becomes x^{3} − 2x^{2} − x + 2 = (x − 2)(x^{2} − 1) = 0, which gives x = 1 or x = 2.
+official: "(0, 0), (1, 1) et (2, 2)."

@@ -1,0 +1,15 @@
+date: 2020-05-25
+review: ai
+
+fr: >-
+  Un coffre-fort nécessite une combinaison de trois chiffres pour être ouvert. Sachant que la somme de tous les
+  chiffres est 10, quel est le nombre maximal de tentatives qu’il faudra faire pour être certain de parvenir à
+  ouvrir le coffre.
+en: >-
+  A safe needs a combination of three digits to be opened. Given that the sum of all the digits is 10, what is the
+  maximum number of attempts that will have to be made to be certain of opening the safe?
+answer: "63 attempts"
+why: >-
+  The possible combinations are the ordered triples of digits with sum 10. There are 12 × 11/2 = 66 ways to write
+  10 as an ordered sum of three whole numbers from 0 upwards, minus the 3 that use the number 10 itself: 63.
+official: "63 tentatives."

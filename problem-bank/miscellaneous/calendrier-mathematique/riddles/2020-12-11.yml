@@ -1,0 +1,13 @@
+date: 2020-12-11
+review: ai
+
+fr: >-
+  Soient a, b deux nombres réels tels que (a^{2} + b^{2} + 1)/(ab + a + b) = −2. Combien vaut la somme a + b ?
+en: >-
+  Let a, b be two real numbers such that (a^{2} + b^{2} + 1)/(ab + a + b) = −2. What is the value of the sum a +
+  b?
+answer: "a + b = −1"
+why: >-
+  a^{2} + b^{2} + 1 = −2(ab + a + b) rearranges to (a + b)^{2} + 2(a + b) + 1 = (a + b + 1)^{2} = 0. (Example: a =
+  0, b = −1.)
+official: "a + b = −1."

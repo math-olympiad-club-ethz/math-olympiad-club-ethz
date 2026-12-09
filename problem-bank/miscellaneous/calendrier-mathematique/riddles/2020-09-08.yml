@@ -1,0 +1,10 @@
+date: 2020-09-08
+review: ai
+
+fr: "Combien de diviseurs possède le nombre N = 23^{5} − 23 ?"
+en: "How many divisors does the number N = 23^{5} − 23 have?"
+answer: "192"
+why: >-
+  N = 23(23^{2} − 1)(23^{2} + 1) = 23 × 22 × 24 × 530 = 2^{5} × 3 × 5 × 11 × 23 × 53, which has 6 × 2 × 2 × 2 × 2
+  × 2 = 192 divisors.
+official: "192 diviseurs."

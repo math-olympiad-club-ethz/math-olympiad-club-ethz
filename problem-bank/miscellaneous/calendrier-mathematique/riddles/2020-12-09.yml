@@ -1,0 +1,22 @@
+date: 2020-12-09
+review: ai
+
+fr: "Le carré et le triangle équilatéral font 1 cm de côté. Quel est le rayon du cercle ?"
+en: >-
+  The square and the equilateral triangle have sides of 1 cm. What is the radius of the circle?
+answer: "1 cm"
+why: >-
+  Slide the equilateral triangle 1 cm down, onto the bottom side of the square: its top vertex lands on a point O
+  that is 1 cm from the two bottom corners of the square and 1 cm below the top of the figure. O is at the same
+  distance, 1 cm, from the three points of the figure that lie on the circle, so it is the centre.
+official: "1 cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160"><circle cx="100" cy="80" r="70"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="65,140.62 135,140.62 135,70.62 65,70.62"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="65,70.62 135,70.62 100,10"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A circle. Inside it, a square with an equilateral triangle standing on its top side (a house shape: the top side
+  of the square is also the base of the triangle). The top vertex of the triangle is on the circle, at its highest
+  point, and the two bottom corners of the square are on the circle; the two top corners of the square are inside
+  the circle. No labels.

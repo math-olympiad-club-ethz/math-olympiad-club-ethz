@@ -1,0 +1,14 @@
+date: 2016-01, week 5
+review: ai
+
+fr: >-
+  Un train de 900 m de long se déplaçant à 90 km/h s'approche d'un pont de 100 m de long : combien de secondes
+  mettra-t-il pour traverser entièrement le pont ?
+en: >-
+  A train 900 m long, travelling at 90 km/h, is approaching a bridge 100 m long: how many seconds will it take to
+  cross the bridge completely?
+answer: "40 seconds"
+why: >-
+  From the moment its front reaches the bridge until its rear leaves it, the train covers 100 + 900 = 1000 m. At
+  90 km/h, that is 25 m/s, this takes 1000/25 = 40 s.
+official: "40 secondes."

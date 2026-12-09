@@ -1,0 +1,12 @@
+date: 2018-03, week 11
+review: ai
+
+fr: >-
+  Si 29a 031 × 342 = 100 900 b02 où a et b sont des chiffres, quelle est la valeur de a + b ?
+en: "If 29a031 × 342 = 100900b02, where a and b are digits, what is the value of a + b?"
+answer: "11 (a = 5, b = 6)"
+why: >-
+  342 is a multiple of 9, so the digit sum 12 + b of 100900b02 must be one too: b = 6. Then 100900602 is a
+  multiple of 11 while 342 is not, so 29a031 is one, and its alternating digit sum makes a − 5 a multiple of 11: a
+  = 5 (indeed 295031 × 342 = 100900602).
+official: "a + b = 5 + 6 = 11."

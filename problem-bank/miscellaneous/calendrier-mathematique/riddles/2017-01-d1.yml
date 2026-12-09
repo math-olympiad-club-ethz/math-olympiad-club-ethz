@@ -1,0 +1,16 @@
+date: 2017-01, week 1
+review: ai
+
+fr: >-
+  Certains nombres entiers peuvent s'écrire comme la somme de nombres impairs consécutifs. Par exemple, 64 = 13 +
+  15 + 17 + 19. Est-il possible d'écrire 2017 comme la somme d'au moins deux nombres impairs positifs consécutifs
+  ?
+en: >-
+  Some integers can be written as the sum of consecutive odd numbers. For example, 64 = 13 + 15 + 17 + 19. Is it
+  possible to write 2017 as the sum of at least two consecutive positive odd numbers?
+answer: "No"
+why: >-
+  As 2017 is odd, the number of terms must be odd, and pairing the terms around the middle one, c, shows that the
+  sum is (number of terms) × c. Since 2017 is prime, at least two terms would mean 2017 terms around c = 1, which
+  reaches negative numbers.
+official: "Non."

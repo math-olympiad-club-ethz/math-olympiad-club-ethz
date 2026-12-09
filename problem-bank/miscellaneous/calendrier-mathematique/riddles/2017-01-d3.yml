@@ -1,0 +1,19 @@
+date: 2017-01, week 3
+review: ai
+
+fr: >-
+  On écrit sur la première ligne d'un tableau de 28 lignes et 37 colonnes : les nombres 1, 2, ..., 37 puis sur la
+  seconde ligne, 38, ..., 74 et ainsi de suite (de gauche à droite). On écrit aussi sur la première colonne les
+  nombres 1, 2, ..., 28, puis sur la seconde 29, ..., 56 et ainsi de suite (de haut en bas). Combien vaut la somme
+  des nombres apparaissant deux fois dans la même case ?
+en: >-
+  In a table with 28 rows and 37 columns, we write the numbers 1, 2, ..., 37 in the first row, then 38, ..., 74 in
+  the second row, and so on (from left to right). We also write the numbers 1, 2, ..., 28 in the first column,
+  then 29, ..., 56 in the second, and so on (from top to bottom). What is the sum of the numbers that appear twice
+  in the same cell?
+answer: "5185"
+why: >-
+  With rows r from 0 to 27 and columns k from 0 to 36, a cell gets 1 + k + 37r and 1 + r + 28k, which are equal
+  when 4r = 3k: ten cells, r = 3a and k = 4a for a = 0, ..., 9, holding 1 + 115a. Their sum is 10 + 115 × 45 =
+  5185.
+official: "5185."

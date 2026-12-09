@@ -1,0 +1,9 @@
+date: 2019-03-05
+review: ai
+
+fr: "Trouver deux nombres réels a et b tels que 2^{a} × 4^{b} = 8 et a + 7b = 4."
+en: "Find two real numbers a and b such that 2^{a} × 4^{b} = 8 and a + 7b = 4."
+answer: "a = 13/5 and b = 1/5"
+why: >-
+  2^{a} × 4^{b} = 2^{a + 2b} = 2^{3}, so a + 2b = 3. Taking this from a + 7b = 4 gives 5b = 1, so b = 1/5 and a =
+  3 − 2/5 = 13/5.

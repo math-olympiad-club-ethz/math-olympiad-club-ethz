@@ -1,0 +1,33 @@
+date: 2020-02-19
+review: ai
+
+fr: >-
+  Les trois cercles ont un rayon de 1 cm. Sachant que le cercle de centre C est tangent au segment [AB] en son
+  milieu, combien mesure l’aire coloriée ?
+en: >-
+  The three circles have a radius of 1 cm. Given that the circle with centre C is tangent to the segment [AB] at
+  its midpoint, what is the coloured area?
+answer: "2 cm^{2}"
+why: >-
+  The disc of centre C loses two lenses; each is twice a quarter disc minus a right-angled triangle of legs 1,
+  that is 2(π/4 − 1/2) = π/2 − 1 cm^{2}. What is left is π − 2(π/2 − 1) = 2 cm^{2}.
+official: "2 cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 185"><path class="shade" d="M55 85 A45 45 0 0 1 145 85
+  A45 45 0 0 0 100 130 A45 45 0 0 0 55 85 Z" stroke="none"/><circle cx="55" cy="130" r="45" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><circle cx="145" cy="130" r="45" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="100" cy="85" r="45" stroke="currentColor" fill="none" stroke-width="1.5"/><line
+  x1="55" y1="130" x2="145" y2="130" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="55"
+  cy="130" r="2" fill="currentColor" stroke="none"/><circle cx="145" cy="130" r="2" fill="currentColor"
+  stroke="none"/><circle cx="100" cy="85" r="2" fill="currentColor" stroke="none"/><text x="53" y="146"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">A</text><text x="147" y="146"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">B</text><text x="100" y="78"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">C</text></svg>
+figure-alt: >-
+  Three circles of the same radius. Two of them, with centres A and B, lie side by side and touch each other at
+  the midpoint of the segment [AB], which is drawn. The third, with centre C, is above: it touches [AB] at its
+  midpoint, so that C is one radius above that midpoint, and it overlaps the two others. The three centres are
+  marked by dots, with A and B written under the segment and C above its dot. The part of the disc of centre C
+  that lies outside the two other discs is coloured yellow: it is bounded above by the upper half of the circle of
+  centre C and below by a quarter of each of the two other circles, the two quarters meeting in a point at the
+  midpoint of [AB].

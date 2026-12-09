@@ -1,0 +1,15 @@
+date: 2015-06, week 23
+review: ai
+
+fr: >-
+  Si l'on écrit les nombres de 0 à 2015 en base 3, combien de ces nombres sont des palindromes (nombres qui
+  peuvent se lire indifféremment de gauche à droite ou de droite à gauche) ?
+en: >-
+  If the numbers from 0 to 2015 are written in base 3, how many of these numbers are palindromes (numbers that
+  read the same from left to right and from right to left)?
+answer: "101"
+why: >-
+  2015 is written 2202122 in base 3, so the numbers have 1 to 7 digits. There are 3, 2, 6, 6, 18 and 18
+  palindromes with 1 to 6 digits (the first digit is 1 or 2, except for 0 itself), and 54 with 7 digits, of which
+  the 6 starting with 221 or 222 are beyond 2202122: 3 + 2 + 6 + 6 + 18 + 18 + 48 = 101.
+official: "101 nombres."

@@ -1,0 +1,17 @@
+date: 2015-05, week 19
+review: ai
+
+fr: >-
+  Trouver les valeurs des entiers positifs a, b, c, d et e, strictement supérieurs à 1, qui satisfont les égalités
+  a(b + c + d + e) = 128 ; b(a + c + d + e) = 155 ; c(a + b + d + e) = 203 ; d(a + b + c + e) = 243 ; e(a + b + c
+  + d) = 275.
+en: >-
+  Find the values of the positive integers a, b, c, d and e, strictly greater than 1, that satisfy the equalities
+  a(b + c + d + e) = 128; b(a + c + d + e) = 155; c(a + b + d + e) = 203; d(a + b + c + e) = 243; e(a + b + c + d)
+  = 275.
+answer: "a = 4, b = 5, c = 7, d = 9, e = 11"
+why: >-
+  155 = 5 × 31 and 203 = 7 × 29, while a sum of four of the numbers is at least 8, so b = 5 and c = 7, and a + b +
+  c + d + e = 36. Then a(36 − a) = 128 = 2^{7} leaves a = 4 (a = 32 is too big), and e(16 + d) = 275 = 25 × 11
+  with d + e = 20 gives d = 9 and e = 11.
+official: "a = 4, b = 5, c = 7, d = 9 et e = 11."

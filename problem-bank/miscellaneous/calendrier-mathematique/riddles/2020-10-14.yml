@@ -1,0 +1,12 @@
+date: 2020-10-14
+review: ai
+
+fr: >-
+  Déterminer toutes les solutions réelles (x, y) du système d’équations x^{2} − xy + 8 = 0, x^{2} − 8x + y = 0.
+en: >-
+  Find all the real solutions (x, y) of the system of equations x^{2} − xy + 8 = 0, x^{2} − 8x + y = 0.
+answer: "(−1, −9), (4 + 2√(2), 8) and (4 − 2√(2), 8)"
+why: >-
+  The second equation gives y = 8x − x^{2}; substituting in the first, x^{3} − 7x^{2} + 8 = (x + 1)(x^{2} − 8x +
+  8) = 0. So x = −1 with y = −9, or x = 4 ± 2√(2), for which x^{2} − 8x = −8 and therefore y = 8.
+official: "(−1, −9) et (4 ± 2√(2), 8)."

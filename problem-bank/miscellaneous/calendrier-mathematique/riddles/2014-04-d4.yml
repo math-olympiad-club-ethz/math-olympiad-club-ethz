@@ -1,0 +1,12 @@
+date: 2014-04, week 17
+review: ai
+
+fr: >-
+  Quel est l’entier le plus grand qui divise la somme des carrés de trois nombres pairs consécutifs quelconques ?
+en: >-
+  What is the largest integer that divides the sum of the squares of any three consecutive even numbers?
+answer: "4"
+why: >-
+  (2n − 2)^{2} + (2n)^{2} + (2n + 2)^{2} = 12n^{2} + 8 = 4(3n^{2} + 2) is always a multiple of 4, and 2, 4, 6 give
+  56 while 4, 6, 8 give 116, whose greatest common divisor is 4.
+official: "4."

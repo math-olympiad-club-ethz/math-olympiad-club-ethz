@@ -1,0 +1,30 @@
+date: 2021-04-21
+review: ai
+
+fr: >-
+  Sophie souhaite découper en morceaux la figure pour former un carré de taille 3 × 3. Combien de coups de ciseaux
+  devra-t-elle donner au minimum pour y parvenir ?
+en: >-
+  Sophie wants to cut the figure into pieces to make a 3 × 3 square. What is the least number of scissor cuts she
+  will need?
+answer: "2 cuts"
+why: >-
+  Two cuts are enough: cut the top two squares off the upright arm and the last two squares off the flat arm; the
+  L of five squares that is left and the two dominoes fill the 3 × 3 square. One cut is not: the two ends of the
+  figure and its outer corner are at least 5 apart, more than the diagonal of the square (about 4.24), so they
+  must go to three different pieces, and the three pieces of a straight cut through both arms never fit together
+  into the square.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><rect x="35" y="8" width="26" height="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="35" y="34" width="26" height="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="35" y="60" width="26" height="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="35" y="86" width="26" height="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="35" y="112" width="26" height="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="61" y="112" width="26" height="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="87" y="112" width="26" height="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="113" y="112" width="26" height="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="139" y="112" width="26" height="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  An L-shaped figure made of nine equal squares: an upright column of five squares on the left, whose bottom
+  square is also the first of a row of five squares going to the right, so that both arms are five squares long.

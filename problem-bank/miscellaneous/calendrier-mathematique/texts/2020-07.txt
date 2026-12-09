@@ -1,0 +1,65 @@
+date: 2020-07
+review: ai
+
+UNE MAILLE À L'ENDROIT, UNE À L'ENVERS
+
+Assez souvent, les mondes virtuels ressemblent au monde réel. Parfois même, ils le copient, aussi
+fidèlement que possible ; on trouve ainsi toute une catégorie d'algorithmes qui ne servent qu'à
+reproduire des phénomènes physiques existant déjà dans la nature. Cela peut sembler une drôle d'idée
+! Mais c'est loin d'être idiot : une fois qu'on a reproduit un phénomène physique in silico, on peut
+alors l'étudier, jouer avec, par exemple, en le faisant évoluer très vite, plus vite que dans la
+réalité, ou en changeant certains de ses paramètres.
+
+Le cœur de beaucoup de ces algorithmes est la simulation par maillage. Imaginons que l'on veuille
+reproduire ce qui se passe à l'intérieur d'un matériau. Cela suppose des calculs compliqués dans un
+espace continu, et, en pratique, c'est infaisable. Le maillage est une façon de contourner cet
+obstacle : au lieu de calculer ce qui se passe en tout point du matériau, on se contente
+d'identifier des points d'intérêt, suffisamment denses pour être représentatifs, mais pas trop
+nombreux non plus. Si, par exemple, on s'intéresse à la déformation du matériau sous l'effet d'une
+compression, les petites déformations locales sont calculées de proche en proche sur les points du
+maillage. De même, pour calculer la propagation d'une vibration dans le matériau, on transmet les
+forces uniquement sur le maillage. On obtient ainsi une simulation, imparfaite, mais calculable, du
+phénomène physique considéré. En prime, comme ces algorithmes reposent sur des calculs en partie
+indépendants, ils peuvent être parallélisés. Et ce principe fonctionne pour un matériau soumis à des
+contraintes physiques, pour des masses d'air parcourues de vents, pour des fluides en mouvement,
+etc.
+
+Les simulations par maillage sont omniprésentes dans de nombreuses sciences expérimentales, allant
+parfois jusqu'à remplacer les expériences. Par exemple, en météorologie, on utilise des maillages et
+des simulations à partir de données récoltées pour faire des prévisions. On peut aussi les utiliser
+pour reproduire un phénomène physique dans des systèmes impossibles. Vous êtes-vous déjà demandé
+quel son produirait un gong de 2 km de large frappé en son centre par un maillet de trois tonnes ?
+Jamais personne n'entendra ce son, et pourtant, on peut le simuler : il suffit de mailler le gong
+imaginaire, en lui donnant ces dimensions délirantes, et d'y propager l'onde créée par le maillet
+tout aussi imaginaire. Le calcul de l'onde donne le son résultant !
+
+---
+
+Knit one, purl one
+
+Quite often, virtual worlds resemble the real world. Sometimes they even copy it, as faithfully as
+possible; there is thus a whole category of algorithms whose only purpose is to reproduce physical
+phenomena that already exist in nature. That may seem a funny idea! But it is far from stupid: once
+a physical phenomenon has been reproduced in silico, one can study it and play with it, for example
+by making it evolve very fast, faster than in reality, or by changing some of its parameters.
+
+At the heart of many of these algorithms lies simulation by meshing. Imagine that we want to
+reproduce what happens inside a material. That requires complicated calculations in a continuous
+space and, in practice, it cannot be done. Meshing is a way round this obstacle: instead of
+computing what happens at every point of the material, we settle for picking out points of interest,
+dense enough to be representative, but not too numerous either. If, for example, we are interested
+in how the material deforms under compression, the small local deformations are computed step by
+step over the points of the mesh. Likewise, to compute how a vibration propagates through the
+material, the forces are transmitted along the mesh only. We thus obtain a simulation, imperfect but
+computable, of the physical phenomenon in question. As a bonus, since these algorithms rely on
+calculations that are partly independent, they can be run in parallel. And this principle works for
+a material subjected to physical stresses, for masses of air swept by winds, for fluids in motion,
+and so on.
+
+Mesh simulations are everywhere in many experimental sciences, sometimes going so far as to replace
+the experiments. In meteorology, for example, meshes and simulations based on collected data are
+used to make forecasts. They can also be used to reproduce a physical phenomenon in impossible
+systems. Have you ever wondered what sound a gong 2 km wide would make if struck at its centre by a
+three-tonne mallet? Nobody will ever hear that sound, and yet it can be simulated: all it takes is
+to mesh the imaginary gong, giving it these crazy dimensions, and to propagate through it the wave
+created by the equally imaginary mallet. Computing the wave gives the resulting sound!

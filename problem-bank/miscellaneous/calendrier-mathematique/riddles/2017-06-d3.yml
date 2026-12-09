@@ -1,0 +1,17 @@
+date: 2017-06, week 24
+review: ai
+
+fr: >-
+  Dans une contrée vivent des nains et des elfes. Les nains mentent seulement quand ils parlent d'or, et les elfes
+  mentent seulement quand ils parlent d'un nain. Deux habitants, A et B, discutent. A dit : « J'ai volé tout mon
+  or chez le dragon. » B répond : « Tu mens. » À quelles espèces A et B appartiennent-ils ?
+en: >-
+  In a certain land live dwarves and elves. Dwarves lie only when they talk about gold, and elves lie only when
+  they talk about a dwarf. Two inhabitants, A and B, are talking. A says: “I stole all my gold from the dragon.” B
+  replies: “You are lying.” Which species do A and B belong to?
+answer: "Both are dwarves"
+why: >-
+  If A were an elf, he would be telling the truth (he speaks of gold, not of a dwarf), so B would be lying; but B
+  speaks neither of gold nor of a dwarf, so he would be telling the truth: impossible. So A is a dwarf and lies, B
+  tells the truth, and B, who speaks of a dwarf, cannot be an elf: B is a dwarf too.
+official: "A et B sont des nains."

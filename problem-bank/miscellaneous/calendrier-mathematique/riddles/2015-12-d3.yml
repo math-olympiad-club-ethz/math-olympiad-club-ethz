@@ -1,0 +1,16 @@
+date: 2015-12, week 51
+review: ai
+
+fr: >-
+  Le code d'un coffre-fort est un nombre à six chiffres qui utilise chacun des chiffres de 1 à 6 exactement une
+  fois. Si le code est pair et si parmi deux chiffres consécutifs l'un est toujours multiple de l'autre, quel est
+  le code ?
+en: >-
+  The code of a safe is a six-digit number that uses each of the digits from 1 to 6 exactly once. If the code is
+  even and, of any two adjacent digits, one is always a multiple of the other, what is the code?
+answer: "513624"
+why: >-
+  5 divides no other digit and is a multiple only of 1, so it stands at one end, next to 1; as the code is even,
+  it starts 51. Of 2, 3, 4 and 6, the 3 can only stand next to 6 and the 4 only next to 2, so the code ends 3624
+  or 4263, and only the first is even.
+official: "513 624."

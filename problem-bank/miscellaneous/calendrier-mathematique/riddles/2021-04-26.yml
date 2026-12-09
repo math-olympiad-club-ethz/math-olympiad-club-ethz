@@ -1,0 +1,13 @@
+date: 2021-04-26
+review: ai
+
+fr: >-
+  Une bassine d'eau a le même volume que trois grands vases et un petit. Elle a aussi le même volume que quatre
+  petits vases et deux grands. Combien de petits vases sont nécessaires pour remplir la bassine ?
+en: >-
+  A basin of water has the same volume as three large vases and a small one. It also has the same volume as four
+  small vases and two large ones. How many small vases are needed to fill the basin?
+answer: "10 small vases"
+why: >-
+  Three large vases and a small one hold as much as two large and four small, so a large vase holds as much as
+  three small ones. The basin then holds 3 × 3 + 1 = 10 small vases.

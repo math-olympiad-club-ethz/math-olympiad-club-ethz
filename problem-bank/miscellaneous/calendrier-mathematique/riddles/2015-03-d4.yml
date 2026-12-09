@@ -1,0 +1,30 @@
+date: 2015-03, week 13
+review: ai
+
+fr: "Si les cordes [AB] et [CD] sont perpendiculaires, quelle est la valeur de COB + AOD ?"
+en: "If the chords [AB] and [CD] are perpendicular, what is the value of angle COB + angle AOD?"
+answer: "180°"
+why: >-
+  An angle at the centre is twice an inscribed angle on the same arc: the angle COB is twice the angle CAB, and
+  the angle AOD twice the angle ACD. In the triangle formed by A, C and the crossing point of the chords, the
+  angle at that point is 90°, so CAB + ACD = 90° and COB + AOD = 180°.
+official: "COB + AOD = 180°."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 174"><circle cx="100" cy="88" r="72"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="64" y1="25.65" x2="64" y2="150.35"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="37.65" y1="52" x2="162.35" y2="52"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="88" x2="64" y2="25.65"
+  stroke="currentColor" fill="none" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="100" y1="88" x2="64"
+  y2="150.35" stroke="currentColor" fill="none" stroke-width="0.9" stroke-dasharray="3 2.5"/><line x1="100"
+  y1="88" x2="37.65" y2="52" stroke="currentColor" fill="none" stroke-width="0.9" stroke-dasharray="3 2.5"/><line
+  x1="100" y1="88" x2="162.35" y2="52" stroke="currentColor" fill="none" stroke-width="0.9" stroke-dasharray="3
+  2.5"/><text x="64" y="19.65" font-size="12" font-style="italic" fill="currentColor" stroke="none"
+  text-anchor="middle">A</text><text x="64" y="165.35" font-size="12" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="middle">B</text><text x="28.65" y="56" font-size="12" font-style="italic"
+  fill="currentColor" stroke="none" text-anchor="middle">C</text><text x="171.35" y="56" font-size="12"
+  font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">D</text><text x="107" y="102"
+  font-size="12" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">O</text></svg>
+figure-alt: >-
+  A circle with centre O. Two chords cross at a right angle inside it, both away from the centre: AB is vertical,
+  to the left of the centre, with A at the top and B at the bottom; CD is horizontal, above the centre, with C on
+  the left and D on the right. The four radii OA, OB, OC and OD are drawn dashed.

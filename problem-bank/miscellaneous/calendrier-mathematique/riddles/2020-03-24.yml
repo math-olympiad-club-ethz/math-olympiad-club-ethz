@@ -1,0 +1,13 @@
+date: 2020-03-24
+review: ai
+
+fr: >-
+  Déterminer la moyenne entre les nombres suivants : (1 + 2 + 3)/3, (2 + 3 + 4)/3, (3 + 4 + 5)/3, ..., (998 + 999
+  + 1000)/3.
+en: >-
+  Find the mean of the following numbers: (1 + 2 + 3)/3, (2 + 3 + 4)/3, (3 + 4 + 5)/3, ..., (998 + 999 + 1000)/3.
+answer: "1001/2, that is 500.5"
+why: >-
+  Each number is the mean of three consecutive integers, that is the middle one: the list is 2, 3, 4, ..., 999.
+  The mean of these equally spaced numbers is that of the first and the last, (2 + 999)/2 = 1001/2.
+official: "1001/2."

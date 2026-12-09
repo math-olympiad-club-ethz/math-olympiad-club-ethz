@@ -1,0 +1,33 @@
+date: 2020-09-22
+review: ai
+
+fr: >-
+  Trois des six points sont utilisés pour former un triangle non degéneré (ayant des sommets non alignés). Combien
+  de triangles distincts non dégénérés peut-on former ?
+en: >-
+  Three of the six points are used to form a non-degenerate triangle (one whose vertices are not collinear). How
+  many distinct non-degenerate triangles can be formed?
+answer: "19"
+why: >-
+  There are 20 ways to choose three of the six points, and only one of them, A, B, C, gives three collinear
+  points.
+official: "19 triangles."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 165"><line x1="10" y1="80" x2="190" y2="80"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="40" cy="80" r="2.5" fill="currentColor"
+  stroke="none"/><circle cx="100" cy="80" r="2.5" fill="currentColor" stroke="none"/><circle cx="160" cy="80"
+  r="2.5" fill="currentColor" stroke="none"/><circle cx="70" cy="20" r="2.5" fill="currentColor"
+  stroke="none"/><circle cx="130" cy="20" r="2.5" fill="currentColor" stroke="none"/><circle cx="100" cy="140"
+  r="2.5" fill="currentColor" stroke="none"/><text x="70" y="13" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">D</text><text x="130" y="13" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">E</text><text x="40" y="98" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">A</text><text x="100" y="98" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">B</text><text x="160" y="98" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">C</text><text x="100" y="158" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">F</text></svg>
+figure-alt: >-
+  Six points drawn as small dots, each with its letter. A horizontal line carries three equally spaced points A,
+  B, C from left to right, their letters under the line; the line runs a little beyond A and beyond C. Two points
+  are above the line, with their letters above them: D above the midpoint of [AB] and E above the midpoint of
+  [BC], both at a height about equal to the distance AB. One point F is below the line, straight under B at about
+  the same distance, its letter under it. No three of the points are collinear except A, B, C.

@@ -1,0 +1,17 @@
+date: 2020-01-10
+review: ai
+
+fr: >-
+  Anna, Emma et Léa lisent à tour de rôle les 231 pages d’un roman : tous les soirs, elles lisent 20 pages, en
+  changeant de lectrice à chaque page, dans l’ordre Anna, Emma, Léa. Anna a manqué la première séance : ce
+  soir-là, Emma et Léa ont commencé la lecture à deux, alors qu’Anna a rattrapé son retard, seule. Combien de
+  pages a lu Anna en tout ?
+en: >-
+  Anna, Emma and Léa take turns to read the 231 pages of a novel: every evening they read 20 pages, changing
+  reader at every page, in the order Anna, Emma, Léa. Anna missed the first session: that evening, Emma and Léa
+  started the reading as a pair, while Anna caught up on her own. How many pages did Anna read in all?
+answer: "91 pages"
+why: >-
+  Anna reads the first 20 pages on her own to catch up, then one page in three of the other 211, starting with
+  her: 211 = 3 × 70 + 1, so 71 of them are hers. 20 + 71 = 91.
+official: "91 pages."

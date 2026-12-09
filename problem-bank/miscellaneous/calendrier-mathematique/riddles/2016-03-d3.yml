@@ -1,0 +1,33 @@
+date: 2016-03, week 12
+review: ai
+
+fr: >-
+  Les arêtes mesurent 6 cm. Si B et D sont les milieux des arêtes, quelle est l'aire du quadrilatère ABCD ?
+en: >-
+  The edges measure 6 cm. If B and D are the midpoints of their edges, what is the area of the quadrilateral ABCD?
+answer: "18√(6) cm^{2}, about 44.1 cm^{2}"
+why: >-
+  AB, BC, CD and DA are all hypotenuses of right triangles with legs 6 and 3, so ABCD is a rhombus. Its diagonals
+  are BD = 6√(2) cm (the diagonal of a 6 cm square across the middle of the cube) and AC = 6√(3) cm (a diagonal of
+  the cube), so its area is 6√(2) × 6√(3)/2 = 18√(6) cm^{2}.
+official: "18√(6) cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 204"><line x1="85" y1="130" x2="85" y2="20"
+  stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="85" y1="130" x2="195"
+  y2="130" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="85" y1="130"
+  x2="30" y2="185" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/><polygon
+  points="30,75 140,75 140,185 30,185" stroke="currentColor" fill="none" stroke-width="1.5"
+  stroke-linejoin="round"/><polyline points="30,75 85,20 195,20 140,75" stroke="currentColor" fill="none"
+  stroke-width="1.5" stroke-linejoin="round"/><polyline points="195,20 195,130 140,185" stroke="currentColor"
+  fill="none" stroke-width="1.5" stroke-linejoin="round"/><polygon points="85,20 30,130 140,185 195,75"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><text x="85" y="14" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">A</text><text x="21" y="134" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">B</text><text x="142" y="200" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">C</text><text x="204" y="79" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">D</text><text x="85" y="200" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">6</text></svg>
+figure-alt: >-
+  A cube drawn in perspective, its three hidden edges dashed. A is the top left corner of the back face and C the
+  bottom right corner of the front face, two opposite corners of the cube. B is the midpoint of the front left
+  vertical edge and D the midpoint of the back right vertical edge. The quadrilateral ABCD is drawn across the
+  cube. The bottom edge of the front face is labelled 6.

@@ -1,0 +1,16 @@
+date: 2015-03, week 11
+review: ai
+
+fr: >-
+  Jean possède un grand nombre de cubes blancs identiques. Il trace une diagonale sur chacune des faces des cubes.
+  Combien peut-il obtenir au maximum de cubes différents ? (Deux cubes sont identiques s'ils diffèrent d'une
+  rotation.)
+en: >-
+  Jean has a large number of identical white cubes. He draws a diagonal on each face of the cubes. At most, how
+  many different cubes can he obtain? (Two cubes are the same if they differ by a rotation.)
+answer: "8 cubes"
+why: >-
+  Each face can carry either of its two diagonals, which gives 2^{6} = 64 drawings, and the rotations of the cube
+  sort them into 8 classes. Counted by the number of pairs of opposite faces with parallel diagonals, there are 2
+  different cubes with three such pairs, 1 with two, 3 with one and 2 with none: 2 + 1 + 3 + 2 = 8.
+official: "8 cubes."

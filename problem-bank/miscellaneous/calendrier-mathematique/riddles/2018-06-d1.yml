@@ -1,0 +1,14 @@
+date: 2018-06, week 22
+review: ai
+
+fr: >-
+  La valeur absolue du nombre x se note |x|. Par exemple, |5| = |−5| = 5. Combien de nombres réels x satisfont
+  l'équation |||||x − 1| − 2| − 3| − 4| − 5| = 0 ?
+en: >-
+  The absolute value of the number x is written |x|. For example, |5| = |−5| = 5. How many real numbers x satisfy
+  the equation |||||x − 1| − 2| − 3| − 4| − 5| = 0?
+answer: "2 (x = −13 and x = 15)"
+why: >-
+  Removing the absolute values from the outside in: ||||x − 1| − 2| − 3| − 4| = 5, so |||x − 1| − 2| − 3| is 9 (it
+  cannot be −1), then ||x − 1| − 2| = 12 and |x − 1| = 14 in the same way, which gives x = 15 or x = −13.
+official: "2 nombres."

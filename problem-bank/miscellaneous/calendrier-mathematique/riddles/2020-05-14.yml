@@ -1,0 +1,14 @@
+date: 2020-05-14
+review: ai
+
+fr: >-
+  Si a et b sont des nombres strictement positifs et si a^{3} + b^{3} = 2ab(a + b), combien vaut a^{2}/b^{2} +
+  b^{2}/a^{2} ?
+en: >-
+  If a and b are strictly positive numbers and if a^{3} + b^{3} = 2ab(a + b), what is the value of a^{2}/b^{2} +
+  b^{2}/a^{2}?
+answer: "7"
+why: >-
+  a^{3} + b^{3} = (a + b)(a^{2} − ab + b^{2}), so dividing by a + b > 0 gives a^{2} + b^{2} = 3ab, that is a/b +
+  b/a = 3. Squaring: a^{2}/b^{2} + b^{2}/a^{2} = 9 − 2 = 7.
+official: "a^{2}/b^{2} + b^{2}/a^{2} = 7."

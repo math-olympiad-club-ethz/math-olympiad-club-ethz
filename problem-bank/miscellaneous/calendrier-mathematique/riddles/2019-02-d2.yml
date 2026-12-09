@@ -1,0 +1,12 @@
+date: 2019-02, week 6
+review: ai
+
+fr: >-
+  Trouvez dix entiers positifs distincts tels que chacun d'entre eux divise la somme de ces dix nombres.
+en: >-
+  Find ten distinct positive integers such that each of them divides the sum of the ten numbers.
+answer: "For example 1, 2, 3, 6, 12, 24, 48, 96, 192, 384"
+why: >-
+  Start with 1, 2, 3 and make each next number the sum of all those before it: 6, 12, 24, ..., 384. The ten
+  numbers add up to 768 = 2 × 384 = 2^{8} × 3, which each of them divides.
+official: "Une solution est 1, 2, 3, 6, 12, 24, 48, 96, 192, 384."

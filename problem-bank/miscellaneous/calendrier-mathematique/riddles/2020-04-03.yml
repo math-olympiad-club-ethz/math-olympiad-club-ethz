@@ -1,0 +1,14 @@
+date: 2020-04-03
+review: ai
+
+fr: >-
+  Les angles intérieurs d'un triangle mesurent (5x + 3y)°, (3x + 20)° et (10y + 30)°, où x et y sont des nombres
+  entiers positifs. Quelle est la valeur de x + y ?
+en: >-
+  The interior angles of a triangle measure (5x + 3y)°, (3x + 20)° and (10y + 30)°, where x and y are positive
+  integers. What is the value of x + y?
+answer: "x + y = 15 (x = 13, y = 2)"
+why: >-
+  The angles add up to 180°, so 8x + 13y = 130. Then 13y ≤ 122 and 130 − 13y is a multiple of 8, which leaves only
+  y = 2 and x = 13 (the angles are 71°, 59° and 50°).
+official: "x + y = 15."

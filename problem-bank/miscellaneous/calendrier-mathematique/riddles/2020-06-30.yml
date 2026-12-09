@@ -1,0 +1,16 @@
+date: 2020-06-30
+review: ai
+
+fr: >-
+  Jean souhaite faire une provision de biscuits pour son chien. Il va dans une boutique et demande 100 biscuits
+  exactement. Le vendeur lui répond : “J’ai seulement des sacs de cinq biscuits et des sacs de sept biscuits.” Si
+  Jean veut le moins de sacs possible, combien de sacs de sept biscuits Jean recevra-t-il ?
+en: >-
+  Jean wants to stock up on biscuits for his dog. He goes into a shop and asks for exactly 100 biscuits. The
+  shopkeeper answers: “I only have bags of five biscuits and bags of seven biscuits.” If Jean wants as few bags as
+  possible, how many bags of seven biscuits will Jean receive?
+answer: "10 bags of seven (with 6 bags of five)"
+why: >-
+  5a + 7b = 100 forces the number b of bags of seven to be a multiple of 5: 0, 5 or 10. The more bags of seven,
+  the fewer bags in all: b = 10 and a = 6 give 16 bags, against 18 and 20.
+official: "Dix sacs."

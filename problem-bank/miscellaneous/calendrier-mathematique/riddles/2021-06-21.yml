@@ -1,0 +1,13 @@
+date: 2021-06-21
+review: ai
+
+fr: >-
+  Antoine dit à Xavier : « Quand je dis la vérité, toi aussi. » Xavier lui répond : « Quand je mens, toi aussi ».
+  Est-il possible que, dans ces conditions, l'un mente et l'autre dise la vérité ?
+en: >-
+  Antoine says to Xavier: “When I tell the truth, so do you.” Xavier answers: “When I lie, so do you.” Is it
+  possible, under these conditions, that one of them lies and the other tells the truth?
+answer: "No"
+why: >-
+  Xavier’s sentence is the contrapositive of Antoine’s: both say that if Antoine tells the truth, so does Xavier.
+  The two sentences are therefore both true or both false, so the two of them both tell the truth or both lie.

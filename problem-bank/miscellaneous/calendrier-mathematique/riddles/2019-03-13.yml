@@ -1,0 +1,18 @@
+date: 2019-03-13
+review: ai
+
+fr: >-
+  Chez les Martin vivent : M. et Mme Martin, leur fils, la sœur de M. Martin et le père de Mme Martin. En les
+  appelant par leurs signes astrologiques, on sait que Lion et Taureau ne sont pas liés par le sang, que Bélier
+  est plus jeune que sa belle-sœur mais plus vieux que Taureau et que Cancer est plus vieux que Balance. Qui est
+  Balance ?
+en: >-
+  Living at the Martins' are Mr and Mrs Martin, their son, Mr Martin’s sister and Mrs Martin’s father. Calling
+  them by their star signs, we know that Leo and Taurus are not related by blood, that Aries is younger than his
+  or her sister-in-law but older than Taurus, and that Cancer is older than Libra. Who is Libra?
+answer: "The son"
+why: >-
+  The son is a blood relative of all the others, so he is neither Leo nor Taurus, and he has no sister-in-law in
+  the house, so he is not Aries: he is Cancer or Libra. If he were Cancer, Libra would be younger than him, but
+  everyone else is older: his parents, his grandfather, and his aunt too when she is not Aries (Aries is then his
+  mother, who is younger than the aunt). So the son is Libra.

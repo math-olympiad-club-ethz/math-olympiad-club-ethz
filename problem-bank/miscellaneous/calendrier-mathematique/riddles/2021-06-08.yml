@@ -1,0 +1,15 @@
+date: 2021-06-08
+review: ai
+
+fr: >-
+  Dans un heptagone régulier, combien y a-t-il de façons de tracer un certain nombre de diagonales (au moins une)
+  de telle sorte qu'elles ne s'intersectent ni à l'intérieur ni au bord de l'heptagone ?
+en: >-
+  In a regular heptagon, how many ways are there to draw some diagonals (at least one) so that they meet neither
+  inside nor on the boundary of the heptagon?
+answer: "28"
+why: >-
+  Diagonals that do not meet share no vertex and do not cross. One diagonal can be drawn in 14 ways; two, with
+  four different ends and not crossing, in 14 ways (7 with two short diagonals, 7 with a short and a long one);
+  three cannot be drawn, since they would use six of the seven vertices and one of them would then join two
+  neighbouring vertices, a side. In all, 14 + 14 = 28.

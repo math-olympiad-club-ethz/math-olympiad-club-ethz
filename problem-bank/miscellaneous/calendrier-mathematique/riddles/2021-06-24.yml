@@ -1,0 +1,15 @@
+date: 2021-06-24
+review: ai
+
+fr: >-
+  Notons x_{1}, x_{2}, x_{3}, x_{4} les solutions de l'équation x^{4} − 2x^{3} − 7x^{2} − 2x + 1 = 0. Combien vaut
+  : 1/x_{1} + 1/x_{2} + 1/x_{3} + 1/x_{4} ?
+en: >-
+  Let x_{1}, x_{2}, x_{3}, x_{4} be the solutions of the equation x^{4} − 2x^{3} − 7x^{2} − 2x + 1 = 0. What is
+  1/x_{1} + 1/x_{2} + 1/x_{3} + 1/x_{4}?
+answer: "2"
+why: >-
+  The coefficients read the same both ways, so with each solution x (none is 0), 1/x is a solution too: the sum of
+  the inverses is the sum of the solutions, 2. In the same way, it is the sum of the products of three solutions
+  divided by the product of all four: 2/1.
+official: "2."

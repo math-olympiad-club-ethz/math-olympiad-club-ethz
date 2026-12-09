@@ -1,0 +1,25 @@
+date: 2020-09-16
+review: ai
+
+fr: >-
+  Trois cercles égaux et tangents entre eux sont tangents aux côtés d’un triangle équilatéral dont le côté mesure
+  a mètres. Quelle est la longueur du rayon de ces cercles ?
+en: >-
+  Three equal circles, tangent to one another, are tangent to the sides of an equilateral triangle whose side
+  measures a metres. What is the length of the radius of these circles?
+answer: "(√(3) − 1)a/4 metres, about 0.183a"
+why: >-
+  Look along one side: the centre of a circle is r√(3) away from the nearest vertex (the half-angle there is 30°)
+  and the two centres above that side are 2r apart. So a = 2r√(3) + 2r, and r = a/(2(√(3) + 1)) = (√(3) − 1)a/4.
+official: "(√(3) − 1)a/4 m."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 175"><polygon points="20,150 180,150 100,11.44"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="70.72" cy="120.72" r="29.28"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="129.28" cy="120.72" r="29.28"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="100" cy="70" r="29.28" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><text x="100" y="168" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">a</text></svg>
+figure-alt: >-
+  An equilateral triangle with a horizontal base, the letter a under the middle of the base. Inside it three equal
+  circles, one in each corner (one at the top, two at the bottom): each circle touches the two sides of its corner
+  and the two other circles.

@@ -1,0 +1,16 @@
+date: 2014-10, week 44
+review: ai
+
+fr: >-
+  Le nombre 3^{2} satisfait la condition suivante : en lui ajoutant 2 et en lui retranchant 2 on obtient des
+  nombres premiers : 3^{2} + 2 = 11, 3^{2} − 2 = 7. Trouver le plus petit nombre n ≠ 3 tel que n^{2} + 2 et n^{2}
+  − 2 soient des nombres premiers.
+en: >-
+  The number 3^{2} satisfies the following condition: adding 2 to it and subtracting 2 from it gives prime
+  numbers: 3^{2} + 2 = 11, 3^{2} − 2 = 7. Find the smallest positive integer n ≠ 3 such that n^{2} + 2 and n^{2} −
+  2 are prime numbers.
+answer: "n = 9 (83 and 79)"
+why: >-
+  If n is not a multiple of 3, n^{2} + 2 is a multiple of 3, prime only for n = 1, where n^{2} − 2 = −1. So n is a
+  multiple of 3: n = 6 gives 38 = 2 × 19, and n = 9 gives 83 and 79, both prime.
+official: "n = 9."

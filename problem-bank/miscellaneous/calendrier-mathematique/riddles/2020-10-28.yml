@@ -1,0 +1,13 @@
+date: 2020-10-28
+review: ai
+
+fr: >-
+  Le premier terme d’une suite est t_{1} = 5. Si pour tout n ≥ 2, on a t_{n} − t_{n−1} = 2n + 3, combien vaut
+  t_{50} ?
+en: >-
+  The first term of a sequence is t_{1} = 5. If, for every n ≥ 2, we have t_{n} − t_{n−1} = 2n + 3, what is
+  t_{50}?
+answer: "2700"
+why: >-
+  t_{50} = 5 + (7 + 9 + ... + 103): 49 terms of mean 55, that is 2695, plus 5. (In general t_{n} = n^{2} + 4n.)
+official: "t_{50} = 2700."

@@ -1,0 +1,15 @@
+date: 2016-04, week 17
+review: ai
+
+fr: >-
+  Une suite de nombres commence par deux fois le nombre 2, puis chaque terme est le produit des deux précédents.
+  Quel est le seizième nombre de la suite ?
+en: >-
+  A sequence of numbers starts with the number 2 twice, and then each term is the product of the two before it.
+  What is the sixteenth number of the sequence?
+answer: "2^{987}"
+why: >-
+  Every term is a power of 2, and multiplying two powers of 2 adds their exponents, so each exponent is the sum of
+  the two before it: the exponents are the Fibonacci numbers 1, 1, 2, 3, 5, 8, ..., and the sixteenth of them is
+  987.
+official: "2^{987}."

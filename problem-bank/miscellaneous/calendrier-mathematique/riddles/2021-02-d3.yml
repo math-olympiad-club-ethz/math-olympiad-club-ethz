@@ -1,0 +1,16 @@
+date: 2021-02, week 8
+review: ai
+
+fr: >-
+  Combien existe-t-il de nombres à trois chiffres tels que tous les chiffres soient différents de zéro et que
+  n'importe quelle permutation (changement de position) des chiffres forme un nombre à trois chiffres divisible
+  par 4 ?
+en: >-
+  How many three-digit numbers are there whose digits are all different from zero and such that every permutation
+  of the digits (a change of their positions) gives a three-digit number divisible by 4?
+answer: "8: 444, 448, 484, 488, 844, 848, 884 and 888"
+why: >-
+  Each digit ends some arrangement, so all the digits are even. A number is divisible by 4 when its last two
+  digits are, and 22, 26, 42, 46, 62, 66, 82 and 86 are not, so 2 and 6 are out: the digits are 4s and 8s, which
+  gives 2 × 2 × 2 = 8 numbers.
+official: "8."

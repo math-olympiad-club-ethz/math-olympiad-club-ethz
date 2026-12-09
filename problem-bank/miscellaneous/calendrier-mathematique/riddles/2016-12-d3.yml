@@ -1,0 +1,15 @@
+date: 2016-12, week 51
+review: ai
+
+fr: >-
+  Paula écrit la suite de nombres suivante : 1, 3, 6, 10, 15, 21, 28, 36, ... Si le dernier nombre qu'elle écrit
+  possède trois chiffres égaux, combien de nombres a-t-elle écrits ?
+en: >-
+  Paula writes the following sequence of numbers: 1, 3, 6, 10, 15, 21, 28, 36, ... If the last number she writes
+  is made up of three equal digits, how many numbers has she written?
+answer: "36 numbers (the last is 666)"
+why: >-
+  The n-th number is 1 + 2 + ... + n = n(n + 1)/2. A number made up of three equal digits is 111 × a = 3 × 37 × a
+  with a ≤ 9, so n(n + 1) ≤ 1998, n < 45, and 37 divides n or n + 1. n = 37 gives 703, and n = 36 gives 666: Paula
+  wrote 36 numbers.
+official: "36 nombres."

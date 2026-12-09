@@ -1,0 +1,16 @@
+date: 2020-06-24
+review: ai
+
+fr: >-
+  Considérons deux cercles, l’un de rayon 1 m et l’autre de rayon 3 m tels qu’il existe deux droites
+  perpendiculaires toutes les deux tangentes aux deux cercles. Quelle est la valeur minimale que peut prendre la
+  distance entre les centres des cercles ?
+en: >-
+  Consider two circles, one of radius 1 m and the other of radius 3 m, such that there are two perpendicular lines
+  that are both tangent to both circles. What is the smallest value that the distance between the centres of the
+  circles can take?
+answer: "2√(2) m (about 2.83 m)"
+why: >-
+  Take the two lines as axes: a circle of radius r tangent to both has its centre at (±r, ±r). The centres (±1,
+  ±1) and (±3, ±3) are closest when they lie in the same quadrant, at distance √(2^{2} + 2^{2}) = 2√(2) m.
+official: "2√(2) m."

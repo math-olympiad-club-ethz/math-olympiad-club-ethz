@@ -1,0 +1,16 @@
+date: 2015-06, week 25
+review: ai
+
+fr: >-
+  Dans une école, les étudiants peuvent faire du football ou du basketball. Un cinquième des étudiants qui jouent
+  au football jouent également au basketball et un septième de ceux qui jouent au basketball jouent aussi au
+  football. Si 110 étudiants pratiquent un seul de ces deux sports, combien pratiquent les deux sports ?
+en: >-
+  In a school, the students can play football or basketball. One fifth of the students who play football also play
+  basketball, and one seventh of those who play basketball also play football. If 110 students play only one of
+  these two sports, how many play both sports?
+answer: "11 students"
+why: >-
+  If d students play both sports, then 5d play football and 7d basketball, so 4d play only football and 6d only
+  basketball. Then 10d = 110 and d = 11.
+official: "11 étudiants."

@@ -1,0 +1,10 @@
+date: 2019-09-18
+review: ai
+
+fr: "Trouver la valeur des étoiles dans la multiplication suivante : ★★★4★★ × 7 = 6743★56."
+en: "Find the value of the stars in the following multiplication: ★★★4★★ × 7 = 6743★56."
+answer: "963408 × 7 = 6743856"
+why: >-
+  The last digit times 7 ends in 6, so it is 8 (56, carry 5); the next times 7, plus 5, ends in 5, so it is 0;
+  then 4 × 7 = 28 gives the hidden digit 8 of the product. And 6743856 ÷ 7 = 963408.
+official: "963408 × 7 = 6743856."

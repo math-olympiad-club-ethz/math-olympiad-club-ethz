@@ -1,0 +1,17 @@
+date: 2017-03, week 10
+review: ai
+
+fr: >-
+  Dix personnes sont assises autour d'une table. Chacun pense à un nombre et le dit à ses deux voisins. Puis
+  chacun dit à voix haute la moyenne des nombres de ses deux voisins. Si les nombres de 1 à 10, dans cet ordre,
+  ont été annoncés, quel est le nombre auquel a pensé la personne qui a dit 6 ?
+en: >-
+  Ten people are sitting round a table. Each of them thinks of a number and tells it to their two neighbours. Then
+  each of them says out loud the average of their two neighbours' numbers. If the numbers from 1 to 10 were
+  announced, in this order, what number did the person who said 6 think of?
+answer: "1"
+why: >-
+  If x_{k} is the number of the person who said k, then x_{k−1} + x_{k+1} = 2k round the table. The five equations
+  of the people who said 3, 5, 7, 9 and 1 add up to 2(x_{2} + x_{4} + x_{6} + x_{8} + x_{10}) = 50, and with x_{2}
+  + x_{4} = 6 and x_{8} + x_{10} = 18 this leaves x_{6} = 25 − 24 = 1.
+official: "1."

@@ -1,0 +1,13 @@
+date: 2015-08, week 34
+review: ai
+
+fr: >-
+  Trouver le plus petit entier positif N tel qu'il y ait exactement 25 entiers x satisfaisant l'inégalité 2 ≤ N/x
+  ≤ 5.
+en: >-
+  Find the smallest positive integer N such that exactly 25 integers x satisfy the inequality 2 ≤ N/x ≤ 5.
+answer: "N = 80"
+why: >-
+  For N > 0 the inequality forces x > 0 and means N/5 ≤ x ≤ N/2. For N = 80 that is 16 ≤ x ≤ 40, exactly 25
+  integers, while for every smaller N the interval holds at most 24 of them (for N = 79, x runs from 16 to 39).
+official: "80."

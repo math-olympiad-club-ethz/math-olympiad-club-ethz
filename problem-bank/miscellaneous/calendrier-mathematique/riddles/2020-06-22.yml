@@ -1,0 +1,12 @@
+date: 2020-06-22
+review: ai
+
+fr: >-
+  Pour deux nombres a et b, on définit la relation a ⋄ b = a^{2} − 4b. Quelles sont les valeurs de k telles que k
+  ⋄ 2 = 2 ⋄ k ?
+en: >-
+  For two numbers a and b, we define the operation a ⋄ b = a^{2} − 4b. What are the values of k such that k ⋄ 2 =
+  2 ⋄ k?
+answer: "k = −6 and k = 2"
+why: "k ⋄ 2 = k^{2} − 8 and 2 ⋄ k = 4 − 4k, so k^{2} + 4k − 12 = 0, that is (k + 6)(k − 2) = 0."
+official: "k = −6 et k = 2."

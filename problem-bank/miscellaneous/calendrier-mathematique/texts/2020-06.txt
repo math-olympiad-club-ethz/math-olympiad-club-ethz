@@ -1,0 +1,68 @@
+date: 2020-06
+review: ai
+
+ÉTERNELLE CADETTE
+
+Si vous avez, disons, une grande sœur de deux ans votre aînée, lorsque vous étiez enfant vous avez
+probablement eu des pensées du genre : je n’ai que quatre ans alors que ma sœur en a six, mais un
+jour j’aurai sept ans et je la dépasserai ! Et pourquoi pas, après tout ? C’est logique : chaque
+année, vous gagnez un an, vous aurez donc forcément sept ans un jour ou l’autre. Certes, votre sœur
+aussi gagne parfois un an, c’est compliqué, etc. Bien sûr, une fois adulte, vous vous rendez compte
+que cette ambition est vouée à l’échec.
+
+En informatique, les propriétés (comme “être plus vieille”) qui sont toujours vraies pendant
+l’exécution d’un programme, s’appellent des “invariants”. Peut-on démontrer qu’il y a un invariant
+comme “être la plus vieille” pour un programme qui prendrait en entrée un entier n (l’année pour
+laquelle on fait le calcul) et calculerait vos deux âges cette année-là le jour de votre
+anniversaire ? La difficulté est que, dans ce programme, les deux âges ne seraient sans doute pas
+directement reliés par un calcul. Il n’est donc pas immédiatement évident que votre âge reste
+inférieur à celui de votre sœur. On pourrait laisser tourner le programme, et vérifier à chaque
+fois. Si on ne met pas de borne, la vérification ne s’arrêtera jamais. Mais, dans de nombreux
+programmes, il est impossible d’établir de telles bornes.
+
+On peut aussi faire un raisonnement inductif : la propriété est vraie l’année de votre naissance,
+votre sœur est plus vieille. Si elle est vraie une année quelconque, l’année suivante les deux âges
+auront augmenté de 1 et donc la propriété reste vraie. Elle est donc éternellement vraie. On dit
+alors qu’on fait un raisonnement par récurrence. Ce genre de raisonnement est un des piliers de la
+vérification de programme, et on sait, dans certains cas, les algorithmiser. En vérifiant que
+certaines propriétés bien choisies sont toujours vraies quand on fait tourner un programme, on peut
+être sûr de ne pas rencontrer certains effets indésirables.
+
+La démonstration automatique d’invariants est à la base de logiciels de vérification de codes
+informatiques. Ces logiciels servent en particulier à démontrer l’absence de bug dans des logiciels
+critiques, dans le transport aérien, les stimulateurs cardiaques, les centrales nucléaires, etc.,
+des situations où le coût d’un bug est jugé inacceptable. On sait aujourd’hui vérifier que le code
+machine d’un gros logiciel (le compilateur CompCert) est conforme à sa spécification dans un langage
+formel.
+
+---
+
+Forever the younger sister
+
+If you have, say, a big sister who is two years older than you, then as a child you probably had
+thoughts of this kind: I am only four while my sister is six, but one day I will be seven and I will
+overtake her! And why not, after all? It is logical: every year you gain a year, so you are bound to
+be seven sooner or later. Admittedly, your sister also gains a year now and then, it is complicated,
+and so on. Of course, once you are an adult, you realise that this ambition is doomed to failure.
+
+In computer science, the properties (such as “being older”) that are always true while a program is
+running are called “invariants”. Can one prove that there is an invariant such as “being the oldest”
+for a program that would take as input an integer n (the year for which the calculation is made) and
+would compute your two ages in that year on your birthday? The difficulty is that, in this program,
+the two ages would probably not be directly linked by a calculation. So it is not immediately
+obvious that your age stays below your sister’s. One could let the program run, and check every
+time. If no bound is set, the checking will never stop. But in many programs it is impossible to
+establish such bounds.
+
+One can also make an inductive argument: the property is true in the year of your birth, your sister
+is older. If it is true in any given year, then the following year both ages will have increased by
+1, and so the property remains true. It is therefore eternally true. We then say that we are
+reasoning by induction. This kind of reasoning is one of the pillars of program verification, and in
+some cases we know how to turn it into an algorithm. By checking that certain well-chosen properties
+are always true when a program is run, one can be sure of not running into certain unwanted effects.
+
+The automatic proof of invariants is the basis of software that verifies computer code. This
+software is used in particular to prove the absence of bugs in critical software, in air transport,
+pacemakers, nuclear power stations and so on, situations in which the cost of a bug is deemed
+unacceptable. Today we know how to verify that the machine code of a large piece of software (the
+CompCert compiler) conforms to its specification in a formal language.

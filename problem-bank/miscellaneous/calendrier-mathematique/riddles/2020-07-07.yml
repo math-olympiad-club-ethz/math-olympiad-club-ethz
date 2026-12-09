@@ -1,0 +1,18 @@
+date: 2020-07-07
+review: ai
+
+fr: >-
+  Les renards mentent les jours de pluie, les serpents mentent toujours et les tortues disent toujours la vérité.
+  Un jour quatre animaux disent : (1) aujourd'hui il pleut, (2) celui qui vient de parler ment, (3) aujourd'hui il
+  fait beau, (4) celui qui vient de parler ment ou je suis un renard. Combien y a-t-il au maximum de tortues ?
+en: >-
+  Foxes lie on rainy days, snakes always lie and tortoises always tell the truth. One day four animals say: (1) it
+  is raining today, (2) the one who has just spoken is lying, (3) the weather is fine today, (4) the one who has
+  just spoken is lying or I am a fox. What is the largest possible number of tortoises?
+answer: "Two tortoises."
+why: >-
+  If it rains, speaker 1 tells the truth (a tortoise), speakers 2 and 3 lie, and speaker 4 tells the truth (a
+  tortoise). If the weather is fine, speaker 1 lies (a snake), speakers 2 and 3 tell the truth and may be
+  tortoises, but speaker 4 cannot be one, since its statement is true only if it is a fox. Either way there are at
+  most two tortoises.
+official: "Deux tortues."

@@ -1,0 +1,64 @@
+date: 2020-03
+review: ai
+
+Dessine-moi un algorithme
+
+Jusqu'à la fin du siècle dernier, le traitement d'images faisait appel à des lentilles, des filtres,
+des bancs de marbre, etc. Et puis les images sont devenues numériques, ouvrant la porte aux
+traitements algorithmiques de plus en plus puissants. Nous nous baladons avec des téléphones qui
+prennent des photos avec des millions de pixels et réalisent des traitements logiciels qui auraient
+fait pâlir d'envie les professionnels du traitement d'image de la fin du siècle dernier. Un
+téléphone intelligent offre une énorme gamme de fonctionnalités depuis la mise au point automatique
+jusqu'à la reconnaissance de visage. Ces mêmes téléphones vont bientôt nous ouvrir à des mondes
+nouveaux de réalités virtuelles ou augmentées. Tout cela s'appuie sur des algorithmes de géométrie.
+
+Considérons une version très simplifiée d'un tel algorithme : le ray tracing. On dispose du modèle
+d'un monde en trois dimensions et on aimerait construire une vue de ce monde depuis un point
+particulier, censé représenter un œil, un appareil photo. Intuitivement, on lance un rayon depuis ce
+point de vue et on cherche quand et où ce rayon rencontrera un objet du modèle 3D. Le ray tracing
+permet de dessiner ce que l'on voit à partir de ce point de vue. Une balle devient un rond et un
+objet derrière la balle n'est représenté que partiellement, le point de vue ne voit pas la partie
+cachée par la balle.
+
+Dans le modèle 3D, on peut représenter un objet par un petit triangle, un carré, ou un
+parallélépipède. Pour calculer le point d'intersection d'une ligne droite avec de tels objets, il
+suffit de résoudre des équations vectorielles. Pour réaliser le ray tracing, on a donc à effectuer
+un très grand nombre de calculs. Comme les calculs pour chaque point de l'image peuvent être faits
+indépendamment, on peut les réaliser en parallèle. Ces applications graphiques ont d'ailleurs
+conduit à de superavancées pour des processeurs massivement parallèles.
+
+Avec cet algorithme, on peut calculer l'objet visible en chaque point. On peut alors lancer des
+rayons depuis chaque point d'impact vers les sources de lumière pour déterminer sa luminosité.
+Observez que, dans le monde réel, les rayons lumineux vont de la source de lumière vers le point de
+vue. Ici, on “remonte” le chemin des rayons jusqu'à la source de lumière.
+
+---
+
+Draw Me an Algorithm
+
+Until the end of the last century, image processing called on lenses, filters, marble benches and so
+on. Then images became digital, opening the door to ever more powerful algorithmic processing. We
+walk around with phones that take photos with millions of pixels and carry out software processing
+that would have made the image-processing professionals of the end of the last century pale with
+envy. A smartphone offers a huge range of features, from autofocus to face recognition. These same
+phones will soon open new worlds of virtual or augmented reality to us. All of this rests on
+geometric algorithms.
+
+Let us consider a very simplified version of such an algorithm: ray tracing. We have a model of a
+three-dimensional world and would like to build a view of this world from a particular point, meant
+to stand for an eye or a camera. Intuitively, we cast a ray from this viewpoint and look for when
+and where the ray will meet an object of the 3D model. Ray tracing makes it possible to draw what is
+seen from this viewpoint. A ball becomes a disc, and an object behind the ball is only partly shown:
+the viewpoint does not see the part hidden by the ball.
+
+In the 3D model, an object can be represented by a small triangle, a square or a parallelepiped. To
+compute the point where a straight line meets such objects, it is enough to solve vector equations.
+To carry out ray tracing, one therefore has to perform a very large number of computations. As the
+computations for each point of the image can be done independently, they can be carried out in
+parallel. These graphics applications have in fact led to huge advances in massively parallel
+processors.
+
+With this algorithm, one can compute the object visible at each point. One can then cast rays from
+each point of impact towards the light sources to determine its brightness. Note that in the real
+world, light rays travel from the light source to the viewpoint. Here, we “trace back” the path of
+the rays to the light source.

@@ -1,0 +1,10 @@
+date: 2020-11-12
+review: ai
+
+fr: "Trouver toutes les solutions réelles de l’équation 1 + x + x^{2} + x^{3} = x^{4} + x^{5}."
+en: "Find all the real solutions of the equation 1 + x + x^{2} + x^{3} = x^{4} + x^{5}."
+answer: "x = −1, x = √((1 + √(5))/2) and x = −√((1 + √(5))/2) (about ±1.272)"
+why: >-
+  The equation reads (1 + x)(1 + x^{2}) = x^{4}(1 + x), so x = −1 or x^{4} − x^{2} − 1 = 0, that is x^{2} = (1 +
+  √(5))/2.
+official: "±√((1 + √(5))/2) et −1."

@@ -1,0 +1,32 @@
+date: 2016-10, week 42
+review: ai
+
+fr: >-
+  Les bougies d'Alain et Anne ont la même taille. Celles de Anne et Clara ont la même couleur. Celles de Clara et
+  Daniel ont des tailles différentes, alors que celles de Daniel et Alain ont des couleurs différentes. Quelle est
+  la taille de la bougie de Léo ?
+en: >-
+  Alain’s and Anne’s candles are the same size. Anne’s and Clara’s are the same colour. Clara’s and Daniel’s are
+  different sizes, whereas Daniel’s and Alain’s are different colours. What size is Léo’s candle?
+answer: "Tall"
+why: >-
+  There are three short candles and two tall ones. Clara and Daniel have one of each size, so Alain, Anne and Léo
+  share two short candles and a tall one; Alain and Anne have the same size, so they have the short ones and Léo
+  has a tall one.
+official: "La bougie de Léo est grande."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 100"><rect x="16" y="52" width="20" height="40"
+  fill="currentColor" stroke="currentColor" stroke-width="2"/><line x1="26" y1="52" x2="26" y2="43"
+  stroke="currentColor" fill="none" stroke-width="1.2"/><rect x="58" y="28" width="20" height="64" fill="none"
+  stroke="currentColor" stroke-width="2"/><line x1="68" y1="28" x2="68" y2="19" stroke="currentColor" fill="none"
+  stroke-width="1.2"/><rect x="100" y="52" width="20" height="40" class="shade" stroke="currentColor"
+  stroke-width="2"/><line x1="110" y1="52" x2="110" y2="43" stroke="currentColor" fill="none"
+  stroke-width="1.2"/><rect x="142" y="28" width="20" height="64" class="shade" stroke="currentColor"
+  stroke-width="2"/><line x1="152" y1="28" x2="152" y2="19" stroke="currentColor" fill="none"
+  stroke-width="1.2"/><rect x="184" y="52" width="20" height="40" fill="none" stroke="currentColor"
+  stroke-width="2"/><line x1="194" y1="52" x2="194" y2="43" stroke="currentColor" fill="none"
+  stroke-width="1.2"/></svg>
+figure-alt: >-
+  Five candles in a row, each with a short wick, from left to right: a short black candle, a tall white one, a
+  short green one, a tall green one and a short white one. In the drawing black is solid, green is shaded and
+  white is left empty; the three short candles have the same height, and so do the two tall ones.

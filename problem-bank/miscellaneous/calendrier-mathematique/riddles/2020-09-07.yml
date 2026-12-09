@@ -1,0 +1,14 @@
+date: 2020-09-07
+review: ai
+
+fr: >-
+  Combien existe-t-il de triplets, constitués de trois nombres entiers distincts compris entre 1 et 13 inclus,
+  tels que la somme de ces trois nombres soit divisible par 3 ?
+en: >-
+  How many triples are there, made up of three distinct integers between 1 and 13 inclusive, such that the sum of
+  these three numbers is divisible by 3?
+answer: "98"
+why: >-
+  From 1 to 13 there are 4 multiples of 3, 5 numbers with remainder 1 and 4 with remainder 2. The sum is divisible
+  by 3 when the three remainders are equal (4 + 10 + 4 = 18 choices) or all different (4 × 5 × 4 = 80 choices).
+official: "98 triplets."

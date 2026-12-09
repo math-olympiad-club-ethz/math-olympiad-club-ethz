@@ -1,0 +1,16 @@
+date: 2019-09-20
+review: ai
+
+fr: >-
+  On construit la suite de nombres X_{n} de la manière suivante : X_{1} = 19, X_{2} = 95 et X_{n+2} = [X_{n+1},
+  X_{n}] + X_{n}, où [a, b] dénote le plus petit commun multiple de a et b. Touver le plus grand commun diviseur
+  de X_{2018} et X_{2019}.
+en: >-
+  The sequence of numbers X_{n} is built as follows: X_{1} = 19, X_{2} = 95 and X_{n+2} = [X_{n+1}, X_{n}] +
+  X_{n}, where [a, b] denotes the least common multiple of a and b. Find the greatest common divisor of X_{2018}
+  and X_{2019}.
+answer: "19"
+why: >-
+  [X_{n+1}, X_{n}] is a multiple of X_{n+1}, so the greatest common divisor of X_{n+1} and X_{n+2} is that of
+  X_{n+1} and X_{n}: it is the same for every two neighbouring terms, gcd(19, 95) = 19.
+official: "19."

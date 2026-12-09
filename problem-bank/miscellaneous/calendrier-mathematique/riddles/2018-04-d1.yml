@@ -1,0 +1,12 @@
+date: 2018-04, week 14
+review: ai
+
+fr: >-
+  La notation ⌊x⌋ signifie le plus grand entier inférieur ou égal à x. On a par exemple ⌊3,5⌋ = 3 et ⌊4⌋ = 4.
+  Combien y a-t-il d'entiers x tels que ⌊√(x)⌋ = 10 ?
+en: >-
+  The notation ⌊x⌋ means the greatest integer less than or equal to x. For example, ⌊3.5⌋ = 3 and ⌊4⌋ = 4. How
+  many integers x are there such that ⌊√(x)⌋ = 10?
+answer: "21"
+why: "⌊√(x)⌋ = 10 means 10 ≤ √(x) < 11, that is 100 ≤ x < 121: the 21 integers from 100 to 120."
+official: "21."

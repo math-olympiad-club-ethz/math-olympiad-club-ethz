@@ -1,0 +1,27 @@
+date: 2020-10-27
+review: ai
+
+fr: "Si chacun des cercles est de rayon 1 cm, quelle est la distance entre les deux droites ?"
+en: "If each of the circles has radius 1 cm, what is the distance between the two lines?"
+answer: "2 + 2√(3) cm, about 5.46 cm"
+why: >-
+  The centres of two touching circles are 2 cm apart, so two consecutive rows of centres are √(3) cm apart (the
+  height of an equilateral triangle of side 2). From one line to the other: 1 + √(3) + √(3) + 1.
+official: "(2 + 2√(3)) cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130"><line x1="30" y1="10" x2="170" y2="10"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="119.28" x2="170" y2="119.28"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="60" cy="30" r="20" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><circle cx="100" cy="30" r="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="140" cy="30" r="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="80" cy="64.64" r="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="120" cy="64.64" r="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="60" cy="99.28" r="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="100" cy="99.28" r="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="140" cy="99.28" r="20" stroke="currentColor" fill="none"
+  stroke-width="1.5"/></svg>
+figure-alt: >-
+  Two horizontal parallel lines. Between them eight equal circles in three rows: a row of three circles touching
+  the top line and one another; under them a row of two circles touching each other, each one nested between two
+  circles of the top row; then a row of three circles touching the bottom line and one another, on which the two
+  middle circles rest. No labels.

@@ -1,0 +1,10 @@
+date: 2019-06, week 25
+review: ai
+
+fr: "Trouver tous les nombres entiers solutions de l'équation x^{4} = y^{2} + 71."
+en: "Find all the integer solutions of the equation x^{4} = y^{2} + 71."
+answer: "x = ±6 and y = ±35: (6, 35), (−6, 35), (6, −35) and (−6, −35)"
+why: >-
+  (x^{2} − y)(x^{2} + y) = 71 is prime, so the two factors are 1 and 71 in some order (−1 and −71 would make x^{2}
+  negative). Then 2x^{2} = 72, so x = ±6, and y = ±35.
+official: "(±6, ±35)."

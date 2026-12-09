@@ -1,0 +1,10 @@
+date: 2021-06-09
+review: ai
+
+fr: "Combien de valeurs peut prendre l'expression ±1 ± 2 ± 3 ± 4 ± 5 ?"
+en: "How many values can the expression ±1 ± 2 ± 3 ± 4 ± 5 take?"
+answer: "16"
+why: >-
+  Turning a + into a − lowers 1 + 2 + 3 + 4 + 5 = 15 by twice that number, so the values are 15 − 2s, where s is a
+  sum of some of the numbers 1 to 5. As s takes every value from 0 to 15, the expression takes the 16 odd values
+  from −15 to 15.

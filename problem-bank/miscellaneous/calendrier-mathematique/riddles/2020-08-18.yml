@@ -1,0 +1,27 @@
+date: 2020-08-18
+review: ai
+
+fr: >-
+  Un tour de jeu permet de retourner de 180° exactement cinq des six triangles. Est-il possible de se retrouver
+  avec tous les triangles dans l'autre sens (la "pointe" vers le bas) ?
+en: >-
+  One turn of the game lets you turn exactly five of the six triangles through 180°. Is it possible to end up with
+  all the triangles the other way round (the “point” downwards)?
+answer: "Yes, in six turns."
+why: >-
+  Play six turns, leaving a different triangle untouched each time: every triangle is turned five times, an odd
+  number, so it ends up pointing down.
+official: "Oui."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50"><polygon class="shade" points="15,42 35,42
+  25,8"/><polygon points="15,42 35,42 25,8" stroke="currentColor" fill="none" stroke-width="1.5"/><polygon
+  class="shade" points="45,42 65,42 55,8"/><polygon points="45,42 65,42 55,8" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon class="shade" points="75,42 95,42 85,8"/><polygon points="75,42 95,42 85,8"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon class="shade" points="105,42 125,42
+  115,8"/><polygon points="105,42 125,42 115,8" stroke="currentColor" fill="none" stroke-width="1.5"/><polygon
+  class="shade" points="135,42 155,42 145,8"/><polygon points="135,42 155,42 145,8" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><polygon class="shade" points="165,42 185,42 175,8"/><polygon points="165,42
+  185,42 175,8" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  Six identical isosceles triangles side by side in a row, all with the point upwards, filled (green in the
+  print). No labels.

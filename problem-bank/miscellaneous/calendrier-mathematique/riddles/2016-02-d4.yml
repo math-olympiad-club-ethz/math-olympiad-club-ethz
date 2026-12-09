@@ -1,0 +1,11 @@
+date: 2016-02, week 9
+review: ai
+
+fr: "Combien de nombres à 6 chiffres sont multiples de 164 et se terminent par 164 ?"
+en: "How many 6-digit numbers are multiples of 164 and end in 164?"
+answer: "22"
+why: >-
+  Such a number is 1000n + 164 with n a three-digit number, and it is a multiple of 164 = 4 × 41 exactly when
+  1000n is. 4 divides 1000 and the prime 41 does not, so n must be a multiple of 41: n = 41t with 3 ≤ t ≤ 24,
+  which makes 22 numbers.
+official: "22 nombres."

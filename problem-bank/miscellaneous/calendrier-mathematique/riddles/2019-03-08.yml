@@ -1,0 +1,10 @@
+date: 2019-03-08
+review: ai
+
+fr: "Quels sont les nombres rationnels positifs r tels que r + 1/r soit un entier ?"
+en: "Which positive rational numbers r are such that r + 1/r is an integer?"
+answer: "Only r = 1"
+why: >-
+  Write r = p/q in lowest terms. Then r + 1/r = (p^{2} + q^{2})/(pq), so p divides p^{2} + q^{2}, hence q^{2};
+  being coprime to q, p = 1, and in the same way q = 1. Conversely 1 + 1/1 = 2.
+official: "r = 1."

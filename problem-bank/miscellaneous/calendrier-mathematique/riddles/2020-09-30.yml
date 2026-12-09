@@ -1,0 +1,14 @@
+date: 2020-09-30
+review: ai
+
+fr: >-
+  Sachant que le polynôme P(x) = x^{3} + ax^{2} + bx + c où a ≠ 0 possède trois racines et que la somme de deux de
+  ces racines est égale à 0, trouver la valeur de ab − c.
+en: >-
+  Given that the polynomial P(x) = x^{3} + ax^{2} + bx + c, where a ≠ 0, has three roots and that the sum of two
+  of these roots is equal to 0, find the value of ab − c.
+answer: "0"
+why: >-
+  The three roots add up to −a; if two of them cancel, the third one is −a. Then P(−a) = −a^{3} + a^{3} − ab + c =
+  0, that is ab − c = 0.
+official: "ab − c = 0."

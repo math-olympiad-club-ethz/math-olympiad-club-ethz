@@ -1,0 +1,16 @@
+date: 2016-01, week 3
+review: ai
+
+fr: >-
+  Il est demandé à quatre élèves d'une classe combien de pattes ont au total : une poule, six chiens et sept «
+  palpigrades ». Louis répond 44, Yvan 72, Anne 65 et Édouard 82. Sachant qu'un de ces élèves a raison, combien de
+  pattes possède un « palpigrade » ?
+en: >-
+  Four pupils in a class are asked how many legs there are altogether on a hen, six dogs and seven “palpigrades”.
+  Louis answers 44, Yvan 72, Anne 65 and Édouard 82. Knowing that one of these pupils is right, how many legs does
+  a “palpigrade” have?
+answer: "8 legs"
+why: >-
+  The hen and the six dogs have 2 + 6 × 4 = 26 legs, so the total is 26 plus 7 times the legs of a palpigrade. Of
+  44, 72, 65 and 82, only 82 leaves a multiple of 7 once 26 is taken away: 56 = 7 × 8.
+official: "8 pattes."

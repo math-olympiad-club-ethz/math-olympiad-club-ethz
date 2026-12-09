@@ -1,0 +1,14 @@
+date: 2014-12, week 50
+review: ai
+
+fr: >-
+  Un octogone régulier est obtenu à partir d’un carré en coupant un triangle rectangle isocèle en chaque coin. Si
+  les côtés du carré initial mesurent 20 cm, combien mesurent les côtés de l’octogone ?
+en: >-
+  A regular octagon is obtained from a square by cutting off a right-angled isosceles triangle at each corner. If
+  the sides of the original square are 20 cm long, how long are the sides of the octagon?
+answer: "20(√(2) − 1) cm, about 8.28 cm"
+why: >-
+  If each triangle cut off has legs x, its hypotenuse is a side of the octagon, y = x√(2), and a side of the
+  square is x + y + x = 20. So y(√(2) + 1) = 20 and y = 20/(√(2) + 1) = 20(√(2) − 1).
+official: "20(√(2) − 1) cm."

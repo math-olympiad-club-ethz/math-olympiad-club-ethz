@@ -1,0 +1,34 @@
+date: 2020-11-05
+review: ai
+
+fr: >-
+  Les points A et B sont les centres des deux cercles. Si la droite (DE) est tangente au petit cercle en F et si
+  DC = 12 cm, quelle est la longueur DE ?
+en: >-
+  The points A and B are the centres of the two circles. If the line DE is tangent to the small circle at F and DC
+  = 12 cm, what is the length DE?
+answer: "DE = 8√(2) cm (about 11.3 cm)"
+why: >-
+  The large circle has radius 6 and the small one, whose diameter is AC, has radius 3, so DB = 9 and BF = 3, with
+  BF perpendicular to DE: DF = √(81 − 9) = 6√(2). The angle DEC is a right angle because DC is a diameter, so the
+  triangles DFB and DEC are similar and DE = DF × 12/9 = 8√(2).
+official: "DE = 8√(2) cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170"><circle cx="100" cy="85" r="70"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="135" cy="85" r="35" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="30" y1="85" x2="170" y2="85" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="30" y1="85" x2="154.44" y2="41" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="100" cy="85" r="2" fill="currentColor" stroke="none"/><circle cx="135" cy="85"
+  r="2" fill="currentColor" stroke="none"/><text x="14" y="89" font-size="12" fill="currentColor"
+  stroke="none">D</text><text x="90" y="101" font-size="12" fill="currentColor" stroke="none">A</text><text
+  x="131" y="101" font-size="12" fill="currentColor" stroke="none">B</text><text x="175" y="89" font-size="12"
+  fill="currentColor" stroke="none">C</text><text x="109" y="45" font-size="12" fill="currentColor"
+  stroke="none">F</text><text x="158" y="36" font-size="12" fill="currentColor" stroke="none">E</text></svg>
+figure-alt: >-
+  A large circle with centre A and a horizontal diameter DC, D at its left end and C at its right end. Inside it,
+  a smaller circle with centre B on the radius AC: it passes through A and touches the large circle from the
+  inside at C, so that AC is its diameter and B is the midpoint of AC. A and B are marked by dots on the diameter.
+  A chord DE of the large circle goes from D up to the right, touches the small circle at F (between D and E) and
+  ends at E on the large circle. Labels: D to the left of its point, C to the right of its point, A and B just
+  below the diameter, F above the point of tangency, E above the end of the chord. No length is written on the
+  drawing.

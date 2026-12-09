@@ -1,0 +1,48 @@
+date: 2020-02-10
+review: ai
+
+fr: >-
+  Trois dés spéciaux mais identiques sont posés sur une table. Sachant que les faces qui se touchent portent le
+  même numéro, déterminer la face à gauche du dé de gauche.
+en: >-
+  Three special but identical dice are placed on a table. Given that the faces that touch carry the same number,
+  find the face on the left of the left-hand die.
+answer: "1"
+why: >-
+  The right-hand die shows 4, 5 and 6, so its left face is 1, 2 or 3; it equals the middle die’s right face, which
+  is next to that die’s 2 and 3, so it is 1, and 1 is opposite 6 on these dice. The middle die’s left face is then
+  6, so is the left-hand die’s right face, and its left face is 1.
+official: "La face 1."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 86"><rect x="8" y="28" width="50" height="50"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="8,28 58,28 92,8 42,8"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="58" y="28" width="50" height="50"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="58,28 108,28 142,8 92,8"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="108" y="28" width="50" height="50"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="108,28 158,28 192,8 142,8"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="158,28 192,8 192,58 158,78"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="21.5" cy="41.5" r="2.4" fill="currentColor"
+  stroke="none"/><circle cx="44.5" cy="41.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="21.5"
+  cy="64.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="44.5" cy="64.5" r="2.4" fill="currentColor"
+  stroke="none"/><circle cx="94.5" cy="41.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="71.5"
+  cy="64.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="121.5" cy="41.5" r="2.4" fill="currentColor"
+  stroke="none"/><circle cx="144.5" cy="41.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="121.5"
+  cy="64.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="144.5" cy="64.5" r="2.4" fill="currentColor"
+  stroke="none"/><circle cx="133" cy="53" r="2.4" fill="currentColor" stroke="none"/><circle cx="29" cy="23"
+  r="2.4" fill="currentColor" stroke="none"/><circle cx="50" cy="18" r="2.4" fill="currentColor"
+  stroke="none"/><circle cx="71" cy="13" r="2.4" fill="currentColor" stroke="none"/><circle cx="79" cy="23"
+  r="2.4" fill="currentColor" stroke="none"/><circle cx="100" cy="18" r="2.4" fill="currentColor"
+  stroke="none"/><circle cx="121" cy="13" r="2.4" fill="currentColor" stroke="none"/><circle cx="130.68" cy="22.6"
+  r="2.4" fill="currentColor" stroke="none"/><circle cx="153.68" cy="22.6" r="2.4" fill="currentColor"
+  stroke="none"/><circle cx="146.32" cy="13.4" r="2.4" fill="currentColor" stroke="none"/><circle cx="169.32"
+  cy="13.4" r="2.4" fill="currentColor" stroke="none"/><circle cx="168.2" cy="33" r="2.4" fill="currentColor"
+  stroke="none"/><circle cx="168.2" cy="47" r="2.4" fill="currentColor" stroke="none"/><circle cx="168.2" cy="61"
+  r="2.4" fill="currentColor" stroke="none"/><circle cx="181.8" cy="25" r="2.4" fill="currentColor"
+  stroke="none"/><circle cx="181.8" cy="39" r="2.4" fill="currentColor" stroke="none"/><circle cx="181.8" cy="53"
+  r="2.4" fill="currentColor" stroke="none"/></svg>
+figure-alt: >-
+  Three dice in a row, side by side and touching, drawn as one block in oblique view: the front, the top and the
+  right-hand end can be seen. Front faces, from left to right: 4 (a dot in each corner), 2 (dots top right and
+  bottom left), 5 (four corners and the centre). Top faces, from left to right: 3 (three dots on the diagonal from
+  the front left to the back right), 3 (the same), 4 (a dot in each corner). Right-hand face of the right-hand
+  die: 6 (two rows of three dots).

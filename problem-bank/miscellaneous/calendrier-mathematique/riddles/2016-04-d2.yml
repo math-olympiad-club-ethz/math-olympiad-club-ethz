@@ -1,0 +1,16 @@
+date: 2016-04, week 15
+review: ai
+
+fr: >-
+  Les faces d'un cube dont les arêtes sont de longueur a, les faces d'un tétraèdre régulier dont les arêtes sont
+  de longueur b et les faces d'un octaèdre régulier dont les arêtes sont de longueur c ont la même aire. Calculer
+  le rapport bc/a^{2}.
+en: >-
+  The faces of a cube with edges of length a, the faces of a regular tetrahedron with edges of length b and the
+  faces of a regular octahedron with edges of length c have the same total area. Compute the ratio bc/a^{2}.
+answer: "√(6)"
+why: >-
+  The total areas are 6a^{2} for the cube, 4 × (√(3)/4)b^{2} = √(3)b^{2} for the tetrahedron and 8 × (√(3)/4)c^{2}
+  = 2√(3)c^{2} for the octahedron. If all three are equal, (6a^{2})^{2} = √(3)b^{2} × 2√(3)c^{2} = 6b^{2}c^{2}, so
+  (bc)^{2} = 6a^{4} and bc/a^{2} = √(6).
+official: "bc/a^{2} = √(6)."

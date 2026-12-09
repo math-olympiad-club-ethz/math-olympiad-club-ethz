@@ -1,0 +1,16 @@
+date: 2014-08, week 33
+review: ai
+
+fr: >-
+  Anne roule à une vitesse constante de 6 km/h. Marc roule sur un chemin parallèle, mais en direction opposée. Les
+  deux chemins sont séparés par 12 km, et entre les chemins, à 3 km du chemin où circule Anne, il y a un poteau. A
+  chaque instant, Anne, Marc et le poteau sont alignés. Quelle est la vitesse à laquelle se déplace Marc ?
+en: >-
+  Anne rides at a constant speed of 6 km/h. Marc rides along a parallel path, but in the opposite direction. The
+  two paths are 12 km apart, and between them, 3 km from the path Anne is on, there is a post. At every moment,
+  Anne, Marc and the post are in a straight line. How fast is Marc going?
+answer: "18 km/h"
+why: >-
+  The post is 3 km from Anne’s path and 9 km from Marc’s, three times as far. A line through the post cuts the two
+  paths in similar triangles with ratio 3, so whenever Anne moves 6 km, Marc moves 18 km the other way.
+official: "18 km/h."

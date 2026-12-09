@@ -1,0 +1,15 @@
+date: 2017-01, week 2
+review: ai
+
+fr: >-
+  On souhaite décomposer l'ensemble {2, 3, ..., 32} en sous-ensembles vérifiant qu'aucun de ses éléments ne divise
+  les autres. Compter le nombre minimal de sous-ensembles nécessaire afin que cela soit possible.
+en: >-
+  We want to split the set {2, 3, ..., 32} into subsets in which no element divides the others. Find the smallest
+  number of subsets needed for this to be possible.
+answer: "5 subsets"
+why: >-
+  2, 4, 8, 16 and 32 each divide the next, so they must go into five different subsets. Five are enough: {2}, {3,
+  4}, {5, ..., 8}, {9, ..., 16} and {17, ..., 32}, since in each the largest element is less than twice the
+  smallest.
+official: "5 sous-ensembles."

@@ -1,0 +1,15 @@
+date: 2017-06, week 25
+review: ai
+
+fr: >-
+  Lili a choisi des nombres entre 1 et 200 de sorte que la somme de deux quelconques soit divisible par 12.
+  Combien de nombres a-t-elle pu choisir au maximum ?
+en: >-
+  Lili has chosen numbers between 1 and 200 so that the sum of any two of them is divisible by 12. At most how
+  many numbers can she have chosen?
+answer: "17 numbers"
+why: >-
+  With three numbers m, n, p or more, m − n = (m + p) − (n + p) is divisible by 12, so all the numbers leave the
+  same remainder c when divided by 12, and 2c must be divisible by 12: c = 0 or c = 6. Up to 200 there are 16
+  multiples of 12, but 17 numbers with remainder 6 (6, 18, 30, ..., 198).
+official: "17 nombres."

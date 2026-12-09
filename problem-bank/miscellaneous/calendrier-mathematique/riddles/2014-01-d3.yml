@@ -1,0 +1,14 @@
+date: 2014-01, week 3
+review: ai
+
+fr: >-
+  Soient a et b des nombres réels distincts tels que a^{2} = 6b + 5ab et b^{2} = 6a + 5ab. Quelle est la valeur de
+  ab ?
+en: >-
+  Let a and b be distinct real numbers such that a^{2} = 6b + 5ab and b^{2} = 6a + 5ab. What is the value of ab?
+answer: "ab = 6"
+why: >-
+  Subtracting the equations gives (a − b)(a + b) = −6(a − b), so a + b = −6 because a ≠ b. Adding them gives a^{2}
+  + b^{2} = 6(a + b) + 10ab = −36 + 10ab, while a^{2} + b^{2} = (a + b)^{2} − 2ab = 36 − 2ab: so 12ab = 72 and ab
+  = 6.
+official: "ab = 6."

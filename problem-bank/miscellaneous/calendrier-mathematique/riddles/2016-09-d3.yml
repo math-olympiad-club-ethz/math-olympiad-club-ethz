@@ -1,0 +1,27 @@
+date: 2016-09, week 38
+review: ai
+
+fr: >-
+  Les six nombres inscrits sur les faces du cube sont des entiers consécutifs. Si la somme des nombres incrits sur
+  deux faces opposées est toujours la même, quelle est la somme des six nombres ?
+en: >-
+  The six numbers written on the faces of the cube are consecutive integers. If the sum of the numbers written on
+  two opposite faces is always the same, what is the sum of the six numbers?
+answer: "81"
+why: >-
+  Six consecutive integers including 11, 14 and 15 are 10 to 15 or 11 to 16. From 10 to 15, equal sums would put
+  11 opposite 14, but these faces are next to each other. So the numbers are 11 to 16 (11 opposite 16, 12 opposite
+  15, 13 opposite 14), and their sum is 81.
+official: "81."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 158"><polygon points="10,57 100,57 100,147 10,147"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><polygon points="10,57 55,12
+  145,12 100,57" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><polygon
+  points="100,57 145,12 145,102 100,147" stroke="currentColor" fill="none" stroke-width="1.5"
+  stroke-linejoin="round"/><text x="77.5" y="39.5" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">11</text><text x="55" y="107" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">14</text><text x="122.5" y="84.5" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">15</text></svg>
+figure-alt: >-
+  A cube drawn in perspective with three faces in view: 11 is written on the top face, 14 on the front face and 15
+  on the right face.

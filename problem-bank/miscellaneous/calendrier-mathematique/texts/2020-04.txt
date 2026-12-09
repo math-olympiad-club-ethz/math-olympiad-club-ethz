@@ -1,0 +1,75 @@
+date: 2020-04
+review: ai
+
+À la recherche du web perdu
+
+Comment les moteurs de recherche du web permettent-ils à leurs utilisateurs de trouver ce qu'ils
+cherchent parmi les volumes phénoménaux d'information disponibles ?
+
+Le web, c'est d'abord un nombre impressionnant de pages de texte. Imaginons un moteur de recherche
+comme un index de ces pages, un peu comme l'index d'un très grand livre – vous lui donnez quelques
+mots, il vous dit quelles pages du web les contiennent. Le travail est énorme parce que le moteur de
+recherche le plus populaire aujourd'hui indexe des milliards de pages et répond chaque jour à des
+milliards de questions. Si on imprimait un tel index, il faudrait plus de pages de papier que n'en
+stocke la Bibliothèque nationale de France. Alors comment un moteur de recherche du web arrive-t-il
+à faire cela ?
+
+L'astuce est de partager l'index entre un très grand nombre de serveurs. Par exemple, nous allons le
+partager entre un million de serveurs. Pour cela, construisons d'abord une fonction H, qui
+transforme, le plus aléatoirement possible, un mot en un entier entre 1 et 1 000 000. Si H(“Rodin”)
+= 250 853, alors le numéro de la machine qui conserve l'index du mot “Rodin” est 250 853. Cela
+permet de partager le travail de l'index assez équitablement entre tous les serveurs. Pour obtenir
+l'entrée de l'index pour “Rodin”, il suffit de calculer H(“Rodin”) et on sait à quel serveur
+demander cette entrée.
+
+La distribution aléatoire des mots entre tous les serveurs permet d'exploiter au mieux le
+parallélisme pour répondre à toutes vos questions.
+
+Il reste maintenant à choisir, parmi les millions de pages qui contiennent les mots d'une requête,
+les plus intéressantes. C'est essentiel car un utilisateur va rarement au-delà des dix ou vingt
+premiers résultats proposés. Ce qui a fait le succès de Google, c'est un algorithme, PageRank, qui
+basait le classement sur la popularité des pages sur le web. Les algorithmes de classement des
+moteurs de recherche utilisent aujourd'hui de nombreux critères pour classer les résultats. La
+formule précise est un secret industriel au moins aussi secret que la composition du Coca-Cola.
+
+Ici, nous avons hypersimplifié le problème. Le système traite plusieurs langues, il retrouve les
+pages qui contiennent des synonymes des mots que vous avez entrés, il fonctionne même quand des
+ordinateurs qui le composent tombent en panne, il s'adapte quand les pages changent, quand de
+nouvelles pages sont ajoutées, il accepte même vos fautes d'orthographe. Rien de magique, juste de
+superalgorithmes.
+
+---
+
+In Search of the Lost Web
+
+How do web search engines enable their users to find what they are looking for among the phenomenal
+volumes of information available?
+
+The web is first of all an impressive number of pages of text. Let us picture a search engine as an
+index of these pages, a bit like the index of a very large book: you give it a few words, and it
+tells you which web pages contain them. The job is enormous, because the most popular search engine
+today indexes billions of pages and answers billions of questions every day. If such an index were
+printed, it would take more pages of paper than the Bibliothèque nationale de France holds. So how
+does a web search engine manage to do that?
+
+The trick is to share the index among a very large number of servers. For example, we are going to
+share it among a million servers. To do so, let us first build a function H which turns a word, as
+randomly as possible, into an integer between 1 and 1000000. If H(“Rodin”) = 250853, then the number
+of the machine that keeps the index of the word “Rodin” is 250853. This shares the work of the index
+fairly evenly among all the servers. To get the index entry for “Rodin”, it is enough to compute
+H(“Rodin”), and we know which server to ask for that entry.
+
+Distributing the words at random among all the servers makes the best possible use of parallelism to
+answer all your questions.
+
+It now remains to choose, among the millions of pages that contain the words of a query, the most
+interesting ones. This is essential, because a user rarely goes beyond the first ten or twenty
+results offered. What made Google’s success is an algorithm, PageRank, which based the ranking on
+the popularity of pages on the web. The ranking algorithms of search engines now use many criteria
+to rank the results. The precise formula is an industrial secret, at least as secret as the recipe
+of Coca-Cola.
+
+Here we have hugely oversimplified the problem. The system handles several languages, it finds the
+pages that contain synonyms of the words you entered, it keeps working even when some of the
+computers it is made of break down, it adapts when pages change and when new pages are added, and it
+even accepts your spelling mistakes. Nothing magic, just super-algorithms.

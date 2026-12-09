@@ -1,0 +1,16 @@
+date: 2019-08, week 31
+review: ai
+
+fr: >-
+  Si douze nombres strictement positifs a_{1} ≤ a_{2} ≤ ··· ≤ a_{12} sont tels que, dès que l'on en choisit trois
+  parmi eux, on ne peut pas construire de triangle (non plat) dont les côtés aient pour longueurs ces trois
+  nombres, quelle est la plus petite valeur possible de a_{12}/a_{1} ?
+en: >-
+  If twelve strictly positive numbers a_{1} ≤ a_{2} ≤ ··· ≤ a_{12} are such that, whichever three of them are
+  chosen, no (non-flat) triangle can be built whose sides have these three numbers as lengths, what is the
+  smallest possible value of a_{12}/a_{1}?
+answer: "144"
+why: >-
+  No triangle means a_{k} + a_{k+1} ≤ a_{k+2} for every k, so the numbers grow at least like the Fibonacci
+  numbers: a_{12} ≥ 55a_{1} + 89a_{2} ≥ 144a_{1}. The Fibonacci numbers 1, 1, 2, 3, 5, ..., 144 reach this value.
+official: "144."

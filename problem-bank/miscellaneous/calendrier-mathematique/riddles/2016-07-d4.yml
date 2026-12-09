@@ -1,0 +1,14 @@
+date: 2016-07, week 30
+review: ai
+
+fr: >-
+  Trouver les nombres premiers p, q et r tels que p > q > r et que les nombres p − q, p − r et q − r soient aussi
+  premiers.
+en: >-
+  Find the prime numbers p, q and r such that p > q > r and the numbers p − q, p − r and q − r are also prime.
+answer: "p = 7, q = 5, r = 2"
+why: >-
+  p and q are odd, so p − q is even and prime: p − q = 2. Then p − r = (q − r) + 2 and q − r are primes 2 apart,
+  hence odd, and r = 2. So q − 2, q and q + 2 are all prime; one of them is a multiple of 3, which forces q − 2 =
+  3: q = 5 and p = 7.
+official: "p = 7, q = 5 et r = 2."

@@ -1,0 +1,17 @@
+date: 2018-09, week 37
+review: ai
+
+fr: >-
+  Anne a multiplié le numéro de sa maison par 6 ou 7. Jean y a ajouté 6 ou 7, et Tania lui a retranché à son tour
+  6 ou 7. Si Tania a obtenu 2015 et si un des chiffres du numéro de la maison d'Anne est la somme des deux autres
+  chiffres, quel est le numéro de sa maison ?
+en: >-
+  Anne multiplied her house number by 6 or 7. Jean added 6 or 7 to the result, and Tania in turn subtracted 6 or 7
+  from it. If Tania obtained 2015, and one of the digits of Anne’s house number is the sum of the other two, what
+  is her house number?
+answer: "336"
+why: >-
+  Adding 6 or 7 and then taking away 6 or 7 changes Anne’s product by −1, 0 or 1, so 6 or 7 times the house number
+  is 2014, 2015 or 2016. Only 2016 is a multiple of 6 or of 7, which gives 336 or 288; in 336, 6 = 3 + 3, while no
+  digit of 288 is the sum of the other two.
+official: "336."

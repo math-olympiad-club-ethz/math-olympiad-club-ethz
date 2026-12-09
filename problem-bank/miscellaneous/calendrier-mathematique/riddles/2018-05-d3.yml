@@ -1,0 +1,15 @@
+date: 2018-05, week 20
+review: ai
+
+fr: >-
+  Si on a un cercle de rayon 1, est-il possible de trouver un rectangle qui a la même aire que le cercle et le
+  même périmètre que la circonférence ?
+en: >-
+  Given a circle of radius 1, is it possible to find a rectangle with the same area as the circle and the same
+  perimeter as its circumference?
+answer: "No"
+why: >-
+  The sides a and b would need ab = π and a + b = π, so they would be the roots of t^{2} − πt + π = 0, whose
+  discriminant π^{2} − 4π = π(π − 4) is negative. Put another way, a rectangle of half-perimeter π has an area of
+  at most (π/2)^{2} ≈ 2.47, less than π.
+official: "Ce n'est pas possible."

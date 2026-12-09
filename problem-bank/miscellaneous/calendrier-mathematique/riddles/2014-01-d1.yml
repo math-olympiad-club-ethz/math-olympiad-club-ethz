@@ -1,0 +1,13 @@
+date: 2014-01, week 1
+review: ai
+
+fr: >-
+  Combien de nombres entre 10 et 99 ont la propriété d’avoir le chiffre des unités supérieur à celui des dizaines
+  ?
+en: >-
+  How many numbers between 10 and 99 have the property that their units digit is greater than their tens digit?
+answer: "36"
+why: >-
+  With tens digit d, the units digit can be any of d + 1, ..., 9: 8 numbers for d = 1, 7 for d = 2, and so on down
+  to 1 for d = 8 (the number 89). In all 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 36.
+official: "36."

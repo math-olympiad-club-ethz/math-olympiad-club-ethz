@@ -1,0 +1,13 @@
+date: 2021-06-10
+review: ai
+
+fr: >-
+  Est-il possible de construire un quadrilatère de telle sorte que, pour tout choix de trois de ses angles
+  intérieurs, leur somme est toujours strictement inférieure à 270° ?
+en: >-
+  Is it possible to construct a quadrilateral such that, for every choice of three of its interior angles, their
+  sum is always strictly less than 270°?
+answer: "No"
+why: >-
+  The four angles add up to 360°, so three of them add up to less than 270° exactly when the fourth is more than
+  90°. All four would have to be more than 90°, and their sum more than 360°.

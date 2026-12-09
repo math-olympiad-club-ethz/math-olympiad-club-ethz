@@ -1,0 +1,25 @@
+date: 2020-09-04
+review: ai
+
+fr: >-
+  Si les surfaces des triangles colorés sont 18 et 32 cm^{2}, combien mesure la surface du trapèze ?
+en: >-
+  If the areas of the coloured triangles are 18 and 32 cm^{2}, what is the area of the trapezium?
+answer: "98 cm^{2}"
+why: >-
+  The two coloured triangles are similar with areas in the ratio 9 : 16, so the parallel sides are in the ratio 3
+  : 4. Each of the two other triangles shares a height with a coloured one, so its area is 18 × 4/3 = 24. In all
+  18 + 32 + 24 + 24 = 98.
+official: "98 cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 135"><polygon class="shade" points="30,15 165,15
+  98.57,60"/><polygon class="shade" points="10,120 190,120 98.57,60"/><polygon points="30,15 165,15 190,120
+  10,120" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="15" x2="190" y2="120"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="165" y1="15" x2="10" y2="120"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A trapezium with horizontal parallel sides, the shorter one on top, and its two diagonals. The diagonals cut it
+  into four triangles: the top one (on the short side) and the bottom one (on the long side) are coloured
+  orange-brown, the left and right ones are left white. No labels and no numbers. In the print the top side is
+  about half as long as the bottom one and the trapezium leans slightly to the left (not to scale); the redrawing
+  uses the ratio 3 : 4 that the data give.

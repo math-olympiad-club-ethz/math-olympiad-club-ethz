@@ -1,0 +1,13 @@
+date: 2020-07-31
+review: ai
+
+fr: >-
+  Si on a x^{2} + xy + y^{2} = 4 et x^{4} + x^{2}y^{2} + y^{4} = 8, combien vaut x^{6} + x^{3}y^{3} + y^{6} ?
+en: >-
+  If x^{2} + xy + y^{2} = 4 and x^{4} + x^{2}y^{2} + y^{4} = 8, what is the value of x^{6} + x^{3}y^{3} + y^{6}?
+answer: "19"
+why: >-
+  x^{4} + x^{2}y^{2} + y^{4} = (x^{2} + xy + y^{2})(x^{2} − xy + y^{2}), so x^{2} − xy + y^{2} = 2, hence x^{2} +
+  y^{2} = 3 and xy = 1. Then x^{6} + y^{6} = (x^{2} + y^{2})^{3} − 3x^{2}y^{2}(x^{2} + y^{2}) = 27 − 9 = 18, and
+  adding x^{3}y^{3} = 1 gives 19.
+official: "19."

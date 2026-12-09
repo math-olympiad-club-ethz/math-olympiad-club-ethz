@@ -1,0 +1,15 @@
+date: 2017-09, week 36
+review: ai
+
+fr: >-
+  Combien y a-t-il de nombres à dix chiffres tous différents abcdefghij tels que a + j = b + i = c + h = d + g = e
+  + f = 9 ?
+en: >-
+  How many ten-digit numbers abcdefghij, with all their digits different, are there such that a + j = b + i = c +
+  h = d + g = e + f = 9?
+answer: "3456"
+why: >-
+  The ten digits 0 to 9 are each used once, in the pairs {0, 9}, {1, 8}, {2, 7}, {3, 6}, {4, 5}. The first digit a
+  can be any digit but 0 (9 choices, which fixes j), then (b, i) has 8 choices, (c, h) 6, (d, g) 4 and (e, f) 2: 9
+  × 8 × 6 × 4 × 2 = 3456.
+official: "3456 nombres."

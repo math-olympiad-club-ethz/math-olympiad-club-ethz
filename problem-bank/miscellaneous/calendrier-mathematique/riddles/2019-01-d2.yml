@@ -1,0 +1,16 @@
+date: 2019-01, week 2
+review: ai
+
+fr: >-
+  Pierre et Louis montent en marchant un escalier mécanique en mouvement. Lorsque Pierre arrive en haut de
+  l'escalier, il a monté 21 marches alors que Louis, avec une vitesse double de celle de Pierre, en a monté 28.
+  Combien de marches l'escalier possède-t-il au repos ?
+en: >-
+  Pierre and Louis walk up a moving escalator. When Pierre reaches the top of the escalator, he has climbed 21
+  steps, whereas Louis, walking at twice Pierre’s speed, has climbed 28. How many steps does the escalator have
+  when it is not moving?
+answer: "42 steps"
+why: >-
+  Louis’s 28 steps take him as long as 14 steps take Pierre, so Louis is on the escalator for 2/3 of Pierre’s time
+  and it carries him 2/3 as far. With x steps in all, x − 28 = (2/3)(x − 21), so x = 42.
+official: "42 marches."

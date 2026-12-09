@@ -1,0 +1,14 @@
+date: 2020-02-06
+review: ai
+
+fr: >-
+  À un examen, Susie a obtenu moins de points que Marie ; Laurie moins de points que Lucie ; Noémie autant que
+  Rosie ; Susie plus que Sophie ; Laurie autant que Marie et Noémie plus que Lucie. Qui a obtenu la plus mauvaise
+  note ?
+en: >-
+  In an exam, Susie got fewer marks than Marie; Laurie fewer marks than Lucie; Noémie as many as Rosie; Susie more
+  than Sophie; Laurie as many as Marie and Noémie more than Lucie. Who got the worst mark?
+answer: "Sophie"
+why: >-
+  Put together, the statements give Sophie < Susie < Marie = Laurie < Lucie < Noémie = Rosie.
+official: "Sophie."

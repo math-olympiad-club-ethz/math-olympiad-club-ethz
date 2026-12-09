@@ -1,0 +1,13 @@
+date: 2020-02-27
+review: ai
+
+fr: >-
+  Anne dit que son âge est de 50 ans, 50 mois, 50 semaines et 50 jours. Quel âge aura-t-elle à son prochain
+  anniversaire ?
+en: >-
+  Anne says that her age is 50 years, 50 months, 50 weeks and 50 days. How old will she be on her next birthday?
+answer: "56"
+why: >-
+  50 months are 4 years and 2 months; 50 weeks and 50 days are 400 days, a year and about 35 days. She is 55 years
+  and a little more than 3 months old, so her next birthday is her 56th.
+official: "56 ans."

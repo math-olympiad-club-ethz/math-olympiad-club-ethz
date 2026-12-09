@@ -1,0 +1,26 @@
+date: 2020-01-27
+review: ai
+
+fr: >-
+  Un triangle équilatéral est inscrit dans le cercle K. Sachant que le cercle L est le plus grand possible,
+  combien vaut le rapport du rayon de K sur celui de L ?
+en: >-
+  An equilateral triangle is inscribed in the circle K. Given that the circle L is as large as possible, what is
+  the ratio of the radius of K to that of L?
+answer: "4"
+why: >-
+  The centre of K is at distance R/2 from each side of the triangle, so the cap between a side and the circle is
+  R/2 high. The largest circle in it has diameter R/2, that is radius R/4.
+official: "4."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190"><circle cx="95" cy="95" r="80"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="25.72,55 164.28,55 95,175"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="95" cy="35" r="20" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><text x="95" y="39" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">L</text><text x="186" y="99" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">K</text></svg>
+figure-alt: >-
+  A circle, with the letter K written outside it on the right, and an equilateral triangle inscribed in it, one
+  side horizontal at the top and one vertex at the bottom. A small circle, with the letter L written inside it,
+  lies in the cap between the top side of the triangle and the circle K: it touches the top side at its midpoint
+  and touches K at its highest point.

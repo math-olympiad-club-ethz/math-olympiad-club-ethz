@@ -1,0 +1,16 @@
+date: 2020-03-06
+review: ai
+
+fr: >-
+  Une amibe est un être vivant unicellulaire, qui se reproduit en se divisant en deux exactement chaque minute. Si
+  deux amibes placées dans un tube à essai peuvent remplir complètement le tube en deux heures, combien de temps
+  faudra-t-il à une seule amibe pour remplir un tube à essai de même capacité ?
+en: >-
+  An amoeba is a single-celled living being that reproduces by dividing in two exactly every minute. If two
+  amoebas placed in a test tube can fill the tube completely in two hours, how long will it take a single amoeba
+  to fill a test tube of the same capacity?
+answer: "2 hours and 1 minute"
+why: >-
+  After one minute the single amoeba has become two, and from then on everything happens as in the first tube,
+  which two amoebas fill in two hours.
+official: "Deux heures et une minute."

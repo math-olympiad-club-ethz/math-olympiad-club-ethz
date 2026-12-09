@@ -1,0 +1,10 @@
+date: 2018-09, week 39
+review: ai
+
+fr: "Combien d'entiers m entre 10 et 100 sont tels que m^{2} + m − 90 est divisible par 17 ?"
+en: "How many integers m between 10 and 100 are such that m^{2} + m − 90 is divisible by 17?"
+answer: "10"
+why: >-
+  m^{2} + m − 90 = (m − 9)(m + 10), and as 17 is prime it divides the product exactly when it divides m − 9 or m +
+  10. Between 10 and 100 that gives m = 26, 43, 60, 77, 94 and m = 24, 41, 58, 75, 92.
+official: "10 entiers."

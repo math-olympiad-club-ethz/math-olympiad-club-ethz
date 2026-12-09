@@ -1,0 +1,31 @@
+date: 2020-09-14
+review: ai
+
+fr: >-
+  Soient G et F les milieux respectifs de [CA] et [CB]. Si la surface de DEFG mesure 20 cm^{2}, quelle est l’aire
+  de ABC ?
+en: >-
+  Let G and F be the midpoints of [CA] and [CB] respectively. If the area of DEFG is 20 cm^{2}, what is the area
+  of ABC?
+answer: "40 cm^{2}"
+why: >-
+  [GF] joins two midpoints, so GF = AB/2 and the rectangle’s height is half the height h of the triangle from C.
+  Hence 20 = (AB/2)(h/2) = AB × h/4, and the area of the triangle, AB × h/2, is 40.
+official: "40 cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 185"><polygon points="20,160 170,160 69,10"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="44.5" y="85" width="75" height="75"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M44.5 92H51.5V85M119.5 92H112.5V85M44.5
+  153H51.5V160M119.5 153H112.5V160" stroke="currentColor" fill="none" stroke-width="1"/><text x="55" y="14"
+  font-size="12" fill="currentColor" stroke="none">C</text><text x="28" y="88" font-size="12" fill="currentColor"
+  stroke="none">G</text><text x="124" y="84" font-size="12" fill="currentColor" stroke="none">F</text><text x="8"
+  y="174" font-size="12" fill="currentColor" stroke="none">A</text><text x="40" y="176" font-size="12"
+  fill="currentColor" stroke="none">D</text><text x="115" y="176" font-size="12" fill="currentColor"
+  stroke="none">E</text><text x="174" y="174" font-size="12" fill="currentColor" stroke="none">B</text></svg>
+figure-alt: >-
+  Triangle ABC with the side [AB] horizontal at the bottom (A on the left, B on the right) and C at the top, a
+  little to the left of the middle. G is on [CA] and F on [CB], both at mid-height; D and E are on [AB], D
+  straight below G and E straight below F. DEFG is a rectangle, with a small right-angle mark inside each of its
+  four corners (in the print it looks like a square: the triangle is drawn about as high as it is wide). Labels: C
+  at the top left of the apex, G to the left of its point, F to the right of its point, and A, D, E, B under the
+  base.

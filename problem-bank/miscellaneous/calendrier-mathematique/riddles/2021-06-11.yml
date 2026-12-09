@@ -1,0 +1,14 @@
+date: 2021-06-11
+review: ai
+
+fr: >-
+  Combien de nombres peut-on sélectionner au maximum parmi les entiers de 1 à 20 de telle sorte qu'il n'en existe
+  pas deux dont le produit soit le carré d'un nombre entier ?
+en: >-
+  How many numbers at most can be chosen from the integers 1 to 20 so that no two of them have a product that is
+  the square of an integer?
+answer: "13"
+why: >-
+  Two numbers have a square product exactly when they have the same square-free part (what is left once square
+  factors are taken out). From 1 to 20 there are 13 square-free parts (1, 2, 3, 5, 6, 7, 10, 11, 13, 14, 15, 17,
+  19), so at most one number of each can be chosen, and these 13 numbers themselves work.

@@ -1,0 +1,17 @@
+date: 2014-07, week 29
+review: ai
+
+fr: >-
+  Un jeu consiste à lancer un dé et à avancer une montre à l’arrêt du nombre d’heures indiqué par le dé. Si au
+  début, la montre indique 12 heures pile et qu’on lance le dé 2014 fois, quelle est la probabilité que l’aiguille
+  des heures soit en position horizontale à la fin ?
+en: >-
+  A game consists of rolling a die and moving a stopped watch forward by the number of hours shown on the die. If
+  at the start the watch shows exactly 12 o’clock and the die is rolled 2014 times, what is the probability that
+  the hour hand is horizontal at the end?
+answer: "1/6"
+why: >-
+  The hand is horizontal when it points at 3 or 9. Wherever it is before the last roll, the six possible moves
+  bring it to six consecutive hours, exactly one of which is 3 or 9: the probability is 1/6, whatever happened
+  before.
+official: "1/6."

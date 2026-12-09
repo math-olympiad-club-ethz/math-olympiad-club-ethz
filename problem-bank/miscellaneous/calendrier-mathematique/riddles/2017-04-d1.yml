@@ -1,0 +1,19 @@
+date: 2017-04, week 14
+review: ai
+
+fr: >-
+  Camille a joué 10 matches de basket-ball. De la 6e à la 9e partie, elle a marqué, respectivement 23, 14, 11 et
+  20 points. Sa moyenne de points par match à la fin de la 9e partie était supérieure à sa moyenne à la fin de la
+  5e. Si, après le 10e match, sa moyenne est de 18 points, combien de points au maximum a-t-elle obtenus à la 10e
+  partie ?
+en: >-
+  Camille played 10 basketball games. From the 6th to the 9th game she scored 23, 14, 11 and 20 points
+  respectively. Her average number of points per game at the end of the 9th game was higher than her average at
+  the end of the 5th. If her average after the 10th game is 18 points, what is the least number of points she can
+  have scored in the 10th game?
+answer: "28 points"
+why: >-
+  Her ten scores add up to 10 × 18 = 180, so the 10th is 180 − 68 − S = 112 − S, where S is the total of the first
+  five games. The average after nine games beats the one after five when (S + 68)/9 > S/5, that is 4S < 340, so S
+  ≤ 84 and the 10th game brought at least 28 points (for instance after 17, 17, 17, 17 and 16).
+official: "28 points."

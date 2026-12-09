@@ -1,0 +1,16 @@
+date: 2020-03-16
+review: ai
+
+fr: >-
+  Il faut trouver un nombre inconnu avec les indices suivants : les chiffres du nombre sont 0, 2, 4, 6, 8 sans
+  répétition. Le premier chiffre est un tiers du cinquième. Le deuxième chiffre est le plus petit de tous et le
+  quatrième chiffre est le produit du premier et du troisième. Quel est ce nombre inconnu ?
+en: >-
+  An unknown number has to be found from the following clues: the digits of the number are 0, 2, 4, 6, 8, without
+  repetition. The first digit is a third of the fifth. The second digit is the smallest of all, and the fourth
+  digit is the product of the first and the third. What is this unknown number?
+answer: "20486"
+why: >-
+  The first digit is a third of the fifth and is not 0, so they are 2 and 6; the second, the smallest, is 0. The
+  fourth is twice the third, which leaves 4 and then 8: the number is 20486.
+official: "20 486."

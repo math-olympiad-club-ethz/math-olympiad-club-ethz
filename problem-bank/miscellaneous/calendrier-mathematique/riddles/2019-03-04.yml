@@ -1,0 +1,13 @@
+date: 2019-03-04
+review: ai
+
+fr: >-
+  On dispose d'un réservoir d'eau et de deux bidons de 3 et 5 litres. Peut-on mesurer exactement 4 litres d'eau en
+  utilisant uniquement ces deux bidons ?
+en: >-
+  We have a water tank and two cans of 3 and 5 litres. Can exactly 4 litres of water be measured using only these
+  two cans?
+answer: "Yes"
+why: >-
+  Fill the 5-litre can and pour it into the 3-litre can: 2 litres are left. Empty the small can, pour the 2 litres
+  into it, fill the large can again and top up the small one from it: 5 − 1 = 4 litres remain in the large can.

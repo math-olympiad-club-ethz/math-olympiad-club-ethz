@@ -1,0 +1,23 @@
+date: 2020-08-27
+review: ai
+
+fr: >-
+  Pouvez-vous recouvrir la figure colorée avec des pièces en forme de L formées avec trois petits carrés ?
+en: "Can you cover the coloured figure with L-shaped pieces made of three small squares?"
+answer: "Yes."
+why: >-
+  The figure has 63 small squares, so 21 pieces are needed, and a covering exists. Cut the large square into four
+  quarters of 4 by 4, place one L at the centre so that it takes one square from each of the three quarters
+  without the hole, then do the same again inside each quarter.
+official: "[dessin d'un recouvrement] est une possibilité."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180"><rect class="shade" x="20" y="10" width="160"
+  height="80"/><rect class="shade" x="20" y="90" width="80" height="20"/><rect class="shade" x="120" y="90"
+  width="60" height="20"/><rect class="shade" x="20" y="110" width="160" height="60"/><path d="M20 10V170M40
+  10V170M60 10V170M80 10V170M100 10V170M120 10V170M140 10V170M160 10V170M180 10V170M20 10H180M20 30H180M20
+  50H180M20 70H180M20 90H180M20 110H180M20 130H180M20 150H180M20 170H180" stroke="currentColor" fill="none"
+  stroke-width="1.5"/></svg>
+figure-alt: >-
+  A grid of 8 by 8 small squares, all shaded (green in the print) except one white square: the fifth square of the
+  fifth row, counting from the top left corner (the fourth from the right and from the bottom). All the grid lines
+  are drawn. No labels.

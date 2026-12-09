@@ -1,0 +1,12 @@
+date: 2020-12-17
+review: ai
+
+fr: >-
+  Combien y a-t-il de nombres à trois chiffres dont le produit des chiffres est un multiple de 175 ?
+en: >-
+  How many three-digit numbers are there whose digits have a product that is a multiple of 175?
+answer: "174 numbers"
+why: >-
+  175 = 5 × 5 × 7. If a digit is 0, the product is 0, which is a multiple of 175: that makes 900 − 9^{3} = 171
+  numbers. Otherwise the digits must be 5, 5 and 7: 557, 575 and 755. In all 171 + 3 = 174.
+official: "174 nombres."

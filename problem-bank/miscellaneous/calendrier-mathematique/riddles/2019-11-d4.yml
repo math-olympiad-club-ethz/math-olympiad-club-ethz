@@ -1,0 +1,16 @@
+date: 2019-11, week 47
+review: ai
+
+fr: >-
+  Combien de chiffres a le plus petit nombre entier qui se termine par 2 tel que si on déplace le chiffre 2 en
+  tête du nombre on obtient un nombre deux fois plus grand ?
+en: >-
+  How many digits are there in the smallest whole number that ends in 2 and is such that moving this digit 2 to
+  the front of the number gives a number twice as large?
+answer: "18 digits: the number is 105263157894736842"
+why: >-
+  Doubling the number must give the number with its 2 moved to the front, so its digits can be found from the
+  right: it ends in 2, its double ends in 4, so it ends in 42, its double in 84, so it ends in 842, and so on,
+  until the double starts with the 2. This first happens for 105263157894736842, whose double is
+  210526315789473684.
+official: "18 chiffres."

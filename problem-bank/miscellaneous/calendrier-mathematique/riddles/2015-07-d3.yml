@@ -1,0 +1,15 @@
+date: 2015-07, week 29
+review: ai
+
+fr: >-
+  Combien de nombres à trois chiffres sont divisibles par 45 et sont tels que leurs chiffres, mis dans un ordre
+  donné, forment une progression arithmétique ?
+en: >-
+  How many three-digit numbers are divisible by 45 and have digits that, arranged in some order, form an
+  arithmetic progression?
+answer: "6 (135, 315, 360, 630, 675 and 765)"
+why: >-
+  The number ends in 0 or 5 and its digit sum is a multiple of 9. Ending in 0, the digits are 0, r and 2r with 3r
+  a multiple of 9, so r = 3: 360 and 630. Ending in 5, the digits 5, 5 + r, 5 + 2r need 15 + 3r to be a multiple
+  of 9 (r = −2 or 1: 135, 315, 675, 765), while 5 − r, 5, 5 + r always add up to 15.
+official: "6 nombres."

@@ -1,0 +1,14 @@
+date: 2014-05, week 20
+review: ai
+
+fr: >-
+  Le nombre N = (1 + √(5))/2 = 1,618033989... a la propriété que son inverse est égal à sa partie décimale, ce qui
+  se traduit par 1/N = 0,618033989... Trouver un autre nombre ayant cette propriété.
+en: >-
+  The number N = (1 + √(5))/2 = 1.618033989... has the property that its reciprocal is equal to its fractional
+  part, which means 1/N = 0.618033989... Find another number with this property.
+answer: "For example 1 + √(2) = 2.414..., whose reciprocal is √(2) − 1 = 0.414..."
+why: >-
+  If x has integer part k, the condition 1/x = x − k means x^{2} − kx − 1 = 0, so x = (k + √(k^{2} + 4))/2. k = 1
+  gives N, k = 2 gives 1 + √(2), k = 3 gives (3 + √(13))/2, and so on.
+official: "1 + √(2)."

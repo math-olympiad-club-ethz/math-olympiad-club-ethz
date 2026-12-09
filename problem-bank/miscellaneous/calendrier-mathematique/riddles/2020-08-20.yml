@@ -1,0 +1,12 @@
+date: 2020-08-20
+review: ai
+
+fr: >-
+  Si nous sommes aujourd'hui jeudi 20 août 2020, dans combien d'années serons-nous à nouveau un jeudi 20 août ?
+en: >-
+  If today is Thursday 20 August 2020, in how many years will it again be a Thursday 20 August?
+answer: "In six years (2026)."
+why: >-
+  From one year to the next, 20 August moves on by one weekday, or by two when a 29 February falls in between
+  (2024): Friday in 2021, Saturday in 2022, Sunday in 2023, Tuesday in 2024, Wednesday in 2025, Thursday in 2026.
+official: "Dans six ans."

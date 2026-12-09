@@ -1,0 +1,71 @@
+date: 2020-08
+review: ai
+
+ALEA, JACTA LA MACHINE !
+
+Les algorithmes sont mécaniques. Tel Dieu, ils ne jouent pas aux dés. Ils ne sont, par nature, pas
+aléatoires. Mais, aussi surprenant que cela puisse être, l'aléatoire est souvent un ingrédient
+algorithmique très utile.
+
+Certains algorithmes doivent explorer un espace très grand, tellement grand parfois que l'âge de
+l'univers ne suffirait pas à le visiter de manière systématique. L'algorithme doit alors faire des
+choix, dont certains sont bons, d'autres mauvais. Quand on sait toujours faire les bons choix, on
+peut terminer raisonnablement vite. Mais, quand on ne sait pas, l'algorithme peut perdre énormément
+de temps sur des paris malheureux. Pour éviter cela, on utilise judicieusement des ingrédients
+aléatoires. Par exemple, si l'on soupçonne l'algorithme d'être coincé dans une série de mauvais
+choix, couic, on l'arrête et on le relance en choisissant un “ailleurs” aléatoire. Ce procédé, qu'on
+appelle random restart, permet à un algorithme de visiter un grand espace en évitant de se laisser
+piéger dans des régions sans espoir.
+
+Dans d'autres cas, l'aléatoire permet de résoudre des problèmes que l'on ne saurait pas résoudre
+autrement. C'est le cas lorsque l'on veut calculer la surface à l'intérieur de certaines courbes. Un
+tel calcul peut exiger la résolution d'intégrales trop compliquées pour les meilleurs
+mathématiciens. On peut alors utiliser une méthode très simple à base d'échantillonnage. On utilise
+un carré qui contient la courbe ; comme c'est un carré, il est simple de calculer sa surface.
+Ensuite, on tire au hasard un grand nombre de points dans ce carré. C'est facile de savoir si un
+point est à l'intérieur ou à l'extérieur de la courbe. On compte le pourcentage de points dans la
+courbe par rapport au nombre de points dehors. Le produit de ce pourcentage par la surface du carré
+donne une estimation de la surface cherchée. C'est supersimple à réaliser.
+
+De façon un peu paradoxale, l'aléatoire se révèle souvent utile dans le monde des algorithmes. Mais,
+fabriquer aléatoirement une donnée sur un ordinateur n'est pas chose aisée ! On y parvient en
+effectuant des calculs suffisamment tarabiscotés sur des données pas du tout aléatoires, ou en
+utilisant du hardware spécialisé. Les résultats, s'ils ne sont pas vraiment aléatoires, sont
+suffisamment imprévisibles pour le paraître.
+
+Nous utilisons donc, à l'intérieur d'algorithmes, des données aléatoires produites par une machine,
+alors que les machines sont en théorie complètement déterministes.
+
+---
+
+The die is cast, said the machine!
+
+Algorithms are mechanical. Like God, they do not play dice. They are, by nature, not random. But,
+surprising as it may be, randomness is often a very useful algorithmic ingredient.
+
+Some algorithms have to explore a very large space, sometimes so large that the age of the universe
+would not be enough to visit it systematically. The algorithm must then make choices, some of them
+good, others bad. When we always know how to make the right choices, we can finish reasonably
+quickly. But when we do not know, the algorithm can waste an enormous amount of time on unlucky
+bets. To avoid this, random ingredients are used judiciously. For example, if we suspect that the
+algorithm is stuck in a series of bad choices, snip, we stop it and start it again, choosing a
+random “elsewhere”. This technique, known as random restart, lets an algorithm visit a large space
+without getting trapped in hopeless regions.
+
+In other cases, randomness makes it possible to solve problems that we would not know how to solve
+otherwise. This is the case when we want to compute the area inside certain curves. Such a
+computation may require solving integrals that are too complicated for the best mathematicians. We
+can then use a very simple method based on sampling. We take a square that contains the curve; since
+it is a square, its area is simple to compute. Next, we draw a large number of points at random in
+this square. It is easy to tell whether a point is inside or outside the curve. We count the
+percentage of points inside the curve relative to the number of points outside. The product of this
+percentage by the area of the square gives an estimate of the area we are looking for. It is super
+simple to carry out.
+
+Somewhat paradoxically, randomness often proves useful in the world of algorithms. But producing a
+piece of data at random on a computer is no easy matter! It is done by performing sufficiently
+convoluted calculations on data that are not random at all, or by using specialised hardware. The
+results, if not truly random, are unpredictable enough to appear so.
+
+So, inside algorithms, we use random data produced by a machine, even though machines are in theory
+completely deterministic.

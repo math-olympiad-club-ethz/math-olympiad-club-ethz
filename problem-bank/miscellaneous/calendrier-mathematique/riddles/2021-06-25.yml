@@ -1,0 +1,14 @@
+date: 2021-06-25
+review: ai
+
+fr: >-
+  Placer les entiers de 1 à 5 autour d'un cercle de telle façon qu'en sommant un certain nombre d'entiers placés
+  consécutivement, on obtienne tous les entiers de 1 à 15.
+en: >-
+  Place the integers from 1 to 5 around a circle so that, by adding up some integers placed next to one another,
+  every integer from 1 to 15 can be obtained.
+answer: "For example 1, 2, 3, 4, 5 in this order round the circle"
+why: >-
+  Single numbers give 1 to 5, all five give 15, and four of them give 15 minus the fifth, 10 to 14. With 1, 2, 3,
+  4, 5 in order, neighbours give 5 + 1 = 6, 3 + 4 = 7 and 4 + 5 = 9, and 5 + 1 + 2 = 8, which completes 1 to 15.
+official: "Par exemple 4, 2, 5, 1, 3, dans cet ordre autour du cercle."

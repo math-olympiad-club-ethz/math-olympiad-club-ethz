@@ -1,0 +1,14 @@
+date: 2020-04-21
+review: ai
+
+fr: >-
+  Changez chaque □ par un signe + ou − de façon à ce que le résultat soit 100. 123 □ 45 □ 67 □ 89. Si p est le
+  nombre de signes + et m est le nombre de signes −, combien vaut p − m ?
+en: >-
+  Replace each □ with a + or − sign so that the result is 100. 123 □ 45 □ 67 □ 89. If p is the number of + signs
+  and m is the number of − signs, what is p − m?
+answer: "p − m = −1"
+why: >-
+  The last three terms must add up to 100 − 123 = −23, and the only choice of signs that does it is −45 − 67 + 89:
+  123 − 45 − 67 + 89 = 100. So p = 1 and m = 2.
+official: "p − m = −1."

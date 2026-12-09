@@ -1,0 +1,11 @@
+date: 2019-03-20
+review: ai
+
+fr: >-
+  Quelle fraction obtient-on en simplifiant l'expression (2^{n+4} − 2 × 2^{n})/(2 × 2^{n+3}) ?
+en: >-
+  What fraction is obtained by simplifying the expression (2^{n+4} − 2 × 2^{n})/(2 × 2^{n+3})?
+answer: "7/8"
+why: >-
+  The numerator is 2^{n}(16 − 2) = 14 × 2^{n} and the denominator 2^{n+4} = 16 × 2^{n}, so the expression is 14/16
+  = 7/8, whatever n is.

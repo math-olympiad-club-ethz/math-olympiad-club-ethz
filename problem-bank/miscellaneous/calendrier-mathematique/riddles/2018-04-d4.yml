@@ -1,0 +1,16 @@
+date: 2018-04, week 17
+review: ai
+
+fr: >-
+  Jean, Marc et Raoul sont boulanger, chauffeur de taxi et pompier (mais pas forcément dans cet ordre). Marc et
+  Raoul aiment le baseball, au contraire du chauffeur de taxi. Le boulanger collectionne des timbres, et Raoul ne
+  sait rien sur les timbres. Qui est le boulanger ?
+en: >-
+  Jean, Marc and Raoul are a baker, a taxi driver and a firefighter (but not necessarily in that order). Marc and
+  Raoul like baseball, unlike the taxi driver. The baker collects stamps, and Raoul knows nothing about stamps.
+  Who is the baker?
+answer: "Marc"
+why: >-
+  The taxi driver does not like baseball, so he is neither Marc nor Raoul: he is Jean. Raoul knows nothing about
+  stamps, so he is not the baker, who collects them: Raoul is the firefighter and Marc is the baker.
+official: "Marc."

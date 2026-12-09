@@ -1,0 +1,16 @@
+date: 2019-10, week 40
+review: ai
+
+fr: >-
+  « J'ai toujours eu 45 ans de plus que ton père » dit une grand-mère à son petit-fils. « Mais aujourd'hui, les
+  deux chiffres de mon âge sont exactement les mêmes que ceux de ton père. Et en plus nos deux âges sont
+  divisibles par 9 ! » Quel âge a la grand-mère ?
+en: >-
+  “I have always been 45 years older than your father,” a grandmother tells her grandson. “But today, the two
+  digits of my age are exactly those of your father’s age. And both our ages are divisible by 9 as well!” How old
+  is the grandmother?
+answer: "72 years old"
+why: >-
+  If she is 10a + b and the father 10b + a, the difference 9(a − b) = 45 gives a = b + 5. Her age is divisible by
+  9, so a + b = 2b + 5 is 9, which gives b = 2 and a = 7: she is 72 and he is 27.
+official: "72 ans."

@@ -1,0 +1,12 @@
+date: 2020-08-17
+review: ai
+
+fr: >-
+  Combien de nombres entiers entre 10 et 99 (inclus) ont la somme de leurs chiffres égale au carré d'un entier ?
+en: >-
+  How many integers between 10 and 99 (inclusive) have a sum of digits equal to the square of an integer?
+answer: "17 numbers"
+why: >-
+  The sum of the digits must be 1, 4, 9 or 16: that gives 10, then 13, 22, 31, 40, then the nine numbers 18, 27,
+  ..., 90, then 79, 88, 97, so 1 + 4 + 9 + 3 = 17.
+official: "17 nombres."

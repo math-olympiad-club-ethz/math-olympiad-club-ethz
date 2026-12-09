@@ -1,0 +1,18 @@
+date: 2015-02, week 8
+review: ai
+
+fr: >-
+  Un héritage est divisé, équitablement, entre trois héritiers. Le notaire mentionne les chiffres de la somme à
+  partager. Ce sont : 0, 0, 0, 1, 2, 3, 5, 6, 7, 9, 9, mais pas dans cet ordre. Puis il ajoute : « En
+  arrondissant, chacun reçoit... » L'un des enfants l'interrompt : « Je regrette, mais il y a une erreur. »
+  Comment a-t-il pu le savoir ?
+en: >-
+  An inheritance is divided fairly among three heirs. The notary mentions the digits of the sum to be shared. They
+  are: 0, 0, 0, 1, 2, 3, 5, 6, 7, 9, 9, but not in that order. Then he adds: “Rounding off, each of you
+  receives...” One of the children interrupts him: “I’m sorry, but there is a mistake.” How could he know?
+answer: "The sum divides exactly by 3, so there is nothing to round"
+why: >-
+  Whatever their order, the digits add up to 0 + 0 + 0 + 1 + 2 + 3 + 5 + 6 + 7 + 9 + 9 = 42, a multiple of 3. So
+  the sum is a multiple of 3 and each heir gets an exact third.
+official: >-
+  La somme des chiffres est 42, le nombre est divisible par 3 : il ne sera pas nécessaire d'arrondir.

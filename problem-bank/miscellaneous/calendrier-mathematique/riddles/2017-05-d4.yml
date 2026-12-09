@@ -1,0 +1,48 @@
+date: 2017-05, week 21
+review: ai
+
+fr: >-
+  De combien de façons différentes peut-on placer les nombres de 1 à 7 dans les cercles de sorte que les sommes
+  des nombres aux sommets des trois triangles coloriés soient égales ?
+en: >-
+  In how many different ways can the numbers from 1 to 7 be placed in the circles so that the sums of the numbers
+  at the corners of the three coloured triangles are equal?
+answer: "144 ways"
+why: >-
+  The three coloured triangles share the centre, so the six other numbers must form three pairs with the same sum.
+  They add up to 28 minus the centre, which must be divisible by 3: the centre is 1, 4 or 7, and each time the
+  pairs are forced ((2, 7), (3, 6) and (4, 5) around 1, for instance). The three pairs can go to the three
+  triangles in 6 ways, each in 2 orders: 3 × 6 × 8 = 144.
+official: "144 façons."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 132"><path class="shade" stroke="none" d="M 73.75 20.53
+  A 7.5 7.5 0 0 1 66.25 20.53 L 43.75 59.5 A 7.5 7.5 0 0 1 47.5 66 L 92.5 66 A 7.5 7.5 0 0 1 96.25 59.5 Z"/><path
+  class="shade" stroke="none" d="M 133.75 20.53 A 7.5 7.5 0 0 1 126.25 20.53 L 103.75 59.5 A 7.5 7.5 0 0 1 107.5
+  66 L 152.5 66 A 7.5 7.5 0 0 1 156.25 59.5 Z"/><path class="shade" stroke="none" d="M 103.75 72.5 A 7.5 7.5 0 0 1
+  96.25 72.5 L 73.75 111.47 A 7.5 7.5 0 0 1 77.5 117.96 L 122.5 117.96 A 7.5 7.5 0 0 1 126.25 111.47 Z"/><line
+  x1="77.5" y1="14.04" x2="122.5" y2="14.04" stroke="currentColor" fill="none" stroke-width="1.5"/><line
+  x1="133.75" y1="20.53" x2="156.25" y2="59.5" stroke="currentColor" fill="none" stroke-width="1.5"/><line
+  x1="156.25" y1="72.5" x2="133.75" y2="111.47" stroke="currentColor" fill="none" stroke-width="1.5"/><line
+  x1="122.5" y1="117.96" x2="77.5" y2="117.96" stroke="currentColor" fill="none" stroke-width="1.5"/><line
+  x1="66.25" y1="111.47" x2="43.75" y2="72.5" stroke="currentColor" fill="none" stroke-width="1.5"/><line
+  x1="43.75" y1="59.5" x2="66.25" y2="20.53" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="47.5"
+  y1="66" x2="92.5" y2="66" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="107.5" y1="66"
+  x2="152.5" y2="66" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="96.25" y1="59.5" x2="73.75"
+  y2="20.53" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="103.75" y1="59.5" x2="126.25"
+  y2="20.53" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="96.25" y1="72.5" x2="73.75"
+  y2="111.47" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="103.75" y1="72.5" x2="126.25"
+  y2="111.47" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="70" cy="14.04" r="7.5"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="130" cy="14.04" r="7.5" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><circle cx="160" cy="66" r="7.5" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="130" cy="117.96" r="7.5" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="70" cy="117.96" r="7.5" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="40" cy="66" r="7.5" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="100" cy="66" r="7.5" stroke="currentColor" fill="none"
+  stroke-width="1.5"/></svg>
+figure-alt: >-
+  A regular hexagon with a horizontal top side and a horizontal bottom side. There is a small empty circle at each
+  of its six corners and one at its centre, seven in all. Besides the six sides, the drawing has the horizontal
+  diagonal through the centre and the four segments from the centre to the two top corners and to the two bottom
+  corners, which cut the hexagon into six equilateral triangles. Three of them, which meet only at the centre, are
+  coloured: the upper left one (top left corner, left corner, centre), the upper right one (top right corner,
+  right corner, centre) and the bottom one (centre and the two bottom corners). The other three are white.

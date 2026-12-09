@@ -1,0 +1,28 @@
+date: 2020-08-14
+review: ai
+
+fr: >-
+  On construit un croissant de lune dans un disque de rayon r√(2), en dessinant un arc de rayon r qui passe par le
+  centre du disque. Quelle est l'aire du croissant ?
+en: >-
+  A crescent moon is constructed in a disc of radius r√(2) by drawing an arc of radius r that passes through the
+  centre of the disc. What is the area of the crescent?
+answer: "r^{2}(π + 1)"
+why: >-
+  The two circles meet at the ends of a diameter of the small one, which is seen from the centre of the large disc
+  at a right angle. The part cut out of the large disc is half the small disc (πr^{2}/2) plus a segment of the
+  large disc (πr^{2}/2 − r^{2}), so the crescent is 2πr^{2} − (πr^{2} − r^{2}) = r^{2}(π + 1).
+official: "r^{2}(π + 1)."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160"><path class="shade" d="M128.67 33.33A66 66 0 1 0
+  128.67 126.67A46.67 46.67 0 0 1 128.67 33.33Z"/><path d="M128.67 33.33A66 66 0 1 0 128.67 126.67"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M128.67 33.33A66 66 0 0 1 128.67 126.67"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="128.67" cy="80"
+  r="46.67" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="82" cy="80" r="2"
+  fill="currentColor" stroke="none"/></svg>
+figure-alt: >-
+  A large disc (radius r√(2)) and, overlapping it on the right, a smaller circle (radius r) that passes through
+  the centre of the large disc; that centre is marked by a dot, on the left-most point of the small circle. The
+  crescent, which is the part of the large disc outside the small circle, is shaded (green in the print); the
+  inside of the small circle is white. The small circle is drawn in full; the arc of the large circle that lies
+  inside the small circle is dashed. No labels.

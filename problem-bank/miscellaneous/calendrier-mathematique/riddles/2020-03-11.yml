@@ -1,0 +1,15 @@
+date: 2020-03-11
+review: ai
+
+fr: >-
+  Après avoir joué 500 parties de solitaire, j'ai gagné dans 49 % des cas. Supposons qu'à partir de maintenant, je
+  gagne toutes les parties suivantes. Combien de parties dois-je jouer pour que mon pourcentage de victoires soit
+  de 50 % ?
+en: >-
+  After playing 500 games of solitaire, I have won 49 % of them. Suppose that from now on I win every game. How
+  many games must I play for my percentage of wins to be 50 %?
+answer: "10 more games"
+why: >-
+  I have won 49 % of 500 games, that is 245. After k more games, all won, the share is (245 + k)/(500 + k), which
+  is 1/2 when 490 + 2k = 500 + k, that is k = 10.
+official: "Dix parties."

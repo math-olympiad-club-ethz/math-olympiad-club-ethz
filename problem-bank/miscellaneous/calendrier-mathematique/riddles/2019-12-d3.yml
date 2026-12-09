@@ -1,0 +1,14 @@
+date: 2019-12, week 51
+review: ai
+
+fr: >-
+  Quel est le plus petit nombre entier positif qui peut s'écrire comme la différence des carrés de deux nombres
+  entiers de trois façons différentes ?
+en: >-
+  What is the smallest positive whole number that can be written as the difference of the squares of two whole
+  numbers in three different ways?
+answer: "45 = 23^{2} − 22^{2} = 9^{2} − 6^{2} = 7^{2} − 2^{2}"
+why: >-
+  Each way of writing x = a^{2} − b^{2} = (a + b)(a − b) gives a different factorisation of x into two factors of
+  the same parity. 45 = 45 × 1 = 15 × 3 = 9 × 5 has three, and no smaller number has three.
+official: "45."

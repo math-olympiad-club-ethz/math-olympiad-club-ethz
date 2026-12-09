@@ -1,0 +1,16 @@
+date: 2017-12, week 50
+review: ai
+
+fr: >-
+  Les cinq participantes à la finale de la compétition de natation étaient : Anne, Marie, Paule, Laura et Sophie.
+  Laura n'a été ni la première ni la dernière et elle est arrivée avant Anne. Sophie a nagé plus vite que Marie.
+  Paule a été plus rapide que Laura mais plus lente que Marie. À quelle position arriva Marie à cette finale ?
+en: >-
+  The five participants in the final of the swimming competition were Anne, Marie, Paule, Laura and Sophie. Laura
+  was neither first nor last, and she finished ahead of Anne. Sophie swam faster than Marie. Paule was faster than
+  Laura but slower than Marie. In which position did Marie finish in this final?
+answer: "Second"
+why: >-
+  Sophie finished ahead of Marie, Marie ahead of Paule, Paule ahead of Laura and Laura ahead of Anne, so the order
+  is Sophie, Marie, Paule, Laura, Anne.
+official: "En deuxième position."

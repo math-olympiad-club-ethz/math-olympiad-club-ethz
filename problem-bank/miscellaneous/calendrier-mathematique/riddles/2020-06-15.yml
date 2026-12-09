@@ -1,0 +1,16 @@
+date: 2020-06-15
+review: ai
+
+fr: >-
+  Anna et Martin jouent à un jeu constitué de deux piles de trois pièces. Chacun leur tour, ils peuvent décider de
+  prendre une ou plusieurs pièces d’une même pile. Un joueur gagne lorsqu’il prend la dernière pièce du jeu. Si
+  Martin commence le jeu, lequel des deux joueurs peut toujours trouver une stratégie gagnante ?
+en: >-
+  Anna and Martin play a game made up of two piles of three coins. Taking turns, each may decide to take one or
+  more coins from a single pile. A player wins by taking the last coin of the game. If Martin starts the game,
+  which of the two players can always find a winning strategy?
+answer: "Anna"
+why: >-
+  Anna copies each of Martin’s moves in the other pile, so the two piles are equal after each of her turns. Martin
+  always faces two equal piles and can never take the last coin; Anna does.
+official: "Anna."

@@ -1,0 +1,17 @@
+date: 2016-12, week 53
+review: ai
+
+fr: >-
+  Le nombre fétiche de Marie est à trois chiffres et possède la propriété suivante : si on lui soustrait 7 le
+  résultat est divisible par 7, si on lui soustrait 8 le résultat est divisible par 8 et si on lui soustrait 9 le
+  résultat est divisible par 9. Quel est le nombre fétiche de Marie ?
+en: >-
+  Marie’s lucky number has three digits and the following property: if 7 is subtracted from it, the result is
+  divisible by 7; if 8 is subtracted, the result is divisible by 8; and if 9 is subtracted, the result is
+  divisible by 9. What is Marie’s lucky number?
+answer: "504"
+why: >-
+  Subtracting 7 leaves a multiple of 7 only if the number itself is a multiple of 7, and likewise for 8 and 9. So
+  the number is a multiple of 7 × 8 × 9 = 504, as 7, 8 and 9 have no common factor, and 504 is the only such
+  number with three digits.
+official: "504."

@@ -1,0 +1,13 @@
+date: 2019-05, week 21
+review: ai
+
+fr: >-
+  Combien d'entiers entre 1 et 1000 ne peuvent pas s'exprimer comme la différence entre deux carrés d'entiers ?
+en: >-
+  How many integers between 1 and 1000 cannot be written as the difference of two squares of integers?
+answer: "250"
+why: >-
+  x^{2} − y^{2} = (x − y)(x + y), and the two factors have the same parity, so the difference is odd or a multiple
+  of 4. Conversely 2r + 1 = (r + 1)^{2} − r^{2} and 4m = (m + 1)^{2} − (m − 1)^{2}. The numbers left are 2, 6, 10,
+  ..., 998: 250 of them.
+official: "250."

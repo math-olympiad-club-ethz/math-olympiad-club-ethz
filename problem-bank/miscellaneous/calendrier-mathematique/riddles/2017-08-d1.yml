@@ -1,0 +1,15 @@
+date: 2017-08, week 31
+review: ai
+
+fr: >-
+  Si on soustrait à un nombre à deux chiffres x le nombre obtenu en échangeant ses chiffres, on obtient un cube.
+  Combien y a-t-il de valeurs possibles pour x ?
+en: >-
+  If we subtract from a two-digit number x the number obtained by swapping its digits, we get a cube. How many
+  possible values are there for x?
+answer: "22"
+why: >-
+  With x = 10a + b the difference is 9(a − b), between −81 and 81, and the only cubes there that are multiples of
+  9 are 0, 27 and −27. So a = b (11, 22, ..., 99: 9 numbers), a − b = 3 (30, 41, ..., 96: 7 numbers) or a − b = −3
+  (14, 25, ..., 69: 6 numbers), 22 in all.
+official: "22."

@@ -1,0 +1,10 @@
+date: 2021-04-20
+review: ai
+
+fr: >-
+  Combien de nombres à deux chiffres sont tels que la somme de leurs chiffres est une puissance de 2 ?
+en: "How many two-digit numbers are such that the sum of their digits is a power of 2?"
+answer: "18"
+why: >-
+  The digit sum is between 1 and 18, so it must be 1, 2, 4, 8 or 16. That gives 1 number (10), 2 (11, 20), 4 (13,
+  22, 31, 40), 8 (17, 26, …, 80) and 3 (79, 88, 97): 18 in all.

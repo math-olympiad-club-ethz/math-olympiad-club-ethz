@@ -1,0 +1,12 @@
+date: 2020-01-13
+review: ai
+
+fr: >-
+  Trouver le nombre en centième position de la suite suivante : 1, 3, 3, 3, 5, 5, 5, 5, 5, 7, 7, ...
+en: >-
+  Find the number in the hundredth position of the following sequence: 1, 3, 3, 3, 5, 5, 5, 5, 5, 7, 7, ...
+answer: "19"
+why: >-
+  The odd number 2k − 1 is written 2k − 1 times, so its block ends at position 1 + 3 + ... + (2k − 1) = k^{2}.
+  Position 100 = 10^{2} is the last term of the block of 19.
+official: "19."

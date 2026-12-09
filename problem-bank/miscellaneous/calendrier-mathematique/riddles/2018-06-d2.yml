@@ -1,0 +1,37 @@
+date: 2018-06, week 23
+review: ai
+
+fr: >-
+  Le triangle rectangle ABC a une aire de 12 cm^{2}. Si AN = NM = MC, XB = BM et YB = BN. Quelle est l'aire du
+  quadrilatère XYCA ?
+en: >-
+  The right triangle ABC has an area of 12 cm^{2}. Suppose that AN = NM = MC, XB = BM and YB = BN. What is the
+  area of the quadrilateral XYCA?
+answer: "32 cm^{2}"
+why: >-
+  X and Y are the reflections of M and N in B, so XY is parallel to AC and a third as long. B is the midpoint of
+  NY, so the triangle YCA has twice the height of ABC over the same base AC: 24 cm^{2}; the triangle XYA has the
+  same height over a base a third as long: 8 cm^{2}. In all, 24 + 8 = 32 cm^{2}.
+official: "32 cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 148"><line x1="88" y1="16" x2="88" y2="84"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="88" y1="84" x2="190" y2="84"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="88" y1="16" x2="190" y2="84"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="20" y1="106.67" x2="156" y2="61.33"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="54" y1="129.33" x2="122" y2="38.67"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="88" y1="16" x2="20" y2="106.67"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="20" y1="106.67" x2="54" y2="129.33"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="88" y="10" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle" font-style="italic">A</text><text x="128" y="32.67" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle" font-style="italic">N</text><text x="162" y="55.33"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle" font-style="italic">M</text><text x="192"
+  y="99" font-size="12" fill="currentColor" stroke="none" text-anchor="middle" font-style="italic">C</text><text
+  x="91" y="99" font-size="12" fill="currentColor" stroke="none" text-anchor="middle"
+  font-style="italic">B</text><text x="12" y="110.67" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle" font-style="italic">X</text><text x="52" y="144.33" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle" font-style="italic">Y</text></svg>
+figure-alt: >-
+  A right triangle ABC with its right angle at B: A is straight above B and C straight to its right. N and M lie
+  on the hypotenuse AC, N nearer A. The segments BN and BM are drawn and extended beyond B to Y and X, so that X
+  and Y lie below and to the left of B, X further to the left. The segments AX and XY are drawn too; the side YC
+  of the quadrilateral XYCA is not.

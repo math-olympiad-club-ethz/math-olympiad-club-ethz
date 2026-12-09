@@ -1,0 +1,15 @@
+date: 2017-09, week 39
+review: ai
+
+fr: >-
+  En choisissant au hasard un nombre de 0 à 999, quelle est la probabilité qu'au moins l'un de ses chiffres
+  dépasse 5 ?
+en: >-
+  If a number from 0 to 999 is chosen at random, what is the probability that at least one of its digits is
+  greater than 5?
+answer: "98/125 (that is 0.784)"
+why: >-
+  Count the others: written with three digits (leading zeros change nothing, as 0 is not above 5), the numbers
+  whose digits are all among 0 to 5 are 6 × 6 × 6 = 216 of the 1000. So 784 numbers have a digit above 5, and
+  784/1000 = 98/125.
+official: "98/125."

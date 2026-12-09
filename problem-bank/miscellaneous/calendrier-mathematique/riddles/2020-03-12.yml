@@ -1,0 +1,19 @@
+date: 2020-03-12
+review: ai
+
+fr: >-
+  Michel, Fabien et Jean participent à un marathon. Au départ, Michel était devant, et derrière lui dans l'ordre
+  il y avait Fabien puis Jean. Pendant la course, Michel et Fabien se sont dépassés neuf fois. Fabien et Jean se
+  sont dépassés dix fois, et Michel et Jean se sont dépassés onze fois. Dans quel ordre terminent-ils le marathon
+  ?
+en: >-
+  Michel, Fabien and Jean take part in a marathon. At the start Michel was in front, and behind him, in this
+  order, were Fabien and then Jean. During the race, Michel and Fabien overtook each other nine times. Fabien and
+  Jean overtook each other ten times, and Michel and Jean overtook each other eleven times. In what order do they
+  finish the marathon?
+answer: "Fabien first, then Jean, then Michel"
+why: >-
+  Each overtaking swaps the order of the two runners concerned. Michel and Fabien swapped places an odd number of
+  times, and so did Michel and Jean, so Fabien and Jean both finish ahead of Michel; Fabien and Jean swapped an
+  even number of times, so Fabien stays ahead of Jean.
+official: "Fabien, puis Jean, puis Michel."

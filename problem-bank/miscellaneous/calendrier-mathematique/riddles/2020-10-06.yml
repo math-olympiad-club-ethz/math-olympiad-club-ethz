@@ -1,0 +1,14 @@
+date: 2020-10-06
+review: ai
+
+fr: >-
+  Si le reste de la division euclidienne de n par 5 est 3 et si le reste de la division euclidienne de n par 4 est
+  2, quel est le reste de la division euclidienne de n par 10 ?
+en: >-
+  If the remainder when n is divided by 5 is 3 and the remainder when n is divided by 4 is 2, what is the
+  remainder when n is divided by 10?
+answer: "8"
+why: >-
+  Remainder 2 on division by 4 makes n even, and remainder 3 on division by 5 makes its last digit 3 or 8. So the
+  last digit is 8.
+official: "8."

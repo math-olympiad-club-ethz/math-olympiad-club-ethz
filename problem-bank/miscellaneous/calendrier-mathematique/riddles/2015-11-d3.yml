@@ -1,0 +1,16 @@
+date: 2015-11, week 47
+review: ai
+
+fr: >-
+  En échangeant les chiffres des unités et des dizaines, les résultats des multiplications suivantes ne changent
+  pas : 12 × 42 = 21 × 24 = 504 ; 24 × 84 = 42 × 48 = 2 016. Est-il possible de trouver trois autres
+  multiplications ayant cette propriété.
+en: >-
+  Swapping the units and tens digits does not change the results of the following multiplications: 12 × 42 = 21 ×
+  24 = 504 and 24 × 84 = 42 × 48 = 2016. Is it possible to find three other multiplications with this property?
+answer: "Yes, for example 12 × 63 = 21 × 36, 12 × 84 = 21 × 48 and 13 × 93 = 31 × 39"
+why: >-
+  If the two numbers have digits a, b and c, d, then (10a + b)(10c + d) − (10b + a)(10d + c) = 99(ac − bd), so the
+  product does not change exactly when ac = bd. 1 × 6 = 2 × 3, 1 × 8 = 2 × 4 and 1 × 9 = 3 × 3 give the three
+  examples (756, 1008 and 1209).
+official: "Oui."

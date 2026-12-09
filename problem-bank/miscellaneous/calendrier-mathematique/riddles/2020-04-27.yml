@@ -1,0 +1,16 @@
+date: 2020-04-27
+review: ai
+
+fr: >-
+  Deux bougies de même hauteur, mais pas de même diamètre, sont allumées à 18 heures. Nous savons que la première
+  bougie se consume en six heures et la seconde en huit heures. Au moment où la hauteur de la première bougie est
+  exactement égale à la moitié de la seconde, on éteint les deux bougies. Quelle heure est-il alors ?
+en: >-
+  Two candles of the same height, but not of the same diameter, are lit at 18:00. We know that the first candle
+  burns down in six hours and the second in eight hours. At the moment when the height of the first candle is
+  exactly half that of the second, both candles are put out. What time is it then?
+answer: "22:48"
+why: >-
+  After t hours the heights are 1 − t/6 and 1 − t/8 of the starting height. 1 − t/6 = (1 − t/8)/2 gives t = 24/5
+  hours, that is 4 h 48 min after 18:00.
+official: "22 h 48."

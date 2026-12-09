@@ -1,0 +1,17 @@
+date: 2019-05, week 22
+review: ai
+
+fr: >-
+  Soit X le résultat d'une seule des expériences suivantes : Exp. 1 : X est le nombre obtenu à l'issue d'un lancer
+  de dé à 6 faces. Exp. 2 : X est le nombre de « faces » obtenu à l'issue de cinq lancers de pile ou face avec une
+  pièce de monnaie. Si X = 5, de quelle expérience provient le plus probablement ce résultat ?
+en: >-
+  Let X be the result of just one of the following experiments. Exp. 1: X is the number obtained by rolling a
+  6-sided die. Exp. 2: X is the number of “heads” obtained in five tosses of a coin. If X = 5, which experiment
+  did this result most probably come from?
+answer: "Experiment 1, the die"
+why: >-
+  A die shows 5 with probability 1/6, whereas five tosses give five heads with probability (1/2)^{5} = 1/32. If
+  either experiment was as likely to be the one made, X = 5 came from the die with probability (1/6)/(1/6 + 1/32)
+  = 16/19.
+official: "L'expérience 1."

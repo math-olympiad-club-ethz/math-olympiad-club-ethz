@@ -1,0 +1,14 @@
+date: 2017-09, week 35
+review: ai
+
+fr: >-
+  Une boîte contient 10 billes numérotées de 1 à 10. En sortant 5 billes au hasard et en les plaçant dans l'ordre
+  croissant de leur numéro, quelle est la probabilité que l'avant-dernière bille soit le numéro 8 ?
+en: >-
+  A box contains 10 marbles numbered from 1 to 10. If 5 marbles are taken out at random and placed in increasing
+  order of their numbers, what is the probability that the last but one is number 8?
+answer: "5/18"
+why: >-
+  Marble 8 must be drawn, together with exactly one of 9 and 10 and three of the seven marbles 1 to 7: that is 2 ×
+  35 = 70 of the 252 equally likely sets of five, and 70/252 = 5/18.
+official: "5/18."

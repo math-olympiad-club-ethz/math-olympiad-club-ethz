@@ -1,0 +1,39 @@
+date: 2015-05, week 20
+review: ai
+
+fr: >-
+  Diviser ce carré en 4 figures égales de telle sorte que chaque figure contienne une des lettres.
+en: "Divide this square into 4 identical pieces so that each piece contains one of the letters."
+answer: >-
+  For instance four spirals of 16 squares, each a quarter-turn of the next about the centre of the square
+why: >-
+  Each piece has 64/4 = 16 squares. Take as the piece of A the top row without its left-hand square (7 squares),
+  the 5 squares below the left end of that row, 3 squares to the right along the 6th row, then 1 square up onto A;
+  turned by a quarter-turn, a half-turn and three quarter-turns about the centre of the square, it gives three
+  more pieces, which fill the rest of the grid and hold D, C and B.
+official: >-
+  Une possibilité : quatre spirales de 16 cases, chacune obtenue de la suivante par un quart de tour autour du
+  centre du carré.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 196"><line x1="34" y1="10" x2="34" y2="186"
+  stroke="currentColor" stroke-width="1"/><line x1="12" y1="32" x2="188" y2="32" stroke="currentColor"
+  stroke-width="1"/><line x1="56" y1="10" x2="56" y2="186" stroke="currentColor" stroke-width="1"/><line x1="12"
+  y1="54" x2="188" y2="54" stroke="currentColor" stroke-width="1"/><line x1="78" y1="10" x2="78" y2="186"
+  stroke="currentColor" stroke-width="1"/><line x1="12" y1="76" x2="188" y2="76" stroke="currentColor"
+  stroke-width="1"/><line x1="100" y1="10" x2="100" y2="186" stroke="currentColor" stroke-width="1"/><line x1="12"
+  y1="98" x2="188" y2="98" stroke="currentColor" stroke-width="1"/><line x1="122" y1="10" x2="122" y2="186"
+  stroke="currentColor" stroke-width="1"/><line x1="12" y1="120" x2="188" y2="120" stroke="currentColor"
+  stroke-width="1"/><line x1="144" y1="10" x2="144" y2="186" stroke="currentColor" stroke-width="1"/><line x1="12"
+  y1="142" x2="188" y2="142" stroke="currentColor" stroke-width="1"/><line x1="166" y1="10" x2="166" y2="186"
+  stroke="currentColor" stroke-width="1"/><line x1="12" y1="164" x2="188" y2="164" stroke="currentColor"
+  stroke-width="1"/><rect x="12" y="10" width="176" height="176" fill="none" stroke="currentColor"
+  stroke-width="1.5"/><text x="111" y="114" text-anchor="middle" font-size="14" fill="currentColor" stroke="none"
+  font-style="italic">A</text><text x="133" y="136" text-anchor="middle" font-size="14" fill="currentColor"
+  stroke="none" font-style="italic">B</text><text x="155" y="158" text-anchor="middle" font-size="14"
+  fill="currentColor" stroke="none" font-style="italic">C</text><text x="177" y="180" text-anchor="middle"
+  font-size="14" fill="currentColor" stroke="none" font-style="italic">D</text></svg>
+figure-alt: >-
+  A square divided into 8 × 8 small squares by grid lines. Four of the small squares hold a letter, on the
+  diagonal that runs down to the bottom right-hand corner: A in the 5th row from the top and the 5th column from
+  the left, B in the 6th row and 6th column, C in the 7th row and 7th column, and D in the bottom right-hand
+  corner square. All the other squares are empty.

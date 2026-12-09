@@ -1,0 +1,11 @@
+date: 2020-04-07
+review: ai
+
+fr: >-
+  Si un homme et demi boit une bière en un jour et demi, combien de bières boivent six hommes en six jours ?
+en: >-
+  If a man and a half drinks one beer in a day and a half, how many beers do six men drink in six days?
+answer: "16 beers"
+why: >-
+  One beer takes 1.5 × 1.5 = 2.25 man-days. Six men in six days make 36 man-days, and 36 / 2.25 = 16.
+official: "16 bières."

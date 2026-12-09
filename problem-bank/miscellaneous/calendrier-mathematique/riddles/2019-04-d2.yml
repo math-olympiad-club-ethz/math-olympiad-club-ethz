@@ -1,0 +1,16 @@
+date: 2019-04, week 15
+review: ai
+
+fr: >-
+  Un groupe de cinq amis joue aux cartes. À chaque tour participent quatre des cinq amis, jamais les mêmes. La
+  somme des âges des participants à chaque tour a respectivement été 124, 128, 130, 136 et 142 ans. Quel est l'âge
+  du plus jeune joueur ?
+en: >-
+  A group of five friends plays cards. In each round four of the five friends play, never the same four. The sums
+  of the players' ages in the rounds were 124, 128, 130, 136 and 142 years. How old is the youngest player?
+answer: "23 years old"
+why: >-
+  Each friend sits out exactly one of the five rounds, so the five sums add up to four times the total of the
+  ages: 660 = 4 × 165. The round with the largest sum is the one the youngest sat out, so the youngest is 165 −
+  142 = 23.
+official: "23 ans."

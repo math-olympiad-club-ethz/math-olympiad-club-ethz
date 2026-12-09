@@ -1,0 +1,12 @@
+date: 2021-06-23
+review: ai
+
+fr: >-
+  Le produit 8 × 888…8, où le deuxième facteur a k chiffres, est un entier dont la somme des chiffes vaut 1000.
+  Combien vaut k ?
+en: >-
+  The product 8 × 888…8, where the second factor has k digits, is an integer whose digit sum is 1000. What is k?
+answer: "k = 991"
+why: >-
+  8 × 888…8 = 64 × 111…1, which is 704, 7104, 71104, …: for k ≥ 2, a 7, then k − 2 ones, then 0 and 4, of digit
+  sum k + 9. So k + 9 = 1000 and k = 991.

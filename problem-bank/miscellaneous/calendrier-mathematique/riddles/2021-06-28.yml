@@ -1,0 +1,36 @@
+date: 2021-06-28
+review: ai
+
+fr: "Quelle est la somme des sept angles indiqués ?"
+en: "What is the sum of the seven marked angles?"
+answer: "180°"
+why: >-
+  Walking along the seven segments of the star, one turns at each point by 180° minus the angle there, always the
+  same way, and is back after three full turns: 7 × 180° − S = 3 × 360°, so the sum S of the seven angles is 180°.
+official: "180°."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 194"><line x1="113.04" y1="10" x2="112.88" y2="183.15"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="175.5" y1="66.42" x2="38.54" y2="183.6"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="187.63" y1="158.86" x2="14" y2="109.1"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="112.88" y1="183.15" x2="38.42" y2="34.45"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="38.54" y1="183.6" x2="113.04" y2="10"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="14" y1="109.1" x2="175.5" y2="66.42"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="38.42" y1="34.45" x2="187.63" y2="158.86"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M106.34 25.62 A17 17 0 0 0 113.02 27"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M159.07 70.76 A17 17 0 0 0 162.59 77.47"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M174.58 147.98 A17 17 0 0 0 171.29 154.18"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M112.9 166.15 A17 17 0 0 0 105.27 167.95"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M51.46 172.55 A17 17 0 0 0 45.25 167.98"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M30.34 113.79 A17 17 0 0 0 30.44 104.76"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M46.03 49.65 A17 17 0 0 0 51.47 45.33"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="113.04" cy="10" r="2.2" fill="currentColor"
+  stroke="none"/><circle cx="175.5" cy="66.42" r="2.2" fill="currentColor" stroke="none"/><circle cx="187.63"
+  cy="158.86" r="2.2" fill="currentColor" stroke="none"/><circle cx="112.88" cy="183.15" r="2.2"
+  fill="currentColor" stroke="none"/><circle cx="38.54" cy="183.6" r="2.2" fill="currentColor"
+  stroke="none"/><circle cx="14" cy="109.1" r="2.2" fill="currentColor" stroke="none"/><circle cx="38.42"
+  cy="34.45" r="2.2" fill="currentColor" stroke="none"/></svg>
+figure-alt: >-
+  A seven-pointed star, not quite regular, drawn with seven straight segments: its seven points lie roughly on a
+  circle, and each segment joins a point to the third point after it going round, so that each segment crosses
+  four others. At each of the seven points, the sharp angle between the two segments that meet there is marked
+  with a small arc.

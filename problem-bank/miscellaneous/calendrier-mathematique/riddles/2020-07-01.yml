@@ -1,0 +1,16 @@
+date: 2020-07-01
+review: ai
+
+fr: >-
+  Manon a quatre tas qui contiennent respectivement 9, 9, 5, et 1 jetons. Un mouvement consiste à sélectionner
+  trois des tas, leur enlever un jeton chacun et rajouter les trois jetons au tas restant. Est-il possible d'avoir
+  quatre tas de six jetons chacun après trois mouvements ?
+en: >-
+  Manon has four piles containing 9, 9, 5 and 1 counters respectively. A move consists of choosing three of the
+  piles, taking one counter from each and adding the three counters to the remaining pile. Is it possible to have
+  four piles of six counters each after three moves?
+answer: "Yes."
+why: >-
+  Give the three counters to the pile of 1 twice, then to the pile of 5: (9, 9, 5, 1) → (8, 8, 4, 4) → (7, 7, 3,
+  7) → (6, 6, 6, 6).
+official: "Oui."

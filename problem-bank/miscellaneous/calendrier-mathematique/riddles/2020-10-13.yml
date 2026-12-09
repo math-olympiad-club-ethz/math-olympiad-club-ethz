@@ -1,0 +1,13 @@
+date: 2020-10-13
+review: ai
+
+fr: >-
+  Si n est un nombre compris entre 1 et 100, quelle est la plus grande valeur de n pour laquelle n^{3} − n n’est
+  pas un multiple de 4 ?
+en: >-
+  If n is a number between 1 and 100, what is the largest value of n for which n^{3} − n is not a multiple of 4?
+answer: "98"
+why: >-
+  n^{3} − n = (n − 1)n(n + 1). If n is odd, n − 1 and n + 1 are both even; if n is a multiple of 4, so is the
+  product. Only the numbers 2, 6, 10, ... (twice an odd number) fail, and the largest of them up to 100 is 98.
+official: "98."

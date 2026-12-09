@@ -1,0 +1,14 @@
+date: 2020-08-26
+review: ai
+
+fr: >-
+  Xavier a calculé le produit de l'âge qu'il avait il y a 55 ans par l'âge qu'il aura dans 55 ans, et a obtenu un
+  nombre premier au cube. Quel est l'âge de Xavier ?
+en: >-
+  Xavier worked out the product of the age he was 55 years ago and the age he will be in 55 years, and obtained
+  the cube of a prime number. How old is Xavier?
+answer: "66 years old"
+why: >-
+  (x − 55)(x + 55) = p^{3} with two factors that differ by 110. They are 1 and p^{3} (then p^{3} = 111,
+  impossible) or p and p^{2}, with p^{2} − p = 110, so p = 11 and x = 66: 11 × 121 = 11^{3}.
+official: "66 ans."

@@ -1,0 +1,16 @@
+date: 2017-04, week 17
+review: ai
+
+fr: >-
+  Si on somme 36 et 37, on obtient 73. Quand on écrit les chiffres de la somme dans l'ordre inverse, on obtient
+  37. Combien existe-t-il de nombres entiers positifs à 2 chiffres ayant la propriété que, si on lui ajoute 36 et
+  qu'on inverse l'ordre des chiffres de la somme, on obtient le nombre initial ?
+en: >-
+  If we add 36 and 37, we get 73. When the digits of the sum are written in reverse order, we get 37. How many
+  positive two-digit integers have the property that, if 36 is added to the number and the order of the digits of
+  the sum is reversed, the result is the starting number?
+answer: "5 numbers (15, 26, 37, 48 and 59)"
+why: >-
+  Writing the number as 10a + b, the condition reads 10a + b + 36 = 10b + a, that is 9(b − a) = 36, so b = a + 4:
+  the numbers are 15, 26, 37, 48 and 59.
+official: "5 nombres."

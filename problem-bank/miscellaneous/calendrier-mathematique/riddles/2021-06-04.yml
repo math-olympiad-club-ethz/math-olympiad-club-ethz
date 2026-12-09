@@ -1,0 +1,14 @@
+date: 2021-06-04
+review: ai
+
+fr: >-
+  Soit ABC un triangle équilatéral de côté 1 cm. On construit, à l'extérieur du triangle, les carrés ABDE, BCHI et
+  CAFG s'appuyant sur ses trois côtés. Quelle est l'aire de l'hexagone DEFGHI ?
+en: >-
+  Let ABC be an equilateral triangle with side 1 cm. Outside the triangle, the squares ABDE, BCHI and CAFG are
+  built on its three sides. What is the area of the hexagon DEFGHI?
+answer: "(3 + √(3)) cm^{2}, about 4.73 cm^{2}"
+why: >-
+  The hexagon is made of the triangle (area √(3)/4), the three squares (area 3) and three triangles such as EAF,
+  with two sides of 1 cm and an angle of 360° − 60° − 90° − 90° = 120° between them, each of area (1/2) × sin 120°
+  = √(3)/4. In all, 3 + 4 × √(3)/4 = 3 + √(3) cm^{2}.

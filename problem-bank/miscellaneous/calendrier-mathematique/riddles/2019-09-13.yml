@@ -1,0 +1,13 @@
+date: 2019-09-13
+review: ai
+
+fr: >-
+  La somme de deux nombres entiers positifs vaut 125. Si on multiplie le premier par 4 et qu'on divise le second
+  par 4, on obtient la même somme. Quels sont les deux nombres initiaux ?
+en: >-
+  The sum of two positive whole numbers is 125. If the first is multiplied by 4 and the second divided by 4, the
+  sum is the same. What are the two original numbers?
+answer: "25 and 100"
+why: >-
+  If the numbers are a and b, 4a + b/4 = a + b gives 3a = 3b/4, so b = 4a; then 5a = 125, so a = 25 and b = 100.
+  Check: 4 × 25 + 100/4 = 100 + 25 = 125.

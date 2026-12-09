@@ -1,0 +1,12 @@
+date: 2017-02, week 5
+review: ai
+
+fr: >-
+  Le mois de février 2016 a compté 5 lundis. Quelle est la prochaine année où cela se reproduira ?
+en: "February 2016 had 5 Mondays. What is the next year in which this will happen again?"
+answer: "2044"
+why: >-
+  Five Mondays in February need a leap year whose 1 February is a Monday, as in 2016. Four years make 366 + 3 ×
+  365 = 1461 days, that is 208 weeks and 5 days, so from one leap year to the next the weekday of 1 February moves
+  on by 5 days, and it is a Monday again after 7 leap years: 2016 + 28 = 2044.
+official: "2044."

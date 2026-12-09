@@ -1,0 +1,14 @@
+date: 2020-07-24
+review: ai
+
+fr: >-
+  De tous les rectangles d'aire 8 m^{2}, quelle est la longueur de la diagonale du rectangle de moindre périmètre
+  ?
+en: >-
+  Of all the rectangles of area 8 m^{2}, what is the length of the diagonal of the one with the smallest
+  perimeter?
+answer: "4 m"
+why: >-
+  For a given area the rectangle of smallest perimeter is the square, here of side √(8) m. Its diagonal is √(8) ×
+  √(2) = 4 m.
+official: "4 m."

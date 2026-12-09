@@ -1,0 +1,14 @@
+date: 2020-06-01
+review: ai
+
+fr: >-
+  Si le système possède trois solutions réelles positives, quelle est la valeur de x + y + z ? x = √(11 − 2yz), y
+  = √(12 − 2xz), z = √(13 − 2xy).
+en: >-
+  If x, y and z are positive real numbers that satisfy the system below, what is the value of x + y + z? x = √(11
+  − 2yz), y = √(12 − 2xz), z = √(13 − 2xy).
+answer: "6"
+why: >-
+  Squaring the three equations and adding them gives x^{2} + y^{2} + z^{2} + 2yz + 2xz + 2xy = 36, that is (x + y
+  + z)^{2} = 36. As x + y + z is positive, it equals 6.
+official: "x + y + z = 6."

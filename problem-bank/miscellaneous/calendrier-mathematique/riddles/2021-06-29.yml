@@ -1,0 +1,15 @@
+date: 2021-06-29
+review: ai
+
+fr: >-
+  On dispose d'une liste de a nombres dont la moyenne vaut 5 et une liste de b autres nombres dont la moyenne vaut
+  8 (a et b étant strictement positifs). Si l'on sait que la moyenne de tous les nombres est entière, quelles
+  valeurs peut avoir le quotient a/b ?
+en: >-
+  There is a list of a numbers whose mean is 5 and a list of b other numbers whose mean is 8 (a and b being
+  strictly positive). Given that the mean of all the numbers is a whole number, what values can the quotient a/b
+  take?
+answer: "2 or 1/2"
+why: >-
+  The mean of all the numbers is (5a + 8b)/(a + b) = 5 + 3b/(a + b), strictly between 5 and 8, so it is 6 or 7. A
+  mean of 6 gives a = 2b, so a/b = 2; a mean of 7 gives b = 2a, so a/b = 1/2.

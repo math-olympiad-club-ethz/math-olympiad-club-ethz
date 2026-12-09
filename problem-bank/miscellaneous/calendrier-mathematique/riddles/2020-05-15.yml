@@ -1,0 +1,15 @@
+date: 2020-05-15
+review: ai
+
+fr: >-
+  Combien existe-t-il d’entiers positifs à 3 chiffres abc, avec a ≠ 0, b, c ses trois chiffres, tels que 3a + b +
+  c soit multiple de 3 ?
+en: >-
+  How many positive 3-digit integers abc (with a ≠ 0, b, c its three digits) are there such that 3a + b + c is a
+  multiple of 3?
+answer: "306"
+why: >-
+  3a is always a multiple of 3, so the condition is that b + c is a multiple of 3. Of the ten digits, 4 leave
+  remainder 0, 3 leave remainder 1 and 3 leave remainder 2 when divided by 3, which gives 4 × 4 + 3 × 3 + 3 × 3 =
+  34 pairs (b, c); with the 9 choices for a, 9 × 34 = 306.
+official: "306 nombres."

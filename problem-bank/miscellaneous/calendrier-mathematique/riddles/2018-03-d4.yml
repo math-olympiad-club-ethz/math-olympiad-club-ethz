@@ -1,0 +1,10 @@
+date: 2018-03, week 12
+review: ai
+
+fr: "Combien vaut (1 × 1!) + (2 × 2!) + ··· + (n × n!) ? (n! = n × (n − 1) × ··· × 2 × 1.)"
+en: >-
+  What is the value of (1 × 1!) + (2 × 2!) + ··· + (n × n!)? (n! = n × (n − 1) × ··· × 2 × 1.)
+answer: "(n + 1)! − 1"
+why: >-
+  Each term is k × k! = (k + 1)! − k!, so the sum telescopes to (n + 1)! − 1! = (n + 1)! − 1.
+official: "p = (n + 1)! − 1."

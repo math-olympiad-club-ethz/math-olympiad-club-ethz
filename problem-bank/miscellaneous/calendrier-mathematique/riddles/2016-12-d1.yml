@@ -1,0 +1,16 @@
+date: 2016-12, week 49
+review: ai
+
+fr: >-
+  — Vos enfants grandissent si vite ! — Ils ne prennent qu'un an chaque année, répond la mère. — Certes, mais en
+  un an, le produit de leurs âges augmentera de 82, et en deux ans de 200... Quels âges ont les trois enfants ?
+en: >-
+  “Your children are growing up so fast!” “They only get one year older each year,” the mother replies. “True, but
+  in one year the product of their ages will go up by 82, and in two years by 200...” How old are the three
+  children?
+answer: "2, 5 and 8 years old"
+why: >-
+  With ages x, y, z, the two remarks give (xy + yz + zx) + (x + y + z) + 1 = 82 and 2(xy + yz + zx) + 4(x + y + z)
+  + 8 = 200, so x + y + z = 15 and xy + yz + zx = 66. Among the whole numbers adding up to 15, only 2, 5 and 8
+  give 2 × 5 + 5 × 8 + 8 × 2 = 66.
+official: "2, 5 et 8 ans."

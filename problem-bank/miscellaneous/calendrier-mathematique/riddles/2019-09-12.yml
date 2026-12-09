@@ -1,0 +1,49 @@
+date: 2019-09-12
+review: ai
+
+fr: "Les hexagones sont réguliers de côtés de longueur 1. Calculer l'aire de la région colorée."
+en: >-
+  The hexagons are regular, with sides of length 1. Calculate the area of the coloured region.
+answer: "7π − 21√(3)/2, about 3.80"
+why: >-
+  Each hexagon is drawn with the circle through its vertices, of radius 1, and the coloured region is the part of
+  each disc outside its own hexagon: π − 3√(3)/2 per hexagon, since a regular hexagon of side 1 has area 3√(3)/2.
+  These pieces do not overlap, so for the seven hexagons the area is 7(π − 3√(3)/2).
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path class="shade" stroke="none" d="M134 100 A34
+  34 0 0 0 117 70.56 Z M117 70.56 A34 34 0 0 0 83 70.56 Z M83 70.56 A34 34 0 0 0 66 100 Z M66 100 A34 34 0 0 0 83
+  129.44 Z M83 129.44 A34 34 0 0 0 117 129.44 Z M117 129.44 A34 34 0 0 0 134 100 Z M185 70.56 A34 34 0 0 0 168
+  41.11 Z M168 41.11 A34 34 0 0 0 134 41.11 Z M134 41.11 A34 34 0 0 0 117 70.56 Z M117 70.56 A34 34 0 0 0 134 100
+  Z M134 100 A34 34 0 0 0 168 100 Z M168 100 A34 34 0 0 0 185 70.56 Z M134 41.11 A34 34 0 0 0 117 11.67 Z M117
+  11.67 A34 34 0 0 0 83 11.67 Z M83 11.67 A34 34 0 0 0 66 41.11 Z M66 41.11 A34 34 0 0 0 83 70.56 Z M83 70.56 A34
+  34 0 0 0 117 70.56 Z M117 70.56 A34 34 0 0 0 134 41.11 Z M83 70.56 A34 34 0 0 0 66 41.11 Z M66 41.11 A34 34 0 0
+  0 32 41.11 Z M32 41.11 A34 34 0 0 0 15 70.56 Z M15 70.56 A34 34 0 0 0 32 100 Z M32 100 A34 34 0 0 0 66 100 Z M66
+  100 A34 34 0 0 0 83 70.56 Z M83 129.44 A34 34 0 0 0 66 100 Z M66 100 A34 34 0 0 0 32 100 Z M32 100 A34 34 0 0 0
+  15 129.44 Z M15 129.44 A34 34 0 0 0 32 158.89 Z M32 158.89 A34 34 0 0 0 66 158.89 Z M66 158.89 A34 34 0 0 0 83
+  129.44 Z M134 158.89 A34 34 0 0 0 117 129.44 Z M117 129.44 A34 34 0 0 0 83 129.44 Z M83 129.44 A34 34 0 0 0 66
+  158.89 Z M66 158.89 A34 34 0 0 0 83 188.33 Z M83 188.33 A34 34 0 0 0 117 188.33 Z M117 188.33 A34 34 0 0 0 134
+  158.89 Z M185 129.44 A34 34 0 0 0 168 100 Z M168 100 A34 34 0 0 0 134 100 Z M134 100 A34 34 0 0 0 117 129.44 Z
+  M117 129.44 A34 34 0 0 0 134 158.89 Z M134 158.89 A34 34 0 0 0 168 158.89 Z M168 158.89 A34 34 0 0 0 185 129.44
+  Z"/><circle cx="100" cy="100" r="34" stroke="currentColor" fill="none" stroke-width="1.2"/><circle cx="151"
+  cy="70.56" r="34" stroke="currentColor" fill="none" stroke-width="1.2"/><circle cx="100" cy="41.11" r="34"
+  stroke="currentColor" fill="none" stroke-width="1.2"/><circle cx="49" cy="70.56" r="34" stroke="currentColor"
+  fill="none" stroke-width="1.2"/><circle cx="49" cy="129.44" r="34" stroke="currentColor" fill="none"
+  stroke-width="1.2"/><circle cx="100" cy="158.89" r="34" stroke="currentColor" fill="none"
+  stroke-width="1.2"/><circle cx="151" cy="129.44" r="34" stroke="currentColor" fill="none"
+  stroke-width="1.2"/><polygon points="134 100 117 70.56 83 70.56 66 100 83 129.44 117 129.44"
+  stroke="currentColor" fill="none" stroke-width="1.2" stroke-linejoin="round"/><polygon points="185 70.56 168
+  41.11 134 41.11 117 70.56 134 100 168 100" stroke="currentColor" fill="none" stroke-width="1.2"
+  stroke-linejoin="round"/><polygon points="134 41.11 117 11.67 83 11.67 66 41.11 83 70.56 117 70.56"
+  stroke="currentColor" fill="none" stroke-width="1.2" stroke-linejoin="round"/><polygon points="83 70.56 66 41.11
+  32 41.11 15 70.56 32 100 66 100" stroke="currentColor" fill="none" stroke-width="1.2"
+  stroke-linejoin="round"/><polygon points="83 129.44 66 100 32 100 15 129.44 32 158.89 66 158.89"
+  stroke="currentColor" fill="none" stroke-width="1.2" stroke-linejoin="round"/><polygon points="134 158.89 117
+  129.44 83 129.44 66 158.89 83 188.33 117 188.33" stroke="currentColor" fill="none" stroke-width="1.2"
+  stroke-linejoin="round"/><polygon points="185 129.44 168 100 134 100 117 129.44 134 158.89 168 158.89"
+  stroke="currentColor" fill="none" stroke-width="1.2" stroke-linejoin="round"/></svg>
+figure-alt: >-
+  Seven regular hexagons of the same size, with horizontal top and bottom sides, arranged like a flower: one in
+  the centre and six around it, each sharing a side with the central one and a side with each of its two
+  neighbours. Each hexagon is drawn with the circle through its six vertices. Coloured: every part of the seven
+  discs that lies outside its own hexagon, that is the 42 thin circular segments between each hexagon and its
+  circle; on a shared side two of them face each other, one inside each hexagon.

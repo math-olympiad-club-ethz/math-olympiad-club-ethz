@@ -1,0 +1,15 @@
+date: 2016-05, week 19
+review: ai
+
+fr: >-
+  Soient x, y et z des nombres réels non nuls tels que 3x + 2y = z et 3/x + 1/y = 2/z. Trouver la valeur de 5x^{2}
+  − 4y^{2} − z^{2}.
+en: >-
+  Let x, y and z be non-zero real numbers such that 3x + 2y = z and 3/x + 1/y = 2/z. Find the value of 5x^{2} −
+  4y^{2} − z^{2}.
+answer: "0"
+why: >-
+  Multiplying the second equation by xyz gives 2xy = 3yz + xz, and with z = 3x + 2y this becomes x^{2} + 3xy +
+  2y^{2} = 0, that is (x + y)(x + 2y) = 0. If x = −y then z = x, and if x = −2y then z = 2x: in both cases 5x^{2}
+  − 4y^{2} − z^{2} = 0.
+official: "0."

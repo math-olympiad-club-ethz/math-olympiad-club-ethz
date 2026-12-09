@@ -1,0 +1,29 @@
+date: 2015-07, week 30
+review: ai
+
+fr: >-
+  Compléter ce tableau avec les nombres entiers de 1 à 9 de sorte que la moyenne de chaque ligne et de chaque
+  colonne soit la même.
+en: >-
+  Fill in this grid with the whole numbers from 1 to 9 so that every row and every column has the same mean.
+answer: "For example, row by row from the top: 9, 1 / 2, 6, 7, 5 / 4, 8, 3 (every mean is 5)"
+why: >-
+  The cell alone in its column equals the common mean m, and the three rows hold 9 numbers adding up to 9m = 45,
+  so m = 5. That cell is 5, the first two columns must add up to 15, the third to 10, the top row to 10 and the
+  bottom row to 15, which the grid above does (there are 8 such grids in all).
+official: "9, 1 / 2, 6, 7, 5 / 4, 8, 3 (ligne par ligne). Cette solution n'est pas unique."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><rect x="20" y="10" width="40" height="40"
+  fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="60" y="10" width="40" height="40" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="20" y="50" width="40" height="40" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="60" y="50" width="40" height="40" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="100" y="50" width="40" height="40" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="140" y="50" width="40" height="40" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="20" y="90" width="40" height="40" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="60" y="90" width="40" height="40" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="100" y="90" width="40" height="40" fill="none"
+  stroke="currentColor" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A grid of nine equal square cells in three rows that all start at the same left edge: 2 cells in the top row, 4
+  in the middle row and 3 in the bottom row. The columns, from left to right, therefore have 3, 3, 2 and 1 cells:
+  the fourth cell of the middle row sticks out on the right on its own. All the cells are empty.

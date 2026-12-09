@@ -1,0 +1,11 @@
+date: 2021-06-01
+review: ai
+
+fr: "Quelle est la plus grande puissance de 2 qui divise 10^{2021} − 2 × 4^{1010} ?"
+en: "What is the largest power of 2 that divides 10^{2021} − 2 × 4^{1010}?"
+answer: "2^{2023}"
+why: >-
+  2 × 4^{1010} = 2^{2021}, so the number is 2^{2021}(5^{2021} − 1). And 5^{2021} − 1 = 4(5^{2020} + 5^{2019} + … +
+  1), where the second factor is a sum of 2021 odd numbers, hence odd: the largest power of 2 is 2^{2021} × 4 =
+  2^{2023}.
+official: "2^{2023}."

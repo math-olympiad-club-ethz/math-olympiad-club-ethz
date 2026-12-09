@@ -1,0 +1,13 @@
+date: 2020-09-17
+review: ai
+
+fr: >-
+  Existe-t-il deux nombres entiers consécutifs tels que le quadruple de la différence de leurs carrés soit égal à
+  2020 ?
+en: >-
+  Are there two consecutive integers such that four times the difference of their squares is equal to 2020?
+answer: "Yes: 252 and 253."
+why: >-
+  (n + 1)^{2} − n^{2} = 2n + 1, and 4(2n + 1) = 2020 gives 2n + 1 = 505, so n = 252. (−253 and −252 work as well,
+  the difference being taken the other way round.)
+official: "Oui, 252 et 253."

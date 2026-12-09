@@ -1,0 +1,33 @@
+date: 2020-01-29
+review: ai
+
+fr: >-
+  Un paquet-cadeau a pour dimensions 10 × 20 × 30 cm. On l’entoure de rubans comme indiqué sur la figure. De
+  quelle longueur de ruban a-t-on besoin ?
+en: >-
+  A gift box measures 10 × 20 × 30 cm. Ribbons are tied round it as shown in the figure. What length of ribbon is
+  needed?
+answer: "200 cm (2 metres)"
+why: >-
+  The ribbon that goes round lengthwise measures 2 × (30 + 10) = 80 cm, and each of the two that go round
+  crosswise 2 × (20 + 10) = 60 cm. 80 + 60 + 60 = 200 cm.
+official: "2 mètres."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 120"><rect x="15" y="70" width="80" height="40"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="15,70 95,70 179,22 99,22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="95,70 179,22 179,62 95,110"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polyline points="52,110 52,70 136,22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polyline points="58,110 58,70 142,22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polyline points="40.06,55.68 120.06,55.68 120.06,95.68"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polyline points="45.94,52.32 125.94,52.32 125.94,92.32"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polyline points="68.06,39.68 148.06,39.68 148.06,79.68"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polyline points="73.94,36.32 153.94,36.32 153.94,76.32"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A rectangular box in oblique view, lying flat on its largest face: its front face is the small one (20 wide, 10
+  high) and its longest edges (30) go away from the viewer, up and to the right; the front, the top and the
+  right-hand side are visible. Three ribbons, each drawn as a narrow band between two lines: one goes round the
+  box lengthwise (up the middle of the front face, then along the middle of the top to the back; the back and the
+  underside are not seen); two go round it crosswise (across the top and down the right-hand side; the left side
+  and the underside are not seen), at about one third and two thirds of the length. No dimension is written on the
+  drawing.

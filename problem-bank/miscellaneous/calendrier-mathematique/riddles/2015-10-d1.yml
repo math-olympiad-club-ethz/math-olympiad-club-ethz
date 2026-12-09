@@ -1,0 +1,13 @@
+date: 2015-10, week 40
+review: ai
+
+fr: >-
+  La division de 80 par un entier positif n donne un reste égal à 4. Quel reste obtiendrait-on pour la division de
+  155 par n ?
+en: >-
+  Dividing 80 by a positive integer n leaves a remainder of 4. What remainder would dividing 155 by n leave?
+answer: "3"
+why: >-
+  80 − 4 = 76 = 2^{2} × 19 is a multiple of n, and n > 4 because the remainder is 4, so n is 19, 38 or 76. All
+  three divide 152 = 155 − 3, so the remainder is 3 whichever n it is.
+official: "3."

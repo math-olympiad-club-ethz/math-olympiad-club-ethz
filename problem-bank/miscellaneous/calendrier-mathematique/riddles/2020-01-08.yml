@@ -1,0 +1,16 @@
+date: 2020-01-08
+review: ai
+
+fr: >-
+  Mon studio de yoga propose une offre sans abonnement, dans laquelle chaque cours coûte 15 euros, et une offre
+  premium, avec un abonnement mensuel de 42 euros, dans laquelle chaque cours coûte 7,50 euros. À partir de quel
+  nombre de cours mensuel est-il rentable de souscrire à l’offre premium ?
+en: >-
+  My yoga studio has an offer without a subscription, in which each class costs 15 euros, and a premium offer,
+  with a monthly subscription of 42 euros, in which each class costs 7.50 euros. From how many classes a month is
+  it worth taking out the premium offer?
+answer: "6 classes a month"
+why: >-
+  Each class saves 7.50 euros, and 42 / 7.5 = 5.6: with 5 classes premium costs 79.50 euros against 75, with 6 it
+  costs 87 against 90.
+official: "Six cours."

@@ -1,0 +1,11 @@
+date: 2020-09-09
+review: ai
+
+fr: >-
+  Si a et b sont des entiers positifs tels que a^{3} − b^{3} = 485, combien vaut a^{3} + b^{3} ?
+en: "If a and b are positive integers such that a^{3} − b^{3} = 485, what is a^{3} + b^{3}?"
+answer: "539"
+why: >-
+  (a − b)(a^{2} + ab + b^{2}) = 485 = 5 × 97 and the first factor is the smaller one. a − b = 1 would give 3b^{2}
+  + 3b = 484, impossible; a − b = 5 gives b = 3 and a = 8. Then 512 + 27 = 539.
+official: "a^{3} + b^{3} = 539."

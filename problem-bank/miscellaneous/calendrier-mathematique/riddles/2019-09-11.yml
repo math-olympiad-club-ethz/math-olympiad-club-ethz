@@ -1,0 +1,13 @@
+date: 2019-09-11
+review: ai
+
+fr: >-
+  La télévision de Bruno reçoit les chaînes 2 à 42. Si Bruno allume la télévision sur la chaîne 15 et qu'il appuie
+  518 fois sur le bouton + de la télécommande, à quelle chaîne sera-t-il rendu ?
+en: >-
+  Bruno’s television receives channels 2 to 42. If Bruno turns the television on at channel 15 and presses the +
+  button on the remote control 518 times, which channel will he end up on?
+answer: "Channel 41"
+why: >-
+  There are 41 channels, and after 42 the + button goes back to 2. 518 = 12 × 41 + 26: the 12 full rounds bring
+  him back to channel 15, and the last 26 presses take him to 15 + 26 = 41.

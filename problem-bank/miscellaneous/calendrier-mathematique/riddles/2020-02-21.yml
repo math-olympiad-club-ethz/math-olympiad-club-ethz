@@ -1,0 +1,16 @@
+date: 2020-02-21
+review: ai
+
+fr: >-
+  Une urne contient un jeton rouge, deux verts, trois jaunes et quatre bleus. Un joueur va piocher des jetons de
+  l’urne, sans remise. Combien de tirages doit-il réaliser au minimum pour être sûr d’obtenir au moins trois
+  couleurs différentes ?
+en: >-
+  An urn contains one red token, two green ones, three yellow ones and four blue ones. A player is going to draw
+  tokens from the urn, without replacement. What is the least number of draws he must make to be sure of getting
+  at least three different colours?
+answer: "8 draws"
+why: >-
+  He may first draw the four blue and the three yellow tokens: 7 draws and only two colours. No two colours have
+  more than 7 tokens between them, so 8 tokens always show a third colour.
+official: "8 jetons."

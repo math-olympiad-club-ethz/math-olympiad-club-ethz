@@ -1,0 +1,33 @@
+date: 2020-12-21
+review: ai
+
+fr: "Dans le carré, chaque nombre indique l’aire du triangle correspondant. Combien vaut x ?"
+en: >-
+  In the square, each number gives the area of the corresponding triangle. What is the value of x?
+answer: "x = 2"
+why: >-
+  Let P and Q be the points on the top and bottom sides, at distances a and b from the left side, and s the side
+  of the square. The triangles with a base on the top side and vertex Q, and those with a base on the bottom side
+  and vertex P, give as/2 = 3 + t, bs/2 = 6 + t, (s − a)s/2 = 5 + u and (s − b)s/2 = x + u, where t and u are the
+  areas of the pieces that the crossing triangles share. So (b − a)s/2 = 6 − 3 = 5 − x, and x = 2.
+official: "x = 2."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180"><rect x="25" y="15" width="150" height="150"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="25" y1="15" x2="124.73" y2="165"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="25" y1="165" x2="95.52" y2="15"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="95.52" y1="15" x2="175" y2="165"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="175" y1="15" x2="124.73" y2="165"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="62.28" y="39.71" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">3</text><text x="72.02" y="139.71" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">6</text><text x="138.24" y="49.63" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">5</text><text x="147.98" y="149.63" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle">x</text></svg>
+figure-alt: >-
+  A square. A point P on the top side, a little to the left of its middle, and a point Q on the bottom side, about
+  two thirds of the way from the left (P and Q have no names in the print). Four segments are drawn: from the top
+  left corner to Q, from the bottom left corner to P, from P to the bottom right corner, and from the top right
+  corner to Q. The first two cross at a point in the left half, the last two cross at a point in the right half.
+  Four triangles carry a mark: the triangle formed by the top left corner, P and the left crossing point is marked
+  3; the triangle formed by the bottom left corner, Q and the left crossing point is marked 6; the triangle formed
+  by P, the top right corner and the right crossing point is marked 5; the triangle formed by Q, the bottom right
+  corner and the right crossing point is marked x. The other pieces carry nothing.

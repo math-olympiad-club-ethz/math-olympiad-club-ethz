@@ -1,0 +1,66 @@
+date: 2020-01-06
+review: ai
+
+fr: >-
+  On empile des cubes identiques. Le premier empilement a quatre cubes et pèse 200 g et le second pèse 700 g.
+  Combien y a-t-il de cubes cachés sur le dessin ?
+en: >-
+  Identical cubes are stacked. The first stack has four cubes and weighs 200 g, and the second weighs 700 g. How many
+  cubes are hidden in the second stack?
+answer: "3"
+why: >-
+  A cube weighs 200 / 4 = 50 g, so the second stack has 700 / 50 = 14 cubes. It shows 11 (columns of 4, 3, 2 and 2): 3
+  are hidden.
+official: "Trois cubes."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 150"><rect class="shade" x="48" y="92" width="22"
+  height="22" stroke="none"/><rect x="48" y="92" width="22" height="22" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon class="shade2" points="48,92 70,92 81,81 59,81" stroke="none"/><polygon
+  points="48,92 70,92 81,81 59,81" stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="70,92
+  81,81 81,103 70,114" stroke="currentColor" fill="none" stroke-width="1.5"/><rect class="shade" x="26" y="70"
+  width="22" height="22" stroke="none"/><rect x="26" y="70" width="22" height="22" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><polygon class="shade2" points="26,70 48,70 59,59 37,59" stroke="none"/><polygon
+  points="26,70 48,70 59,59 37,59" stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="48,70
+  59,59 59,81 48,92" stroke="currentColor" fill="none" stroke-width="1.5"/><rect class="shade" x="15" y="103"
+  width="22" height="22" stroke="none"/><rect x="15" y="103" width="22" height="22" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><polygon class="shade2" points="15,103 37,103 48,92 26,92"
+  stroke="none"/><polygon points="15,103 37,103 48,92 26,92" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="37,103 48,92 48,114 37,125" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><rect class="shade" x="100" y="103" width="22" height="22" stroke="none"/><rect x="100"
+  y="103" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.5"/><rect class="shade" x="100"
+  y="81" width="22" height="22" stroke="none"/><rect x="100" y="81" width="22" height="22" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><rect class="shade" x="100" y="59" width="22" height="22" stroke="none"/><rect
+  x="100" y="59" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.5"/><rect class="shade"
+  x="100" y="37" width="22" height="22" stroke="none"/><rect x="100" y="37" width="22" height="22"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon class="shade2" points="100,37 122,37 133,26
+  111,26" stroke="none"/><polygon points="100,37 122,37 133,26 111,26" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="122,37 133,26 133,48 122,59" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><rect class="shade" x="122" y="103" width="22" height="22" stroke="none"/><rect x="122"
+  y="103" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.5"/><rect class="shade" x="122"
+  y="81" width="22" height="22" stroke="none"/><rect x="122" y="81" width="22" height="22" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><rect class="shade" x="122" y="59" width="22" height="22" stroke="none"/><rect
+  x="122" y="59" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.5"/><polygon
+  class="shade2" points="122,59 144,59 155,48 133,48" stroke="none"/><polygon points="122,59 144,59 155,48 133,48"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="144,59 155,48 155,70 144,81"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect class="shade" x="144" y="103" width="22" height="22"
+  stroke="none"/><rect x="144" y="103" width="22" height="22" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><rect class="shade" x="144" y="81" width="22" height="22" stroke="none"/><rect x="144"
+  y="81" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.5"/><polygon class="shade2"
+  points="144,81 166,81 177,70 155,70" stroke="none"/><polygon points="144,81 166,81 177,70 155,70"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect class="shade" x="166" y="103" width="22" height="22"
+  stroke="none"/><rect x="166" y="103" width="22" height="22" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="188,103 199,92 199,114 188,125" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><rect class="shade" x="166" y="81" width="22" height="22" stroke="none"/><rect x="166"
+  y="81" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.5"/><polygon class="shade2"
+  points="166,81 188,81 199,70 177,70" stroke="none"/><polygon points="166,81 188,81 199,70 177,70"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="188,81 199,70 199,92 188,103"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="48" y="143" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">Stack 1</text><text x="150" y="143" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">Stack 2</text></svg>
+figure-alt: >-
+  Two stacks of identical cubes in oblique view (front faces blue, top faces red, right-hand faces white),
+  captioned “Empilement 1” (left) and “Empilement 2” (right). Stack 1: three cubes can be seen: one on the ground
+  at the front left; one on the ground one place further back and one place to the right; one in the second layer,
+  one place back, above the left-hand position (the cube that carries it cannot be seen). Stack 2: a wall one cube
+  thick seen from the front, four columns of 4, 3, 2 and 2 cubes from left to right, so 11 cubes can be seen;
+  nothing shows behind it. In the svg the captions are in English (“Stack 1”, “Stack 2”).

@@ -1,0 +1,13 @@
+date: 2015-12, week 50
+review: ai
+
+fr: >-
+  Peut-on extraire sept nombres distincts de l'ensemble {1, 2, 3, 4, 6, 7, 8, 9} de sorte que leur somme soit un
+  multiple de 5 ?
+en: >-
+  Can seven different numbers be taken from the set {1, 2, 3, 4, 6, 7, 8, 9} so that their sum is a multiple of 5?
+answer: "No"
+why: >-
+  The eight numbers add up to 40, a multiple of 5. Taking seven of them means leaving one out, and the sum stays a
+  multiple of 5 only if the number left out is one, which none of them is.
+official: "Non."

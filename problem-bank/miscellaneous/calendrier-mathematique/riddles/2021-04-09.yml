@@ -1,0 +1,17 @@
+date: 2021-04-09
+review: ai
+
+fr: >-
+  Dans un pays lointain, sont organisés tous les cinq ans en février des jeux de sports d'hiver dont la cérémonie
+  de clôture a lieu le dernier jour du mois. Cette compétition a eu lieu pour la première fois en l'an 740.
+  Combien d'années cette compétition a-t-elle fini un 29 février ?
+en: >-
+  In a faraway country, winter sports games are held every five years in February, and their closing ceremony takes
+  place on the last day of the month. This competition was held for the first time in the year 740. Up to the games of
+  2020, how many times has it ended on 29 February, if every year follows today’s leap-year rule?
+answer: "56"
+why: >-
+  The games are held in the multiples of 5 from 740 on, and 29 February exists only in leap years, which are
+  multiples of 4: so the games can end on 29 February only in the multiples of 20 from 740 to 2020, 65 years. Of
+  these, the century years 900, 1000, 1100, 1300, 1400, 1500, 1700, 1800 and 1900 are not leap years (not
+  multiples of 400), which leaves 65 − 9 = 56.

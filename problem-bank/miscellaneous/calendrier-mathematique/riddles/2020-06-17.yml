@@ -1,0 +1,9 @@
+date: 2020-06-17
+review: ai
+
+fr: "Combien de chiffres composent le nombre 2^{3} × 5^{4} × 10^{5} ?"
+en: "How many digits does the number 2^{3} × 5^{4} × 10^{5} have?"
+answer: "9 digits"
+why: >-
+  2^{3} × 5^{4} = 5 × 10^{3}, so the number is 5 × 10^{8} = 500000000, which has nine digits.
+official: "Neuf chiffres."

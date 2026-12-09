@@ -1,0 +1,15 @@
+date: 2016-09, week 36
+review: ai
+
+fr: >-
+  Trouver tous les nombres entiers positifs n tels que n^{2} − 10n + 23, n^{2} − 9n + 31 et n^{2} − 12n + 46
+  soient des nombres premiers.
+en: >-
+  Find all the positive integers n such that n^{2} − 10n + 23, n^{2} − 9n + 31 and n^{2} − 12n + 46 are prime
+  numbers.
+answer: "n = 3 and n = 7"
+why: >-
+  For even n, n^{2} − 12n + 46 = (n − 6)^{2} + 10 is even and larger than 2, so n is odd. Then n^{2} − 10n + 23 is
+  even, hence equal to 2, which gives (n − 3)(n − 7) = 0. Both work: n = 3 gives 2, 13 and 19, and n = 7 gives 2,
+  17 and 11.
+official: "n = 3 et n = 7."

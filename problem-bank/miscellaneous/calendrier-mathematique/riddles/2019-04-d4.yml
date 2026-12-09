@@ -1,0 +1,15 @@
+date: 2019-04, week 17
+review: ai
+
+fr: >-
+  Trouver tous les nombres à trois chiffres (tous distincts et différents de 0) égaux à la somme de tous les
+  nombres à deux chiffres que l'on peut former avec les chiffres du nombre initial.
+en: >-
+  Find all three-digit numbers (with digits all different and different from 0) equal to the sum of all the
+  two-digit numbers that can be formed with the digits of the original number.
+answer: "132, 264 and 396"
+why: >-
+  With digits a, b and c, the six two-digit numbers made of two of them add up to 22(a + b + c), so 100a + 10b + c
+  = 22(a + b + c), that is 26a = 4b + 7c. Then c is even and 26a ≤ 4 × 9 + 7 × 8, so a ≤ 3, and the only solutions
+  are 132, 264 and 396.
+official: "132, 264 et 396."

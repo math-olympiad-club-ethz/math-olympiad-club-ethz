@@ -1,0 +1,16 @@
+date: 2015-01, week 1
+review: ai
+
+fr: >-
+  Depuis le 1er janvier 2015, Louis calcule chaque jour la somme des chiffres de la date du jour. Par exemple, le
+  1/1/2015, Louis a trouvé 1 + 1 + 2 + 0 + 1 + 5 = 10. Quel est le plus grand nombre qu'il va obtenir durant
+  l'année 2015 ?
+en: >-
+  Since 1 January 2015, Louis has been working out, every day, the sum of the digits of the day’s date. For
+  example, on 1/1/2015, Louis found 1 + 1 + 2 + 0 + 1 + 5 = 10. What is the largest number he will get during the
+  year 2015?
+answer: "28 (on 29/9/2015)"
+why: >-
+  The year always gives 2 + 0 + 1 + 5 = 8, the month at most 9 (September) and the day at most 2 + 9 = 11 (the
+  29th). These maxima come together on 29/9/2015: 11 + 9 + 8 = 28.
+official: "28."

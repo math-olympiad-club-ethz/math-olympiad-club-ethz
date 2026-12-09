@@ -1,0 +1,14 @@
+date: 2020-08-11
+review: ai
+
+fr: >-
+  Pour un entier n vérifiant 10 ≤ n ≤ 90, on somme le produit de ses chiffres avec ses chiffres. On obtient alors
+  un nouveau nombre, noté S(n). Combien d'entiers n permettent d'obtenir S(n) = n ?
+en: >-
+  For an integer n with 10 ≤ n ≤ 90, we add the product of its digits to its digits. This gives a new number,
+  written S(n). For how many integers n do we get S(n) = n?
+answer: "Eight: 19, 29, 39, 49, 59, 69, 79 and 89."
+why: >-
+  For n = 10a + b, S(n) = ab + a + b equals n when ab = 9a, that is b = 9. Between 10 and 90 that leaves 19, 29,
+  ..., 89.
+official: "Huit entiers."

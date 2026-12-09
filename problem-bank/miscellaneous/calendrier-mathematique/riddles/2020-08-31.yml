@@ -1,0 +1,14 @@
+date: 2020-08-31
+review: ai
+
+fr: >-
+  Soit Q un cube et S une sphère dont le centre est l'un des sommets de Q et le rayon égal à la longueur d'un côté
+  de Q. Quelle fraction du volume de S est à l'intérieur de Q ?
+en: >-
+  Let Q be a cube and S a sphere whose centre is one of the vertices of Q and whose radius is equal to the length
+  of a side of Q. What fraction of the volume of S is inside Q?
+answer: "1/8"
+why: >-
+  The three faces of the cube that meet at the centre of the sphere cut the ball into eight equal parts. The part
+  on the side of the cube lies wholly inside it, because the radius equals the side of the cube.
+official: "1/8 du volume de S."

@@ -1,0 +1,44 @@
+date: 2020-01-30
+review: ai
+
+fr: >-
+  Le but d’un jeu est de faire disparaître des jetons placés sur un damier 2 × 7. Pour un euro, on peut enlever un
+  jeton. Pour trois euros, on peut enlever un jeton et ses voisins (horizontalement ou verticalement). Combien
+  doit-on payer au minimum pour enlever tous les jetons ?
+en: >-
+  The aim of a game is to make tokens placed on a 2 × 7 board disappear. For one euro, you can remove one token.
+  For three euros, you can remove a token and its neighbours (horizontally or vertically). What is the least you
+  must pay to remove all the tokens?
+answer: "11 euros"
+why: >-
+  A three-euro move removes at most 4 tokens (a token and its three neighbours, a T shape), so with k such moves
+  the bill is at least 3k + (14 − 4k) = 14 − k, and at least 3k: never less than 11. Three T shapes fit (top 1, 2,
+  3 with bottom 2; bottom 3, 4, 5 with top 4; top 5, 6, 7 with bottom 6) and leave two tokens: 9 + 2 = 11.
+official: "11 euros."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 70"><rect x="9" y="9" width="26" height="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="22" cy="22" r="8" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><rect x="35" y="9" width="26" height="26" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="48" cy="22" r="8" stroke="currentColor" fill="none" stroke-width="1.5"/><rect
+  x="61" y="9" width="26" height="26" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="74"
+  cy="22" r="8" stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="87" y="9" width="26" height="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="100" cy="22" r="8" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><rect x="113" y="9" width="26" height="26" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="126" cy="22" r="8" stroke="currentColor" fill="none" stroke-width="1.5"/><rect
+  x="139" y="9" width="26" height="26" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="152"
+  cy="22" r="8" stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="165" y="9" width="26" height="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="178" cy="22" r="8" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><rect x="9" y="35" width="26" height="26" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="22" cy="48" r="8" stroke="currentColor" fill="none" stroke-width="1.5"/><rect
+  x="35" y="35" width="26" height="26" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="48"
+  cy="48" r="8" stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="61" y="35" width="26" height="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="74" cy="48" r="8" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><rect x="87" y="35" width="26" height="26" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="100" cy="48" r="8" stroke="currentColor" fill="none" stroke-width="1.5"/><rect
+  x="113" y="35" width="26" height="26" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="126"
+  cy="48" r="8" stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="139" y="35" width="26" height="26"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="152" cy="48" r="8" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><rect x="165" y="35" width="26" height="26" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="178" cy="48" r="8" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A board of 2 rows and 7 columns of equal square cells, with one round token drawn in each of the 14 cells.

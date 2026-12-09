@@ -1,0 +1,15 @@
+date: 2020-08-25
+review: ai
+
+fr: >-
+  Combien de nombres à trois chiffres distincts vérifient la propriété suivante : si l'on remplace le chiffre le
+  plus grand par un 1, on obtient un multiple de 30 ?
+en: >-
+  How many three-digit numbers with distinct digits have the following property: if the largest digit is replaced
+  by a 1, the result is a multiple of 30?
+answer: "24 numbers"
+why: >-
+  The result ends in 0, so the number ends in 0 and the digit replaced is the larger of the other two. If it is
+  the hundreds digit, the result 1t0 is a multiple of 3 for t = 2, 5 or 8, which leaves 7, 4 and 1 possible
+  hundreds digits: 12 numbers. The same count holds when the tens digit is the largest: 24 in all.
+official: "24 nombres."

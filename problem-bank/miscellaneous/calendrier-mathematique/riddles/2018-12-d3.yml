@@ -1,0 +1,11 @@
+date: 2018-12, week 51
+review: ai
+
+fr: >-
+  Soient h, m, t et u des nombres entiers tels que h + u = m + t. Le nombre 1000m + 100h + 10t + u est-il
+  divisible par 11 ?
+en: >-
+  Let h, m, t and u be integers such that h + u = m + t. Is the number 1000m + 100h + 10t + u divisible by 11?
+answer: "Yes"
+why: "1000m + 100h + 10t + u = 11(91m + 9h + t) + (h + u − m − t), and the last bracket is 0."
+official: "Oui."

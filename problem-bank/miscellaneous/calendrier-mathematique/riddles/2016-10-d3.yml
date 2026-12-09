@@ -1,0 +1,16 @@
+date: 2016-10, week 43
+review: ai
+
+fr: >-
+  On superpose un rectangle et un carré, de telle sorte qu'ils partagent une diagonale. Si leur intersection a
+  pour aire 96 cm^{2} et le carré a pour aire 144 cm^{2}, quelle est l'aire du rectangle ?
+en: >-
+  A rectangle and a square are laid on top of each other so that they share a diagonal. If their intersection has
+  an area of 96 cm^{2} and the square has an area of 144 cm^{2}, what is the area of the rectangle?
+answer: "576/5 cm^{2} = 115.2 cm^{2}"
+why: >-
+  The square’s side is 12 cm, and each of its two corners outside the rectangle is a right triangle of area (144 −
+  96)/2 = 24 cm^{2} with a 12 cm leg, so its other leg is 4 cm. Each corner of the rectangle outside the square is
+  a right triangle with hypotenuse 12 − 4 = 8 cm, similar to those 12 by 4 triangles, so its legs are in the ratio
+  3 : 1 and its area is 9.6 cm^{2}: 96 + 2 × 9.6 = 115.2 cm^{2}.
+official: "576/5 cm^{2}."

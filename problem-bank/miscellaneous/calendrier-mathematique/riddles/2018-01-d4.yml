@@ -1,0 +1,18 @@
+date: 2018-01, week 4
+review: ai
+
+fr: >-
+  Dans chaque case d'un damier de 1000 × 1000, on écrit l'un des nombres suivants : 1, −1 ou 0. Ensuite, on ajoute
+  tous les nombres écrits sur chaque ligne et sur chaque colonne, obtenant 2000 résultats. Est-il possible de
+  construire un damier de manière à ce que les 2000 nombres obtenus soient tous distincts ?
+en: >-
+  In each square of a 1000 × 1000 board, one of the following numbers is written: 1, −1 or 0. Then the numbers
+  written in each row and in each column are added up, which gives 2000 results. Is it possible to build a board
+  so that the 2000 numbers obtained are all different?
+answer: "Yes"
+why: >-
+  Start from the 2 × 2 board with rows (1, −1) and (1, 0), whose sums are 0, 1, 2 and −1. To go from 2k × 2k to
+  (2k + 2) × (2k + 2), add a column of 1s and a column of −1s on the right, a row of 1s and a row of −1s below,
+  and the block with rows (1, 0) and (1, −1) in the new corner: the old sums do not change and the four new ones,
+  2k + 1, −2k, 2k + 2 and −(2k + 1), are new. At 1000 × 1000 the sums are all the numbers from −999 to 1000.
+official: "Oui."

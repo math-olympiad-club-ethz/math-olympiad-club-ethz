@@ -1,0 +1,24 @@
+date: 2020-12-31
+review: ai
+
+fr: >-
+  Les côtés du triangle mesurent tous 12 cm et le cercle coupe chacun des côtés en trois parties égales. Quel est
+  son rayon ?
+en: >-
+  The sides of the triangle all measure 12 cm and the circle cuts each of the sides into three equal parts. What
+  is its radius?
+answer: "4 cm"
+why: >-
+  The centre of the circle is on the perpendicular bisector of each side, so it is the centre of the triangle, 12
+  × √(3)/6 = 2√(3) cm from each side. On each side the circle cuts off the middle third, a chord of 4 cm, so r^{2}
+  = (2√(3))^{2} + 2^{2} = 16 and r = 4 cm.
+official: "4 cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 165"><polygon points="22,150 178,150 100,14.9"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="100" cy="104.97" r="52" stroke="currentColor"
+  fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  An equilateral triangle with a horizontal base, and a circle with the same centre as the triangle. The circle
+  crosses each side at two points, which cut the side into three equal parts; it bulges a little out of the
+  triangle beyond the middle third of each side, and the three corners of the triangle are outside the circle. No
+  labels.

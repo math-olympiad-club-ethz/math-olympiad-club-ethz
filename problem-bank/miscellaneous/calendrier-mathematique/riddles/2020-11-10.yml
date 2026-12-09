@@ -1,0 +1,26 @@
+date: 2020-11-10
+review: ai
+
+fr: >-
+  Si le triangle ABC est équilatéral et si le point E est tel que BA = BE, quelle est la mesure de l’angle AEC ?
+en: >-
+  If the triangle ABC is equilateral and the point E is such that BA = BE, what is the size of the angle AEC?
+answer: "30°"
+why: >-
+  BA = BC = BE, so A, C and E lie on a circle with centre B. The angle AEC, on the circle, is half of the angle
+  ABC at the centre: 60°/2 = 30°.
+official: "30°."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190"><polygon points="100,29.74 45,125 155,125"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="100" y1="29.74" x2="145.49" y2="169.74"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="100" y="22" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">A</text><text x="30" y="138" font-size="12" fill="currentColor"
+  stroke="none">B</text><text x="160" y="138" font-size="12" fill="currentColor" stroke="none">C</text><text
+  x="151" y="181" font-size="12" fill="currentColor" stroke="none">E</text></svg>
+figure-alt: >-
+  An equilateral triangle ABC with A at the top, B at the bottom left and C at the bottom right. A segment AE goes
+  from A down to the right, crosses the side BC near C (about three quarters of the way from B to C) and ends at
+  E, below the line BC and slightly to the left of the vertical through C. E is placed so that BE = BA (on the
+  circle with centre B through A and C, about 24° below BC). The segments BE and CE are not drawn; no length and
+  no angle is marked. Labels: A above its point, B to the lower left, C to the lower right, E to the lower right
+  of the end of the segment.

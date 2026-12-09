@@ -1,0 +1,15 @@
+date: 2018-12, week 52
+review: ai
+
+fr: >-
+  Les longueurs des côtés d'un triangle rectangle sont de 60 cm, 80 cm et 100 cm. Déterminer la longueur du
+  segment qui part de l'angle droit et divise le triangle en deux triangles de même périmètre.
+en: >-
+  The sides of a right triangle are 60 cm, 80 cm and 100 cm long. Find the length of the segment that starts from
+  the right angle and divides the triangle into two triangles with the same perimeter.
+answer: "24√(5) cm, about 53.7 cm"
+why: >-
+  The segment from the right angle C meets the hypotenuse AB at a point D with CA + AD = CB + BD, both then half
+  of the perimeter 240, so AD = 120 − 60 = 60 cm. With C at the origin, A = (0, 60) and B = (80, 0), D is 60 cm
+  from A along AB, at (48, 24), and CD = √(48^{2} + 24^{2}) = 24√(5) cm.
+official: "24√(5) cm."

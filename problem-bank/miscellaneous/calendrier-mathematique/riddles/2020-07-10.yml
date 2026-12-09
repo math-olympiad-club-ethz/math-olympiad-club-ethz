@@ -1,0 +1,13 @@
+date: 2020-07-10
+review: ai
+
+fr: >-
+  On note f(a, b) la somme des entiers compris entre a et b (inclus). Par exemple f(2, 4) = 2 + 3 + 4 = 9. Combien
+  vaut f(133, 533) ?
+en: >-
+  Let f(a, b) denote the sum of the integers from a to b (inclusive). For example f(2, 4) = 2 + 3 + 4 = 9. What is
+  f(133, 533)?
+answer: "133533"
+why: >-
+  There are 533 − 133 + 1 = 401 terms and their mean is (133 + 533)/2 = 333, so the sum is 401 × 333 = 133533.
+official: "133 533."

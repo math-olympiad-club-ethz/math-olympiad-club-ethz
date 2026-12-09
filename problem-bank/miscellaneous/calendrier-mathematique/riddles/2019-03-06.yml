@@ -1,0 +1,14 @@
+date: 2019-03-06
+review: ai
+
+fr: >-
+  Un couple a deux enfants dont on ignore les sexes. Si l'on apprend que l'un des deux est un garçon, quelle est
+  la probabilité que l'autre soit également un garçon ? On suppose qu'il est aussi probable d'avoir un garçon
+  qu'une fille.
+en: >-
+  A couple has two children whose sexes are unknown. If we learn that at least one of the two is a boy, what is the
+  probability that both are boys? Assume that a boy is as likely as a girl.
+answer: "1/3"
+why: >-
+  The four equally likely families are boy-boy, boy-girl, girl-boy and girl-girl. Learning that at least one is a boy
+  rules out only girl-girl, and of the three families left only one has two boys.

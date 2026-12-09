@@ -1,0 +1,13 @@
+date: 2019-03-22
+review: ai
+
+fr: >-
+  En notant a, b et c les solutions de l'équation x^{3} − 2x^{2} − 5x + 6 = 0, combien vaut 1/(ab) + 1/(ac) +
+  1/(bc) ?
+en: >-
+  Denoting by a, b and c the solutions of the equation x^{3} − 2x^{2} − 5x + 6 = 0, what is the value of 1/(ab) +
+  1/(ac) + 1/(bc)?
+answer: "−1/3"
+why: >-
+  1/(ab) + 1/(ac) + 1/(bc) = (a + b + c)/(abc), and the coefficients give a + b + c = 2 and abc = −6, so the sum
+  is −1/3. (The roots are 1, 3 and −2.)

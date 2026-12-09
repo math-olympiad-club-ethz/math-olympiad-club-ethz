@@ -1,0 +1,31 @@
+date: 2018-08, week 31
+review: ai
+
+fr: >-
+  Sur une feuille rectangulaire d'une aire de 300 cm^{2} on peut dessiner le patron suivant d'un cube. Quel est le
+  volume du cube ?
+en: >-
+  On a rectangular sheet with an area of 300 cm^{2}, the following net of a cube can be drawn. What is the volume
+  of the cube?
+answer: "125 cm^{3}"
+why: >-
+  The sheet, dashed around the net, is 4 faces long and 3 faces wide, so it holds 12 squares the size of a face.
+  Each face is 300/12 = 25 cm^{2}, the edge is 5 cm and the volume is 5^{3} = 125 cm^{3}.
+official: "125 cm^{3}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 114"><rect x="40" y="12" width="120" height="90"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-dasharray="5 4"/><rect class="shade" x="40" y="42"
+  width="30" height="30" stroke="none"/><rect x="40" y="42" width="30" height="30" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><rect class="shade" x="70" y="42" width="30" height="30" stroke="none"/><rect
+  x="70" y="42" width="30" height="30" stroke="currentColor" fill="none" stroke-width="1.5"/><rect class="shade"
+  x="100" y="42" width="30" height="30" stroke="none"/><rect x="100" y="42" width="30" height="30"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect class="shade" x="130" y="42" width="30" height="30"
+  stroke="none"/><rect x="130" y="42" width="30" height="30" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><rect class="shade" x="70" y="12" width="30" height="30" stroke="none"/><rect x="70" y="12"
+  width="30" height="30" stroke="currentColor" fill="none" stroke-width="1.5"/><rect class="shade" x="100" y="72"
+  width="30" height="30" stroke="none"/><rect x="100" y="72" width="30" height="30" stroke="currentColor"
+  fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A dashed rectangle 4 squares long and 3 squares high (the sheet), and inside it the net of a cube made of six
+  coloured squares: a row of four squares across the middle, one square above the second square of the row and one
+  below the third. The net touches all four sides of the dashed rectangle.

@@ -1,0 +1,16 @@
+date: 2021-10, week 41
+review: ai
+
+fr: >-
+  Les sommets d'un cube sont numérotés avec les nombres de 1 à 8 de telle manière que chaque face du cube possède
+  les sommets suivants : {1, 2, 6, 7}, {1, 4, 6, 8}, {1, 2, 5, 8}, {2, 3, 5, 7}, {3, 4, 6, 7} et {3, 4, 5, 8}.
+  Quel est le sommet qui se trouve à la plus grande distance du sommet numéroté 6 ?
+en: >-
+  The vertices of a cube are numbered from 1 to 8 so that the faces of the cube have the following vertices: {1,
+  2, 6, 7}, {1, 4, 6, 8}, {1, 2, 5, 8}, {2, 3, 5, 7}, {3, 4, 6, 7} and {3, 4, 5, 8}. Which vertex is the farthest
+  from vertex 6?
+answer: "Vertex 5"
+why: >-
+  The farthest vertex is the opposite one, the only vertex that shares no face with 6. The three faces through 6
+  are {1, 2, 6, 7}, {1, 4, 6, 8} and {3, 4, 6, 7}, which hold every number except 5.
+official: "5."

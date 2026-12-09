@@ -1,0 +1,17 @@
+date: 2020-03-23
+review: ai
+
+fr: >-
+  Supposons que x_{1}, x_{2}, x_{3} et x_{4} soient des nombres qui vérifient les équations suivantes : x_{1} +
+  4x_{2} + 9x_{3} + 16x_{4} = 1 ; 4x_{1} + 9x_{2} + 16x_{3} + 25x_{4} = 8 ; 9x_{1} + 16x_{2} + 25x_{3} + 36x_{4} =
+  23. Quelle est alors la valeur de x_{1} + x_{2} + x_{3} + x_{4} ?
+en: >-
+  Suppose that x_{1}, x_{2}, x_{3} and x_{4} are numbers that satisfy the following equations: x_{1} + 4x_{2} +
+  9x_{3} + 16x_{4} = 1; 4x_{1} + 9x_{2} + 16x_{3} + 25x_{4} = 8; 9x_{1} + 16x_{2} + 25x_{3} + 36x_{4} = 23. What,
+  then, is the value of x_{1} + x_{2} + x_{3} + x_{4}?
+answer: "4"
+why: >-
+  Let f(k) = (1 + k)^{2}x_{1} + (2 + k)^{2}x_{2} + (3 + k)^{2}x_{3} + (4 + k)^{2}x_{4}: it is a polynomial of
+  degree 2 in k whose coefficient of k^{2} is S = x_{1} + x_{2} + x_{3} + x_{4}, so f(2) − 2f(1) + f(0) = 2S. The
+  three equations say f(0) = 1, f(1) = 8 and f(2) = 23, so 2S = 23 − 16 + 1 = 8 and S = 4.
+official: "4."

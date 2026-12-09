@@ -1,0 +1,9 @@
+date: 2020-07-09
+review: ai
+
+fr: >-
+  Combien y a-t-il de paires (a, b) de nombres entiers positifs ou nuls tels que a × b = a + b.
+en: "How many pairs (a, b) of non-negative integers are there such that a × b = a + b?"
+answer: "Two pairs: (0, 0) and (2, 2)."
+why: "ab = a + b is the same as (a − 1)(b − 1) = 1, so a − 1 and b − 1 are both 1 or both −1."
+official: "Deux paires."

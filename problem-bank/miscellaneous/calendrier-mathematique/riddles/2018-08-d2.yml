@@ -1,0 +1,14 @@
+date: 2018-08, week 32
+review: ai
+
+fr: >-
+  Soient a, b, c, d, e des nombres réels tels que a > b, e − a = d − b, c − d < b − a, a + b = c + d. Ranger les
+  nombres a, b, c, d, e du plus grand au plus petit.
+en: >-
+  Let a, b, c, d, e be real numbers such that a > b, e − a = d − b, c − d < b − a and a + b = c + d. Arrange the
+  numbers a, b, c, d, e from largest to smallest.
+answer: "e > d > a > b > c"
+why: >-
+  Adding c − d < b − a and c + d = a + b gives 2c < 2b, so c < b. Putting c = a + b − d into the inequality gives
+  a + b − 2d < b − a, so a < d. Finally e − d = a − b > 0, so e > d.
+official: "e > d > a > b > c."

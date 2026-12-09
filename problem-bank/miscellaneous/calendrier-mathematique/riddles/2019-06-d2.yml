@@ -1,0 +1,63 @@
+date: 2019-06, week 24
+review: ai
+
+fr: >-
+  En continuant le schéma, dans quelle position se trouve le nombre 2019 ? (On numérotera les colonnes de gauche à
+  droite et les lignes de haut en bas.)
+en: >-
+  Continuing the pattern, in which position is the number 2019? (Number the columns from left to right and the
+  rows from top to bottom.)
+answer: "Column 45, row 7"
+why: >-
+  The odd squares end up at the top of the odd columns (9 in column 3, 25 in column 5), the path climbing those
+  columns. So 2025 = 45^{2} is at the top of column 45, and 2019 = 2025 − 6 is six places below it, in row 7.
+official: "Colonne 45, ligne 7."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190"><line x1="42" y1="22" x2="54" y2="22"
+  stroke="currentColor" stroke-width="1.5"/><polygon points="61,22 54,25.8 54,18.2" fill="currentColor"
+  stroke="none"/><line x1="76" y1="35" x2="76" y2="51" stroke="currentColor" stroke-width="1.5"/><polygon
+  points="76,58 72.2,51 79.8,51" fill="currentColor" stroke="none"/><line x1="61" y1="71" x2="49" y2="71"
+  stroke="currentColor" stroke-width="1.5"/><polygon points="42,71 49,67.2 49,74.8" fill="currentColor"
+  stroke="none"/><line x1="27" y1="84" x2="27" y2="100" stroke="currentColor" stroke-width="1.5"/><polygon
+  points="27,107 23.2,100 30.8,100" fill="currentColor" stroke="none"/><line x1="42" y1="120" x2="54" y2="120"
+  stroke="currentColor" stroke-width="1.5"/><polygon points="61,120 54,123.8 54,116.2" fill="currentColor"
+  stroke="none"/><line x1="91" y1="120" x2="103" y2="120" stroke="currentColor" stroke-width="1.5"/><polygon
+  points="110,120 103,123.8 103,116.2" fill="currentColor" stroke="none"/><line x1="125" y1="107" x2="125" y2="91"
+  stroke="currentColor" stroke-width="1.5"/><polygon points="125,84 128.8,91 121.2,91" fill="currentColor"
+  stroke="none"/><line x1="125" y1="58" x2="125" y2="42" stroke="currentColor" stroke-width="1.5"/><polygon
+  points="125,35 128.8,42 121.2,42" fill="currentColor" stroke="none"/><line x1="140" y1="22" x2="152" y2="22"
+  stroke="currentColor" stroke-width="1.5"/><polygon points="159,22 152,25.8 152,18.2" fill="currentColor"
+  stroke="none"/><line x1="174" y1="35" x2="174" y2="51" stroke="currentColor" stroke-width="1.5"/><polygon
+  points="174,58 170.2,51 177.8,51" fill="currentColor" stroke="none"/><line x1="174" y1="84" x2="174" y2="100"
+  stroke="currentColor" stroke-width="1.5"/><polygon points="174,107 170.2,100 177.8,100" fill="currentColor"
+  stroke="none"/><line x1="174" y1="133" x2="174" y2="149" stroke="currentColor" stroke-width="1.5"/><polygon
+  points="174,156 170.2,149 177.8,149" fill="currentColor" stroke="none"/><line x1="159" y1="169" x2="147"
+  y2="169" stroke="currentColor" stroke-width="1.5"/><polygon points="140,169 147,165.2 147,172.8"
+  fill="currentColor" stroke="none"/><line x1="110" y1="169" x2="98" y2="169" stroke="currentColor"
+  stroke-width="1.5"/><polygon points="91,169 98,165.2 98,172.8" fill="currentColor" stroke="none"/><line x1="61"
+  y1="169" x2="49" y2="169" stroke="currentColor" stroke-width="1.5"/><polygon points="42,169 49,165.2 49,172.8"
+  fill="currentColor" stroke="none"/><text x="27" y="22" font-size="17" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">1</text><text x="76" y="22" font-size="17"
+  text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">2</text><text x="76" y="71"
+  font-size="17" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">3</text><text
+  x="27" y="71" font-size="17" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">4</text><text x="27" y="120" font-size="17" text-anchor="middle" dominant-baseline="central"
+  fill="currentColor" stroke="none">5</text><text x="76" y="120" font-size="17" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">6</text><text x="125" y="120" font-size="17"
+  text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">7</text><text x="125" y="71"
+  font-size="17" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">8</text><text
+  x="125" y="22" font-size="17" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">9</text><text x="174" y="22" font-size="17" text-anchor="middle" dominant-baseline="central"
+  fill="currentColor" stroke="none">10</text><text x="174" y="71" font-size="17" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">11</text><text x="174" y="120" font-size="17"
+  text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">12</text><text x="174"
+  y="169" font-size="17" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">13</text><text x="125" y="169" font-size="17" text-anchor="middle" dominant-baseline="central"
+  fill="currentColor" stroke="none">14</text><text x="76" y="169" font-size="17" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">15</text><text x="27" y="169" font-size="17"
+  text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">16</text></svg>
+figure-alt: >-
+  The numbers 1 to 16 in a grid of 4 rows and 4 columns, an arrow from each number to the next. Row 1: 1, 2, 9,
+  10; row 2: 4, 3, 8, 11; row 3: 5, 6, 7, 12; row 4: 16, 15, 14, 13. The path goes 1 right to 2, down to 3, left
+  to 4, down to 5, right to 6 and 7, up to 8 and 9, right to 10, down to 11, 12 and 13, then left to 14, 15 and
+  16.

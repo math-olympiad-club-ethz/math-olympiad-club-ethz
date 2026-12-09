@@ -1,0 +1,14 @@
+date: 2017-03, week 11
+review: ai
+
+fr: >-
+  Déterminer la somme de tous les nombres entiers positifs x vérifiant la propriété suivante : x et x + 99 sont
+  les carrés de nombres entiers positifs.
+en: >-
+  Find the sum of all positive integers x with the following property: x and x + 99 are squares of positive
+  integers.
+answer: "2627"
+why: >-
+  With x = n^{2} and x + 99 = m^{2}, (m − n)(m + n) = 99 = 1 × 99 = 3 × 33 = 9 × 11, which gives n = 49, 15 or 1,
+  so x = 2401, 225 or 1, whose sum is 2627.
+official: "2627."

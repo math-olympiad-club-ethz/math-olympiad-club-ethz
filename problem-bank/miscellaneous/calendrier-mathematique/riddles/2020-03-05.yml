@@ -1,0 +1,14 @@
+date: 2020-03-05
+review: ai
+
+fr: >-
+  Le produit de trois entiers positifs est égal à trois fois la somme de ces entiers. Combien de triplets de
+  nombres entiers positifs vérifient cette propriété ?
+en: >-
+  The product of three positive integers is equal to three times the sum of these integers. How many triples of
+  positive integers have this property?
+answer: "6, not counting the order of the three numbers (28 if the order counts)"
+why: >-
+  If a ≤ b ≤ c, then abc = 3(a + b + c) ≤ 9c gives ab ≤ 9, and c = 3(a + b)/(ab − 3) must be a whole number at
+  least b. That leaves (1, 4, 15), (1, 5, 9), (1, 6, 7), (2, 2, 12), (2, 3, 5) and (3, 3, 3).
+official: "Six triplets."

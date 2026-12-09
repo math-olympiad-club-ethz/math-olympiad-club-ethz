@@ -1,0 +1,9 @@
+date: 2020-06-16
+review: ai
+
+fr: "Si (r + 1/r)^{2} = 3, quelle est la valeur de r^{3} + 1/r^{3} ?"
+en: "If (r + 1/r)^{2} = 3, what is the value of r^{3} + 1/r^{3}?"
+answer: "0"
+why: >-
+  With s = r + 1/r, r^{3} + 1/r^{3} = s^{3} − 3s = s(s^{2} − 3), which is 0 because s^{2} = 3.
+official: "0."

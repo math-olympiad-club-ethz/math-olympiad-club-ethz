@@ -1,0 +1,38 @@
+date: 2014-06, week 26
+review: ai
+
+fr: >-
+  Sans décoller le crayon de la feuille, relier tous les points en utilisant seulement cinq segments de droites.
+en: >-
+  Without lifting the pencil from the paper, join all the points using only five straight line segments.
+answer: >-
+  For example: start at the right dot of the bottom row and go up through the middle dot of the second row to
+  beyond the top row; come down through the left dot of the top row and the left dot of the fourth row to beyond
+  the bottom left; go up the long diagonal through four dots to beyond the top right; come back through the right
+  dot of the top row and the left dot of the second row to beyond the left side; end through the left dot of the
+  third row at the right dot of the fourth row.
+why: >-
+  Number the columns 0 to 4 from the left and the rows 0 to 4 from the top: the dots are the points (x, y) with x
+  + y odd, and the pencil goes (3, 4) → (4/3, −1) → (−1, 6) → (6, −1) → (−1, 4/3) → (4, 3). The five segments pass
+  through 2, 2, 4, 2 and 2 dots: all 12. The trick is to turn outside the square of dots.
+official: >-
+  Voici une réponse possible : [figure : une ligne brisée de cinq segments en forme d’étoile, qui tourne en dehors
+  du carré de points]
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="60" cy="20" r="5" class="shade"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="140" cy="20" r="5" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="20" cy="60" r="5" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="100" cy="60" r="5" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="180" cy="60" r="5" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="60" cy="100" r="5" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="140" cy="100" r="5" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="20" cy="140" r="5" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="100" cy="140" r="5" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="180" cy="140" r="5" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="60" cy="180" r="5" class="shade" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="140" cy="180" r="5" class="shade" stroke="currentColor"
+  stroke-width="1.5"/></svg>
+figure-alt: >-
+  Twelve dots on a square grid of five rows and five columns, every other point of it, like the dark squares of a
+  5 × 5 chessboard whose corners are light: two dots in the first row (second and fourth columns), three in the
+  second row (first, third and fifth columns), two in the third, three in the fourth and two in the fifth.

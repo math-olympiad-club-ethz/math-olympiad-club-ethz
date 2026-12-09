@@ -1,0 +1,9 @@
+date: 2020-10-20
+review: ai
+
+fr: "Combien le nombre (1,1)^{15} a-t-il de chiffres après la virgule ?"
+en: "How many digits does the number (1.1)^{15} have after the decimal point?"
+answer: "15"
+why: >-
+  (1.1)^{15} = 11^{15}/10^{15} and 11^{15} ends in 1, so nothing cancels: there are exactly 15 decimal places.
+official: "15 chiffres."

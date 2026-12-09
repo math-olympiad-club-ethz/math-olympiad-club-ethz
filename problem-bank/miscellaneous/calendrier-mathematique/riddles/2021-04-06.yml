@@ -1,0 +1,15 @@
+date: 2021-04-06
+review: ai
+
+fr: >-
+  Une petite cartouche d'encre imprime 600 pages. Trois petites cartouches d'encre impriment le même nombre de
+  pages qu'une cartouche de taille moyenne. Trois de ces cartouches impriment le même nombre de pages que deux
+  grandes cartouches. Combien de pages peut-on imprimer avec une grande cartouche ?
+en: >-
+  A small ink cartridge prints 600 pages. Three small ink cartridges print the same number of pages as one
+  medium-sized cartridge. Three of these cartridges print the same number of pages as two large cartridges. How
+  many pages can be printed with one large cartridge?
+answer: "2700 pages"
+why: >-
+  A medium cartridge prints 3 × 600 = 1800 pages. Three medium cartridges print 5400 pages, as many as two large
+  ones, so a large cartridge prints 5400/2 = 2700 pages.

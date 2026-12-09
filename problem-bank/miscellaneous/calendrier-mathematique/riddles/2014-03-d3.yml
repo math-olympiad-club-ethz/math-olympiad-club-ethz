@@ -1,0 +1,15 @@
+date: 2014-03, week 12
+review: ai
+
+fr: >-
+  Un triangle rectangle a des côtés de longueur entière a, b et c tels que a < b < c et a + c = 49 cm. Quelle est
+  son aire ?
+en: >-
+  A right-angled triangle has sides of whole-number lengths a, b and c such that a < b < c and a + c = 49 cm. What
+  is its area?
+answer: "210 cm^{2}"
+why: >-
+  b^{2} = c^{2} − a^{2} = (c − a)(c + a) = 49(49 − 2a), so 49 − 2a is an odd square: 1, 9 or 25. With 1, a = 24
+  and c = 25 leave no room for b; 9 gives the triangle 20, 21, 29 and 25 gives 12, 35, 37, and both have area 210
+  cm^{2}.
+official: "210 cm^{2}."

@@ -1,0 +1,31 @@
+date: 2020-10-07
+review: ai
+
+fr: >-
+  Les quatre arcs de cercle ont pour rayon un côté du carré. Si les côtés du carré mesurent 10 m, quelle est la
+  distance entre les points A et B ?
+en: >-
+  The four circular arcs have a side of the square as their radius. If the sides of the square measure 10 m, what
+  is the distance between the points A and B?
+answer: "10√(2 − √(3)) m = 5(√(6) − √(2)) m, about 5.18 m"
+why: >-
+  Put the corners of the square at (0, 0), (10, 0), (10, 10), (0, 10). A is where the arcs centred at the two
+  bottom corners meet, at (5, 5√(3)), and B where the arcs centred at the two left corners meet, at (5√(3), 5). So
+  AB = (5√(3) − 5)√(2) = 5(√(6) − √(2)), whose square is 100(2 − √(3)).
+official: "(10√(2 − √(3))) m."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="20" y="20" width="160" height="160"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M20 20A160 160 0 0 1 180 180"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M20 20A160 160 0 0 0 180 180"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M180 20A160 160 0 0 1 20 180"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M180 20A160 160 0 0 0 20 180"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="100" cy="41.44" r="2.5" fill="currentColor"
+  stroke="none"/><circle cx="158.56" cy="100" r="2.5" fill="currentColor" stroke="none"/><text x="100" y="59"
+  text-anchor="middle" font-size="12" fill="currentColor" stroke="none">A</text><text x="146" y="104"
+  text-anchor="middle" font-size="12" fill="currentColor" stroke="none">B</text></svg>
+figure-alt: >-
+  A square with four quarter-circle arcs drawn inside it: each arc is centred at one corner of the square, has the
+  side as radius and joins the two neighbouring corners. The arcs cross at four points inside the square, the
+  corners of a curved four-sided region in the middle. A is the topmost of these four points (where the arcs
+  centred at the two bottom corners cross), marked with a dot, the letter A just below it; B is the rightmost one
+  (where the arcs centred at the two left corners cross), marked with a dot, the letter B just to its left.

@@ -1,0 +1,12 @@
+date: 2020-02-11
+review: ai
+
+fr: >-
+  Déterminer le nombre de solutions (en entiers strictement positifs) de l’équation x^{2}y^{3} = 6^{12}.
+en: >-
+  Find the number of solutions (in strictly positive integers) of the equation x^{2}y^{3} = 6^{12}.
+answer: "9"
+why: >-
+  Write x = 2^{a}3^{b} and y = 2^{c}3^{d}: then 2a + 3c = 12 and 2b + 3d = 12. Each equation has three solutions,
+  (6, 0), (3, 2) and (0, 4), so there are 3 × 3 = 9 pairs (x, y).
+official: "Neuf solutions."

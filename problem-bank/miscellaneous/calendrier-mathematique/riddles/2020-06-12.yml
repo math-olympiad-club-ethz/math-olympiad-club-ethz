@@ -1,0 +1,14 @@
+date: 2020-06-12
+review: ai
+
+fr: >-
+  En utilisant une seule fois chacun des chiffres 1, 2, 3 et 4, il est possible de construire 24 nombres distincts
+  à quatre chiffres. Si l’on classe ces 24 nombres du plus petit au plus grand, à quelle place se trouve 3142 ?
+en: >-
+  Using each of the digits 1, 2, 3 and 4 exactly once, it is possible to build 24 distinct four-digit numbers. If
+  these 24 numbers are arranged from the smallest to the largest, in which place is 3142?
+answer: "14th"
+why: >-
+  Twelve numbers begin with 1 or 2. Of those that begin with 3, the smallest is 3124 and the next is 3142, which
+  is therefore in 14th place.
+official: "14^{e} place."

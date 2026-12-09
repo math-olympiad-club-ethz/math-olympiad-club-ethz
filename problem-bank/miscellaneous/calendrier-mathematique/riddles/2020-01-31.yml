@@ -1,0 +1,14 @@
+date: 2020-01-31
+review: ai
+
+fr: >-
+  Pour obtenir un nombre le plus grand possible, vaut-il mieux ajouter tous les entiers de 1000 à 9999 dont tous
+  les chiffres sont pairs, ou ceux dont tous les chiffres sont impairs ?
+en: >-
+  To get the largest possible number, is it better to add up all the integers from 1000 to 9999 whose digits are
+  all even, or those whose digits are all odd?
+answer: "Those whose digits are all odd"
+why: >-
+  Adding 1111 to a number whose digits are all even gives a larger number whose digits are all odd, and different
+  numbers give different results: the odd sum is the larger one (3471875 against 2722000).
+official: "Ceux dont les chiffres sont impairs."

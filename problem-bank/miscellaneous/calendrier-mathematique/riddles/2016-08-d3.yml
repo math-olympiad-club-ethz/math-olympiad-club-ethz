@@ -1,0 +1,16 @@
+date: 2016-08, week 34
+review: ai
+
+fr: >-
+  Trouver le nombre maximal de côtés qu'un polygone convexe peut avoir si tous ses angles mesurent un nombre
+  entier de degrés. (Un polygone est convexe si quels que soient deux points à l'intérieur du polygone, le segment
+  qui les relie est à l'intérieur de ce polygone.)
+en: >-
+  Find the largest number of sides that a convex polygon can have if all its angles measure a whole number of
+  degrees. (A polygon is convex if, for any two points inside the polygon, the segment joining them is inside the
+  polygon.)
+answer: "360 sides"
+why: >-
+  The angles of a convex polygon with n sides add up to 180°(n − 2), and each is at most 179°, so 180(n − 2) ≤
+  179n, that is n ≤ 360. The regular polygon with 360 sides has all its angles equal to 179°.
+official: "360."

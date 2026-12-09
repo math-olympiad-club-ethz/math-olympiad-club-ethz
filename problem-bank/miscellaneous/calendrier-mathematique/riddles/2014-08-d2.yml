@@ -1,0 +1,15 @@
+date: 2014-08, week 32
+review: ai
+
+fr: >-
+  Quel est le nombre maximum d’entiers de 1 à 10 qu’on peut écrire sur une ligne, sans répétition, de sorte que
+  pour deux nombres consécutifs quelconques l’un soit toujours multiple de l’autre ?
+en: >-
+  What is the largest number of integers from 1 to 10 that can be written in a row, without repetition, so that of
+  any two neighbouring numbers, one is always a multiple of the other?
+answer: "9, for example 10, 5, 1, 8, 4, 2, 6, 3, 9"
+why: >-
+  7 goes only with 1, so a row containing 7 has it at one end, next to 1; then 5 (which goes only with 1 and 10)
+  and 9 (only with 1 and 3) cannot both sit inside the row, and the rows that remain hold at most 8 numbers, such
+  as 7, 1, 5, 10, 2, 6, 3, 9. Without 7, the nine other numbers fit, as in 10, 5, 1, 8, 4, 2, 6, 3, 9.
+official: "9."

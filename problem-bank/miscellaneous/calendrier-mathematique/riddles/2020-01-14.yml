@@ -1,0 +1,31 @@
+date: 2020-01-14
+review: ai
+
+fr: >-
+  Dans le rectangle ABCD, M est le milieu de [BC] et N le milieu de CD. Si CN = 4 cm et MC = 5 cm, quel
+  pourcentage de l’aire est colorié ?
+en: >-
+  In the rectangle ABCD, M is the midpoint of [BC] and N the midpoint of CD. If CN = 4 cm and MC = 5 cm, what
+  percentage of the area is coloured?
+answer: "87.5 %"
+why: >-
+  The rectangle is 10 cm by 8 cm, area 80 cm^{2}. The white triangle MCN has area 5 × 4 / 2 = 10 cm^{2}, one
+  eighth of it, so seven eighths are coloured.
+official: "87,5 %."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 172"><polygon class="shade" points="25,22 25,150
+  105,150 185,86 185,22" stroke="none"/><polygon points="25,22 185,22 185,150 25,150" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="105" y1="150" x2="185" y2="86" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="15" y="20" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">A</text><text x="195" y="20" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">D</text><text x="15" y="164" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">B</text><text x="195" y="164" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">C</text><text x="105" y="166" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">M</text><text x="196" y="90" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">N</text></svg>
+figure-alt: >-
+  Rectangle ABCD with A top left, D top right, C bottom right and B bottom left, so that [BC] is the bottom side
+  and [CD] the right-hand side. M is the midpoint of the bottom side, N the midpoint of the right-hand side, and
+  the segment [MN] is drawn. The triangle MCN, in the bottom right corner, is white; the rest of the rectangle
+  (the pentagon ABMND) is coloured blue. In the print the rectangle is about twice as wide as it is high; the svg
+  has the true proportions, 10 by 8.

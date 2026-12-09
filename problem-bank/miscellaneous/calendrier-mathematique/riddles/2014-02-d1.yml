@@ -1,0 +1,14 @@
+date: 2014-02, week 6
+review: ai
+
+fr: >-
+  Le nombre naturel n a exactement deux diviseurs positifs, et le nombre n + 1 a exactement trois diviseurs
+  positifs. Combien de diviseurs positifs a n + 2 ?
+en: >-
+  The natural number n has exactly two positive divisors, and the number n + 1 has exactly three positive
+  divisors. How many positive divisors does n + 2 have?
+answer: "2 (n = 3, n + 2 = 5)"
+why: >-
+  n is a prime, and n + 1, with three divisors, is the square of a prime p. Then n = p^{2} − 1 = (p − 1)(p + 1) is
+  prime only if p − 1 = 1: p = 2, n = 3 and n + 2 = 5, which has two divisors.
+official: "Deux diviseurs positifs."

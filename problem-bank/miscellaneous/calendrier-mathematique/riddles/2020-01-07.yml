@@ -1,0 +1,10 @@
+date: 2020-01-07
+review: ai
+
+fr: "Déterminer les entiers strictement positifs n tels que n^{2} + 1 divise n^{2} + 5n + 2."
+en: "Find the strictly positive integers n such that n^{2} + 1 divides n^{2} + 5n + 2."
+answer: "n = 1 and n = 5"
+why: >-
+  n^{2} + 1 must divide the difference 5n + 1, so n^{2} + 1 ≤ 5n + 1, that is n ≤ 5. Among 1, 2, 3, 4, 5 only n =
+  1 (2 divides 6) and n = 5 (26 divides 26) work.
+official: "1 et 5."

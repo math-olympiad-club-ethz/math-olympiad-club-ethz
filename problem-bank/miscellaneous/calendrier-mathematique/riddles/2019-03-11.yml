@@ -1,0 +1,13 @@
+date: 2019-03-11
+review: ai
+
+fr: >-
+  Théo est plus vieux que Léo, lui-même plus vieux qu'Enzo. Léo a la même différence d'âge avec Théo qu'avec Enzo.
+  Il y a cinq ans, l'âge de Théo était le double de la différence d'âge qu'il avait avec Léo. Quel âge a Enzo ?
+en: >-
+  Théo is older than Léo, who is himself older than Enzo. Léo has the same age difference with Théo as with Enzo.
+  Five years ago, Théo’s age was twice the age difference between him and Léo. How old is Enzo?
+answer: "5 years old"
+why: >-
+  Call d the common age difference: Léo is d years younger than Théo and Enzo 2d years younger. Five years ago
+  Théo was 2d years old, so he is now 2d + 5, and Enzo is 2d + 5 − 2d = 5.

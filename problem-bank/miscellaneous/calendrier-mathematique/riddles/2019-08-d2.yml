@@ -1,0 +1,24 @@
+date: 2019-08, week 32
+review: ai
+
+fr: >-
+  Avec trois allumettes, on peut former un triangle équilatéral. Peut-on former, avec 9 allumettes, 7 triangles
+  comme celui-ci ?
+en: >-
+  With three matches, an equilateral triangle can be formed. Can 7 triangles like this one be formed with 9
+  matches?
+answer: "Yes, in space"
+why: >-
+  Build two tetrahedra, one on top of the other, sharing a face: this takes 9 matches, and gives the 6 outer faces
+  and the shared face in between, 7 equilateral triangles.
+official: "Oui."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 142"><line x1="97" y1="23.2" x2="41" y2="120.2"
+  stroke="currentColor" stroke-width="2"/><line x1="44" y1="125.4" x2="156" y2="125.4" stroke="currentColor"
+  stroke-width="2"/><line x1="159" y1="120.2" x2="103" y2="23.2" stroke="currentColor" stroke-width="2"/><circle
+  cx="100" cy="18" r="6" class="shade" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="125.4" r="6"
+  class="shade" stroke="currentColor" stroke-width="1.5"/><circle cx="162" cy="125.4" r="6" class="shade"
+  stroke="currentColor" stroke-width="1.5"/></svg>
+figure-alt: >-
+  An equilateral triangle made of three matches, one along each side, with a small round head drawn at each of its
+  three corners.

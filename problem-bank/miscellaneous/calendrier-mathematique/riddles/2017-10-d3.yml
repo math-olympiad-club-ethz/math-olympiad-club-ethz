@@ -1,0 +1,19 @@
+date: 2017-10, week 42
+review: ai
+
+fr: >-
+  Un enfant dit toujours la vérité le jeudi et le vendredi, ment toujours le mardi et dit ou non la vérité,
+  indifféremment, les autres jours de la semaine. Pendant sept jours, on lui a demandé quotidiennement son prénom
+  et il a répondu successivement Jean, Thomas, Jean, Thomas, Pierre et Thomas. Qu'a-t-il répondu le septième jour
+  ?
+en: >-
+  A child always tells the truth on Thursdays and Fridays, always lies on Tuesdays, and on the other days of the
+  week may or may not tell the truth. For seven days, he was asked his first name every day, and he answered in
+  turn Jean, Thomas, Jean, Thomas, Pierre and Thomas. What did he answer on the seventh day?
+answer: "Jean"
+why: >-
+  Thursday and Friday are consecutive days on which he gives his true name, and no two consecutive answers among
+  the first six agree, so the Thursday is day 6 or day 7. On day 6 his name would be Thomas, but he also said
+  Thomas on day 4, a Tuesday, when he lies. So day 7 is a Thursday and day 1 a Friday, and he gives again the true
+  name of day 1: Jean.
+official: "Jean."

@@ -1,0 +1,16 @@
+date: 2019-10, week 43
+review: ai
+
+fr: >-
+  Prenons un câble d'un mètre de long et choisissons au hasard deux longueurs a et b mesurées en mètre avec 0 < a
+  < b < 1. Coupons le câble en ces deux nombres. Quelle est la probabilité de pouvoir former un triangle avec les
+  trois morceaux de câble ainsi obtenus ?
+en: >-
+  Take a cable one metre long and choose at random two lengths a and b, in metres, with 0 < a < b < 1. Cut the
+  cable at these two lengths. What is the probability that the three pieces of cable obtained can form a triangle?
+answer: "1/4"
+why: >-
+  The pieces a, b − a and 1 − b form a triangle when each is shorter than half a metre: a < 1/2, b > 1/2 and b − a
+  < 1/2. In the triangle 0 < a < b < 1 of area 1/2, these points make a triangle of area 1/8, so the probability
+  is (1/8)/(1/2) = 1/4.
+official: "1/4."

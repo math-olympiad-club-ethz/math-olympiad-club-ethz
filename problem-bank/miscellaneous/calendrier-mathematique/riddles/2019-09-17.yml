@@ -1,0 +1,16 @@
+date: 2019-09-17
+review: ai
+
+fr: >-
+  Sébastien a dépensé exactement 1000 euros pour acheter 100 jouets de trois types différents. Chaque yoyo coûte
+  20 euros, chaque toupie 12 euros et chaque bilboquet 8 euros. Sachant que Sébastien a acheté au moins 10 jouets
+  de chaque type, quel est le nombre maximal de toupies qu'il a pu acheter ?
+en: >-
+  Sébastien spent exactly 1000 euros to buy 100 toys of three different kinds. Each yo-yo costs 20 euros, each
+  spinning top 12 euros and each cup-and-ball toy 8 euros. Given that Sébastien bought at least 10 toys of each
+  kind, what is the largest number of spinning tops he can have bought?
+answer: "20"
+why: >-
+  With y yo-yos, t tops and c cup-and-ball toys, y + t + c = 100 and 20y + 12t + 8c = 1000; taking 8 times the
+  first from the second leaves 12y + 4t = 200, so t = 50 − 3y. With y ≥ 10, t is at most 20, reached with 10
+  yo-yos, 20 tops and 70 cup-and-ball toys (200 + 240 + 560 = 1000 euros).

@@ -1,0 +1,18 @@
+date: 2020-03-13
+review: ai
+
+fr: >-
+  Sur les neuf cartes de Sophie sont écrits les premiers nombres premiers à deux chiffres. Sophie aimerait ranger
+  ses cartes en ligne de façon à ce que la différence entre les nombres inscrits sur deux cartes voisines soit une
+  puissance de 2. Combien existe-t-il de rangements différents ?
+en: >-
+  On Sophie’s nine cards are written the first two-digit prime numbers. Sophie would like to lay her cards out in
+  a row so that the difference between the numbers on any two neighbouring cards is a power of 2. How many
+  different arrangements are there?
+answer: "4 arrangements"
+why: >-
+  The cards are 11, 13, 17, 19, 23, 29, 31, 37 and 41, and only 37 can stand next to 41, so a row runs 41, 37, 29
+  from one end. Next comes 31 (after 13, the card 31 could only end the row, next to 23, and 11 or 17 would be
+  left out), then 23, 19, and the row ends 11, 13, 17 or 17, 13, 11. These 2 rows, each read from either end, make
+  4 arrangements.
+official: "Quatre possibilités."

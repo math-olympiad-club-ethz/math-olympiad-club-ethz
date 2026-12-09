@@ -1,0 +1,15 @@
+date: 2016-03, week 10
+review: ai
+
+fr: >-
+  On lance 5 fléchettes sur une cible ronde de rayon 25√(2) cm. Si les 5 fléchettes atteignent la cible, est-il
+  vrai qu'au moins deux d'entre elles se trouvent à une distance inférieure à 50 cm l'une de l'autre ?
+en: >-
+  Five darts are thrown at a round target of radius 25√(2) cm. If all 5 darts hit the target, is it true that at
+  least two of them are less than 50 cm apart?
+answer: "Yes"
+why: >-
+  Cut the target into four quarters with two perpendicular diameters: two of the 5 darts land in the same quarter.
+  Two points of a quarter of a disc of radius 25√(2) cm are at most 25√(2) × √(2) = 50 cm apart, the distance
+  between the two ends of its arc.
+official: "Oui."

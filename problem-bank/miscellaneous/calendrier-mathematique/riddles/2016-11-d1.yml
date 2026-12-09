@@ -1,0 +1,13 @@
+date: 2016-11, week 45
+review: ai
+
+fr: >-
+  Si a, b et c sont trois nombres impairs consécutifs, rangés par ordre croissant, quelle est la valeur de a^{2} −
+  2b^{2} + c^{2} ?
+en: >-
+  If a, b and c are three consecutive odd numbers in increasing order, what is the value of a^{2} − 2b^{2} +
+  c^{2}?
+answer: "8"
+why: >-
+  With a = b − 2 and c = b + 2, a^{2} − 2b^{2} + c^{2} = (b − 2)^{2} + (b + 2)^{2} − 2b^{2} = 8.
+official: "8."

@@ -1,0 +1,13 @@
+date: 2021-04-13
+review: ai
+
+fr: >-
+  Parmi les nombres composés compris entre 1 et 100, combien sont premiers avec l'entier 21 ? On dit qu'un nombre
+  entier est composé s'il possède au moins un diviseur différent de 1 et de lui-même.
+en: >-
+  Among the composite numbers from 1 to 100, how many are coprime to the integer 21? An integer is called
+  composite if it has at least one divisor other than 1 and itself.
+answer: "33"
+why: >-
+  From 1 to 100, 100 − 33 − 14 + 4 = 57 numbers are divisible by neither 3 nor 7. They include 1, which is not
+  composite, and the 23 primes other than 3 and 7; the remaining 57 − 1 − 23 = 33 are composite.

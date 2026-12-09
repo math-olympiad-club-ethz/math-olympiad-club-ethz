@@ -1,0 +1,79 @@
+date: 2020-09
+review: ai
+
+YICHA NINEEZ AGAANSTSIIN AAK’EE*
+
+Depuis sans doute aussi longtemps qu’on sait écrire, on chiffre des messages pour éviter que
+n’importe qui puisse les lire. On a retrouvé en Irak un document avec une recette chiffrée de
+poterie qui date du XVIe siècle avant J.-C. Aujourd’hui, les communications électroniques peuvent
+être chiffrées pour protéger leur confidentialité comme, par exemple, dans les services Signal ou
+WhatsApp. Avec le protocole “https” les pages Web sont également chiffrées pour éviter qu’elles
+puissent être lues depuis les serveurs par lesquels elles transitent, ainsi que pour garantir leur
+provenance.
+
+Le principe du “chiffrement asymétrique” permet d’éviter d’avoir à partager une clé secrète commune
+avant de communiquer. Pour un tel chiffrement, je dispose de deux clés, une publique que je publie
+sur Internet et une privée que je ne donne à personne. Si vous voulez m’écrire, vous chiffrez votre
+message avec la clé publique. Je pourrais le lire, mais quelqu’un ne disposant pas de la clé privée
+sera incapable de le décrypter.
+
+Le principe de chiffrement asymétrique a été proposé en 1976. Deux ans plus tard, Ronald Rivest, Adi
+Shamir et Leonard Adleman, inventaient le chiffrement RSA (pour les premières lettres des trois
+noms).
+
+Reprenons l’exemple de Wikipédia. Nous vous cacherons par manque de place comment Alice a obtenu ses
+deux clés : sa clé publique (33, 3) et sa clé privée (33, 7). Bob veut transmettre le message “4” à
+Alice. Il le chiffre avec la clé publique : 4^{3} mod 33, soit 31. Alice calcule 31^{7} mod 33,
+c’est-à-dire “4”. Elle a bien récupéré le message.
+
+Il est important de savoir que n (ici 33) est le produit de deux nombres premiers, dont l’un est le
+secret (ici 3 car 33 = 11 x 3). Pour qu’un ennemi puisse décrypter ce message, il lui suffirait de
+décomposer 33 en un produit de deux nombres premiers. Facile ! Mais, en pratique, la clé de
+chiffrement n est le produit de deux nombres premiers très grands et, pour trouver sa décomposition,
+c’est une tout autre histoire. Cela nécessite une énorme quantité de calculs. Nos communications et
+notre commerce électronique sont en réalité protégés par l’immensité du temps de calcul nécessaire à
+les décrypter.
+
+À l’avenir, peut-être sera-t-il possible de réaliser rapidement une telle factorisation avec des
+ordinateurs quantiques. Heureusement, personne ne sait réaliser de telles machines. En attendant,
+les cryptologues travaillent sur des algorithmes qui résisteraient même aux machines quantiques.
+
+* Langue navajo, qui a servi de code pendant la Seconde Guerre mondiale.
+
+---
+
+YICHA NINEEZ AGAANSTSIIN AAK’EE*
+
+For probably as long as people have known how to write, messages have been encrypted to stop just
+anyone from reading them. A document has been found in Iraq with an encrypted pottery recipe that
+dates from the 16th century BC. Today, electronic communications can be encrypted to protect their
+confidentiality, as, for example, in the Signal or WhatsApp services. With the “https” protocol, web
+pages are encrypted too, so that they cannot be read from the servers through which they pass, and
+to guarantee where they come from.
+
+The principle of “asymmetric encryption” avoids having to share a common secret key before
+communicating. For such encryption, I have two keys: a public one, which I publish on the Internet,
+and a private one, which I give to nobody. If you want to write to me, you encrypt your message with
+the public key. I would be able to read it, but someone who does not have the private key will be
+unable to decrypt it.
+
+The principle of asymmetric encryption was put forward in 1976. Two years later, Ronald Rivest, Adi
+Shamir and Leonard Adleman invented RSA encryption (after the first letters of the three names).
+
+Let us take Wikipedia’s example. For lack of space, we will not tell you how Alice obtained her two
+keys: her public key (33, 3) and her private key (33, 7). Bob wants to send the message “4” to
+Alice. He encrypts it with the public key: 4^{3} mod 33, which is 31. Alice computes 31^{7} mod 33,
+that is, “4”. She has indeed recovered the message.
+
+It is important to know that n (here 33) is the product of two prime numbers, one of which is the
+secret (here 3, since 33 = 11 × 3). For an enemy to be able to decrypt this message, it would be
+enough to break 33 down into a product of two prime numbers. Easy! But in practice the encryption
+key n is the product of two very large prime numbers, and finding its decomposition is quite another
+story. It takes an enormous amount of computation. Our communications and our electronic commerce
+are in reality protected by the immensity of the computing time needed to decrypt them.
+
+In the future, it may become possible to carry out such a factorisation quickly with quantum
+computers. Fortunately, nobody knows how to build such machines. In the meantime, cryptologists are
+working on algorithms that would resist even quantum machines.
+
+* Navajo language, which served as a code during the Second World War.

@@ -1,0 +1,10 @@
+date: 2020-12-29
+review: ai
+
+fr: >-
+  Sans calculette, trouver deux nombres entiers strictement plus grands que 1 dont le produit vaut 125 000 027.
+en: >-
+  Without a calculator, find two integers strictly greater than 1 whose product is 125000027.
+answer: "503 and 248509"
+why: "125000027 = 500^{3} + 3^{3} = (500 + 3)(500^{2} − 500 × 3 + 3^{2}) = 503 × 248509."
+official: "503 et 248 509."

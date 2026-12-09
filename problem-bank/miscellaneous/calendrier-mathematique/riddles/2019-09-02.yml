@@ -1,0 +1,31 @@
+date: 2019-09-02
+review: ai
+
+fr: >-
+  Si les angles extérieurs x, y et z d'un triangle sont dans des proportions 4 : 5 : 6, dans quelles proportions
+  sont les angles a, b et c ?
+en: >-
+  If the exterior angles x, y and z of a triangle are in the proportions 4 : 5 : 6, in what proportions are the
+  angles a, b and c?
+answer: "7 : 5 : 3"
+why: >-
+  The exterior angles add up to 360°, so x = 96°, y = 120° and z = 144°. Each interior angle is 180° minus the
+  exterior angle beside it: a = 84°, b = 60° and c = 36°, in the proportions 84 : 60 : 36 = 7 : 5 : 3.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 126"><line x1="30" y1="94" x2="144.45" y2="10.85"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="120.17" y1="28.48" x2="173" y2="119.98"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="4" y1="94" x2="158" y2="94"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="116.22" y="51.27" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">a</text><text x="134.85" y="35.8" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">x</text><text x="141.55" y="88.7" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">b</text><text x="150.5" y="111.19" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">y</text><text x="58.53" y="88.93" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">c</text><text x="25.98" y="85.84" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">z</text></svg>
+figure-alt: >-
+  A triangle with a horizontal base. Each side is extended beyond one end: the left side beyond the top vertex,
+  the right side beyond the bottom right vertex, and the base beyond the bottom left vertex, to the left. The
+  interior angles are labelled a at the top, b at the bottom right and c at the bottom left. The exterior angles
+  are labelled x at the top (between the extension of the left side and the right side), y at the bottom right
+  (under the base, between the base and the extension of the right side) and z at the bottom left (above the
+  extension of the base, beside the left side).

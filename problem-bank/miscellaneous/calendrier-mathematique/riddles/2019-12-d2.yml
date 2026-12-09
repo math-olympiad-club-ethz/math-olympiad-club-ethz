@@ -1,0 +1,10 @@
+date: 2019-12, week 50
+review: ai
+
+fr: "Écrire le nombre 2019 sous la forme d'une somme de cinq nombres entiers au cube."
+en: "Write the number 2019 as a sum of five cubes of whole numbers."
+answer: "2019 = 11^{3} + 7^{3} + 7^{3} + 1^{3} + 1^{3}"
+why: >-
+  13^{3} = 2197 is too big, so the largest cube is 11^{3} or 12^{3}; with 11^{3} = 1331, what is left, 688, is 343
+  + 343 + 1 + 1.
+official: "2019 = 11^{3} + 7^{3} + 7^{3} + 1^{3} + 1^{3}."

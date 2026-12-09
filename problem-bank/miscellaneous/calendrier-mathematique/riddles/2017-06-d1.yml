@@ -1,0 +1,16 @@
+date: 2017-06, week 22
+review: ai
+
+fr: >-
+  Au fond d'un placard sombre, Nawel a un tiroir qui contient 6 chaussettes noires, 14 bleues et 8 vertes. Quand
+  elle prend une chaussette, elle n'en voit pas la couleur. Combien de chaussettes doit-elle sortir de son tiroir
+  pour être sûre d'en avoir deux de la même couleur ?
+en: >-
+  At the back of a dark cupboard, Nawel has a drawer containing 6 black socks, 14 blue ones and 8 green ones. When
+  she takes a sock out, she cannot see its colour. How many socks must she take out of her drawer to be sure of
+  having two of the same colour?
+answer: "4 socks"
+why: >-
+  Three socks can all be of different colours, since there are three colours; but among four socks, two must share
+  a colour.
+official: "4 chaussettes."

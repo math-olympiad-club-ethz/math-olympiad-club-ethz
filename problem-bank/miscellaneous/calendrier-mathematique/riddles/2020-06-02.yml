@@ -1,0 +1,11 @@
+date: 2020-06-02
+review: ai
+
+fr: >-
+  Combien d’entiers naturels n vérifient que n − 52 et n + 52 sont des nombres entiers au carré ?
+en: "How many natural numbers n are such that n − 52 and n + 52 are both squares of integers?"
+answer: "2 (n = 173 and n = 677)"
+why: >-
+  If n − 52 = a^{2} and n + 52 = b^{2}, then (b − a)(b + a) = 104 with two factors of the same parity: 2 × 52 or 4
+  × 26. This gives (a, b) = (25, 27) or (11, 15), that is n = 677 or n = 173.
+official: "Deux entiers."

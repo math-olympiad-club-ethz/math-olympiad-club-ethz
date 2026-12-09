@@ -1,0 +1,17 @@
+date: 2017-05, week 18
+review: ai
+
+fr: >-
+  Zoé écrit un nombre à deux chiffres, puis Ysabel écrit la somme des carrés des chiffres du nombre de Zoé, et
+  enfin Xavier écrit la somme des carrés des chiffres du nombre d'Ysabel. Quel est le nombre maximal que peut
+  obtenir Xavier ?
+en: >-
+  Zoé writes down a two-digit number, then Ysabel writes down the sum of the squares of the digits of Zoé’s
+  number, and finally Xavier writes down the sum of the squares of the digits of Ysabel’s number. What is the
+  largest number Xavier can obtain?
+answer: "145"
+why: >-
+  Ysabel’s number is at most 9^{2} + 9^{2} = 162. If it has one digit, Xavier gets at most 81; if it has three
+  (100 to 162), at most 1 + 25 + 81 = 107; if it has two, it cannot be 99, which is not a sum of two squares of
+  digits, so Xavier gets at most 9^{2} + 8^{2} = 145, and he does when Zoé writes 77 and Ysabel 98.
+official: "145."

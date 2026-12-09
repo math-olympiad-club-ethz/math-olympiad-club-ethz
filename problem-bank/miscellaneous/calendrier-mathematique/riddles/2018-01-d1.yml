@@ -1,0 +1,48 @@
+date: 2018-01, week 1
+review: ai
+
+fr: >-
+  Combien de centimètres doit mesurer x pour que la surface de la partie coloriée soit égale à celle du triangle
+  ABC ?
+en: >-
+  How many centimetres must x measure for the area of the coloured part to be equal to that of the triangle ABC?
+answer: "6 cm"
+why: >-
+  The coloured part is a 5 by (x + 2) rectangle and a 10 by 2 rectangle, of total area 5(x + 2) + 20, while the
+  right triangle ABC has legs 15 and x + 2, so area 15(x + 2)/2. Equal areas give 2.5(x + 2) = 20, so x + 2 = 8
+  and x = 6.
+official: "x = 6 cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 138"><polygon class="shade" points="30,38 80,38 80,98
+  180,98 180,118 30,118" stroke="none"/><polygon points="30,38 80,38 80,98 180,98 180,118 30,118"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="80" y1="98" x2="80" y2="118"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="30" y1="38" x2="180"
+  y2="118" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="14" x2="30" y2="38"
+  stroke="currentColor" fill="none" stroke-width="1"/><line x1="80" y1="14" x2="80" y2="33" stroke="currentColor"
+  fill="none" stroke-width="1"/><line x1="180" y1="14" x2="180" y2="98" stroke="currentColor" fill="none"
+  stroke-width="1"/><line x1="30" y1="20" x2="80" y2="20" stroke="currentColor" fill="none"
+  stroke-width="1"/><polygon points="30,20 36,17.4 36,22.6" fill="currentColor" stroke="none"/><polygon
+  points="80,20 74,22.6 74,17.4" fill="currentColor" stroke="none"/><line x1="80" y1="20" x2="180" y2="20"
+  stroke="currentColor" fill="none" stroke-width="1"/><polygon points="80,20 86,17.4 86,22.6" fill="currentColor"
+  stroke="none"/><polygon points="180,20 174,22.6 174,17.4" fill="currentColor" stroke="none"/><text x="55" y="15"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">5</text><text x="130" y="15"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle">10</text><line x1="82" y1="38" x2="95"
+  y2="38" stroke="currentColor" fill="none" stroke-width="1"/><line x1="89" y1="38" x2="89" y2="98"
+  stroke="currentColor" fill="none" stroke-width="1"/><polygon points="89,38 91.6,44 86.4,44" fill="currentColor"
+  stroke="none"/><polygon points="89,98 86.4,92 91.6,92" fill="currentColor" stroke="none"/><text x="95" y="58"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="start" font-style="italic">x</text><line x1="182"
+  y1="98" x2="196" y2="98" stroke="currentColor" fill="none" stroke-width="1"/><line x1="182" y1="118" x2="196"
+  y2="118" stroke="currentColor" fill="none" stroke-width="1"/><line x1="190" y1="98" x2="190" y2="118"
+  stroke="currentColor" fill="none" stroke-width="1"/><polygon points="190,98 192.6,104 187.4,104"
+  fill="currentColor" stroke="none"/><polygon points="190,118 187.4,112 192.6,112" fill="currentColor"
+  stroke="none"/><text x="195" y="112" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="start">2</text><text x="21" y="42" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle" font-style="italic">A</text><text x="21" y="126" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle" font-style="italic">B</text><text x="180" y="132" font-size="12"
+  fill="currentColor" stroke="none" text-anchor="middle" font-style="italic">C</text></svg>
+figure-alt: >-
+  A coloured region made of two rectangles side by side on a common base BC, separated by a short dashed line: on
+  the left a tall rectangle 5 wide, with A at its top left corner and B at its bottom left corner; on the right a
+  low strip 10 wide and 2 high, with C at its bottom right corner. The widths 5 and 10 are marked along the top,
+  the height 2 of the strip on the right, and the height x from the level of A down to the top of the strip. A
+  straight line joins A to C, so that ABC is a right triangle with its right angle at B.

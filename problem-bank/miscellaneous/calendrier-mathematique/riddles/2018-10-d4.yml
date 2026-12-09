@@ -1,0 +1,15 @@
+date: 2018-10, week 43
+review: ai
+
+fr: >-
+  Les racines de l'équation quadratique x^{2} + px + q = 0 sont entières. Si p + q = 198, quelles sont les valeurs
+  possibles de la paire (p, q) ?
+en: >-
+  The roots of the quadratic equation x^{2} + px + q = 0 are integers. If p + q = 198, what are the possible
+  values of the pair (p, q)?
+answer: "(p, q) = (−202, 400) or (198, 0)"
+why: >-
+  If the roots are x_{1} and x_{2}, then p = −(x_{1} + x_{2}) and q = x_{1}x_{2}, so p + q + 1 = (x_{1} − 1)(x_{2}
+  − 1) = 199, which is prime. The two factors are 1 and 199, or −1 and −199, so the roots are 2 and 200, giving
+  (−202, 400), or 0 and −198, giving (198, 0).
+official: "(−202, 400) et (198, 0)."

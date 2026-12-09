@@ -1,0 +1,26 @@
+date: 2020-12-01
+review: ai
+
+fr: >-
+  Si l’octogone est régulier et que le carré central mesure 4 cm^{2}, quelle est l’aire de l’octogone ?
+en: >-
+  If the octagon is regular and the central square has an area of 4 cm^{2}, what is the area of the octagon?
+answer: "8 + 8√(2) cm^{2} (about 19.3 cm^{2})"
+why: >-
+  The central square has the side of the octagon, 2 cm. The octagon is made of this square (4), four rectangles of
+  2 by √(2) (8√(2) in all) and four right-angled corner triangles with legs √(2) (4 in all): 8 + 8√(2).
+official: "8 + 8√(2) cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190"><rect class="shade" x="65" y="60" width="70"
+  height="70" stroke="none"/><polygon points="65,10.5 135,10.5 184.49,60 184.49,130 135,179.49 65,179.49 15.5,130
+  15.5,60" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="65" y1="10.5" x2="65" y2="179.49"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="135" y1="10.5" x2="135" y2="179.49"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="15.5" y1="60" x2="184.49" y2="60"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="15.5" y1="130" x2="184.49" y2="130"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A regular octagon with a horizontal top side. Four segments are drawn inside it: two vertical ones, joining the
+  ends of the top side to the ends of the bottom side, and two horizontal ones, joining the ends of the left side
+  to the ends of the right side. They cut the octagon into nine pieces: a central square, which is coloured, four
+  rectangles between the square and the top, bottom, left and right sides, and four right-angled triangles at the
+  four slanted sides. No labels.

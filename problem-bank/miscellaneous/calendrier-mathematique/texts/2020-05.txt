@@ -1,0 +1,75 @@
+date: 2020-05
+review: ai
+
+LES CHEMINS D’INTERNET
+
+Internet, avec tous ses serveurs et ses fibres optiques dont certaines traversent les océans, n’a
+rien de virtuel. C’est un réseau gigantesque qui connecte des ordinateurs du monde entier. En fait,
+c’est même un réseau de réseaux, avec des connexions qui permettent de passer d’un ordinateur à
+l’autre dans chaque réseau et des connexions entre les réseaux.
+
+Les relations internationales obéissent à des protocoles, c’est-à-dire des règles à observer. Quand
+des millions d’ordinateurs s’échangent des données sur internet, pour que cela fonctionne, c’est
+pareil : il faut qu’ils obéissent au protocole internet.
+
+Le point de départ est un service d’adressage pour chaque ordinateur dans le réseau. Ensuite, cela
+fonctionne de façon bizarre. On découpe les données à envoyer (votre dernière photo de vacances) en
+petits paquets. On met un petit paquet dans une enveloppe, on écrit les adresses du destinataire et
+de l’expéditeur sur l’enveloppe, et on balance à un voisin sur le réseau. On fait ça pour chaque
+paquet. Le système fonctionne parce que les logiciels qui composent le réseau savent router les
+messages : à partir de l’adresse de destination, ils savent décider à quel ordinateur voisin ils
+doivent envoyer le paquet pour qu’il arrive un jour à destination.
+
+L’algorithme ne garantit pas que les messages prendront le même chemin, qu’ils arriveront dans
+l’ordre, ni même qu’ils arriveront tous à bon port. On s’en moque ! On les remet dans l’ordre à
+l’arrivée. Et si besoin, on demande à la source de renvoyer le paquet 432 qui s’est perdu en route :
+cela aussi est prévu dans le protocole.
+
+Il n’y a quasiment pas de gouvernance dans internet. Cela fonctionne sur le principe du volontariat
+et, tout ce qu’on demande à un serveur pour participer, c’est de suivre le protocole commun. On n’a
+pas à obéir à un chef. Et personne n’y est indispensable ! Le protocole fonctionne malgré les
+arrêts, les pannes de l’un ou de l’autre. On peut d’ailleurs voir dans le succès d’internet une
+démonstration de l’efficacité de l’absence de gouvernement… Une fois que des règles de bases fondées
+sur une certaine forme d’équité, une absence de discrimination, ont été établies.
+
+De loin en loin, quand, sur Internet, vous écoutez de la musique, vous visionnez un film, ou vous
+surfez sur le web, etc., ayez une petite pensée pour les cheminements de ces minipaquets de données
+qui voyagent sur le réseau pour vous. Vous savez maintenant qu’il n’y a aucune magie là-dedans,
+juste un protocole, un algorithme.
+
+---
+
+The paths of the Internet
+
+The Internet, with all its servers and its optical fibres, some of which cross the oceans, is
+anything but virtual. It is a gigantic network that connects computers all over the world. In fact,
+it is even a network of networks, with connections that lead from one computer to another inside
+each network, and connections between the networks.
+
+International relations obey protocols, that is to say rules to be observed. When millions of
+computers exchange data over the Internet, it is the same if things are to work: they have to obey
+the Internet protocol.
+
+The starting point is an addressing service for every computer in the network. After that, it works
+in an odd way. The data to be sent (your latest holiday photo) is cut up into small packets. A small
+packet is put into an envelope, the addresses of the recipient and of the sender are written on the
+envelope, and it is tossed to a neighbour on the network. This is done for every packet. The system
+works because the software that makes up the network knows how to route messages: from the
+destination address, it can decide to which neighbouring computer the packet must be sent so that it
+reaches its destination one day.
+
+The algorithm does not guarantee that the messages will take the same path, that they will arrive in
+order, or even that they will all arrive safely. Never mind! They are put back in order on arrival.
+And if need be, the source is asked to send packet 432 again, because it got lost on the way: that
+too is provided for in the protocol.
+
+There is almost no governance in the Internet. It works on a voluntary basis, and all that is asked
+of a server that wants to take part is that it follows the common protocol. There is no boss to
+obey. And nobody is indispensable! The protocol works in spite of the stoppages and breakdowns of
+one machine or another. One can indeed see in the success of the Internet a demonstration of how
+effective the absence of government is... once basic rules founded on a certain form of fairness, an
+absence of discrimination, have been established.
+
+Every now and then, when you listen to music, watch a film or surf the web on the Internet, spare a
+thought for the journeys of these mini-packets of data that travel over the network for you. You now
+know that there is no magic in it, just a protocol, an algorithm.

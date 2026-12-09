@@ -1,0 +1,16 @@
+date: 2020-07-13
+review: ai
+
+fr: >-
+  Un nombre est antique s'il est formé de blocs de quatre chiffres et que chaque bloc est 2019. Par exemple 201
+  920 192 019 est un nombre antique, tandis que 202 019 et 20 192 020 ne sont pas antiques. Existe-t-il un nombre
+  antique qui est le carré d'un nombre entier ?
+en: >-
+  A number is antique if it is made up of blocks of four digits and each block is 2019. For example 201920192019
+  is an antique number, whereas 202019 and 20192020 are not antique. Is there an antique number that is the square
+  of a whole number?
+answer: "No."
+why: >-
+  An antique number ends in 19, so it leaves remainder 3 when divided by 4, whereas a square leaves remainder 0 or
+  1.
+official: "Non."

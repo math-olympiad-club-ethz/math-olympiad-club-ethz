@@ -1,0 +1,17 @@
+date: 2020-05-19
+review: ai
+
+fr: >-
+  Dans le plan cartésien on dessine toutes les lignes droites passant par le point (0, 0) et les points de
+  coordonnées (x, y) où 1 ≤ x ≤ 10 et 1 ≤ y ≤ 10 sont des nombres entiers. Combien de droites distinctes
+  dessine-t-on ? (par exemple, la droite passant (1, 2) est la même que celle qui passe par (2, 4))
+en: >-
+  In the Cartesian plane, we draw all the straight lines passing through the point (0, 0) and the points with
+  coordinates (x, y), where 1 ≤ x ≤ 10 and 1 ≤ y ≤ 10 are integers. How many distinct lines do we draw? (For
+  example, the line through (1, 2) is the same as the one that passes through (2, 4).)
+answer: "63 lines"
+why: >-
+  A line is determined by the fraction y/x in lowest terms, so count the pairs (x, y) with no common factor. With
+  y ≤ x there are φ(1) + ... + φ(10) = 1 + 1 + 2 + 2 + 4 + 2 + 6 + 4 + 6 + 4 = 32 of them, as many with x ≤ y, and
+  (1, 1) is counted twice: 2 × 32 − 1 = 63.
+official: "63 droites."

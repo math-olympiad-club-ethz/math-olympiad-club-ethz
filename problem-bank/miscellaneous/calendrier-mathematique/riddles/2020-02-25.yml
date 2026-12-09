@@ -1,0 +1,37 @@
+date: 2020-02-25
+review: ai
+
+fr: >-
+  Un seul des coffres contient un trésor, et une seule des inscriptions est fausse. Trouvez le trésor !
+en: >-
+  Only one of the chests contains a treasure, and only one of the inscriptions is false. Find the treasure!
+answer: "In chest 3"
+why: >-
+  If the treasure were in chest 1, the three inscriptions would all be true; in chest 2, all three would be false.
+  In chest 3, only the first inscription is false.
+official: "Dans le troisième coffre."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 128"><rect x="14" y="14" width="88" height="36"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="14,14 102,14 110,7 22,7"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="102,14 110,7 110,43 102,50"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="6" y="36" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">1</text><text x="58" y="29" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">The treasure</text><text x="58" y="43" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">is here</text><rect x="130" y="14" width="88" height="36" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="130,14 218,14 226,7 138,7" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="218,14 226,7 226,43 218,50" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="122" y="36" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">2</text><text x="174" y="29" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">The treasure</text><text x="174" y="43" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">is not here</text><rect x="72" y="84" width="88" height="36" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><polygon points="72,84 160,84 168,77 80,77" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="160,84 168,77 168,113 160,120" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="64" y="106" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">3</text><text x="116" y="99" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">The treasure</text><text x="116" y="113" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">is not in 2.</text></svg>
+figure-alt: >-
+  Three chests drawn as closed boxes in oblique view, each with its number written on its left and an inscription
+  on its front. Chests 1 and 2 are side by side at the top, chest 3 is below, in the middle. Chest 1: “Le trésor
+  est ici” (The treasure is here). Chest 2: “Le trésor n’est pas ici” (The treasure is not here). Chest 3: “Le
+  trésor n’est pas dans 2.” (The treasure is not in 2.) In the svg the inscriptions are in English.

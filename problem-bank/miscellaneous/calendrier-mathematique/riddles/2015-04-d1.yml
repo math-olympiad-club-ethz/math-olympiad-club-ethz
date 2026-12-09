@@ -1,0 +1,16 @@
+date: 2015-04, week 14
+review: ai
+
+fr: >-
+  Si l'on place au hasard 3 points sur un cercle, quelle est la probabilité qu'ils appartiennent tous les trois à
+  un même demi-cercle ?
+en: >-
+  If 3 points are placed at random on a circle, what is the probability that all three of them lie on the same
+  semicircle?
+answer: "3/4"
+why: >-
+  Fix the first point A and let x and y be the angles from A to the other two points, measured anticlockwise, each
+  equally likely to be anything from 0° to 360°. The three points share no semicircle exactly when 180° < y < 180°
+  + x (if x ≤ 180°) or x − 180° < y < 180° (if x ≥ 180°): in the 360° by 360° square of all pairs (x, y), these
+  pairs fill two triangles that cover a quarter of it, so the probability is 3/4.
+official: "3/4."

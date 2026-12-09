@@ -1,0 +1,30 @@
+date: 2020-01-22
+review: ai
+
+fr: >-
+  Si D est le milieu de [AC], les angles CAB et CBD sont égaux, et la longueur AB vaut 12 cm. Combien vaut le
+  carré de la longueur BD ?
+en: >-
+  If D is the midpoint of [AC], the angles CAB and CBD are equal and the length AB is 12 cm, what is the square of
+  the length BD?
+answer: "72 cm^{2}"
+why: >-
+  Triangles CBD and CAB share the angle at C and have equal angles at B and at A, so they are similar: CB/CA =
+  CD/CB = BD/AB. With CD = CA/2 the first equality gives CB^{2} = CA^{2}/2, so BD/AB = 1/√2 and BD^{2} = 144/2 =
+  72.
+official: "72 cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 165"><polygon points="20,140 188,140 146,28.88"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="188" y1="140" x2="83" y2="84.44"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M36 140 A16 16 0 0 0 32 129.42"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M172.09 131.58 A18 18 0 0 1 181.64 123.16"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="10" y="152" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">A</text><text x="196" y="152" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">B</text><text x="146" y="22.88" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">C</text><text x="73" y="80.44" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">D</text><text x="104" y="156" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">12</text></svg>
+figure-alt: >-
+  Triangle ABC with A bottom left, B bottom right and C at the top, nearer to B than to A. D is the midpoint of
+  the side [AC] and the segment [BD] is drawn. Two angles are marked with a small arc: the angle at A between AB
+  and AC, and the angle at B between BD and BC. The number 12 is written under the side [AB].

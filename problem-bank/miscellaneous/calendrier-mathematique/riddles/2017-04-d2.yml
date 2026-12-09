@@ -1,0 +1,10 @@
+date: 2017-04, week 15
+review: ai
+
+fr: "Combien de couples d'entiers (x, y) satisfont l'équation suivante ? 1/x + 1/y = 1/5."
+en: "How many pairs of integers (x, y) satisfy the following equation? 1/x + 1/y = 1/5."
+answer: "5 pairs"
+why: >-
+  Solving for y gives y = 5x/(x − 5) = 5 + 25/(x − 5), so x − 5 divides 25: x − 5 = ±1, ±5 or ±25, except −5,
+  which would give x = 0. The pairs are (6, 30), (4, −20), (10, 10), (30, 6) and (−20, 4).
+official: "5 couples."

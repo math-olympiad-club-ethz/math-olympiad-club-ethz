@@ -1,0 +1,14 @@
+date: 2020-10-29
+review: ai
+
+fr: >-
+  Au bridge, chacun des quatre joueurs reçoit 13 cartes. Le jeu contenant 52 cartes en tout, de combien de
+  manières différentes peuvent-elles se répartir ?
+en: >-
+  In bridge, each of the four players receives 13 cards. As the pack contains 52 cards in all, in how many
+  different ways can they be dealt out?
+answer: "52!/(13!)^{4}, about 5.36 × 10^{28}"
+why: >-
+  Choose 13 cards for the first player, 13 of the remaining 39 for the second and 13 of the remaining 26 for the
+  third; the last 13 go to the fourth. C(52, 13) × C(39, 13) × C(26, 13) = 52!/(13!)^{4}.
+official: "52!/(13!)^{4} manières."

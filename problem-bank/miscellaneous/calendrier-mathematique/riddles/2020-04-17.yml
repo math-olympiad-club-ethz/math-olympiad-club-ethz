@@ -1,0 +1,14 @@
+date: 2020-04-17
+review: ai
+
+fr: >-
+  Caroline possède dix pièces de 1, 5 et 10 centimes. Sept de ces pièces sont des pièces de 5 ou de 10 centimes et
+  huit sont de 1 ou de 5 centimes. Combien de pièces de 5 centimes a-t-elle ?
+en: >-
+  Caroline has ten coins of 1, 5 and 10 cents. Seven of these coins are 5-cent or 10-cent coins and eight are
+  1-cent or 5-cent coins. How many 5-cent coins does she have?
+answer: "5 coins"
+why: >-
+  Seven coins are worth 5 or 10 cents, so 10 − 7 = 3 are 1-cent coins; eight are worth 1 or 5 cents, so 10 − 8 = 2
+  are 10-cent coins. That leaves 10 − 3 − 2 = 5 coins of 5 cents.
+official: "Cinq pièces."

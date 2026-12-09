@@ -1,0 +1,14 @@
+date: 2020-07-22
+review: ai
+
+fr: >-
+  Combien y a-t-il de nombres entiers n entre 1 et 100 tels que n soit égal au carré du nombre de diviseurs
+  positifs de n ?
+en: >-
+  How many integers n between 1 and 100 are there such that n is equal to the square of the number of positive
+  divisors of n?
+answer: "Two numbers: 1 and 9."
+why: >-
+  n must be a square m^{2}, with m from 1 to 10, having exactly m divisors. The squares 1, 4, 9, 16, 25, 36, 49,
+  64, 81, 100 have 1, 3, 3, 5, 3, 9, 3, 7, 5, 9 divisors: only m = 1 and m = 3 fit.
+official: "Deux nombres."

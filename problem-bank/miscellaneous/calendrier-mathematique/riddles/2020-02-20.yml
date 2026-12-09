@@ -1,0 +1,16 @@
+date: 2020-02-20
+review: ai
+
+fr: >-
+  Après la guerre, le roi répartit son butin de 44 100 pièces d’or. Il en fait des piles de 1, 3, 5, 7, etc.
+  pièces. L’officier qui s’est le moins bravement battu empoche la première pile, le suivant les deux suivantes,
+  puis le troisième les trois suivantes, etc. Combien d’officiers seront ainsi récompensés ?
+en: >-
+  After the war, the king shares out his booty of 44100 gold coins. He makes piles of 1, 3, 5, 7, etc. coins. The
+  officer who fought the least bravely pockets the first pile, the next one the next two, then the third the next
+  three, etc. How many officers will be rewarded in this way?
+answer: "20 officers"
+why: >-
+  The first m odd numbers add up to m^{2}, and 44100 = 210^{2}, so there are 210 piles. The first n officers take
+  1 + 2 + ... + n = n(n + 1)/2 piles, which is 210 for n = 20.
+official: "20 officiers."

@@ -1,0 +1,20 @@
+date: 2020-07-14
+review: ai
+
+fr: "Combien de carrés et combien de rectangles distincts peut-on voir sur la figure suivante ?"
+en: "How many squares and how many distinct rectangles can be seen in the following figure?"
+answer: >-
+  17 squares and 34 rectangles that are not squares (51 rectangles if the squares are counted too).
+why: >-
+  Squares: 12 of side 1 and 5 of side 2. Every rectangle lies in the bottom band of 2 by 4 squares (30 rectangles)
+  or in the right-hand band of 4 by 2 squares (30), and the 9 inside the common 2 by 2 block are counted twice: 30
+  + 30 − 9 = 51 rectangles, 17 of them squares.
+official: "17 carrés et 34 rectangles."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180"><polygon points="100,10 180,10 180,170 20,170
+  20,90 100,90" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M140 10V170M100 90V170M60
+  90V170M100 50H180M100 90H180M20 130H180" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  Twelve equal small squares forming an L: a grid of 4 by 4 squares from which the block of 2 by 2 squares at the
+  top left has been removed. The two top rows have two squares each (on the right), the two bottom rows have four
+  squares each. All the grid lines are drawn; no labels, nothing shaded.

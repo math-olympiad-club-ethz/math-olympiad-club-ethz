@@ -1,0 +1,21 @@
+date: 2019-11, week 44
+review: ai
+
+fr: "Sans lever le crayon, dessiner 4 segments de droites qui passent par les 9 points."
+en: "Without lifting your pencil, draw 4 straight line segments that pass through the 9 points."
+answer: "It can be done by going outside the square of dots"
+why: >-
+  Number the columns and rows 0, 1, 2 from the bottom left dot. Go up the left column to the point (0, 3) above
+  the top dot, then down through (1, 2) and (2, 1) to (3, 0), back along the bottom row to (0, 0), and finally up
+  the diagonal through (1, 1) to (2, 2).
+official: >-
+  Il n'y a pas de solution qui reste à l'intérieur du carré délimité par les 9 points. Mais on peut en sortir.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><circle cx="50" cy="25" r="5" fill="currentColor"
+  stroke="none"/><circle cx="100" cy="25" r="5" fill="currentColor" stroke="none"/><circle cx="150" cy="25" r="5"
+  fill="currentColor" stroke="none"/><circle cx="50" cy="75" r="5" fill="currentColor" stroke="none"/><circle
+  cx="100" cy="75" r="5" fill="currentColor" stroke="none"/><circle cx="150" cy="75" r="5" fill="currentColor"
+  stroke="none"/><circle cx="50" cy="125" r="5" fill="currentColor" stroke="none"/><circle cx="100" cy="125" r="5"
+  fill="currentColor" stroke="none"/><circle cx="150" cy="125" r="5" fill="currentColor" stroke="none"/></svg>
+figure-alt: >-
+  Nine dots in a square grid of three rows and three columns, evenly spaced. Nothing else is drawn.

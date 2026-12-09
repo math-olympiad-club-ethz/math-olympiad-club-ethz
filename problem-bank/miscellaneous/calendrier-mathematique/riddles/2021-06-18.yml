@@ -1,0 +1,9 @@
+date: 2021-06-18
+review: ai
+
+fr: "Quel est le plus grand nombre parmi la racine carrée de 2 et la racine cinquième de 5 ?"
+en: "Which is the larger number, the square root of 2 or the fifth root of 5?"
+answer: "The square root of 2"
+why: >-
+  Raise both to the power 10: (√(2))^{10} = 2^{5} = 32 and (5^{1/5})^{10} = 5^{2} = 25. As 32 > 25, √(2) is the
+  larger (about 1.414 against 1.380).

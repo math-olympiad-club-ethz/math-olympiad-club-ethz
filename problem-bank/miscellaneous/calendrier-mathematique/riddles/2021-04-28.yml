@@ -1,0 +1,9 @@
+date: 2021-04-28
+review: ai
+
+fr: >-
+  Existe-t-il un entier positif tel que le produit des chiffres qui le composent soit égal à 2021 ?
+en: "Is there a positive integer such that the product of its digits is equal to 2021?"
+answer: "No"
+why: >-
+  2021 = 43 × 47, while a product of digits, which are at most 9, has no prime factor other than 2, 3, 5 and 7.

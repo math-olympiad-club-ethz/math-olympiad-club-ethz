@@ -1,0 +1,19 @@
+date: 2016-12, week 52
+review: ai
+
+fr: >-
+  Sur un échiquier, une tour se trouve dans le coin inférieur gauche. Deux joueurs se succèdent pour déplacer
+  cette tour, horizontalement vers la droite ou verticalement vers le haut du nombre de cases qu'ils souhaitent.
+  Le joueur qui arrive à mettre la tour dans le coin supérieur droit gagne. Déterminer une stratégie gagnante à ce
+  jeu.
+en: >-
+  On a chessboard, a rook stands in the bottom left corner. Two players take turns to move this rook, horizontally
+  to the right or vertically upwards, by as many squares as they like. The player who manages to put the rook in
+  the top right corner wins. Find a winning strategy for this game.
+answer: >-
+  Play second, and always put the rook back on the diagonal from the bottom left to the top right corner
+why: >-
+  From a square of that diagonal every move leaves it, and from any square off it a single move brings the rook
+  back onto it. The rook starts on the diagonal, so the second player can always bring it back there, and so it is
+  the second player who reaches the top right corner, the end of the diagonal.
+official: "Être le second à jouer."

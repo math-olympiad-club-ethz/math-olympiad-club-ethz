@@ -1,0 +1,25 @@
+date: 2019-03-18
+review: ai
+
+fr: >-
+  Un quart de cercle est inscrit dans un carré de côté 4. Combien mesure le rayon du petit cercle, supposé tangent
+  au quart de cercle et à deux côtés du carré ?
+en: >-
+  A quarter circle is inscribed in a square of side 4. What is the radius of the small circle, assumed to be
+  tangent to the quarter circle and to two sides of the square?
+answer: "12 − 8√(2), about 0.69"
+why: >-
+  The quarter circle has radius 4 and its centre O at a corner. The small circle, of radius r, touches the two far
+  sides, so its centre is at a distance (4 − r)√(2) from O; it touches the quarter circle from outside, so that
+  distance is 4 + r. Hence r = 4(√(2) − 1)/(√(2) + 1) = 4(√(2) − 1)^{2} = 12 − 8√(2).
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 146"><rect x="44" y="8" width="120" height="120"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M44 8 A120 120 0 0 1 164 128"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="143.41" cy="28.59" r="20.59"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="34" y="72" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">4</text><text x="104" y="144" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">4</text></svg>
+figure-alt: >-
+  A square of side 4: its left side and its bottom side are each labelled 4. A quarter circle of radius 4, centred
+  at the bottom left corner, goes from the top left corner to the bottom right corner. A small circle sits in the
+  top right corner, touching the top side, the right side and the quarter circle.

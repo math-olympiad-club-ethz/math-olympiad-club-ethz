@@ -1,0 +1,32 @@
+date: 2020-06-04
+review: ai
+
+fr: >-
+  Dans l’arrangement des nombres impairs, à quelle ligne et à quelle place dans cette ligne, se trouve le nombre
+  1001 ?
+en: >-
+  In the arrangement of the odd numbers, in which row, and in which place in that row, is the number 1001?
+answer: "The 5th number of the 32nd row"
+why: >-
+  1001 is the 501st odd number. The first 31 rows hold 1 + 2 + ... + 31 = 496 numbers, so 1001 is the 5th number
+  of row 32.
+official: "Le 5^{e} nombre de la 32^{e} ligne."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 125"><text x="100" y="18" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">1</text><text x="80" y="42" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">3</text><text x="120" y="42" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">5</text><text x="60" y="66" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">7</text><text x="100" y="66" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">9</text><text x="140" y="66" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">11</text><text x="40" y="90" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">13</text><text x="80" y="90" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">15</text><text x="120" y="90" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">17</text><text x="160" y="90" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">19</text><text x="20" y="114" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">21</text><text x="60" y="114" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">23</text><text x="100" y="114" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">···</text></svg>
+figure-alt: >-
+  The odd numbers written in rows that form a triangle, the row number k holding k numbers, each row centred under
+  the previous one: first row 1; second row 3 5; third row 7 9 11; fourth row 13 15 17 19; fifth row 21 23
+  followed by three dots.

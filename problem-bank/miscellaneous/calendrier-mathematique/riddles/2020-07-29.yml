@@ -1,0 +1,14 @@
+date: 2020-07-29
+review: ai
+
+fr: >-
+  On écrit sept nombres entiers consécutifs. La somme des trois plus petits vaut 33. Combien vaut la somme des
+  trois plus grands ?
+en: >-
+  Seven consecutive integers are written down. The sum of the three smallest is 33. What is the sum of the three
+  largest?
+answer: "45"
+why: >-
+  Each of the three largest numbers is 4 more than one of the three smallest (10, 11, 12 and 14, 15, 16), so their
+  sum is 33 + 12 = 45.
+official: "45."

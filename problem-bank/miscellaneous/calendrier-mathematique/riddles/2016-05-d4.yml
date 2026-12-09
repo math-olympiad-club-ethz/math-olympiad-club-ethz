@@ -1,0 +1,18 @@
+date: 2016-05, week 22
+review: ai
+
+fr: >-
+  Irène, Marie et Norah ont fait la course 20 fois. Elles ont noté, à chaque fois, leur ordre d'arrivée. Il n'y a
+  jamais eu d'ex æquo et elles sont arrivées dans tous les ordres possibles. Irène est arrivée devant Marie 12
+  fois, Marie devant Norah 11 fois et Norah devant Irène 14 fois. Combien de courses chacune d'elles a-t-elle
+  gagnées ?
+en: >-
+  Irène, Marie and Norah ran a race 20 times. Each time, they noted the order in which they finished. There was
+  never a tie, and they finished in every possible order. Irène finished ahead of Marie 12 times, Marie ahead of
+  Norah 11 times and Norah ahead of Irène 14 times. How many races did each of them win?
+answer: "Norah 8, Marie 7, Irène 5"
+why: >-
+  Write the finishing orders by initials. The counts 12 + 11 + 14 = 37 include IMN, MNI and NIM twice and the
+  three other orders once, so these three happened 17 times and the other three once each. Then IMN = 4, MNI = 6
+  and NIM = 7, and the wins are Irène 4 + 1 = 5, Marie 1 + 6 = 7, Norah 7 + 1 = 8.
+official: "Norah : 8 ; Marie : 7 ; Irène : 5."

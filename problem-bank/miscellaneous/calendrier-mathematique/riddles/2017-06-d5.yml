@@ -1,0 +1,37 @@
+date: 2017-06, week 26
+review: ai
+
+fr: >-
+  Si C est sur [AB] de sorte que AC = 2 × CB et [CD] est perpendiculaire à [AB], quel est le rapport entre les
+  aires des triangles ABD et CDE ?
+en: >-
+  If C is on [AB] so that AC = 2 × CB and [CD] is perpendicular to [AB], what is the ratio of the areas of the
+  triangles ABD and CDE?
+answer: "3: the area of ABD is three times that of CDE"
+why: >-
+  Take a radius of 3, so that AB = 6, OC = 1, and call h the length CD. Triangle ABD has area 6h/2 = 3h. Since O
+  is the midpoint of [DE], triangle CDE has twice the area of CDO, which is 1 × h/2: its area is h, and the ratio
+  is 3.
+official: "3."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 188"><circle cx="110" cy="95" r="75"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="35" y1="95" x2="185" y2="95"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="35" y1="95" x2="135" y2="24.29"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="135" y1="24.29" x2="185" y2="95"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="135" y1="24.29" x2="135" y2="95"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="135" y1="24.29" x2="85" y2="165.71"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="135" y1="95" x2="85" y2="165.71"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="110" cy="95" r="2.5" fill="currentColor"
+  stroke="none"/><text x="136" y="15" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">D</text><text x="24" y="99" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">A</text><text x="197" y="99" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">B</text><text x="100" y="88" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">O</text><text x="143" y="109" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">C</text><text x="79" y="180" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">E</text></svg>
+figure-alt: >-
+  A circle with centre O, marked by a dot, and a horizontal diameter [AB], A on the left and B on the right. C is
+  the point of [AB] between O and B with AC = 2 × CB. D is the point of the circle straight above C, and [CD] is
+  drawn, perpendicular to [AB]. A segment goes from D through O to E, the point of the circle diametrically
+  opposite D, below [AB] on the left. The segments [AD], [DB] and [CE] are drawn too, which shows the triangle ABD
+  above the diameter and the thin triangle CDE across it. Nothing is coloured.

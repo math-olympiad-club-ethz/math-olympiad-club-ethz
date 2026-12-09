@@ -1,0 +1,11 @@
+date: 2015-11, week 45
+review: ai
+
+fr: >-
+  Trouver tous les nombres strictement positifs x qui satisfont l'équation √(x^{x}) = x^{√(x)}.
+en: "Find all positive numbers x that satisfy the equation √(x^{x}) = x^{√(x)}."
+answer: "x = 1 and x = 4"
+why: >-
+  The left-hand side is x^{x/2}. Apart from x = 1, where both sides are 1, the two exponents must be equal: x/2 =
+  √(x), so x = 4, and indeed √(4^{4}) = 16 = 4^{2}.
+official: "x = 1 et x = 4."

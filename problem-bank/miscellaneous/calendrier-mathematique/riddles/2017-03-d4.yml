@@ -1,0 +1,35 @@
+date: 2017-03, week 12
+review: ai
+
+fr: >-
+  Dans le patron de l'octaèdre, placer dans les triangles chacun des nombres de 1 à 8 de sorte que la somme des
+  nombres de 4 triangles partageant un sommet soit toujours la même.
+en: >-
+  In the net of the octahedron, place each of the numbers from 1 to 8 in the triangles so that the sum of the
+  numbers of 4 triangles sharing a vertex is always the same.
+answer: "Lower strip 3, 2, 5, 4 and upper strip 7, 6, 1, 8, from left to right"
+why: >-
+  Opposite vertices of the octahedron share no triangle, so each vertex sum is half of 1 + 2 + ... + 8 = 36, that
+  is 18. The vertex where the two strips meet (round 2, 4 and two empty triangles) and the vertex shared by 4, 8
+  and two others then force the missing numbers.
+official: >-
+  La réponse est [dessin du patron rempli : en bas 3, 2, 5, 4 et en haut 7, 6, 1, 8, de gauche à droite].
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 100"><polygon points="13,90 59,90 36,50.16"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="36,50.16 82,50.16 59,90"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="59,90 105,90 82,50.16"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="82,50.16 128,50.16 105,90"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="82,50.16 128,50.16 105,10.33"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="105,10.33 151,10.33 128,50.16"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="128,50.16 174,50.16 151,10.33"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="151,10.33 197,10.33 174,50.16"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="59" y="67.44" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">2</text><text x="105" y="67.44" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">4</text><text x="174" y="27.6" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle">8</text></svg>
+figure-alt: >-
+  The net of an octahedron: eight equilateral triangles in two strips of four, each strip a parallelogram of
+  triangles pointing up, down, up, down from left to right. The lower strip is on the left; the upper strip is to
+  its right, its first triangle standing on the top side of the last (downward) triangle of the lower strip. The
+  second and fourth triangles of the lower strip hold 2 and 4, and the last triangle of the upper strip holds 8;
+  the other five triangles are empty.

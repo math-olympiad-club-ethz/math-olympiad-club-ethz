@@ -1,0 +1,12 @@
+date: 2021-06-07
+review: ai
+
+fr: >-
+  Combien de nombres différents peut-on obtenir en ajoutant deux des entiers de la liste 1, 3, 5, 7, 9 ?
+en: >-
+  How many different numbers can be obtained by adding two of the integers in the list 1, 3, 5, 7, 9, the same one
+  twice if you like?
+answer: "9"
+why: >-
+  A sum of two odd numbers is even, from 1 + 1 = 2 to 9 + 9 = 18, and each even number in between occurs (4 = 1 + 3, 6
+  = 1 + 5, ..., 16 = 7 + 9): 2, 4, ..., 18, which makes 9.

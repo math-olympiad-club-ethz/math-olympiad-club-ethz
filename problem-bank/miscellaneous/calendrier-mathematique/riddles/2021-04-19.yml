@@ -1,0 +1,13 @@
+date: 2021-04-19
+review: ai
+
+fr: >-
+  Quel est le plus grand des nombres suivants : 1^{3} + 2021^{3}, 2^{3} + 2020^{3}, 3^{3} + 2019^{3}, …, 1011^{3}
+  + 1011^{3} ?
+en: >-
+  Which is the largest of the following numbers: 1^{3} + 2021^{3}, 2^{3} + 2020^{3}, 3^{3} + 2019^{3}, …, 1011^{3}
+  + 1011^{3}?
+answer: "1^{3} + 2021^{3}"
+why: >-
+  In each of them a + b = 2022, and a^{3} + b^{3} = (a + b)^{3} − 3ab(a + b) = 2022^{3} − 6066ab, which is largest
+  when the product ab is smallest, that is for 1 × 2021.

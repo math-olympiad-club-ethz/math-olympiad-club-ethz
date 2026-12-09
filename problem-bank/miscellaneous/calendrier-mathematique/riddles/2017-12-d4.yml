@@ -1,0 +1,14 @@
+date: 2017-12, week 51
+review: ai
+
+fr: >-
+  Un entier positif est sympathique s'il est multiple du produit de ses chiffres. Par exemple 312 est un nombre
+  sympathique puisque 312 = 52 × (3 × 1 × 2). Combien y a-t-il de nombres sympathiques à deux chiffres ?
+en: >-
+  A positive integer is nice if it is a multiple of the product of its digits. For example, 312 is a nice number,
+  since 312 = 52 × (3 × 1 × 2). How many two-digit nice numbers are there?
+answer: "5 numbers (11, 12, 15, 24 and 36)"
+why: >-
+  If 10a + b = k × a × b, then b = a(kb − 10) is a multiple of a, say b = ra, and then r(ka − 1) = 10, so r is 1,
+  2 or 5. This gives 11 (r = 1), 12, 24 and 36 (r = 2), and 15 (r = 5).
+official: "5 nombres."

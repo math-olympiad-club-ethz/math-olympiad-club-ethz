@@ -1,0 +1,35 @@
+date: 2020-07-03
+review: ai
+
+fr: >-
+  Les sommets de chaque carré sont au milieu du carré plus gros qui le contient. Quel est le rapport entre l'aire
+  de ABCD et celle de IJKL ?
+en: >-
+  The vertices of each square are the midpoints of the sides of the larger square that contains it. What is the
+  ratio of the area of ABCD to that of IJKL?
+answer: "4"
+why: >-
+  Joining the midpoints of the sides of a square gives a square of half the area. Doing it twice, from ABCD to
+  IJKL, divides the area by 4.
+official: "4."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="30" y="30" width="140" height="140"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="100,30 170,100 100,170 30,100"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="65" cy="65" r="2.5"
+  fill="currentColor" stroke="none"/><circle cx="135" cy="65" r="2.5" fill="currentColor" stroke="none"/><circle
+  cx="135" cy="135" r="2.5" fill="currentColor" stroke="none"/><circle cx="65" cy="135" r="2.5"
+  fill="currentColor" stroke="none"/><text x="22" y="26" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">A</text><text x="178" y="26" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">D</text><text x="22" y="184" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">B</text><text x="178" y="184" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">C</text><text x="52" y="60" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">I</text><text x="148" y="60" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">L</text><text x="52" y="150" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">J</text><text x="148" y="150" text-anchor="middle" font-size="12" fill="currentColor"
+  stroke="none">K</text></svg>
+figure-alt: >-
+  A square ABCD drawn in solid lines, with A at the top left, D at the top right, C at the bottom right and B at
+  the bottom left (the letters outside the corners). Inside it, a dashed square standing on a corner: its vertices
+  are the midpoints of the four sides of ABCD. Four dots mark the midpoints of the sides of the dashed square;
+  they are labelled I (upper left), L (upper right), K (lower right) and J (lower left), each letter in the corner
+  of ABCD next to its dot. They are the vertices of the square IJKL, whose sides are not drawn. Nothing is shaded.

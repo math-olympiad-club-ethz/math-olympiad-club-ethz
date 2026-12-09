@@ -1,0 +1,14 @@
+date: 2020-07-15
+review: ai
+
+fr: >-
+  On considère a et b deux entiers qui satisfont l'équation 2a^{4} − 4ab + b^{2} + 2 = 0. Combien y a-t-il de
+  valeurs possibles pour a ?
+en: >-
+  Let a and b be two integers that satisfy the equation 2a^{4} − 4ab + b^{2} + 2 = 0. How many possible values are
+  there for a?
+answer: "Two values: a = 1 and a = −1."
+why: >-
+  The equation can be written (b − 2a)^{2} + 2(a^{2} − 1)^{2} = 0, so a^{2} = 1 and b = 2a: (a, b) = (1, 2) or
+  (−1, −2).
+official: "Deux valeurs."

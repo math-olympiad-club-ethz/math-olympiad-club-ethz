@@ -1,0 +1,16 @@
+date: 2017-03, week 13
+review: ai
+
+fr: >-
+  15 personnes sont assises autour d'une table ronde. Chaque femme est assise entre un homme et une femme alors
+  que chaque homme est assis entre deux hommes ou entre deux femmes. Sachant qu'il y a au moins une femme autour
+  de la table, combien y a-t-il de femmes ?
+en: >-
+  15 people are sitting at a round table. Each woman sits between a man and a woman, while each man sits between
+  two men or between two women. Given that there is at least one woman at the table, how many women are there?
+answer: "10 women"
+why: >-
+  Each woman has exactly one woman beside her, so the women sit in pairs, never three in a row. Two men side by
+  side would force men all the way round, so every man sits between two women: the table reads woman, woman, man,
+  over and over, which gives 10 women and 5 men.
+official: "10 femmes."

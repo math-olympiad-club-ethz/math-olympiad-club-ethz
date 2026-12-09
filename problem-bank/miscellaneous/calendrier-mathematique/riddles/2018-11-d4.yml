@@ -1,0 +1,11 @@
+date: 2018-11, week 47
+review: ai
+
+fr: >-
+  En considérant toujours la racine positive, trouver la valeur de : √(6 + √(6 + √(6 + √(6 + ···)))).
+en: "Always taking the positive square root, find the value of √(6 + √(6 + √(6 + √(6 + ···))))."
+answer: "3"
+why: >-
+  If the value is x, the expression under the first root is 6 + x, so x^{2} = 6 + x, that is (x − 3)(x + 2) = 0,
+  and x, being positive, is 3. Indeed the finite towers √(6), √(6 + √(6)), … increase towards 3.
+official: "3."

@@ -1,0 +1,11 @@
+date: 2019-11, week 45
+review: ai
+
+fr: >-
+  Quel est le chiffre des unités du nombre obtenu en multipliant tous les nombres entiers premiers inférieurs à
+  2018 ?
+en: >-
+  What is the units digit of the number obtained by multiplying together all the prime numbers less than 2018?
+answer: "0"
+why: "The primes 2 and 5 are among the factors, so the product is a multiple of 10."
+official: "0."

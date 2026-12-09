@@ -1,0 +1,26 @@
+date: 2020-04-15
+review: ai
+
+fr: >-
+  Chacun de ces cercles a pour rayon 2 cm et leurs centres sont les points marqués. Déterminer l'aire de la
+  surface délimitée par l'intersection des trois cercles.
+en: >-
+  Each of these circles has radius 2 cm and their centres are the marked points. Find the area of the region
+  bounded by the intersection of the three circles.
+answer: "(2π − 2√(3)) cm^{2}, about 2.82 cm^{2}"
+why: >-
+  Each circle passes through the centres of the other two, so the centres form an equilateral triangle of side 2
+  cm and area √(3) cm^{2}. The common region is that triangle plus three circular segments, each a 60° sector
+  (2π/3) minus the triangle: √(3) + 3(2π/3 − √(3)) = 2π − 2√(3).
+official: "(2π − 2√(3)) cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 142.1"><circle cx="100" cy="52" r="44"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="78" cy="90.1" r="44" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><circle cx="122" cy="90.1" r="44" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="100" cy="52" r="2.2" fill="currentColor" stroke="none"/><circle cx="78"
+  cy="90.1" r="2.2" fill="currentColor" stroke="none"/><circle cx="122" cy="90.1" r="2.2" fill="currentColor"
+  stroke="none"/></svg>
+figure-alt: >-
+  Three circles of the same radius. Their centres are marked by three dots, the vertices of an equilateral
+  triangle whose side equals the radius (one centre at the top, two at the bottom), so that each circle passes
+  through the centres of the other two. Nothing is shaded and nothing is labelled.

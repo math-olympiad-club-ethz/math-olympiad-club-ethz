@@ -1,0 +1,15 @@
+date: 2021-04-27
+review: ai
+
+fr: >-
+  Soit ABC un triangle aigu et soit H le pied de la hauteur issue de C sur [AB]. Le rapport entre l'aire du
+  triangle AHC et l'aire du triangle ABC est égal au rapport des longueurs AC et 2AB. Calculer la valeur de
+  l'angle CAB.
+en: >-
+  Let ABC be an acute triangle and let H be the foot of the altitude from C to [AB]. The ratio of the area of the
+  triangle AHC to the area of the triangle ABC is equal to the ratio of the lengths AC and 2AB. Find the size of
+  the angle CAB.
+answer: "60°"
+why: >-
+  The two triangles have the same height CH, so the ratio of their areas is AH/AB. Then AH/AB = AC/(2AB) gives AH
+  = AC/2, and in the right-angled triangle AHC, cos A = AH/AC = 1/2: the angle CAB is 60°.

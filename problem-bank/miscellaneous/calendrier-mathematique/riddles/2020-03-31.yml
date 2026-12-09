@@ -1,0 +1,18 @@
+date: 2020-03-31
+review: ai
+
+fr: >-
+  D'un côté d'une rue se trouvent les maisons 1, 3, 5, 7 en face desquelles se trouvent respectivement les maisons
+  2, 4, 6, 8. Le facteur visite toutes les maisons en commençant par la 1, en traversant la rue entre chaque
+  maison et sans aller à la maison située directement en face. De combien de manières différentes peut-il réaliser
+  son parcours ?
+en: >-
+  On one side of a street are the houses 1, 3, 5, 7, opposite which stand the houses 2, 4, 6, 8 respectively. The
+  postman visits all the houses, starting with number 1, crossing the street between one house and the next and
+  never going to the house directly opposite. In how many different ways can he make his round?
+answer: "18 ways"
+why: >-
+  After house 1 the odd houses can come in 6 orders, and for each there are exactly 3 ways to fit the even houses in
+  between without ever crossing straight over (for 1, 3, 5, 7: 6, 8, 2, 4; 6, 8, 4, 2; or 8, 2, 4, 6), which makes 6 ×
+  3 = 18 rounds.
+official: "12 manières."

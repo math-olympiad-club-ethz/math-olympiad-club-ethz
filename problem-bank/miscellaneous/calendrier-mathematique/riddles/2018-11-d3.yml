@@ -1,0 +1,27 @@
+date: 2018-11, week 46
+review: ai
+
+fr: >-
+  Les longueurs des côtés du rectangle du coin ont pour rapport 2. Combien de tels rectangles peut-on loger dans
+  le carré ?
+en: >-
+  The sides of the rectangle in the corner are in the ratio 2 to 1. How many such rectangles can be fitted into
+  the whole square?
+answer: "50"
+why: >-
+  Call l the short side of the rectangle and r the radius of the circle. The rectangle’s inner corner lies on the
+  circle, r − 2l across and r − l up from the centre, so (r − 2l)^{2} + (r − l)^{2} = r^{2}, which gives r = 5l (r
+  = l is too small). The square’s side is then 2r = 10l, and 10 rows of 5 rectangles of l by 2l fill it exactly:
+  50.
+official: "50 rectangles."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><rect x="38" y="8" width="124" height="124"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle class="shade" cx="100" cy="70" r="62"
+  stroke="none"/><circle cx="100" cy="70" r="62" stroke="currentColor" fill="none" stroke-width="1.5"/><rect
+  class="shade" x="137.2" y="8" width="24.8" height="12.4" stroke="none"/><rect x="137.2" y="8" width="24.8"
+  height="12.4" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A square with a coloured circle inscribed in it, touching its four sides. In the top right corner of the square,
+  in the gap left by the circle, a small coloured rectangle has its long side along the top of the square and its
+  short side along the right side; its inner corner, the one facing the centre, touches the circle. The rectangle
+  is twice as wide as it is high.

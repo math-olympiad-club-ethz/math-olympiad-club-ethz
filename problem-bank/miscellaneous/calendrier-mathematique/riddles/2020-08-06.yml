@@ -1,0 +1,14 @@
+date: 2020-08-06
+review: ai
+
+fr: >-
+  Si la différence entre les aires de deux cercles est de 72π cm^{2} et que la somme de leurs rayons vaut 18 m,
+  combien mesurent les rayons ?
+en: >-
+  If the difference between the areas of two circles is 72π cm^{2} and the sum of their radii is 18 cm, what are
+  the radii?
+answer: "11 cm and 7 cm"
+why: >-
+  π(R^{2} − r^{2}) = 72π gives (R − r)(R + r) = 72; with R + r = 18 this means R − r = 4, so R = 11 cm and r = 7
+  cm.
+official: "11 cm et 7 cm."

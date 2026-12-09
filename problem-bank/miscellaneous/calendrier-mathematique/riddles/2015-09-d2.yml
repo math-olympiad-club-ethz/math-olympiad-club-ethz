@@ -1,0 +1,15 @@
+date: 2015-09, week 37
+review: ai
+
+fr: >-
+  Ana dessine un rectangle avec deux côtés jaunes de 24 cm et deux côtés rouges de 36 cm. Ensuite, elle peint
+  chaque point du rectangle de la couleur du côté le plus proche. Trouver l'aire de la région jaune.
+en: >-
+  Ana draws a rectangle with two yellow sides of 24 cm and two red sides of 36 cm. Then she paints each point of
+  the rectangle the colour of the nearest side. Find the area of the yellow region.
+answer: "288 cm^{2}"
+why: >-
+  The points as near to a yellow side as to a red one lie on the bisectors of the corners. Next to each yellow
+  side they cut off a right isosceles triangle with that 24 cm side as hypotenuse and height 12 cm, of area 144
+  cm^{2}; the two triangles make 288 cm^{2}.
+official: "288 cm^{2}."

@@ -1,0 +1,12 @@
+date: 2020-03-18
+review: ai
+
+fr: >-
+  Si 20 caisses de papayes pèsent 800 kg, et chaque caisse vide pèse un demi-kilogramme, combien pèsent toutes les
+  papayes au total ?
+en: >-
+  If 20 crates of papayas weigh 800 kg, and each empty crate weighs half a kilogram, how much do all the papayas
+  weigh in total?
+answer: "790 kg"
+why: "The 20 empty crates weigh 20 × 1/2 = 10 kg, so the papayas weigh 800 − 10 = 790 kg."
+official: "790 kg."

@@ -1,0 +1,15 @@
+date: 2020-04-20
+review: ai
+
+fr: >-
+  Considérons les nombres à quatre chiffres divisibles par 6 et dont les chiffres respectent, de la gauche vers la
+  droite, un ordre strictement croissant. Combien vaut le chiffre des centaines du plus grand d'entre eux ?
+en: >-
+  Consider the four-digit numbers that are divisible by 6 and whose digits, from left to right, are in strictly
+  increasing order. What is the hundreds digit of the largest of them?
+answer: "5 (the number is 4578)"
+why: >-
+  The number is even, so its last digit, the largest, is at most 8 and the first is at most 5. The only candidate
+  starting with 5 is 5678, of digit sum 26; then come 4678 (sum 25) and 4578 (sum 24, a multiple of 3). So 4578 is
+  the largest, and its hundreds digit is 5.
+official: "5."

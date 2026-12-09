@@ -1,0 +1,16 @@
+date: 2020-07-08
+review: ai
+
+fr: >-
+  Dans un hexagone ABCDEF les longueurs des côtés sont des nombres entiers distincts. De plus on a AC = CE = EA =
+  √(85) m, et les angles ABC et CDE sont droits. Quel est le minimum possible pour le périmètre de ABCDEF ?
+en: >-
+  In a hexagon ABCDEF the lengths of the sides are distinct whole numbers. Moreover AC = CE = EA = √(85) m, and
+  the angles ABC and CDE are right angles. What is the smallest possible perimeter of ABCDEF?
+answer: "35 m"
+why: >-
+  85 = 2^{2} + 9^{2} = 6^{2} + 7^{2} and nothing else, so the right-angled triangles ABC and CDE use the sides 2,
+  9 and 6, 7 (24 m in all). The last two sides are different whole numbers, new ones, with EF + FA > √(85) ≈ 9.2:
+  a sum of 10 would reuse a length (1 + 9, 2 + 8, 3 + 7, 4 + 6), a sum of 11 works (3 + 8). So the smallest
+  perimeter is 24 + 11 = 35 m.
+official: "35 m."

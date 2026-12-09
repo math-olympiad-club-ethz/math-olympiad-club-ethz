@@ -1,0 +1,15 @@
+date: 2017-02, week 8
+review: ai
+
+fr: >-
+  Après avoir écrit les diviseurs positifs d'un nombre entier différents de 1 et du nombre lui-même, Anna
+  s'aperçoit que le rapport entre le plus grand et le plus petit est de 45. Quels sont les entiers positifs
+  vérifiant cette propriété ?
+en: >-
+  After writing down the positive divisors of an integer other than 1 and the number itself, Anna notices that the
+  ratio of the largest to the smallest is 45. Which positive integers have this property?
+answer: "180 and 405"
+why: >-
+  If p is the smallest divisor other than 1 (the smallest prime factor of N), the largest is N/p, so N = 45p^{2}.
+  As 3 divides 45, p is 2 or 3, which gives N = 180 or N = 405, and both work.
+official: "180 et 405."

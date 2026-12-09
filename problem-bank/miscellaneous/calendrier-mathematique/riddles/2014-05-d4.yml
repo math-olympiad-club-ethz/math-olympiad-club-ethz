@@ -1,0 +1,17 @@
+date: 2014-05, week 21
+review: ai
+
+fr: >-
+  A un cube solide de 2 cm de côté, on enlève toutes les pyramides dont un sommet est un sommet du cube et les
+  trois autres sommets sont sur les arêtes du cube, à un 1 cm du premier sommet. Combien de sommets a le nouveau
+  polyèdre ?
+en: >-
+  From a solid cube with sides of 2 cm, we remove all the pyramids that have one vertex at a vertex of the cube
+  and their three other vertices on the edges of the cube, 1 cm from the first vertex. How many vertices does the
+  new polyhedron have?
+answer: "12"
+why: >-
+  Each cut goes through the midpoints of the three edges at a corner. Every corner of the cube disappears, and the
+  new vertices are the midpoints of the edges, each shared by the cuts at both ends of its edge: one per edge, 12
+  in all (the solid is a cuboctahedron).
+official: "12."

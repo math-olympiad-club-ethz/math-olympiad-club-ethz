@@ -1,0 +1,30 @@
+date: 2020-03-25
+review: ai
+
+fr: >-
+  Trois carrés sont disposés comme le montre la figure ci-dessous. Les aires des triangles colorés sont-elles
+  égales ?
+en: >-
+  Three squares are arranged as the figure below shows. Are the areas of the coloured triangles equal?
+answer: "Yes"
+why: >-
+  Call a and b the sides of the small and the large square. The two right-angled triangles under the tilted square
+  are congruent, with legs a and b, so the top corner of the tilted square stands b above the top of the small
+  square and a above the top of the large one. The left coloured triangle thus has base a and height b, the right
+  one base b and height a: both have area ab/2.
+official: "Oui."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><polygon points="12,88 34,88 56,22" class="shade"
+  stroke="currentColor" stroke-width="1.5"/><polygon points="56,22 122,44 188,44" class="shade"
+  stroke="currentColor" stroke-width="1.5"/><polygon points="12,110 34,110 34,88 12,88" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><polygon points="34,88 100,110 122,44 56,22" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="122,110 188,110 188,44 122,44" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="34" y1="110" x2="122" y2="110" stroke="currentColor" fill="none"
+  stroke-width="1.5"/></svg>
+figure-alt: >-
+  Three squares. A small square on the left and a large square on the right, three times as wide, stand on the
+  same horizontal line, with a gap between them. A tilted square fills the gap: one of its corners is on the
+  ground between the two, one is the top right corner of the small square, one is the top left corner of the large
+  square, and the fourth is higher than both squares. Two triangles are coloured: one has the top side of the
+  small square as its base and the top corner of the tilted square as its apex; the other has the top side of the
+  large square as its base and the same apex.

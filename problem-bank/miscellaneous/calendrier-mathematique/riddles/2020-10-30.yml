@@ -1,0 +1,14 @@
+date: 2020-10-30
+review: ai
+
+fr: >-
+  Parmi tous les nombres de 1 à 10, lequel peut-on retirer de telle sorte que la moyenne des neuf nombres restants
+  soit un nombre entier ?
+en: >-
+  Among all the numbers from 1 to 10, which one can be removed so that the mean of the nine remaining numbers is a
+  whole number?
+answer: "1 or 10"
+why: >-
+  The ten numbers add up to 55, and 55 minus the number removed must be a multiple of 9: 54 or 45. So remove 1
+  (mean 6) or 10 (mean 5).
+official: "1 ou 10."

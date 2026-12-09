@@ -1,0 +1,15 @@
+date: 2016-07, week 31
+review: ai
+
+fr: >-
+  Soient a, b, c et d des entiers positifs tels que a > b > c > d et (1 − a)(1 − b)(1 − c)(1 − d) = 10. Trouver
+  toutes les valeurs possibles de a + b − c − d.
+en: >-
+  Let a, b, c and d be integers such that a > b > c > d and (1 − a)(1 − b)(1 − c)(1 − d) = 10. Find all the
+  possible values of a + b − c − d.
+answer: "9 (the only value)"
+why: >-
+  The factors 1 − a < 1 − b < 1 − c < 1 − d are four different integers with product 10 = 2 × 5, so they are −2,
+  −1, 1, 5 or −5, −1, 1, 2. That gives (a, b, c, d) = (3, 2, 0, −4) or (6, 2, 0, −1), and a + b − c − d = 9 in
+  both cases.
+official: "9."

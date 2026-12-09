@@ -1,0 +1,11 @@
+date: 2020-09-11
+review: ai
+
+fr: >-
+  Combien existe-t-il de nombres à quatre chiffres dont la somme des chiffres est un multiple de 10 ?
+en: "How many four-digit numbers are there whose sum of digits is a multiple of 10?"
+answer: "900"
+why: >-
+  For each of the 900 choices of the first three digits (100 to 999), exactly one last digit makes the digit sum a
+  multiple of 10.
+official: "900 nombres."

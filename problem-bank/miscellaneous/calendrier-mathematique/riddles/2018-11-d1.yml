@@ -1,0 +1,20 @@
+date: 2018-11, week 44
+review: ai
+
+fr: >-
+  Un voleur veut trouver la combinaison du coffre-fort et a l'information suivante : la combinaison forme un
+  nombre pair de 5 chiffres ; seul un des chiffres est impair ; la combinaison a 4 chiffres différents, le chiffre
+  répété est pair et apparaît à des positions non consécutives. Combien de combinaisons le voleur doit-il essayer
+  pour être sûr d'ouvrir le coffre ?
+en: >-
+  A thief wants to find the combination of a safe and has the following information: the combination is an even
+  5-digit number (it may begin with 0); only one of its digits is odd; the combination has 4 different digits, and
+  the repeated digit is even and appears in positions that are not next to each other. How many combinations must
+  the thief try to be sure of opening the safe?
+answer: "4500"
+why: >-
+  If the repeated even digit is last, its twin is in one of the first three places (3 × 5 ways), the odd digit in
+  one of the 3 places left (3 × 5 ways) and two other, different even digits fill the rest (4 × 3 ways): 2700.
+  Otherwise the twins are in places 1 and 3, 1 and 4 or 2 and 4 (3 × 5 ways), another even digit is last (4 ways),
+  and the two places left take an odd digit and an even one (2 × 5 × 3 ways): 1800. In all, 2700 + 1800 = 4500.
+official: "4500 combinaisons."

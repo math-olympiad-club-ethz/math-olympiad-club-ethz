@@ -1,0 +1,27 @@
+date: 2015-12, week 49
+review: ai
+
+fr: >-
+  Le centre du cercle a est sur le cercle b et le centre du cercle b est sur le cercle c. Quel est le rapport
+  entre l'aire de la partie coloriée et l'aire de la partie non coloriée ?
+en: >-
+  The centre of circle a lies on circle b, and the centre of circle b lies on circle c. What is the ratio of the
+  area of the coloured part to the area of the uncoloured part?
+answer: "3/13"
+why: >-
+  As the circles touch at one point, each radius is half the one before: 4r, 2r and r. The coloured part has area
+  4πr^{2} − πr^{2} = 3πr^{2} and the rest of circle a 16πr^{2} − 3πr^{2} = 13πr^{2}.
+official: "3/13."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 162"><path class="shade" stroke="none" d="M164 90 A32
+  32 0 1 0 100 90 A32 32 0 1 0 164 90 Z M164 90 A16 16 0 1 1 132 90 A16 16 0 1 1 164 90 Z"/><circle cx="100"
+  cy="90" r="64" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="132" cy="90" r="32"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="148" cy="90" r="16" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><text x="100" y="20" fill="currentColor" stroke="none" text-anchor="middle"
+  font-size="13" font-style="italic">a</text><text x="138" y="52" fill="currentColor" stroke="none"
+  text-anchor="middle" font-size="13" font-style="italic">b</text><text x="148" y="94.5" fill="currentColor"
+  stroke="none" text-anchor="middle" font-size="13" font-style="italic">c</text></svg>
+figure-alt: >-
+  Three circles that touch at one point, on the right: a large circle a, a medium circle b inside it and a small
+  circle c inside b. The centre of a lies on circle b, and the centre of b on circle c. The ring inside b and
+  outside c is coloured; the inside of c and the rest of a are not.

@@ -1,0 +1,16 @@
+date: 2018-07, week 27
+review: ai
+
+fr: >-
+  De combien de manières différentes peut-on placer les chiffres 1, 2, 4, 7 et 9 pour former un nombre de cinq
+  chiffres qui soit multiple de 11 ?
+en: >-
+  In how many different ways can the digits 1, 2, 4, 7 and 9 be arranged to form a five-digit number that is a
+  multiple of 11?
+answer: "12"
+why: >-
+  A number is a multiple of 11 when its digits in odd places and those in even places add up to totals that differ
+  by a multiple of 11. Here the two totals add up to 23, an odd number, so they differ by 11 and are 17 and 6; the
+  6 must be in the two even places (three of the digits add up to at least 7), so 2 and 4 go there, in 2 orders,
+  and 1, 7 and 9 in the odd places, in 6 orders: 2 × 6 = 12.
+official: "12 manières."

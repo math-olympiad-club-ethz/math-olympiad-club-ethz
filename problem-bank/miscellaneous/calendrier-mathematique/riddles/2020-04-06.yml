@@ -1,0 +1,14 @@
+date: 2020-04-06
+review: ai
+
+fr: >-
+  Soient a, b et c trois nombres entiers supérieurs ou égaux à 1, inférieurs ou égaux à 10 et différents entre
+  eux. Quelle est la valeur maximale que le nombre a(b + c) − b(a + c) peut prendre ?
+en: >-
+  Let a, b and c be three integers greater than or equal to 1, less than or equal to 10, and different from one
+  another. What is the largest value that the number a(b + c) − b(a + c) can take?
+answer: "81"
+why: >-
+  a(b + c) − b(a + c) = c(a − b). With c = 9, a = 10, b = 1 it is 9 × 9 = 81. With c = 10, a − b is at most 9 − 1
+  = 8, which gives 80, and with c ≤ 8 the product is at most 8 × 9 = 72.
+official: "81."

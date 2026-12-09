@@ -1,0 +1,9 @@
+date: 2015-12, week 52
+review: ai
+
+fr: "Si x = √(5√(3√(5√(3…)))), quelle est la valeur de x^{3} ?"
+en: "If x = √(5√(3√(5√(3…)))), what is the value of x^{3}?"
+answer: "75"
+why: >-
+  Squaring gives x^{2} = 5√(3√(5√(3…))) = 5√(3x). Squaring again gives x^{4} = 75x, and as x is not 0, x^{3} = 75.
+official: "x^{3} = 75."

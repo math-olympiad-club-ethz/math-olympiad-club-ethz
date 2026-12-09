@@ -1,0 +1,26 @@
+date: 2020-09-03
+review: ai
+
+fr: >-
+  Remplissez le carré en utilisant les chiffres de 0 à 5 de telle sorte qu’il n’y ait jamais deux fois le même
+  chiffre sur une même colonne ni sur une même ligne et que l’arrangement soit symétrique par rapport à la
+  diagonale marquée.
+en: >-
+  Fill in the square using the digits from 0 to 5 so that the same digit never appears twice in the same column or
+  in the same row, and so that the arrangement is symmetric with respect to the marked diagonal.
+answer: >-
+  For example, in row i and column j (both numbered from 0 to 5) write the remainder of i + j on division by 6.
+  The rows are then 012345, 123450, 234501, 345012, 450123, 501234.
+why: >-
+  Each row and each column is a cyclic shift of 0, 1, ..., 5, so no digit is repeated, and the entry depends only
+  on i + j, so the table is symmetric about the diagonal from top left to bottom right.
+official: >-
+  0 1 2 3 4 5 / 1 0 3 4 5 2 / 2 3 0 5 1 4 / 3 4 5 0 2 1 / 4 5 1 2 0 3 / 5 2 4 1 3 0 est une possibilité.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="10" y="10" width="180" height="180"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M40 10V190M70 10V190M100 10V190M130 10V190M160
+  10V190M10 40H190M10 70H190M10 100H190M10 130H190M10 160H190" stroke="currentColor" fill="none"
+  stroke-width="1"/><line x1="10" y1="10" x2="190" y2="190" stroke="currentColor" stroke-width="3"/></svg>
+figure-alt: >-
+  An empty square grid of 6 × 6 cells drawn in thin red lines, with no digit filled in. A thicker red line marks
+  the diagonal from the top left corner to the bottom right corner.

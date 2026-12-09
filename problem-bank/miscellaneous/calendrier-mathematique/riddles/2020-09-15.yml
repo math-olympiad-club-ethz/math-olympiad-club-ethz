@@ -1,0 +1,14 @@
+date: 2020-09-15
+review: ai
+
+fr: >-
+  Claudine possède un coupon avec une remise de 20 % dans un magasin de vêtements. Elle souhaite acheter une robe
+  dont le prix est déjà soldé avec une baisse de 30 %. En utilisant son bon de réduction, quelle sera la réduction
+  totale qu’elle obtiendra sur le prix de cette robe ?
+en: >-
+  Claudine has a coupon for a 20 % discount in a clothes shop. She wants to buy a dress whose price has already
+  been reduced by 30 % in the sales. Using her discount coupon, what total reduction will she get on the price of
+  this dress?
+answer: "44 %"
+why: "She pays 0.8 × 0.7 = 0.56 of the original price, a total reduction of 44 %."
+official: "44 %."

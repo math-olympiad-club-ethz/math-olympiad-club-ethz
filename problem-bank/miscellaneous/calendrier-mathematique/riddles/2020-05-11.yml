@@ -1,0 +1,11 @@
+date: 2020-05-11
+review: ai
+
+fr: >-
+  Trouver le chiffre situé en position 2020 dans l’expression décimale de la fraction 469/1998.
+en: "Find the digit in position 2020 of the decimal expansion of the fraction 469/1998."
+answer: "7"
+why: >-
+  469/1998 = 2345/9990 = 0.2347347347...: after the first decimal 2, the block 347 repeats. The digit in position
+  2020 is the 2019th of the repeating part, and 2019 = 3 × 673, so it ends a block: 7.
+official: "7."

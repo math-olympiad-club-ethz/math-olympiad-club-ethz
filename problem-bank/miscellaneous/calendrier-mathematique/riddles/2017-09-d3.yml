@@ -1,0 +1,28 @@
+date: 2017-09, week 37
+review: ai
+
+fr: >-
+  La figure montre une partie d'un polygone régulier. Si l'angle ACD mesure 120°, combien de côtés possède le
+  polygone ?
+en: >-
+  The figure shows part of a regular polygon. If the angle ACD measures 120°, how many sides does the polygon
+  have?
+answer: "9 sides"
+why: >-
+  In a regular polygon with n sides each angle is 180° − 360°/n, and in the isosceles triangle ABC the angle BCA
+  is (180° − angle ABC)/2 = 180°/n. So angle ACD = 180° − 360°/n − 180°/n = 180° − 540°/n, which is 120° for n =
+  9.
+official: "9 côtés."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 112"><polyline points="16.37,96.37 47.15,43.06 105,22
+  162.85,43.06 193.63,96.37" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><line
+  x1="16.37" y1="96.37" x2="105" y2="22" stroke="currentColor" fill="none" stroke-width="1.5" stroke-dasharray="5
+  4"/><text x="8.37" y="107.37" font-size="12" font-style="italic" fill="currentColor" stroke="none"
+  text-anchor="middle">A</text><text x="39.15" y="37.06" font-size="12" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="middle">B</text><text x="105" y="15" font-size="12" font-style="italic"
+  fill="currentColor" stroke="none" text-anchor="middle">C</text><text x="171.85" y="37.06" font-size="12"
+  font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">D</text></svg>
+figure-alt: >-
+  Part of a regular polygon: five consecutive vertices joined by four equal sides, in the shape of an arch that is
+  symmetric about a vertical line. From the bottom left, the vertices are A, B, C (the highest, at the top of the
+  arch), D, and a fifth vertex, unlabelled, at the bottom right. A dashed segment joins A to C.

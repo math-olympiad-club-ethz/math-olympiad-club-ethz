@@ -1,0 +1,14 @@
+date: 2020-10-09
+review: ai
+
+fr: >-
+  Une urne contient trois boules blanches, six rouges et quatre noires. Pauline tire au hasard deux boules dans
+  l’urne : elles sont de la même couleur. Quelle est la probabilité qu’elles soient toutes les deux noires ?
+en: >-
+  An urn contains three white balls, six red and four black. Pauline draws two balls at random from the urn: they
+  are the same colour. What is the probability that they are both black?
+answer: "1/4"
+why: >-
+  There are 3 + 15 + 6 = 24 equally likely pairs of the same colour (white, red, black), and 6 of them are black:
+  6/24 = 1/4.
+official: "1/4."

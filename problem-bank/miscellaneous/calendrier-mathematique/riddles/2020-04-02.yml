@@ -1,0 +1,15 @@
+date: 2020-04-02
+review: ai
+
+fr: >-
+  Ce samedi Léo est sorti courir. Il a parcouru 24 km, les 12 premiers kilomètres à une vitesse de 12 km/h et les
+  12 km suivants à une vitesse de 6 km/h. Dimanche, Claudine a fait le même parcours et a mis le même temps que
+  Léo mais a couru à une vitesse constante. Quelle a été la vitesse de Claudine ?
+en: >-
+  This Saturday Léo went out for a run. He covered 24 km, the first 12 kilometres at a speed of 12 km/h and the
+  next 12 km at a speed of 6 km/h. On Sunday, Claudine ran the same route and took the same time as Léo, but she
+  ran at a constant speed. What was Claudine’s speed?
+answer: "8 km/h"
+why: >-
+  Léo takes 12/12 = 1 hour, then 12/6 = 2 hours: 3 hours for 24 km. At a constant speed that is 24/3 = 8 km/h.
+official: "8 km/h."

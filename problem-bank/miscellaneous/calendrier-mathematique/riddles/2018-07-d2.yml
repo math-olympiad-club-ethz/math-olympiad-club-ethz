@@ -1,0 +1,16 @@
+date: 2018-07, week 28
+review: ai
+
+fr: >-
+  Si on écrit les trois derniers chiffres de 2003 à l'envers, on obtient 300. En mai 2003 l'université de
+  Saint-Pétersbourg a fêté ses 300 ans. Combien d'années du XXI^{e} siècle, en comptant 2003, ont cette propriété
+  ?
+en: >-
+  If the last three digits of 2003 are written backwards, the result is 300. In May 2003 the University of Saint
+  Petersburg celebrated its 300th anniversary. How many years of the 21st century, counting 2003, have this
+  property?
+answer: "10 years (2003, 2013, 2023, …, 2093)"
+why: >-
+  In the year 20ab the university is 297 + 10a + b years old, while the last three digits written backwards make
+  100b + 10a. These are equal when 99b = 297, that is b = 3, whatever a is: 2003, 2013, …, 2093.
+official: "10 années."

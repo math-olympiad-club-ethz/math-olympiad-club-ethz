@@ -1,0 +1,17 @@
+date: 2020-08-12
+review: ai
+
+fr: >-
+  J'ai acheté des poissons de différentes tailles : des petits, des moyens et des grands. Après avoir mangé les
+  trois grands poissons, le poids a diminué de 35 %. Mon chat a ensuite mangé les trois petits poissons, et le
+  poids a alors diminué de 5/13 par rapport à ce qu'il restait avant. Combien de poissons avais-je achetés ?
+en: >-
+  I bought fish of different sizes: small, medium and large ones. After I had eaten the three large fish, the
+  weight had gone down by 35 %. My cat then ate the three small fish, and the weight then went down by 5/13 of
+  what was left before. How many fish had I bought?
+answer: "10 fish"
+why: >-
+  The three large fish are 35 % of the weight and the three small ones 5/13 of the remaining 65 %, that is 25 %,
+  so the medium fish make up 40 %. Each medium fish weighs more than a small one (25/3 ≈ 8.3 % on average) and
+  less than a large one (35/3 ≈ 11.7 % on average), which forces 4 medium fish: 3 + 4 + 3 = 10.
+official: "10 poissons."

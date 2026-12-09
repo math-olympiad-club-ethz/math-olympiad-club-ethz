@@ -1,0 +1,15 @@
+date: 2018-05, week 21
+review: ai
+
+fr: >-
+  Trois nombres entiers a, b, c vérifient les conditions suivantes : a^{2} + b^{2} + c^{2} = 210, a + b + c = 24,
+  abc = 440. Quelles sont les valeurs possibles de a^{3} + b^{3} + c^{3} ?
+en: >-
+  Three integers a, b, c satisfy the following conditions: a^{2} + b^{2} + c^{2} = 210, a + b + c = 24 and abc =
+  440. What are the possible values of a^{3} + b^{3} + c^{3}?
+answer: "1968 (the only value)"
+why: >-
+  Since 11 divides abc = 440, one of the numbers is a multiple of 11 whose square is at most 210, so it is ±11;
+  the other two then have squares adding up to 89 and a product of ±40, which makes them ±5 and ±8. With a sum of
+  24 the three numbers are 5, 8 and 11 in some order, and a^{3} + b^{3} + c^{3} = 125 + 512 + 1331 = 1968.
+official: "1968."

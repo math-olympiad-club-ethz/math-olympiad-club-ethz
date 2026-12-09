@@ -1,0 +1,13 @@
+date: 2017-12, week 49
+review: ai
+
+fr: >-
+  De combien de façons pouvons-nous choisir dans l'ensemble {1, 2, ..., 9} sept nombres dont la somme soit
+  divisible par 3 ?
+en: >-
+  In how many ways can we choose, from the set {1, 2, ..., 9}, seven numbers whose sum is divisible by 3?
+answer: "12 ways"
+why: >-
+  1 + 2 + ... + 9 = 45 is a multiple of 3, so this is the same as choosing the two numbers left out with a sum
+  divisible by 3: two of 3, 6 and 9 (3 ways), or one of 1, 4, 7 with one of 2, 5, 8 (9 ways). That makes 12.
+official: "12 façons."

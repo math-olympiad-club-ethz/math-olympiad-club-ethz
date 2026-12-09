@@ -1,0 +1,13 @@
+date: 2021-06-30
+review: ai
+
+fr: >-
+  Deux vis, trois clous et un écrou pèsent 5 grammes. Une vis, deux clous et deux écrous pèsent 7 grammes. Combien
+  pèsent cinq vis, neuf clous et sept écrous ?
+en: >-
+  Two screws, three nails and a nut weigh 5 grams. One screw, two nails and two nuts weigh 7 grams. How much do
+  five screws, nine nails and seven nuts weigh?
+answer: "26 grams"
+why: >-
+  Five screws, nine nails and seven nuts are the first group once and the second group three times (2 + 3 = 5, 3 +
+  6 = 9, 1 + 6 = 7), so they weigh 5 + 3 × 7 = 26 grams.

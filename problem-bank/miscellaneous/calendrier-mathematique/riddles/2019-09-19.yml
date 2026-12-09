@@ -1,0 +1,13 @@
+date: 2019-09-19
+review: ai
+
+fr: >-
+  Pour combien d'entiers x strictement compris entre 9 et 15 la suite 1, 2, 6, 7, 9, x, 15, 18, 20 ne
+  possède-t-elle pas trois termes en progression arithmétique ?
+en: >-
+  For how many integers x strictly between 9 and 15 does the sequence 1, 2, 6, 7, 9, x, 15, 18, 20 not contain
+  three terms in arithmetic progression?
+answer: "1 (only x = 14)"
+why: >-
+  The eight given terms contain no three in arithmetic progression. Then x = 10 gives 2, 10, 18; x = 11 gives 2,
+  11, 20; x = 12 gives 6, 12, 18; x = 13 gives 6, 13, 20; only x = 14 creates none.

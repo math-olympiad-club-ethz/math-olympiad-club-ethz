@@ -1,0 +1,15 @@
+date: 2019-03-14
+review: ai
+
+fr: >-
+  Un ballon de football est formé de 32 panneaux de cuir, dont 20 sont des hexagones réguliers et 12 des
+  pentagones réguliers. Combien de coutures doit-on réaliser et combien de coins obtient-on ?
+en: >-
+  A football is made of 32 leather panels, 20 of which are regular hexagons and 12 regular pentagons. How many
+  seams must be sewn, and how many corners are there?
+answer: "90 seams and 60 corners"
+why: >-
+  The panels have 20 × 6 + 12 × 5 = 180 sides, sewn together in pairs: 90 seams. At each corner three panels meet
+  (two hexagons and a pentagon), so their 180 corners make 180 / 3 = 60 corners of the ball. Euler’s formula
+  agrees: 60 − 90 + 32 = 2.
+official: "90 coutures et 60 coins."

@@ -1,0 +1,14 @@
+date: 2020-06-08
+review: ai
+
+fr: >-
+  Construisons un nombre en multipliant entre eux certains des nombres 3, 4, 5, 6 et 7. Si l’on peut les choisir
+  plusieurs fois, combien doit-on au minimum considérer de nombres pour obtenir un multiple de 3360 ?
+en: >-
+  Let us build a number by multiplying together some of the numbers 3, 4, 5, 6 and 7. If they may be chosen
+  several times, what is the minimum number of numbers that must be taken to obtain a multiple of 3360?
+answer: "5 numbers (4 × 4 × 6 × 5 × 7 = 3360)"
+why: >-
+  3360 = 2^{5} × 3 × 5 × 7. A 5 and a 7 are needed; as each number brings at most 2^{2}, at least three more
+  numbers are needed for 2^{5}, and 4 × 4 × 6 also brings the factor 3. So five numbers, 4 × 4 × 6 × 5 × 7.
+official: "Cinq nombres."

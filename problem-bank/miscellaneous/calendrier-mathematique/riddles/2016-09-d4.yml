@@ -1,0 +1,17 @@
+date: 2016-09, week 39
+review: ai
+
+fr: >-
+  Jean écrit au tableau les chiffres 1 puis 2. Il écrit ensuite un nombre qui vaut soit le double du précédent,
+  soit la somme des deux précédents. Si Jean écrit dix nombres en suivant cette règle et que le dernier nombre
+  inscrit est impair, quel est le plus grand nombre pouvant être écrit ?
+en: >-
+  Jean writes the digits 1 and then 2 on the board. Then he writes a number that is either double the previous one
+  or the sum of the two previous ones. If Jean writes ten numbers in all by this rule and the last number written
+  is odd, what is the largest number that can be written?
+answer: "135"
+why: >-
+  Two even numbers in a row would make all the later ones even, and if odd and even alternated the tenth number
+  would be even. So Jean must write two odd numbers in a row somewhere; the best is to do it only once,
+  alternating otherwise between doubling and adding, for example 1, 2, 3, 6, 9, 18, 27, 54, 81, 135.
+official: "135."

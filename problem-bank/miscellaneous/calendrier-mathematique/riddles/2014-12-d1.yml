@@ -1,0 +1,18 @@
+date: 2014-12, week 49
+review: ai
+
+fr: >-
+  Les spectateurs d’un match de football entrent dans le stade un par un par cinq tunnels. Une personne entre par
+  le premier tunnel, deux par le deuxième, trois par le troisième, quatre par le quatrième, cinq par le cinquième,
+  et de nouveau, une personne arrive par le premier, et ainsi de suite. Aldo est le 2014^{e} spectateur à entrer.
+  Déterminer par quel tunnel il passera.
+en: >-
+  The spectators of a football match enter the stadium one by one through five tunnels. One person comes in
+  through the first tunnel, two through the second, three through the third, four through the fourth, five through
+  the fifth, and then again one person through the first, and so on. Aldo is the 2014th spectator to enter.
+  Through which tunnel will he come in?
+answer: "The third tunnel"
+why: >-
+  The pattern repeats every 1 + 2 + 3 + 4 + 5 = 15 spectators, and 2014 = 15 × 134 + 4. In each round the 1st
+  spectator takes the first tunnel, the 2nd and 3rd the second, and the 4th to 6th the third.
+official: "Par le 3ème tunnel."

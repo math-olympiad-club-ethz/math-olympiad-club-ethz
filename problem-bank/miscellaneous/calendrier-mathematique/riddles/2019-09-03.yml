@@ -1,0 +1,15 @@
+date: 2019-09-03
+review: ai
+
+fr: >-
+  Trouver un nombre à deux chiffres tel qu'en lui ajoutant 1 et en inversant l'ordre des chiffres du nombre
+  obtenu, on obtienne un nouveau nombre qui soit un diviseur du nombre initial.
+en: >-
+  Find a two-digit number such that, by adding 1 to it and reversing the order of the digits of the number
+  obtained, we get a new number that is a divisor of the original number.
+answer: "99"
+why: >-
+  99 + 1 = 100, which reversed is 001 = 1, a divisor of 99. No other two-digit number works: for 19, 29, ..., 89
+  the reversed number is 2, 3, ..., 9, which does not divide it, and checking the others one by one (90, for
+  example, gives 91, reversed 19) finds no divisor either.
+official: "99."

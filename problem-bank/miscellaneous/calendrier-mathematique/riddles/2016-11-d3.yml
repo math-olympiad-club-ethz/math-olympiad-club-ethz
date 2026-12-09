@@ -1,0 +1,17 @@
+date: 2016-11, week 47
+review: ai
+
+fr: >-
+  Théo m'a donné les informations suivantes sur son digicode : il a 6 chiffres, la somme du premier et du deuxième
+  vaut 17, la somme du deuxième et du troisième est 15, tout comme la somme du troisième et du quatrième ; la
+  somme des deux derniers est 9 et la somme du dernier et du premier est 8. Quel est le digicode de Théo ?
+en: >-
+  Théo gave me the following information about his door code: it has 6 digits, the sum of the first and the second
+  is 17, the sum of the second and the third is 15, as is the sum of the third and the fourth; the sum of the last
+  two is 9 and the sum of the last and the first is 8. What is Théo’s door code?
+answer: "896990"
+why: >-
+  The first digit is at most 8, since the first and the last add up to 8, while the first two add up to 17: so the
+  first digit is 8, the second 9 and the last 0. Then the third is 15 − 9 = 6, the fourth 15 − 6 = 9 and the fifth
+  9 − 0 = 9.
+official: "896 990."

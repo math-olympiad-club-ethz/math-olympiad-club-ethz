@@ -1,0 +1,45 @@
+date: 2015-09, week 36
+review: ai
+
+fr: >-
+  Si l'aire du carré le plus grand est de 16 cm^{2}, combien vaut l'aire de la région coloriée ?
+en: "If the area of the largest square is 16 cm^{2}, what is the area of the coloured region?"
+answer: "7 cm^{2}"
+why: >-
+  The large square has side 4 cm, so the corner squares are 1 cm by 1 cm, the side rectangles 2 cm by 1 cm and the
+  central square 2 cm by 2 cm. The coloured parts are 4 half corner squares (0.5 cm^{2} each), 4 triangles of base
+  2 cm and height 1 cm (1 cm^{2} each) and the tilted square (2 cm^{2}) minus the white square (1 cm^{2}): 2 + 4 +
+  1 = 7 cm^{2}.
+official: "7 cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><polygon points="55,10 10,55 55,55" class="shade"
+  stroke="none"/><polygon points="145,10 190,55 145,55" class="shade" stroke="none"/><polygon points="10,145
+  55,190 55,145" class="shade" stroke="none"/><polygon points="190,145 145,190 145,145" class="shade"
+  stroke="none"/><polygon points="55,55 100,10 145,55" class="shade" stroke="none"/><polygon points="55,145
+  100,190 145,145" class="shade" stroke="none"/><polygon points="55,55 10,100 55,145" class="shade"
+  stroke="none"/><polygon points="145,55 190,100 145,145" class="shade" stroke="none"/><polygon points="100,55
+  77.5,77.5 122.5,77.5" class="shade" stroke="none"/><polygon points="145,100 122.5,77.5 122.5,122.5"
+  class="shade" stroke="none"/><polygon points="100,145 122.5,122.5 77.5,122.5" class="shade"
+  stroke="none"/><polygon points="55,100 77.5,122.5 77.5,77.5" class="shade" stroke="none"/><line x1="55" y1="10"
+  x2="55" y2="190" stroke="currentColor" stroke-width="1.5"/><line x1="145" y1="10" x2="145" y2="190"
+  stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="55" x2="190" y2="55" stroke="currentColor"
+  stroke-width="1.5"/><line x1="10" y1="145" x2="190" y2="145" stroke="currentColor" stroke-width="1.5"/><line
+  x1="55" y1="10" x2="10" y2="55" stroke="currentColor" stroke-width="1.5"/><line x1="145" y1="10" x2="190"
+  y2="55" stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="145" x2="55" y2="190" stroke="currentColor"
+  stroke-width="1.5"/><line x1="190" y1="145" x2="145" y2="190" stroke="currentColor"
+  stroke-width="1.5"/><polyline points="55,55 100,10 145,55" fill="none" stroke="currentColor" stroke-width="1.5"
+  stroke-linejoin="round"/><polyline points="55,145 100,190 145,145" fill="none" stroke="currentColor"
+  stroke-width="1.5" stroke-linejoin="round"/><polyline points="55,55 10,100 55,145" fill="none"
+  stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><polyline points="145,55 190,100 145,145"
+  fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><polygon points="100,55 145,100
+  100,145 55,100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="77.5"
+  y="77.5" width="45" height="45" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="10"
+  width="180" height="180" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A large square cut by two vertical and two horizontal lines into a 3 by 3 grid whose middle row and middle
+  column are twice as wide as the outer ones: four small squares at the corners, four rectangles along the sides
+  and a square in the centre. Each corner square is cut by its diagonal that misses the corner of the large
+  square, and its half on the side of the centre is coloured. In each side rectangle, a coloured triangle has the
+  rectangle’s inner side as its base and the midpoint of the large square’s side as its apex. In the central
+  square, a tilted square joins the midpoints of its sides, and inside that a smaller upright white square joins
+  the midpoints of the tilted square’s sides; the four triangles between the two are coloured.

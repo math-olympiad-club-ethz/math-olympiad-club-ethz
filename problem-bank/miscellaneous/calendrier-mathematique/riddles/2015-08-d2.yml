@@ -1,0 +1,15 @@
+date: 2015-08, week 33
+review: ai
+
+fr: >-
+  Étant donnés 7 points sur une droite, on colorie en rouge les milieux de tous les segments déterminés par ces
+  points. Trouver la quantité minimale de points rouges.
+en: >-
+  Given 7 points on a line, the midpoints of all the segments they determine are coloured red. Find the smallest
+  possible number of red points.
+answer: "11"
+why: >-
+  Number the points from left to right. The midpoints of the segments from the first point to each of the six
+  others, then from the second, third, …, sixth point to the last one, increase strictly, so there are at least 6
+  + 5 = 11 red points. The points 0, 2, 4, …, 12 give exactly 11 midpoints, 1 to 11.
+official: "11 points."

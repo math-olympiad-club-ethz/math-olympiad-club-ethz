@@ -1,0 +1,14 @@
+date: 2020-09-18
+review: ai
+
+fr: >-
+  Combien de mots (un mot est une suite de lettres) de dix lettres commençant par une voyelle et finissant par une
+  consonne peut-on écrire avec les lettres du mot “algorithme” ?
+en: >-
+  How many words (a word is a sequence of letters) of ten letters, beginning with a vowel and ending with a
+  consonant, can be written with the letters of the French word “algorithme”?
+answer: "967680"
+why: >-
+  The ten letters of “algorithme” are all different: 4 vowels (a, o, i, e) and 6 consonants. Choose the first
+  letter (4 ways), the last (6 ways) and the order of the other eight (8! = 40320 ways): 4 × 6 × 40320 = 967680.
+official: "967 680 mots."

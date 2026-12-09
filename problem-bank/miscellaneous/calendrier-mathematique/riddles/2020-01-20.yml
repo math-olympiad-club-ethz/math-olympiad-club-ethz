@@ -1,0 +1,16 @@
+date: 2020-01-20
+review: ai
+
+fr: >-
+  Quatre footballeurs se rejettent la paternité d’un but. Kylian dit que l’auteur du but est Antoine. Antoine dit
+  qu’il s’agit d’Éden, mais Éden accuse en réponse Antoine de mentir. Enfin, Léo jure ne pas avoir mis le but. En
+  sachant que seul l’un des quatre dit la vérité, qui est l’auteur du but ?
+en: >-
+  Four footballers each deny having scored a goal. Kylian says that the scorer is Antoine. Antoine says that it
+  was Éden, but Éden in reply accuses Antoine of lying. Finally, Léo swears that he did not score the goal. Given
+  that only one of the four is telling the truth, who scored the goal?
+answer: "Léo"
+why: >-
+  Éden says that Antoine lies, so exactly one of those two tells the truth, and he is the only one. Kylian and Léo
+  therefore lie, and Léo’s lie means that he scored (Kylian and Antoine are then wrong, Éden is right).
+official: "Léo."

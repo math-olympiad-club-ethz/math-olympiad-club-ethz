@@ -1,0 +1,37 @@
+date: 2020-05-13
+review: ai
+
+fr: "Combien mesure l’angle x ?"
+en: "What is the size of the angle x?"
+answer: "80°"
+why: >-
+  Name the quadrilateral ABCD from the bottom left, anticlockwise (A bottom left, B bottom right, C top right, D
+  top left). Triangle ABC has angles 60° at A and 50° + 10° = 60° at B, so it is equilateral and AC = AB; triangle
+  ABD has angles 20° + 60° = 80° at A and 50° at B, hence 50° at D, so AD = AB. Triangle ACD is then isosceles (AD
+  = AC) with a 20° angle at A, so x = (180° − 20°)/2 = 80°.
+official: "x = 80°."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 200"><polygon points="30,182 180,182 105,52.1 56,34.3"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="182" x2="105" y2="52.1"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="180" y1="182" x2="56" y2="34.3"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M46 182 A16 16 0 0 0 38 168.1"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M59 131.8 A58 58 0 0 0 40.1 124.9"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M169.7 169.7 A16 16 0 0 0 164 182"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M160 147.4 A40 40 0 0 0 154.3 151.4"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M96.5 49 A9 9 0 0 0 100.5 59.9"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="50" y="176" text-anchor="start" font-size="12"
+  fill="currentColor" stroke="none">60°</text><text x="160" y="176" text-anchor="end" font-size="12"
+  fill="currentColor" stroke="none">50°</text><text x="58.7" y="107.1" text-anchor="middle" font-size="12"
+  fill="currentColor" stroke="none">20°</text><line x1="156.5" y1="148.4" x2="178.5" y2="136.4"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="181.5" y="140.4" text-anchor="start"
+  font-size="12" fill="currentColor" stroke="none">10°</text><text x="89" y="61.9" text-anchor="middle"
+  font-size="12" fill="currentColor" stroke="none">x</text></svg>
+figure-alt: >-
+  A convex quadrilateral with its two diagonals drawn; the vertices carry no letters. The bottom side is
+  horizontal. At the bottom-left vertex, the angle between the left side and the diagonal is marked 20° (written
+  along the left side, inside the thin triangle) and the angle between that diagonal and the bottom side is marked
+  60°. At the bottom-right vertex, the angle between the bottom side and the other diagonal is marked 50° and the
+  thin angle between that diagonal and the right side is marked 10° (the label is outside, on the right, with a
+  pointer). The angle x is at the top-right vertex, between the top side and the diagonal that comes from the
+  bottom-left vertex (small arc, x written to its left). The top-left vertex is the highest point; the top side
+  slopes down to the right.

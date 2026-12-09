@@ -1,0 +1,15 @@
+date: 2018-10, week 42
+review: ai
+
+fr: >-
+  Trouver six nombres entiers positifs consécutifs non divisibles par 7 dont la somme soit un nombre de quatre
+  chiffres et le carré d'un nombre entier.
+en: >-
+  Find six consecutive positive integers, none of them divisible by 7, whose sum is a four-digit number and the
+  square of an integer.
+answer: "659, 660, 661, 662, 663 and 664"
+why: >-
+  Six consecutive integers none of which is a multiple of 7 are 7n + 1, …, 7n + 6, whose sum is 21(2n + 1). For
+  this to be a square, 2n + 1 must be 21k^{2} with k odd, and the sum 441k^{2} has four digits only for k = 3:
+  then 2n + 1 = 189, n = 94, and the sum is 3969 = 63^{2}.
+official: "659, 660, 661, 662, 663 et 664."

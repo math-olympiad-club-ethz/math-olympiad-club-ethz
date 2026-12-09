@@ -1,0 +1,13 @@
+date: 2020-11-24
+review: ai
+
+fr: >-
+  Si a et b sont des entiers positifs tels que (a^{2} + b^{2})^{2} − (a^{2} − b^{2})^{2} = 144, quelle est la plus
+  petite valeur possible que peut prendre a^{2} + b^{2} ?
+en: >-
+  If a and b are positive integers such that (a^{2} + b^{2})^{2} − (a^{2} − b^{2})^{2} = 144, what is the smallest
+  possible value of a^{2} + b^{2}?
+answer: "13"
+why: >-
+  The left-hand side equals 4a^{2}b^{2}, so ab = 6. The pair 1, 6 gives 37 and the pair 2, 3 gives 13.
+official: "13."

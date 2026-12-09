@@ -1,0 +1,14 @@
+date: 2020-10-05
+review: ai
+
+fr: >-
+  Si x, y et z sont des nombres entiers strictement positifs vérifiant xyz + xy + 2yz + xz + x + 2y + 2z = 28,
+  combien vaut x + y + z ?
+en: >-
+  If x, y and z are strictly positive integers satisfying xyz + xy + 2yz + xz + x + 2y + 2z = 28, what is x + y +
+  z?
+answer: "6"
+why: >-
+  Adding 2 to both sides makes the left side factorise: (x + 2)(y + 1)(z + 1) = 30, with x + 2 ≥ 3, y + 1 ≥ 2 and
+  z + 1 ≥ 2. The three factors are therefore 2, 3 and 5 in some order, and their sum 10 is x + y + z + 4.
+official: "x + y + z = 6."

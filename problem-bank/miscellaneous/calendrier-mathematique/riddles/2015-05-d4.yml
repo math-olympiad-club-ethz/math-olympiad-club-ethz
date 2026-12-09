@@ -1,0 +1,17 @@
+date: 2015-05, week 21
+review: ai
+
+fr: >-
+  L'ensemble {1, 2, 3, 6} est interchangeable car 1 < 2 < 3 < 6 et si l'on prend les couples {1, 2} et {3, 6} avec
+  lesquels on peut former les nombres 12, 21 et 36, 63 respectivement, on a 21 × 36 = 12 × 63. Combien existe-t-il
+  d'ensembles interchangeables de 4 chiffres ?
+en: >-
+  The set {1, 2, 3, 6} is interchangeable because 1 < 2 < 3 < 6 and, if we take the pairs {1, 2} and {3, 6}, from
+  which we can form the numbers 12, 21 and 36, 63 respectively, we have 21 × 36 = 12 × 63. How many
+  interchangeable sets of 4 digits are there?
+answer: "5 sets: {1, 2, 3, 6}, {1, 2, 4, 8}, {2, 3, 4, 6}, {2, 3, 6, 9} and {3, 4, 6, 8}"
+why: >-
+  For digits a < b < c < d, expanding (10b + a)(10c + d) = (10a + b)(10d + c) leaves 99bc = 99ad, so the condition
+  is ad = bc. The digits 5 and 7 cannot appear (no other digit is a multiple of them), and going through the
+  possible largest digits 6, 8 and 9 gives exactly these five sets.
+official: "5 ensembles."

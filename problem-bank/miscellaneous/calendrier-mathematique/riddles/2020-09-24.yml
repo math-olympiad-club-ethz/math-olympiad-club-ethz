@@ -1,0 +1,13 @@
+date: 2020-09-24
+review: ai
+
+fr: >-
+  La moyenne de six nombres est 4. Lorsque l’on rajoute un septième nombre, la moyenne passe alors à 5. Quel est
+  le nombre rajouté ?
+en: >-
+  The mean of six numbers is 4. When a seventh number is added, the mean becomes 5. What is the number that was
+  added?
+answer: "11"
+why: >-
+  The six numbers add up to 24 and the seven numbers to 35, so the new number is 35 − 24 = 11.
+official: "11."

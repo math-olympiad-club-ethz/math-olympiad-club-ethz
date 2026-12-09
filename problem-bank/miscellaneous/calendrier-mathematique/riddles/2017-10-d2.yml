@@ -1,0 +1,17 @@
+date: 2017-10, week 41
+review: ai
+
+fr: >-
+  Sur une piste circulaire de 500 m, trois coureurs commencent une course à partir du même endroit. Ils courent à
+  des vitesses respectives de 5, 4,8 et 4,4 mètres par seconde et s'arrêtent dès qu'ils se retrouvent à nouveau
+  tous ensemble au même endroit. Combien de secondes auront-ils couru ?
+en: >-
+  On a circular track of 500 m, three runners start a race from the same spot. They run at speeds of 5, 4.8 and
+  4.4 metres per second respectively, and stop as soon as they are all together at the same spot again. For how
+  many seconds will they have run?
+answer: "2500 seconds"
+why: >-
+  The fastest runner gains 5 − 4.8 = 0.2 m every second on the second one, so they meet again only once he has
+  gained a whole lap: 500/0.2 = 2500 seconds. In that time the second runner gains 2500 × 0.4 = 1000 m, exactly
+  two laps, on the slowest, who is therefore at the same spot too.
+official: "2500 secondes."

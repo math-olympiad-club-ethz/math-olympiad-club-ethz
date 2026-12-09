@@ -1,0 +1,16 @@
+date: 2021-04-16
+review: ai
+
+fr: >-
+  Chaque sommet d'un polygone régulier à dix côtés est étiqueté par un nombre entier qui a pour parité celle de la
+  somme des deux nombres attribués aux sommets voisins. Quelle est la parité du nombre de sommets étiquetés par
+  des nombres impairs ?
+en: >-
+  Each vertex of a regular ten-sided polygon is labelled with an integer whose parity is that of the sum of the
+  two numbers on the neighbouring vertices. What is the parity of the number of vertices labelled with odd
+  numbers?
+answer: "Even (in fact every label is even)"
+why: >-
+  Adding up the ten conditions shows that the sum S of the labels has the parity of 2S, so S is even, and so is
+  the number of odd labels. In fact it is 0: going round, each parity is the sum of the two before it, a pattern
+  that repeats every three vertices and cannot close up round ten unless all the labels are even.

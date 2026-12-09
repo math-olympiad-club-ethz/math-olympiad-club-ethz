@@ -1,0 +1,12 @@
+date: 2020-05-22
+review: ai
+
+fr: >-
+  Un triangle et un carré ont le même périmètre. Quel est le rapport entre la longueur d’un des côtés du triangle
+  et la longueur d’un des côtés du carré ?
+en: >-
+  An equilateral triangle and a square have the same perimeter. What is the ratio of the length of a side of the
+  triangle to the length of a side of the square?
+answer: "4/3"
+why: "If the triangle has side t and the square has side s, then 3t = 4s, so t/s = 4/3."
+official: "4/3."

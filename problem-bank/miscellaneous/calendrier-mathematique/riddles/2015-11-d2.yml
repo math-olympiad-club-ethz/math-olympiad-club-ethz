@@ -1,0 +1,28 @@
+date: 2015-11, week 46
+review: ai
+
+fr: >-
+  Est-il possible de placer un nombre dans chaque case de la grille de façon que la somme des nombres dans chaque
+  colonne, chaque ligne et les deux diagonales soit la même ?
+en: >-
+  Is it possible to put a number in each square of the grid so that the sum of the numbers in each column, each
+  row and both diagonals is the same?
+answer: "Yes"
+why: >-
+  Setting the sums equal two at a time fixes the empty squares one after another, and the only filling is 35.5,
+  −3, 20 in the top row, 2, 17.5, 33 in the middle row and 15, 38, −0.5 in the bottom row: every row, column and
+  diagonal adds up to 52.5. It cannot be done with whole numbers only.
+official: "Oui."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136"><rect x="40" y="8" width="120" height="120"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="80" y1="8" x2="80" y2="128"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="48" x2="160" y2="48"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="120" y1="8" x2="120" y2="128"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="40" y1="88" x2="160" y2="88"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><text x="100" y="34" fill="currentColor" stroke="none"
+  text-anchor="middle" font-size="17">−3</text><text x="140" y="34" fill="currentColor" stroke="none"
+  text-anchor="middle" font-size="17">20</text><text x="60" y="74" fill="currentColor" stroke="none"
+  text-anchor="middle" font-size="17">2</text></svg>
+figure-alt: >-
+  A 3 by 3 grid. In the top row, the middle square holds −3 and the right-hand square 20; in the middle row, the
+  left-hand square holds 2. The other six squares are empty.

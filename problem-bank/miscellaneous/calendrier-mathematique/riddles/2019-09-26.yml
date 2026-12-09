@@ -1,0 +1,16 @@
+date: 2019-09-26
+review: ai
+
+fr: >-
+  Partons d'un nombre x différent de 1. Faisons le quotient de x + 1 par x − 1. On obtient un second nombre auquel
+  on applique la même opération, c'est-à-dire qu'on fait le quotient de ce nombre plus 1 par ce nombre moins 1, et
+  ainsi de suite. Quel sera le onzième nombre de la suite ainsi construite ?
+en: >-
+  Start from a number x other than 1. Divide x + 1 by x − 1. This gives a second number, to which the same
+  operation is applied, that is, this number plus 1 is divided by this number minus 1, and so on. What will the
+  eleventh number of the sequence built in this way be?
+answer: "x itself"
+why: >-
+  Doing the operation twice gives back the start: if y = (x + 1)/(x − 1), then y + 1 = 2x/(x − 1) and y − 1 = 2/(x
+  − 1), so (y + 1)/(y − 1) = x. The sequence runs x, y, x, y, ..., and every odd-numbered term, the eleventh among
+  them, is x.
