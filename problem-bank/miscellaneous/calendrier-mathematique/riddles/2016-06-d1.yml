@@ -10,7 +10,7 @@ en: >-
   2 to 1. Place a point Q inside the square such that AQ = PQ = CQ. What is the area of the triangle QPC?
 answer: "10 cm^{2}"
 why: >-
-  Take A = (0, 0), B = (6, 0) and C = (6, 6), so P = (4, 0). Q is on the perpendicular bisector of [AP], x = 2,
-  and on that of [AC], x + y = 6, so Q = (2, 4). The triangle with vertices (2, 4), (4, 0) and (6, 6) has area |2
-  × 2 − 4 × (−4)|/2 = 10 cm^{2}.
+  Q is the centre of the circle through A, P and C. On that circle the angle PAC, between a side and a diagonal of the
+  square, is 45°, so the angle PQC at the centre is 90°: QPC is a right isosceles triangle, half of a square with
+  diagonal PC. As PC^{2} = PB^{2} + BC^{2} = 2^{2} + 6^{2} = 40, its area is 40/4 = 10 cm^{2}.
 official: "10 cm^{2}."

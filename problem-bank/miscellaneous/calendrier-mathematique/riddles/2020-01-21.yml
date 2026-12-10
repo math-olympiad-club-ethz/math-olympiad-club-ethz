@@ -11,8 +11,9 @@ answer: >-
   7 in the shared cell; 3, 5 and 6 in the three other cells of one line, 2, 4 and 8 in those of the other, in any
   order
 why: >-
-  Row plus column is 42 and counts the shared cell twice, while 2 + 3 + ... + 8 = 35: the shared cell is 7. The
-  six other numbers must split into two triples of sum 14, and the only way is 3 + 5 + 6 and 2 + 4 + 8.
+  Row plus column is 42 and counts the shared cell twice, while 2 + 3 + ... + 8 = 35: the shared cell is 7. The six
+  other numbers split into two triples of sum 14: the one with 8 needs two numbers of sum 6, which can only be 2 and
+  4, and 3, 5 and 6 are left.
 official: >-
   [figure : colonne, de haut en bas, 3, 6, 7, 5 ; ligne, de gauche à droite, 8, 7, 4, 2 ; le 7 dans la case
   commune] est une possibilité.

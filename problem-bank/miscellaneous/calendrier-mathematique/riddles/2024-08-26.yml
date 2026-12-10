@@ -10,7 +10,7 @@ en: >-
 answer: "k = 24"
 why: >-
   The sum is a multiple of 100 when k(k + 1)(2k + 1) is a multiple of 600 = 3 × 8 × 25. The factor 3 is always there,
-  and as k, k + 1 and 2k + 1 have no common factor two by two, 8 must divide k or k + 1 (2k + 1 is odd) and 25 must
-  divide k, k + 1 or 2k + 1: k is 0 or 7 modulo 8, and 0, 24 or 12 modulo 25. The smallest such k is 24: 1^{2} + ··· +
-  24^{2} = 24 × 25 × 49/6 = 4900.
+  and as k, k + 1 and 2k + 1 have no common factor two by two, 25 must divide one of them and 8 must divide k or k + 1
+  (2k + 1 is odd). The first k with a multiple of 25 among the three is 12 (2k + 1 = 25), but 8 divides neither 12 nor
+  13; the next is 24 (k + 1 = 25), and 8 divides 24: 1^{2} + ··· + 24^{2} = 24 × 25 × 49/6 = 4900.
 official: "En conclusion, la réponse est k = 24."

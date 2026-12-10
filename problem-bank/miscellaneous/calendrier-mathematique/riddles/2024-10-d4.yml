@@ -8,6 +8,6 @@ en: "In the multiplication ABCDE × 4 = EDCBA, each of the five letters stands f
 answer: "21978"
 why: >-
   4A < 10, and A is the units digit of 4E, so it is even: A = 2. Then E = 8 or 9 and 4E ends in 2, so E = 8. There is
-  no carry into the first column, so 4B < 10 and B = 1; 4D + 3 ends in 1, so D = 7, and finally C = 9: 21978 × 4 =
-  87912.
+  no carry into the first column, so 4B < 10, and B is odd, being the last digit of 4D + 3: B = 1. Then 4D ends in 8
+  and D is not 2, so D = 7; finally 4C + 3 ends in C, so C = 9: 21978 × 4 = 87912.
 official: "La réponse est : ABCDE = 21978"

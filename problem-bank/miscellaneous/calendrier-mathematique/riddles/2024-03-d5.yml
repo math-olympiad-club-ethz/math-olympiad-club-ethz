@@ -8,5 +8,7 @@ en: >-
   One plane takes seven hours longer than another to fly from A to B. The speeds of these planes are 660 km/h and 275
   km/h. What is the distance between A and B?
 answer: "3300 km"
-why: "d/275 − d/660 = 7, and 1/275 − 1/660 = 12/3300 − 5/3300 = 7/3300, so d = 3300 km: 12 hours against 5."
+why: >-
+  The speeds, 660 = 12 × 55 and 275 = 5 × 55, are in the ratio 12 to 5, so the flight times are in the ratio 5 to 12.
+  They differ by 7 hours, so they are 5 hours and 12 hours, and the distance is 5 × 660 = 3300 km.
 official: "La réponse est 3300 km."

@@ -8,6 +8,9 @@ en: >-
   Find all the four-digit positive integers that are equal to the cube of the sum of their digits.
 answer: "4913 and 5832"
 why: >-
-  Such a number is a cube between 1000 and 9999, the cube of one of 10, 11, ..., 21, and that number must be its
-  digit sum. Only 4913 = 17^{3} (4 + 9 + 1 + 3 = 17) and 5832 = 18^{3} (5 + 8 + 3 + 2 = 18) pass.
+  Such a number is s^{3}, where s is its digit sum, and 1000 ≤ s^{3} ≤ 9999 gives 10 ≤ s ≤ 21. A number and its digit
+  sum leave the same remainder on division by 9, so 9 divides s^{3} − s = (s − 1)s(s + 1); only one of three
+  consecutive numbers is a multiple of 3, so that one is a multiple of 9, and s is 10, 17, 18 or 19. Of 1000, 4913,
+  5832 and 6859, only 4913 = 17^{3} (4 + 9 + 1 + 3 = 17) and 5832 = 18^{3} (5 + 8 + 3 + 2 = 18) have the right digit
+  sum.
 official: "4913 et 5832."

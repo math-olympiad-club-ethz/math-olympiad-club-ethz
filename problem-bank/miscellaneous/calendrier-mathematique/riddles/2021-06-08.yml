@@ -9,7 +9,7 @@ en: >-
   inside nor on the boundary of the heptagon?
 answer: "28"
 why: >-
-  Diagonals that do not meet share no vertex and do not cross. One diagonal can be drawn in 14 ways; two, with
-  four different ends and not crossing, in 14 ways (7 with two short diagonals, 7 with a short and a long one);
-  three cannot be drawn, since they would use six of the seven vertices and one of them would then join two
-  neighbouring vertices, a side. In all, 14 + 14 = 28.
+  Diagonals that do not meet share no vertex and do not cross. One diagonal can be drawn in 14 ways; two, with four
+  different ends and not crossing, in 14 ways (7 with two short diagonals, 7 with a short and a long one). Three
+  cannot be drawn: at least two of them would have the other two on one side, and so, on the other side, a vertex that
+  no diagonal reaches; with the six ends, that would take eight vertices. In all, 14 + 14 = 28.

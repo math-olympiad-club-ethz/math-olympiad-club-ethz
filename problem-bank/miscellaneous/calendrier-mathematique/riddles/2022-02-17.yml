@@ -11,5 +11,7 @@ en: >-
   price), at what price was each tin of cocoa sold?
 answer: "60 euros"
 why: >-
-  Take one tin of cocoa bought at c euros and two tins of coffee bought at 200 euros. The margins, 80 + 0.2c, make 36
-  % of 200 + c: 80 + 0.2c = 72 + 0.36c, so c = 50, and the cocoa sells for 1.2 × 50 = 60 euros.
+  Compare each tin with a margin of 36 %. A tin of coffee earns 40 euros, 4 more than the 36 that 36 % would give, so
+  the two tins sold for each tin of cocoa are 8 euros over. The tin of cocoa, at 20 %, falls short by 16 % of its
+  purchase price, and this must cancel the 8 euros: its purchase price is 50 euros, and it sells for 50 + 10 = 60
+  euros.

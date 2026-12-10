@@ -10,5 +10,8 @@ en: >-
   album. If the red album now holds three times as many stamps as the blue one, how many stamps did he stick into each
   album?
 answer: "12"
-why: "84 + x = 3(20 + x) gives 2x = 24, so x = 12: the albums now hold 96 and 32 stamps."
+why: >-
+  Sticking the same number into both albums keeps their difference, 84 − 20 = 64. Once the red album holds three times
+  the blue one, that difference is twice the blue album: it holds 32 stamps, so 12 were added (and the red one holds
+  96).
 official: "Marc a donc collé 12 timbres dans chaque album."

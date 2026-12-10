@@ -13,6 +13,7 @@ en: >-
   notes of an organ with pipes of lengths 12, 13, 14, …, 95 and 96 cm have?
 answer: "48"
 why: >-
-  Two pipes give the same name exactly when their lengths have the same odd part. The odd lengths from 13 to 95 give
-  42 names, and the odd parts 1, 3, 5, 7, 9 and 11 (of the pipes of 16, 12, 20, 14, 18 and 22 cm) give 6 more: 48.
+  Doubling a length keeps the name of the note. Double each length from 12 to 48, as often as needed, until it lies
+  between 49 and 96: it cannot jump over that range, since 96 = 2 × 48. So every name is the name of one of the 48
+  pipes from 49 to 96 cm, and these 48 names are all different, as none of these lengths is twice another or more.
 official: "48 notes de noms différents."

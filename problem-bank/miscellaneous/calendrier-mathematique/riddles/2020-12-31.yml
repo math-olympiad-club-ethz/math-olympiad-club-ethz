@@ -9,9 +9,10 @@ en: >-
   is its radius?
 answer: "4 cm"
 why: >-
-  The centre of the circle is on the perpendicular bisector of each side, so it is the centre of the triangle, 12
-  × √(3)/6 = 2√(3) cm from each side. On each side the circle cuts off the middle third, a chord of 4 cm, so r^{2}
-  = (2√(3))^{2} + 2^{2} = 16 and r = 4 cm.
+  The six points where the circle meets the sides form a hexagon. Three of its sides are the middle thirds, 4 cm; each
+  of the three others cuts off a corner of the triangle, a triangle with two sides of 4 cm and an angle of 60°, so
+  equilateral, and also measures 4 cm. Its angles are all 120°: the hexagon is regular, and the radius of the circle
+  through the vertices of a regular hexagon is equal to its side, 4 cm.
 official: "4 cm."
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 165"><polygon points="22,150 178,150 100,14.9"

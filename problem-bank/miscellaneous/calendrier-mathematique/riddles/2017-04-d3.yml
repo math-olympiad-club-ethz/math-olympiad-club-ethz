@@ -9,9 +9,10 @@ en: >-
   [BC]. What is the length of [AX] in terms of that of [DY]?
 answer: "AX = 5 × DY"
 why: >-
-  The fold line (XY) is the perpendicular bisector of [AM], where M is the midpoint of [BC]. With B at (0, 0), C
-  at (10, 0) and A at (0, 10), it is the line y = x/2 + 15/4, which meets [AB] at height 15/4 and [DC] at height
-  35/4: AX = 25/4 and DY = 5/4, so AX = 5DY.
+  Take a side of 8 and call M the midpoint of [BC]. The fold line (XY) is the perpendicular bisector of [AM]: it
+  passes through the midpoint of [AM], 2 from the left side and 4 below the top, and as [AM] goes 2 down for 1 across,
+  the fold rises 1 for 2 across. Going 2 to the left it meets [AB] 1 lower, 5 below A; going 6 to the right it meets
+  [DC] 3 higher, 1 below D: AX = 5 and DY = 1, so AX = 5DY.
 official: "AX = 5DY."
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 180"><polyline points="40,107.5 40,20 180,20 180,66.67"

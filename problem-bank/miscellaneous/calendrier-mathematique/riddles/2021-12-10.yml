@@ -11,6 +11,7 @@ en: >-
   is Arlette today?
 answer: "31 years old"
 why: >-
-  If Patrick is p today and Arlette is d years older, then p − 3 = (3/4)(p + d − 3) and p + 3 = 20 + d. The second
-  gives p = 17 + d, and the first then gives d = 7: Patrick is 24 and Arlette 31.
+  In 2018 Patrick’s age was 3/4 of Arlette’s, so he was three times as old as their age difference d, and she four
+  times. In 2024 he will be as old as she was when he was 20, that is 20 + d, so in 2018 he was 14 + d. Then 14 + d =
+  3d gives d = 7: Arlette was 28 in 2018 and is 31 today.
 official: "31 ans."

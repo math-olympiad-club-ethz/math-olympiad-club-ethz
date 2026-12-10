@@ -8,6 +8,7 @@ en: >-
   How many triples (x, y, z) of integers satisfy the inequality x^{2} + y^{2} + z^{2} + 3 < xy + 3y + 2z?
 answer: "One: (x, y, z) = (1, 2, 1)"
 why: >-
-  The inequality can be written (x − y/2)^{2} + (3/4)(y − 2)^{2} + (z − 1)^{2} < 1. This forces z = 1 and y = 1, 2
-  or 3, and trying the few values of x left, only (1, 2, 1) works.
+  Both sides are integers, so the strict inequality means x^{2} + y^{2} + z^{2} + 4 ≤ xy + 3y + 2z, which can be
+  written (x − y/2)^{2} + (3/4)(y − 2)^{2} + (z − 1)^{2} ≤ 0. A sum of squares is never negative, so each square is 0:
+  y = 2, x = 1 and z = 1.
 official: "Un : le triplet (1, 2, 1)."

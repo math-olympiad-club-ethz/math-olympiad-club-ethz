@@ -7,6 +7,6 @@ en: >-
   Find all the real solutions (x, y) of the system of equations x^{2} − xy + 8 = 0, x^{2} − 8x + y = 0.
 answer: "(−1, −9), (4 + 2√(2), 8) and (4 − 2√(2), 8)"
 why: >-
-  The second equation gives y = 8x − x^{2}; substituting in the first, x^{3} − 7x^{2} + 8 = (x + 1)(x^{2} − 8x +
-  8) = 0. So x = −1 with y = −9, or x = 4 ± 2√(2), for which x^{2} − 8x = −8 and therefore y = 8.
+  Subtracting the second equation from the first gives 8x − xy + 8 − y = 0, that is (x + 1)(8 − y) = 0. If x = −1,
+  either equation gives y = −9; if y = 8, both equations become x^{2} − 8x + 8 = 0, so x = 4 ± 2√(2).
 official: "(−1, −9) et (4 ± 2√(2), 8)."

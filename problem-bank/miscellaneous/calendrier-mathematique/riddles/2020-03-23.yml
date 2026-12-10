@@ -11,7 +11,6 @@ en: >-
   then, is the value of x_{1} + x_{2} + x_{3} + x_{4}?
 answer: "4"
 why: >-
-  Let f(k) = (1 + k)^{2}x_{1} + (2 + k)^{2}x_{2} + (3 + k)^{2}x_{3} + (4 + k)^{2}x_{4}: it is a polynomial of
-  degree 2 in k whose coefficient of k^{2} is S = x_{1} + x_{2} + x_{3} + x_{4}, so f(2) − 2f(1) + f(0) = 2S. The
-  three equations say f(0) = 1, f(1) = 8 and f(2) = 23, so 2S = 23 − 16 + 1 = 8 and S = 4.
+  For every k, k^{2} − 2(k + 1)^{2} + (k + 2)^{2} = 2. So the first equation, minus twice the second, plus the third,
+  has every coefficient equal to 2: 2(x_{1} + x_{2} + x_{3} + x_{4}) = 1 − 16 + 23 = 8, and the sum is 4.
 official: "4."

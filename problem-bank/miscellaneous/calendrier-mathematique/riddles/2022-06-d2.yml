@@ -12,5 +12,6 @@ answer: "2"
 why: >-
   The 12 pentagonal faces meet three at each vertex, so there are 12 × 5/3 = 20 vertices, 10 blue. With at most one
   red face, 11 faces would each need 3 blue vertices, 33 in all, while 10 blue vertices, each on 3 faces, give at most
-  30. So there are at least 2 red faces, and a colouring with exactly 2 exists.
+  30. So there are at least 2 red faces, and 2 is reached by colouring red the vertices of two opposite faces: each of
+  the ten other faces then has only 2 red vertices.
 official: "deux faces."

@@ -9,6 +9,6 @@ en: >-
   respectively. If AN = 19 cm and MC = 22 cm, what is the length of the segment [AC]?
 answer: "26 cm"
 why: >-
-  Pythagoras in the right triangles ABN and MBC gives AB^{2} + BC^{2}/4 = 19^{2} and BC^{2} + AB^{2}/4 = 22^{2}.
-  Solving, AB^{2} = 256 and BC^{2} = 420, so AC = √(256 + 420) = √(676) = 26 cm.
+  Pythagoras in the right triangles ABN and MBC gives AB^{2} + BC^{2}/4 = 19^{2} = 361 and BC^{2} + AB^{2}/4 = 22^{2}
+  = 484. Adding them, 5/4 of AB^{2} + BC^{2} = AC^{2} is 845, so AC^{2} = 845 × 4/5 = 676 and AC = 26 cm.
 official: "26 cm."

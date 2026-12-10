@@ -12,6 +12,7 @@ en: >-
   the number in position 500000 of this sequence?
 answer: "996506"
 why: >-
-  The first 996 blocks hold 4 + 5 + ··· + 999 = 499494 numbers and skip 1 + 2 + ··· + 996 = 496506, so they end at
-  996000. Position 500000 is the 506th number of the next block, which starts at 996001: 996506.
+  Block n writes n + 3 numbers and skips n, so the first n blocks hold 4 + 5 + ··· + (n + 3) = n(n + 7)/2 numbers and
+  end at the integer 5 + 7 + ··· + (2n + 3) = n(n + 4). For n = 996 that makes 498 × 1003 = 499494 numbers, ending at
+  996 × 1000 = 996000. Position 500000 is the 506th number of the next block, which starts at 996001: 996506.
 official: "996 506."

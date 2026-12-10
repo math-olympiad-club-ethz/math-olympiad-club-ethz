@@ -6,10 +6,10 @@ en: >-
   In the square, each number gives the area of the corresponding triangle. What is the value of x?
 answer: "x = 2"
 why: >-
-  Let P and Q be the points on the top and bottom sides, at distances a and b from the left side, and s the side
-  of the square. The triangles with a base on the top side and vertex Q, and those with a base on the bottom side
-  and vertex P, give as/2 = 3 + t, bs/2 = 6 + t, (s − a)s/2 = 5 + u and (s − b)s/2 = x + u, where t and u are the
-  areas of the pieces that the crossing triangles share. So (b − a)s/2 = 6 − 3 = 5 − x, and x = 2.
+  The triangle whose base is the top side and whose vertex is the point on the bottom side is half the square, and so
+  is the triangle whose base is the bottom side and whose vertex is the point on the top side. The first is made of
+  the triangles 3 and 5 and the middle quadrilateral, the second of the triangles 6 and x and the same quadrilateral.
+  So 3 + 5 = 6 + x, and x = 2.
 official: "x = 2."
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180"><rect x="25" y="15" width="150" height="150"

@@ -9,7 +9,8 @@ en: >-
   the triangles ABD and DBC are isosceles too. If BD = BC, find the size of the angle BCA.
 answer: "72°"
 why: >-
-  Call c the angle BCA. Since BD = BC, the angle BDC is also c, so in triangle ABD the angles are 180° − 2c at A,
-  3c − 180° at B and 180° − c at D. Making two of them equal gives c = 0°, c = 90° or c = 72°, and only 72° is
-  possible (ABC then has angles 36°, 72° and 72°).
+  Call c the angle BCA, which is also the angle ABC. Since BD = BC, the angle BDC is c too, so the triangle BCD has
+  the same angles as ABC and the angle DBC equals the angle at A, 180° − 2c. In the isosceles triangle ABD the angle
+  at D is 180° − c, obtuse, so the equal angles are at A and B: the angle ABD equals the angle at A too, the angle ABC
+  is twice the angle at A, c = 2(180° − 2c), and c = 72°.
 official: "BCA = 72°."

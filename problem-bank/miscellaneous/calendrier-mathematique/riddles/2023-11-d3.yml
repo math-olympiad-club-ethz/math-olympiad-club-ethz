@@ -9,6 +9,6 @@ en: >-
   85% of its weight. How much does the camel weigh when it is thirsty?
 answer: "750 kg"
 why: >-
-  The part that is not water does not change: 15% of 800 kg, 120 kg. It is 16% of the thirsty camel’s weight, which is
-  therefore 120/0.16 = 750 kg.
+  The part that is not water does not change: it is 15% of the 800 kg and 16% of the thirsty camel’s weight. So the
+  thirsty camel weighs 15/16 of 800 kg, that is 15 × 50 = 750 kg.
 official: "750 kg"

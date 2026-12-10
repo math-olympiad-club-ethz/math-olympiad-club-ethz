@@ -9,6 +9,6 @@ en: >-
   of t_{2020}?
 answer: "1/2019"
 why: >-
-  For even indices t_{4} = 1/3, t_{6} = (3/5)(1/3) = 1/5, t_{8} = (5/7)(1/5) = 1/7: the product telescopes to
-  t_{2k} = 1/(2k − 1), so t_{2020} = 1/2019. (The odd terms are all 0 from t_{3} on.)
+  The rule says (n − 1)t_{n} = (n − 3)t_{n−2}: the number (n − 1)t_{n} keeps the same value from one even index to the
+  next, and for n = 2 it is t_{2} = 1. So 2019 × t_{2020} = 1, that is t_{2020} = 1/2019.
 official: "t_{2020} = 1/2019."

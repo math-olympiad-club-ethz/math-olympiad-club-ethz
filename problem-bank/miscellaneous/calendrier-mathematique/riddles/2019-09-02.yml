@@ -9,8 +9,9 @@ en: >-
   angles a, b and c?
 answer: "7 : 5 : 3"
 why: >-
-  The exterior angles add up to 360°, so x = 96°, y = 120° and z = 144°. Each interior angle is 180° minus the
-  exterior angle beside it: a = 84°, b = 60° and c = 36°, in the proportions 84 : 60 : 36 = 7 : 5 : 3.
+  Measure in parts, x, y and z being 4, 5 and 6 parts. The exterior angles add up to 360°, so 15 parts make two
+  straight angles and a straight angle is 7.5 parts. Each interior angle is a straight angle minus the exterior angle
+  beside it: a, b and c are 3.5, 2.5 and 1.5 parts, in the proportions 7 : 5 : 3.
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 126"><line x1="30" y1="94" x2="144.45" y2="10.85"
   stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="120.17" y1="28.48" x2="173" y2="119.98"

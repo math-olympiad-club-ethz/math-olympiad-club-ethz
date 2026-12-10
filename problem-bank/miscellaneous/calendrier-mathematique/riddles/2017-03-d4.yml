@@ -9,9 +9,10 @@ en: >-
   numbers of 4 triangles sharing a vertex is always the same.
 answer: "Lower strip 3, 2, 5, 4 and upper strip 7, 6, 1, 8, from left to right"
 why: >-
-  Opposite vertices of the octahedron share no triangle, so each vertex sum is half of 1 + 2 + ... + 8 = 36, that
-  is 18. The vertex where the two strips meet (round 2, 4 and two empty triangles) and the vertex shared by 4, 8
-  and two others then force the missing numbers.
+  Opposite vertices of the octahedron share no triangle, so each vertex sum is half of 1 + 2 + ... + 8 = 36, that is
+  18. The numbers left to place are 1, 3, 5, 6 and 7. The two empty triangles round the vertex of 2 and 4 must add up
+  to 12 = 5 + 7, and those round the vertex of 4 and 8 to 6 = 5 + 1: the triangle common to both, between 2 and 4 in
+  the lower strip, holds 5, and the other numbers follow vertex by vertex.
 official: >-
   La réponse est [dessin du patron rempli : en bas 3, 2, 5, 4 et en haut 7, 6, 1, 8, de gauche à droite].
 figure: >-

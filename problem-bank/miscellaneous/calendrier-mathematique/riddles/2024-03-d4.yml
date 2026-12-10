@@ -9,6 +9,7 @@ en: >-
   91, 92, 95, 98 and 99 cannot be Charlie’s sum?
 answer: "98"
 why: >-
-  91 = 1 + … + 13, 92 = 8 + … + 15, 95 = 5 + … + 14 and 99 = 4 + … + 14. A sum of k + 1 consecutive integers from a is
-  (k + 1)(2a + k)/2, and 196 = 2^{2} × 7^{2} = (k + 1)(2a + k) has no solution with 1 ≤ a ≤ 10 and 11 ≤ a + k ≤ 20.
+  91 = 1 + … + 13, 92 = 8 + … + 15, 95 = 5 + … + 14 and 99 = 4 + … + 14. A sum of 98 would need (a + b)(b − a + 1) =
+  196 = 2^{2} × 7^{2}; the two factors add up to 2b + 1, so one is odd and the other holds the 4, and as 12 ≤ a + b ≤
+  30 the only choice is a + b = 28 with b − a + 1 = 7: that is 11 + … + 17, where a = 11 is too large.
 official: "Il n’existe pas d’entiers a et b permettant d’obtenir une somme égale à 98."

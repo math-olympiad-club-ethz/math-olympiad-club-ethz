@@ -10,6 +10,7 @@ en: >-
 answer: >-
   1000/1001 is the largest; in order: 5000/5009 < 4000/4007 < 3000/3005 < 2000/2003 < 1000/1001
 why: >-
-  The reciprocals are 1 + 1/1000, 1 + 3/2000, 1 + 5/3000, 1 + 7/4000 and 1 + 9/5000, that is 1 plus 1, 1.5, 1.67,
-  1.75 and 1.8 thousandths: they increase, so the fractions decrease.
+  The denominators 1001, 2003, 3005, 4007 and 5009 are 1002k − 1 for k = 1, ..., 5, so dividing the top and the bottom
+  of the k-th fraction by k turns it into 1000/(1002 − 1/k). As k grows the denominator grows, so the fractions
+  decrease: the first, 1000/1001, is the largest.
 official: "1000/1001."

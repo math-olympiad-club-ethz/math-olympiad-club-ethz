@@ -12,7 +12,8 @@ en: >-
   Norah 11 times and Norah ahead of Irène 14 times. How many races did each of them win?
 answer: "Norah 8, Marie 7, Irène 5"
 why: >-
-  Write the finishing orders by initials. The counts 12 + 11 + 14 = 37 include IMN, MNI and NIM twice and the
-  three other orders once, so these three happened 17 times and the other three once each. Then IMN = 4, MNI = 6
-  and NIM = 7, and the wins are Irène 4 + 1 = 5, Marie 1 + 6 = 7, Norah 7 + 1 = 8.
+  Write the finishing orders by initials. The counts 12 + 11 + 14 = 37 include IMN, MNI and NIM twice and the three
+  other orders once, so over the 20 races these three happened 37 − 20 = 17 times and the three others 3 times, once
+  each. Irène then beat Marie 11 times in the orders IMN and NIM, so MNI = 17 − 11 = 6; likewise NIM = 17 − 10 = 7 and
+  IMN = 17 − 13 = 4. The wins are Irène 4 + 1 = 5, Marie 6 + 1 = 7, Norah 7 + 1 = 8.
 official: "Norah : 8 ; Marie : 7 ; Irène : 5."

@@ -11,7 +11,8 @@ en: >-
   interchangeable sets of 4 digits are there?
 answer: "5 sets: {1, 2, 3, 6}, {1, 2, 4, 8}, {2, 3, 4, 6}, {2, 3, 6, 9} and {3, 4, 6, 8}"
 why: >-
-  For digits a < b < c < d, expanding (10b + a)(10c + d) = (10a + b)(10d + c) leaves 99bc = 99ad, so the condition
-  is ad = bc. The digits 5 and 7 cannot appear (no other digit is a multiple of them), and going through the
-  possible largest digits 6, 8 and 9 gives exactly these five sets.
+  For digits a < b < c < d, expanding (10b + a)(10c + d) = (10a + b)(10d + c) leaves 99bc = 99ad, so the condition is
+  ad = bc: one number written in two ways as a product of two different digits, with four digits in all. The
+  multiplication table has only five such numbers, 6 = 1 × 6 = 2 × 3, 8 = 1 × 8 = 2 × 4, 12 = 2 × 6 = 3 × 4, 18 = 2 ×
+  9 = 3 × 6 and 24 = 3 × 8 = 4 × 6, which give the five sets.
 official: "5 ensembles."

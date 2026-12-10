@@ -6,9 +6,10 @@ fr: >-
 en: "A square of side 3 cm is cut up as shown. What percentage of the area is coloured?"
 answer: "60 %"
 why: >-
-  Opposite cuts are parallel, one being the other moved 2 cm along a side of the square, and they slope at 1 in 3:
-  they are 2 × 3/√10 = 6/√10 cm apart. The white square therefore has area 36/10 = 3.6 cm^{2}, 40 % of the 9
-  cm^{2}, and the other 60 % is coloured.
+  The band between two opposite cuts is a parallelogram: two of its sides, 2 cm long, lie on opposite sides of the
+  square, 3 cm apart, so its area is 6 cm^{2}. Its two other sides are the cuts, √10 cm long, so the band is 6/√10 cm
+  wide. The white square is where the two bands cross: its area is 36/10 = 3.6 cm^{2}, 40 % of the 9 cm^{2}, and the
+  other 60 % is coloured.
 official: "60 %."
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 195"><path class="shade" d="M30 20 L180 20 L180 170 L30

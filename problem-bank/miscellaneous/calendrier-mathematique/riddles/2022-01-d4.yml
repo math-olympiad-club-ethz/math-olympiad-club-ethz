@@ -9,6 +9,6 @@ en: >-
   24. How many different values can a + b take?
 answer: "2 (a + b = 28 or 20)"
 why: >-
-  a and b are multiples of 4 that divide 24, so they are among 4, 8, 12 and 24. The pairs with greatest common divisor
-  4 and least common multiple 24 are {4, 24} and {8, 12}, with sums 28 and 20.
+  Write a = 4x and b = 4y, where x and y share no factor. Their least common multiple is then 4xy = 24, so xy = 6, and
+  the two numbers x and y are 1 and 6 or 2 and 3: a + b is 4 × 7 = 28 or 4 × 5 = 20.
 official: "Deux valeurs."

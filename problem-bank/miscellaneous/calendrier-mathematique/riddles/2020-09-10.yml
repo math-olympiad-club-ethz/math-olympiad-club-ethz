@@ -9,7 +9,8 @@ en: >-
   even numbers that we can have taken?
 answer: "6"
 why: >-
-  With k even numbers the sum is at most (100 + 98 + ...) + (99 + 97 + ...) = 2500 + 101k − 2k^{2}, which is 2955
-  for k = 5 and 3034 for k = 6, so at least 6 are needed. Six are enough: 90, 92, 94, 96, 98, 100 together with
+  The 50 odd numbers add up to 2500, which is 500 short. With k even numbers the sum is largest when the k largest
+  even numbers replace the k smallest odd ones, and these exchanges gain 99 (100 for 1), then 95 (98 for 3), then 91,
+  87, 83 and 79: five gain only 455, so at least 6 are needed. Six are enough: 90, 92, 94, 96, 98, 100 together with
   the odd numbers 1, 3, 7 and 19 to 99 add up to 3000.
 official: "6."

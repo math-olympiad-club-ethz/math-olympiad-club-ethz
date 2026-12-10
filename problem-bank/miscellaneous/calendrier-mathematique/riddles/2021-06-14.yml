@@ -5,8 +5,9 @@ fr: "Compléter la multiplication à trous suivante."
 en: "Fill in the gaps in the following multiplication."
 answer: "365 × 72 = 26280"
 why: >-
-  The product lies between 26200 and 26290, so the first factor lies between 26200/72 ≈ 363.9 and 26290/72 ≈
-  365.1: it is 364 or 365. The product ends in 0, which 364 × 72 = 26208 does not, so it is 365 × 72 = 26280.
+  The product is a multiple of 72, hence of 9, so its digit sum 2 + 6 + 2 + * + 0 = 10 + * is a multiple of 9: the
+  missing digit is 8. Then 26280 divided by 8 is 3285, and 3285 divided by 9 is 365: the multiplication is 365 × 72 =
+  26280.
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 104"><text x="100" y="30" font-size="18"
   text-anchor="middle" fill="currentColor" stroke="none">*</text><text x="124" y="30" font-size="18"

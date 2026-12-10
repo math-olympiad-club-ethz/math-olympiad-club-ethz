@@ -10,7 +10,8 @@ en: >-
   children?
 answer: "2, 5 and 8 years old"
 why: >-
-  With ages x, y, z, the two remarks give (xy + yz + zx) + (x + y + z) + 1 = 82 and 2(xy + yz + zx) + 4(x + y + z)
-  + 8 = 200, so x + y + z = 15 and xy + yz + zx = 66. Among the whole numbers adding up to 15, only 2, 5 and 8
-  give 2 × 5 + 5 × 8 + 8 × 2 = 66.
+  With ages x, y, z, the two remarks give (xy + yz + zx) + (x + y + z) + 1 = 82 and 2(xy + yz + zx) + 4(x + y + z) + 8
+  = 200, so x + y + z = 15 and xy + yz + zx = 66. Then x^{2} + y^{2} + z^{2} = 15^{2} − 2 × 66 = 93. The largest of
+  the three squares is more than a third of 93, and 93 − 81 = 12, 93 − 49 = 44 and 93 − 36 = 57 are not sums of two
+  squares, which leaves 93 = 64 + 25 + 4: the ages are 8, 5 and 2, which do add up to 15.
 official: "2, 5 et 8 ans."

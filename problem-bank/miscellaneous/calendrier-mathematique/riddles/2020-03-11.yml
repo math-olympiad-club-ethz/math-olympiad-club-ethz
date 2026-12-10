@@ -10,6 +10,6 @@ en: >-
   many games must I play for my percentage of wins to be 50 %?
 answer: "10 more games"
 why: >-
-  I have won 49 % of 500 games, that is 245. After k more games, all won, the share is (245 + k)/(500 + k), which
-  is 1/2 when 490 + 2k = 500 + k, that is k = 10.
+  I have lost 51 % of 500 games, that is 255, and this number will not change any more. The wins reach 50 % when these
+  255 losses are half of all the games played, that is after 510 games: 10 more.
 official: "Dix parties."

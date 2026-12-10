@@ -12,6 +12,8 @@ en: >-
 answer: >-
   Nine ordered pairs: (83, 89), (84, 88), (85, 87), (86, 86), (87, 85), (88, 84), (89, 83), (90, 91) and (91, 90).
 why: >-
-  A sum of digits is at most 18, so both numbers are at least 82. For each x from 82 to 99, y must be 100 minus
-  the sum of the digits of x; checking that x is 100 minus the sum of the digits of y leaves these nine pairs.
+  Subtracting the two conditions shows that the two numbers give the same result when their own digits are subtracted
+  from them; for a two-digit number that result is 9 times its tens digit, so they share their tens digit a. With
+  units digits b and c the condition becomes 11a + b + c = 100, and b + c ≤ 18 forces a = 8 or 9: a = 8 gives b + c =
+  12, the seven pairs from (83, 89) to (89, 83), and a = 9 gives b + c = 1, the pairs (90, 91) and (91, 90).
 official: "Neuf paires."

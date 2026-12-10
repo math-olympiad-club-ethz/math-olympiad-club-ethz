@@ -12,9 +12,9 @@ answer: >-
 why: >-
   Each of the two middle squares touches all the other squares but one, so it can only hold 1 or 8, the only numbers
   with a single consecutive number; put 8 above 1. Then 7 must go in the one square 8 does not touch (the bottom one)
-  and 2 in the one 1 does not touch (the top one). Of 3, 4, 5, 6 in the four side squares, 3 must keep away from 2, so
-  it goes in the lower row, and 6 away from 7, so in the upper row; trying the few cases left gives 5, 8, 6 above 3,
-  1, 4, or its mirror image.
+  and 2 in the one 1 does not touch (the top one). On each side, the two squares touch, so they hold two of 3, 4, 5, 6
+  that are not consecutive: 3 with 5 and 4 with 6 (3 with 6 would leave 4 with 5). As 3 must keep away from 2 and 6
+  from 7, 3 is in the lower row and 6 in the upper one: 5, 8, 6 above 3, 1, 4, or its mirror image.
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 164"><rect x="46" y="10" width="36" height="36"
   stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="10" y="46" width="36" height="36"

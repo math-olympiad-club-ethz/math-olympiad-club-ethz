@@ -6,5 +6,7 @@ fr: >-
   litres de lait à 2 % de matière grasse ?
 en: "How many litres of milk with 4% fat must be added to milk with 1% fat to make 12 litres of milk with 2% fat?"
 answer: "4 litres (to 8 litres of the 1% milk)"
-why: "With n litres at 4% and 12 − n at 1%, the fat is 0.04n + 0.01(12 − n) = 0.24 litre, so 0.03n = 0.12 and n = 4."
+why: >-
+  Each litre at 4% is 2 points above the 2% wanted and each litre at 1% is 1 point below, so one litre at 4% balances
+  two litres at 1%: a third of the 12 litres, 4 litres, is milk at 4%.
 official: "4 litres de lait à 4 % avec 8 litres de lait à 1 %."

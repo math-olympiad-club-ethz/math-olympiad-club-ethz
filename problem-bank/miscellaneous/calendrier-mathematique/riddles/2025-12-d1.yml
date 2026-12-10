@@ -9,6 +9,7 @@ en: >-
   which last half a beat. How many such rhythms are possible?
 answer: "34"
 why: >-
-  By the number of crotchets: 4 crotchets give 1 rhythm; 3 crotchets and 2 quavers can come in 10 orders; 2 crotchets
-  and 4 quavers in 15; 1 crotchet and 6 quavers in 7; and 8 quavers in 1. In all 1 + 10 + 15 + 7 + 1 = 34.
+  Count in half-beats: a rhythm filling n half-beats ends either with a quaver after a rhythm of n − 1 half-beats, or
+  with a crotchet after one of n − 2. So each count is the sum of the two before it: 1, 2, 3, 5, 8, 13, 21, 34 for n =
+  1 to 8, and the bar of four beats is 8 half-beats.
 official: "Réponse : 34 rythmes possibles"

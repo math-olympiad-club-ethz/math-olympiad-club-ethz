@@ -11,7 +11,8 @@ en: >-
   of cubes with black faces and the number of cubes with white faces?
 answer: "2 (50 black cubes and 48 white ones)"
 why: >-
-  Each face of the big cube shows 13 black and 12 white squares, 78 black and 72 white in all. Each edge has 2
-  white cubes and 1 black one between its corners, each seen twice, and each of the 8 black corner cubes is seen
-  three times, so there are 72 − 24 = 48 white cubes and 78 − 12 − 16 = 50 black ones.
+  Carry the alternation on inside: the 125 small cubes form a three-dimensional chessboard with black corners, 63
+  black cubes and 62 white ones. The hidden 3 × 3 × 3 cube has white corners (each is three steps away from a black
+  corner of the big cube), so it holds 14 white cubes and 13 black ones. That leaves 63 − 13 = 50 black cubes and 62 −
+  14 = 48 white ones on the outside.
 official: "2."

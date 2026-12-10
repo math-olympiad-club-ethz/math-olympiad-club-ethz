@@ -5,7 +5,7 @@ fr: "Combien de triplets (a, b, c) de nombres entiers satisfont : 1 ≤ a ≤ b 
 en: "How many triples (a, b, c) of integers satisfy 1 ≤ a ≤ b ≤ c ≤ 10?"
 answer: "220"
 why: >-
-  Such a triple is a choice of three values from 1 to 10, repetitions allowed, written in increasing order, and
-  there are (12 × 11 × 10)/(1 × 2 × 3) = 220 such choices. The authors count by the value of a: 55 + 45 + 36 + 28
-  + 21 + 15 + 10 + 6 + 3 + 1 = 220.
+  The numbers a, b + 1 and c + 2 are three different numbers from 1 to 12 in increasing order, and any three different
+  numbers from 1 to 12 come from exactly one triple in this way. So there are as many triples as ways of choosing 3
+  numbers among 12: (12 × 11 × 10)/(1 × 2 × 3) = 220.
 official: "220 triplets."

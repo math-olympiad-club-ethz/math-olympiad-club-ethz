@@ -9,7 +9,8 @@ en: >-
   age and the ages, all different, of their four daughters. How old is his eldest daughter?
 answer: "13"
 why: >-
-  A two-digit age written three times is that age × 10101, and 10101 = 3 × 7 × 13 × 37. So the wife’s age times
-  the four daughters’ ages is 3 × 7 × 13 × 37: with four different ages for the daughters and a mother older than
-  them, the wife is 37 and the daughters are 1, 3, 7 and 13.
+  An age written three times is that age × 10101, and 10101 = 3 × 7 × 13 × 37. So the ages of the wife and the four
+  daughters multiply to 3 × 7 × 13 × 37: five numbers, at most one of them 1 since the daughters’ ages are different,
+  sharing four primes. So one daughter is 1 and the four others are the primes; the mother, older than her daughters,
+  is 37, and the eldest daughter is 13.
 official: "13 ans."

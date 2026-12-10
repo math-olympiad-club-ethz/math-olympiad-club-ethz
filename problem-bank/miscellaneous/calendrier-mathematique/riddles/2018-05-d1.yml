@@ -9,7 +9,7 @@ en: >-
   operations have been done 6 times, 3 litres are left, how many litres were in the barrel at the start?
 answer: "3 litres"
 why: >-
-  With 3 litres in the barrel, pouring out a third leaves 2 litres and adding one gives 3 again, so 3 litres stay
-  3 litres. Each round takes x litres to 2x/3 + 1, and two different amounts never give the same result, so six
-  rounds ending at 3 litres must have started from 3 litres.
+  Work backwards from the 3 litres. Before the last litre was added there were 2 litres, and these were the two thirds
+  left of what the barrel held before: 3 litres. So the last round started from 3 litres, and by the same step so did
+  each of the six rounds: the barrel held 3 litres at the start.
 official: "3 litres."

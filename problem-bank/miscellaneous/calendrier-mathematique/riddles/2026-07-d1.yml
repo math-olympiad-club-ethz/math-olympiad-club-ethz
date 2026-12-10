@@ -9,7 +9,8 @@ en: >-
   its sides?
 answer: "√(13) cm and √(109) cm"
 why: >-
-  The diagonals cut each other into halves of 5 and 6 cm, at an angle θ, and cut the parallelogram into four triangles
-  of area (1/2) × 5 × 6 × sin θ, so 60 sin θ = 36: sin θ = 3/5 and cos θ = 4/5. By the law of cosines, the sides are
-  √(25 + 36 − 60 × 4/5) = √(13) and √(25 + 36 + 60 × 4/5) = √(109).
+  The diagonals cut each other into halves of 5 and 6 cm and cut the parallelogram into four triangles of equal area,
+  9 cm^{2}. In one of them, on the base of 6 cm, the height is 3 cm; with the half-diagonal of 5 cm it makes a 3-4-5
+  right triangle, so its foot is 4 cm from the centre, that is 2 cm from one end of the 12 cm diagonal and 10 cm from
+  the other. By Pythagoras the sides are √(3^{2} + 2^{2}) = √(13) cm and √(3^{2} + 10^{2}) = √(109) cm.
 official: "AD = √(109) cm et AB = √(13) cm."

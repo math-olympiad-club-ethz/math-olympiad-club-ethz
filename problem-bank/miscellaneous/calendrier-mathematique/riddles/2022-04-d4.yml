@@ -9,6 +9,6 @@ en: >-
   (1/3)BC, what is the perimeter of the triangle?
 answer: "36 cm"
 why: >-
-  Let CD = x: then BD = 2x and CA = 12 − x. By the angle bisector theorem, AB/AC = BD/DC = 2, so AB = 24 − 2x, and the
-  perimeter is (24 − 2x) + 3x + (12 − x) = 36 cm.
+  By the angle bisector theorem, AB/AC = BD/DC, and BD = 2 CD since CD is a third of BC: so AB = 2 CA as well. Hence
+  AB + BD = 2(CA + CD) = 24 cm, and the perimeter, (AB + BD) + (CD + CA), is 24 + 12 = 36 cm.
 official: "36 cm."

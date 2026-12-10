@@ -13,8 +13,8 @@ en: >-
   the thief try to be sure of opening the safe?
 answer: "4500"
 why: >-
-  If the repeated even digit is last, its twin is in one of the first three places (3 × 5 ways), the odd digit in
-  one of the 3 places left (3 × 5 ways) and two other, different even digits fill the rest (4 × 3 ways): 2700.
-  Otherwise the twins are in places 1 and 3, 1 and 4 or 2 and 4 (3 × 5 ways), another even digit is last (4 ways),
-  and the two places left take an odd digit and an even one (2 × 5 × 3 ways): 1800. In all, 2700 + 1800 = 4500.
+  Choose the places first. The twins take two places that are not neighbours (10 − 4 = 6 ways) and the odd digit one
+  of the three places left: 18 ways, less the 3 where the odd digit is last (twins in places 1 and 3, 1 and 4 or 2 and
+  4), so 15. Then choose the digits: 5 for the twins, 5 for the odd digit, and 4 × 3 for the two other even digits:
+  300. In all, 15 × 300 = 4500.
 official: "4500 combinaisons."

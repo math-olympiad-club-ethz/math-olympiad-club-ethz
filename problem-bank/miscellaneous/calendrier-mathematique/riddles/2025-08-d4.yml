@@ -8,6 +8,7 @@ en: "Find the largest number divisible by 11 that is made of the digits 0 to 9, 
 answer: "9876524130"
 why: >-
   If A and B are the sums of the digits in odd and in even places, A + B = 45 and A − B is a multiple of 11; it is odd
-  and between −25 and 25, so A − B = ±11 and the two sums are 28 and 17. Putting the largest digits first, the odd
-  places take 9, 7, 5, 4, 3 (sum 28) and the even places 8, 6, 2, 1, 0 (sum 17): 9876524130.
+  and between −25 and 25, so A − B = ±11 and the two sums are 28 and 17. Try to begin with 98765: the odd places
+  already hold 9 + 7 + 5 = 21, so their sum is 28 and their two other digits, taken from 0 to 4, must be 4 and 3; the
+  even places get 2, 1 and 0. With the largest digits first, this gives 9876524130.
 official: "La réponse est 9 876 524 130."

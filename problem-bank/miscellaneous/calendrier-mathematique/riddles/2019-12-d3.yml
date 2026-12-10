@@ -9,6 +9,8 @@ en: >-
   numbers in three different ways?
 answer: "45 = 23^{2} − 22^{2} = 9^{2} − 6^{2} = 7^{2} − 2^{2}"
 why: >-
-  Each way of writing x = a^{2} − b^{2} = (a + b)(a − b) gives a different factorisation of x into two factors of
-  the same parity. 45 = 45 × 1 = 15 × 3 = 9 × 5 has three, and no smaller number has three.
+  Each way of writing x = a^{2} − b^{2} = (a + b)(a − b) is a different factorisation of x into two factors of the
+  same parity. An odd x with three of them needs at least five divisors, and the smallest odd number that has five is
+  45 = 45 × 1 = 15 × 3 = 9 × 5. An even x has both factors even, so x = 4m where m in turn needs at least five
+  divisors: m is at least 12 and x at least 48.
 official: "45."

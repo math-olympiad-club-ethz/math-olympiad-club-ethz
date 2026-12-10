@@ -9,7 +9,8 @@ en: >-
   two-digit numbers that can be formed with the digits of the original number.
 answer: "132, 264 and 396"
 why: >-
-  With digits a, b and c, the six two-digit numbers made of two of them add up to 22(a + b + c), so 100a + 10b + c
-  = 22(a + b + c), that is 26a = 4b + 7c. Then c is even and 26a ≤ 4 × 9 + 7 × 8, so a ≤ 3, and the only solutions
-  are 132, 264 and 396.
+  Each digit is the tens digit of two of the six two-digit numbers and the units digit of two others, so their sum is
+  22 times the digit sum s, and the number must be 22s. A number and its digit sum leave the same remainder on
+  division by 9, so 21s is a multiple of 9 and s a multiple of 3: the number is a multiple of 66. Of 132, 198, 264,
+  330, 396, 462 and 528 (s is at most 7 + 8 + 9 = 24), only 132, 264 and 396 are 22 times their digit sum.
 official: "132, 264 et 396."

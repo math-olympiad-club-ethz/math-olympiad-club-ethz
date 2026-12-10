@@ -7,5 +7,6 @@ en: >-
   If a man and a half drinks one beer in a day and a half, how many beers do six men drink in six days?
 answer: "16 beers"
 why: >-
-  One beer takes 1.5 × 1.5 = 2.25 man-days. Six men in six days make 36 man-days, and 36 / 2.25 = 16.
+  Six men are four times a man and a half, and six days are four times a day and a half. Four times as many drinkers
+  for four times as long drink 4 × 4 = 16 times as much: 16 beers.
 official: "16 bières."

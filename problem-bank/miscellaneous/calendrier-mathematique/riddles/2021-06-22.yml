@@ -12,5 +12,7 @@ en: >-
   They reach it at the same time. What is the distance between the fish and the taller palm tree?
 answer: "6 m (from the foot of the 9 m palm)"
 why: >-
-  Flying at the same speed for the same time, the gulls cover the same distance. If the fish is x m from the foot
-  of the taller palm, 9^{2} + x^{2} = 6^{2} + (15 − x)^{2}, so 81 = 261 − 30x and x = 6.
+  Flying at the same speed for the same time, the gulls cover the same distance. Since 9 + 6 = 15, a fish 6 m from the
+  foot of the 9 m palm is 9 m from the foot of the 6 m palm: the two flights are then the hypotenuses of two
+  right-angled triangles with the same sides, 9 m and 6 m, so they are equal. It is the only such place, because
+  moving the fish shortens one flight and lengthens the other.

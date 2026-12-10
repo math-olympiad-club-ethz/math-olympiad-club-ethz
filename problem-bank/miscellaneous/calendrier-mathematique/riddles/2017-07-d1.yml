@@ -11,7 +11,7 @@ en: >-
   m, and the train travels at a constant speed, how long is the train?
 answer: "180 m"
 why: >-
-  The distances differ, so Alex walks in the train’s direction and Anne against it. With walking speed w, train
-  speed v and length L, 45 = wL/(v − w) and 30 = wL/(v + w); dividing, (v + w)/(v − w) = 3/2, so v = 5w and L = 45
-  × 4 = 180 m.
+  The distances differ, so Alex walks in the train’s direction and Anne against it. While Alex walks 45 m, the rear of
+  the train covers the train’s length L plus those 45 m; while Anne walks 30 m, it covers L minus 30 m. The speeds are
+  constant, so (L + 45)/45 = (L − 30)/30, that is L/45 + 1 = L/30 − 1: L/90 = 2 and L = 180 m.
 official: "180 m."

@@ -9,7 +9,7 @@ en: >-
   least two of them are less than 50 cm apart?
 answer: "Yes"
 why: >-
-  Cut the target into four quarters with two perpendicular diameters: two of the 5 darts land in the same quarter.
-  Two points of a quarter of a disc of radius 25√(2) cm are at most 25√(2) × √(2) = 50 cm apart, the distance
-  between the two ends of its arc.
+  Cut the target into four quarters with two perpendicular diameters, turned so that no dart sits at one of their four
+  ends: two of the 5 darts land in the same quarter. Two points of a quarter of a disc of radius 25√(2) cm are at most
+  25√(2) × √(2) = 50 cm apart, and exactly 50 cm only if they are the two ends of its arc, where no dart is.
 official: "Oui."

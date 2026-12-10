@@ -9,9 +9,10 @@ en: >-
   small triangle is the number written inside it.
 answer: "Row by row from the top: 4; 7, 2; 1, 5, 1; 2, 3, 2, 8"
 why: >-
-  35 = 7 × 5 × 1 and 5 does not divide 56, so the corner shared by 35 and 56 is 1 or 7; with 1 two 7s would be needed,
-  so it is 7. Then 5 goes in the centre, shared by 35, 70 and 15, and 1 at the last corner of 35; the other numbers
-  follow one triangle at a time.
+  There is only one 5, and the six triangles whose number is a multiple of 5 (35, 10, 30, 70, 15 and 10) all meet at
+  the middle circle of the third row: the 5 goes there. There is only one 7, and 56, 35 and 70 share the left circle
+  of the second row: the 7 goes there. Then 35 = 7 × 5 × 1 and 70 = 7 × 5 × 2 give their last corners, and the other
+  numbers follow one triangle at a time.
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 166"><line x1="95" y1="26.66" x2="79" y2="54.34"
   stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="105" y1="26.66" x2="121" y2="54.34"

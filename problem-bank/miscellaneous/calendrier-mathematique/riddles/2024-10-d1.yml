@@ -13,6 +13,6 @@ en: >-
 answer: "Marie is 12 and Bruno 25"
 why: >-
   Both ages have two digits (otherwise the other would be 100 or more and the number in 31 years would have five
-  digits), so 31 years add 3131 to the number: y^{2} − x^{2} = 3131 = 31 × 101. Then y − x = 31 and y + x = 101 give x
-  = 35 and y = 66: 1225 becomes 4356.
+  digits), so 31 years add 3131 to the number: y^{2} − x^{2} = 3131 = 31 × 101, two primes. As x and y are below 100,
+  y + x cannot be 3131, so y − x = 31 and y + x = 101: x = 35 and y = 66, and 1225 becomes 4356.
 official: "Marie a 12 ans et Bruno a 25 ans."

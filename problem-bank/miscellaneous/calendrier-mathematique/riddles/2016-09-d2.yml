@@ -10,8 +10,9 @@ en: >-
 answer: "44 works (rooms 2, 6, 12, 8, 9, 7)"
 why: >-
   The exit room is 3 rooms to the right of the entrance room and 2 rooms below it, so a visit of 6 rooms only ever
-  goes right or down. Of the 10 such routes, the best passes through the rooms with 2, 6, 12, 8, 9 and 7 works:
-  44.
+  goes right or down. Through the room with 12 works, the best way in is 2, 6 and the best way out 8, 9, 7, which
+  makes 44. A route that avoids that room either follows the left and bottom walls (2, 6, 10, 8, 9, 7: 42 works) or
+  starts 2, 4, 3 and then sees at most 5 + 11 + 7 = 23 more: 32 works.
 official: "44 œuvres."
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 124"><line x1="62" y1="8" x2="98" y2="8"

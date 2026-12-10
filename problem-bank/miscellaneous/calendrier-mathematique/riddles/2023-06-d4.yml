@@ -10,7 +10,8 @@ en: >-
   of 1s, the third the number of 2s and the last the number of 3s. Which four-digit numbers satisfy these conditions?
 answer: "1210 and 2020"
 why: >-
-  The digits count the 0s, 1s, 2s and 3s, so they add up to 4, and the first one is 1, 2 or 3. With 3, the other
-  digits would be 0 and the last should be 1. With 2, two digits are 0 and the remaining one is 2, which gives 2020;
-  with 1, the only fit is 1210.
+  The digits count the 0s, 1s, 2s and 3s, so they add up to 4, and the first one, not 0 itself, counts the 0s among
+  the three others. With 3, the number would be 3000, whose last digit should be 1. With 2, two digits are 0 and the
+  remaining one is 2: two 2s, which gives 2020. With 1, the three others, a single 0 and two digits adding up to 3,
+  are 0, 1 and 2: two 1s, one 2 and no 3, which gives 1210.
 official: "les deux nombres possibles sont 2020 et 1210."

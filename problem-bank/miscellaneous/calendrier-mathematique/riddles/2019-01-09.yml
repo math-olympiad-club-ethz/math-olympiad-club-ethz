@@ -11,6 +11,7 @@ en: >-
   when it is not moving?
 answer: "42 steps"
 why: >-
-  Louis’s 28 steps take him as long as 14 steps take Pierre, so Louis is on the escalator for 2/3 of Pierre’s time
-  and it carries him 2/3 as far. With x steps in all, x − 28 = (2/3)(x − 21), so x = 42.
+  Louis’s 28 steps take him as long as 14 steps take Pierre, so Louis is on the escalator for 2/3 of Pierre’s time and
+  it carries him 2/3 as far. But it carries him 7 steps fewer, since he climbs 7 more: these 7 steps are one third of
+  what it carries Pierre, 21 steps. The escalator has 21 + 21 = 42 steps.
 official: "42 marches."

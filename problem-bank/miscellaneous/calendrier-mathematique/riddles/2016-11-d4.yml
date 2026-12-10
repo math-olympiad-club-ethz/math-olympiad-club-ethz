@@ -9,6 +9,8 @@ en: >-
   What is the smallest value that the sum (a + b + c + d)^{2} + (e + f + g + h)^{2} can take?
 answer: "34"
 why: >-
-  The eight numbers add up to 8, so the two sums are s and 8 − s, and s^{2} + (8 − s)^{2} = 2(s − 4)^{2} + 32. No
-  four of the numbers add up to 4, but 13 − 7 − 5 + 2 = 3 does, so the minimum is 3^{2} + 5^{2} = 34.
+  The eight numbers add up to 8, so the two sums are s and 8 − s, and s^{2} + (8 − s)^{2} = 2(s − 4)^{2} + 32. The sum
+  with 13 in it is 4 only if its three other numbers add up to −9, an odd number: but three odd ones give −15, and one
+  odd and two even ones at least −7 − 2 + 2 = −7. The next best is s = 3 = 13 − 7 − 5 + 2, so the minimum is 3^{2} +
+  5^{2} = 34.
 official: "34."

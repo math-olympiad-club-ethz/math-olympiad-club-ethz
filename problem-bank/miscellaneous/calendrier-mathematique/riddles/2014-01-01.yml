@@ -8,6 +8,6 @@ en: >-
   How many numbers between 10 and 99 have the property that their units digit is greater than their tens digit?
 answer: "36"
 why: >-
-  With tens digit d, the units digit can be any of d + 1, ..., 9: 8 numbers for d = 1, 7 for d = 2, and so on down
-  to 1 for d = 8 (the number 89). In all 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 36.
+  Such a number is a choice of two different digits from 1 to 9, written with the smaller one first; 0 cannot appear,
+  since the tens digit is not 0 and the units digit is larger. There are (9 × 8)/2 = 36 such choices.
 official: "36."

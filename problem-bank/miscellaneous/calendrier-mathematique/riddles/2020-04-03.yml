@@ -9,6 +9,6 @@ en: >-
   integers. What is the value of x + y?
 answer: "x + y = 15 (x = 13, y = 2)"
 why: >-
-  The angles add up to 180°, so 8x + 13y = 130. Then 13y ≤ 122 and 130 − 13y is a multiple of 8, which leaves only
-  y = 2 and x = 13 (the angles are 71°, 59° and 50°).
+  The angles add up to 180°, so 8x + 13y = 130. As 130 = 13 × 10, this reads 8x = 13(10 − y): x is a positive multiple
+  of 13 with 8x < 130, so x = 13, then 10 − y = 8 and y = 2 (the angles are 71°, 59° and 50°).
 official: "x + y = 15."

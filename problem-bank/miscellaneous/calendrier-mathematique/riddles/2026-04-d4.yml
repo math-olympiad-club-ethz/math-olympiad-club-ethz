@@ -9,8 +9,9 @@ en: >-
   already know that O = 0. What is the result of the addition?
 answer: "MONEY = 10652 (9567 + 1085)"
 why: >-
-  The sum is below 20000, so M = 1. In the thousands, S + 1 (plus any carry) must give 10, which forces S = 9 and no
-  carry from the hundreds, where E + 0 + carry = N: so N = E + 1. In the tens, N + R + carry = E + 10 then gives R = 8
-  with a carry from the units, so D + E = 10 + Y ≥ 12 with digits from 2 to 7: only E = 5, N = 6, D = 7, Y = 2 work,
-  and 9567 + 1085 = 10652.
+  The sum is below 20000, so M = 1, and the thousands give S + 1 + carry = 10. The hundreds, E + 0 + carry = N, send
+  no carry on (that would need E = 9 and N = 0, the digit of O), so S = 9, and N = E + 1 as N ≠ E. The tens, N + R +
+  carry = E + 10, then give R + carry = 9, so R = 8 (9 is taken) with a carry from the units: D + E = 10 + Y ≥ 12,
+  with digits from 2 to 7. As D ≤ 7, E is 5 or 6, and E = 6 would make N = 7 and D at most 5; so E = 5, N = 6, D = 7
+  and Y = 2: 9567 + 1085 = 10652.
 official: "MONEY = 10 652."

@@ -11,7 +11,8 @@ en: >-
   the same moment as the train. How long is the tunnel?
 answer: "250 m"
 why: >-
-  Call the length of the tunnel 2l; the cow can only be in the half nearer the train. Running towards the train it
-  covers l − 5 m while the train covers 3000 m; running away it covers l + 5 m while the train covers 3000 + 2l m.
-  So (l − 5)/(l + 5) = 3000/(3000 + 2l), which gives l(l − 5) = 15000, l = 125, and the tunnel is 250 m long.
+  Call the length of the tunnel 2l; the cow can only be in the half nearer the train. Running towards the train, it
+  covers l − 5 m while the train covers the 3000 m to the tunnel. Running away, it is by then 10 m from the far end,
+  and covers them while the train goes through the tunnel, 2l m. Both ratios are the ratio of the speeds: 3000/(l − 5)
+  = 2l/10, so l(l − 5) = 15000 = 125 × 120, l = 125 and the tunnel is 250 m long.
 official: "250 m."

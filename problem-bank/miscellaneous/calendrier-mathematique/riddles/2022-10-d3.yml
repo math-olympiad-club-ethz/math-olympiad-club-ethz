@@ -6,9 +6,8 @@ fr: >-
 en: "Each number is the sum of the values of the symbols in its row or column. What is x?"
 answer: "34"
 why: >-
-  The first row, four circles, gives a circle 10, and the second, two circles and two triangles, a triangle 6. Rows 3
-  and 4 then give square + trapezium = 15 and square + 2 trapeziums = 23, so a trapezium is 8. The first column holds
-  two circles, a triangle and a trapezium: x = 10 + 10 + 6 + 8 = 34.
+  The four row sums together count every symbol of the grid once, and so do the four column sums: 40 + 32 + 31 + 29 =
+  132 = x + 35 + 31 + 32, so x = 132 − 98 = 34.
 official: "34."
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 156"><line x1="12" y1="30" x2="12" y2="150"

@@ -9,8 +9,8 @@ en: >-
   semicircle?
 answer: "3/4"
 why: >-
-  Fix the first point A and let x and y be the angles from A to the other two points, measured anticlockwise, each
-  equally likely to be anything from 0° to 360°. The three points share no semicircle exactly when 180° < y < 180°
-  + x (if x ≤ 180°) or x − 180° < y < 180° (if x ≥ 180°): in the 360° by 360° square of all pairs (x, y), these
-  pairs fill two triangles that cover a quarter of it, so the probability is 3/4.
+  The three points share a semicircle exactly when one of them leads, meaning that the two others lie in the
+  half-circle that starts at it and runs clockwise. For a given point this has probability 1/2 × 1/2 = 1/4, and two
+  points cannot both lead (if B is less than half a turn after A, then A is more than half a turn after B), so the
+  probability is 3 × 1/4 = 3/4.
 official: "3/4."

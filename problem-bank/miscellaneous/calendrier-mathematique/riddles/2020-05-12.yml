@@ -11,6 +11,7 @@ en: >-
   root of N?
 answer: "34 (N = 1156)"
 why: >-
-  Adding 3 to every digit adds 3333. If N = a^{2} and N + 3333 = b^{2} with b < 100, then (b − a)(b + a) = 3333 =
-  33 × 101, so b = 67 and a = 34: N = 1156 and 4489 = 67^{2}.
+  Adding 3 to every digit adds 3333 and leaves a four-digit number. If N = a^{2} and N + 3333 = b^{2}, then (b − a)(b
+  + a) = 3333 = 3 × 11 × 101 with b < 100. The prime 101 divides the larger factor b + a, which is less than 200, so b
+  + a = 101 and b − a = 33: a = 34, N = 1156 and 4489 = 67^{2}.
 official: "34."

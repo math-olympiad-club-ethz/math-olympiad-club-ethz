@@ -5,9 +5,10 @@ fr: "Si le carré fait 1 m de côté, quelle est l’aire de la région colorié
 en: "If the square has side 1 m, what is the area of the shaded region?"
 answer: "1/2 m^{2}"
 why: >-
-  The circle through the corners has radius √(2)/2 m and area π/2 m^{2}, so the two shaded caps outside the square
-  make (π/2 − 1)/2 = π/4 − 1/2 m^{2}. Inside the square the shaded part is the square minus a quarter disc of radius 1
-  m, 1 − π/4 m^{2}. The total is 1/2 m^{2}.
+  The diagonal joining the two ends of the arc cuts the circle in half: the half disc on the shaded side has radius
+  √(2)/2 m and area π/4 m^{2}, exactly like the quarter disc of radius 1 m. Take away from both the piece they share,
+  between the diagonal and the arc: what is left of the half disc is the shaded region, and what is left of the
+  quarter disc is a triangle, half the square. So the shaded area is 1/2 m^{2}.
 official: "π/4 − 1/2 + 1 − π/4 = 1/2 m^{2}."
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><path class="shade" d="M30,30 A70.71,70.71 0 0 1

@@ -9,6 +9,6 @@ en: >-
   is the value of the product abc?
 answer: "abc = 720"
 why: >-
-  Adding the three equations gives ab + bc + ca = 242, so bc = 90, ca = 80 and ab = 72. Then (abc)^{2} = 90 × 80 ×
-  72 = 518400 = 720^{2}.
+  Adding the three equations gives ab + bc + ca = 242, so bc = 90, ca = 80 and ab = 72. Then (abc)^{2} = (9 × 10) × (8
+  × 10) × (8 × 9) = (8 × 9 × 10)^{2}, so abc = 720.
 official: "abc = 720."

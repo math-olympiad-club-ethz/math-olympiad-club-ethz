@@ -7,6 +7,6 @@ fr: >-
 en: "How many rectangles are there whose sides all have whole-number lengths and whose area is twice their perimeter?"
 answer: "3: 5 × 20, 6 × 12 and 8 × 8"
 why: >-
-  With sides a ≤ b, ab = 4(a + b) gives b(a − 4) = 4a, so a > 4, and ab ≤ 8b gives a ≤ 8. Then a = 5, 6, 7 and 8 give
-  b = 20, 12, 28/3 and 8.
+  With sides a and b, ab = 4(a + b) can be written (a − 4)(b − 4) = 16. Both factors are greater than −4, so they are
+  not both negative, and 16 = 1 × 16 = 2 × 8 = 4 × 4 gives the three rectangles 5 × 20, 6 × 12 and 8 × 8.
 official: "Ainsi, il y a trois rectangles possibles."

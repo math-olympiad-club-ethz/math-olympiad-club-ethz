@@ -5,8 +5,10 @@ fr: "Considérons les trois carrés suivants : quelle est la valeur de x + y + z
 en: "Consider the following three squares: what is the value of x + y + z?"
 answer: "90°"
 why: >-
-  With squares of side 1, z = 45° (its line is a diagonal of a square), and x and y have tangents 1/3 and 1/2.
-  Then tan(x + y) = (1/3 + 1/2)/(1 − 1/6) = 1, so x + y = 45° too.
+  On squared paper take O = (0, 0), P = (2, 1) and Q = (1, 3): OP makes the angle y with the horizontal axis (1 up for
+  2 across) and OQ the angle x with the vertical axis (1 across for 3 up). PQ goes 1 back and 2 up, which is OP turned
+  by a quarter-turn, so OPQ is a right isosceles triangle and the angle POQ is 45°: y + 45° + x = 90°. As z = 45° (its
+  line is a diagonal of a square), x + y + z = 90°.
 official: "x + y + z = 90°."
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 84"><polygon points="10,12 190,12 190,72 10,72"

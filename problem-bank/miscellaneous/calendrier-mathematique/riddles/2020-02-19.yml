@@ -9,8 +9,9 @@ en: >-
   its midpoint, what is the coloured area?
 answer: "2 cm^{2}"
 why: >-
-  The disc of centre C loses two lenses; each is twice a quarter disc minus a right-angled triangle of legs 1,
-  that is 2(π/4 − 1/2) = π/2 − 1 cm^{2}. What is left is π − 2(π/2 − 1) = 2 cm^{2}.
+  Cut the coloured region along the horizontal diameter of the circle of centre C. Above it is a half disc; below it
+  is the 2 × 1 rectangle between that diameter and [AB], minus two quarter discs centred at its corners A and B. The
+  half disc has exactly the area of the two quarter discs, so the coloured area is that of the rectangle, 2 cm^{2}.
 official: "2 cm^{2}."
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 185"><path class="shade" d="M55 85 A45 45 0 0 1 145 85

@@ -11,7 +11,8 @@ en: >-
   coordinates (3, 1)?
 answer: "3/4"
 why: >-
-  The points as far from the origin as from (3, 1) form the line 6x + 2y = 10, that is y = 5 − 3x, which cuts the
-  rectangle into two trapeziums. The one on the side of the origin has parallel sides 5/3 and 4/3 and height 1, so
-  its area is 3/2 out of the rectangle’s 2: the probability is 3/4.
+  The points as far from the origin as from (3, 1) form the perpendicular bisector of the segment joining them: a
+  steep line (slope −3) through its midpoint (3/2, 1/2), which is at mid-height of the rectangle. It crosses the top
+  and bottom sides, so the part on the origin’s side is a trapezium of height 1 whose width at mid-height is 3/2: its
+  area is 3/2 out of the rectangle’s 2, and the probability is 3/4.
 official: "3/4."

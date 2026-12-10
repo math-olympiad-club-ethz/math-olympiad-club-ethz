@@ -11,7 +11,8 @@ en: >-
   what was left before. How many fish had I bought?
 answer: "10 fish"
 why: >-
-  The three large fish are 35 % of the weight and the three small ones 5/13 of the remaining 65 %, that is 25 %,
-  so the medium fish make up 40 %. Each medium fish weighs more than a small one (25/3 ≈ 8.3 % on average) and
-  less than a large one (35/3 ≈ 11.7 % on average), which forces 4 medium fish: 3 + 4 + 3 = 10.
+  The three large fish are 35 % of the weight and the three small ones 5/13 of the remaining 65 %, that is 25 %, so
+  the medium fish, say m of them, make up 40 %. A medium fish is heavier than every small one and lighter than every
+  large one, so three medium fish of average weight, 120/m % of the total, weigh more than 25 % and less than 35 %:
+  only m = 4 fits (30 %), and 3 + 4 + 3 = 10.
 official: "10 poissons."

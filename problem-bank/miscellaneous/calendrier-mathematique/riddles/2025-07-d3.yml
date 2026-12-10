@@ -9,5 +9,7 @@ en: >-
   Mila teaches a class of 15 students. Marking the exams, she finds that the marks of everyone except Paul average 16.
   Taking Paul’s mark into account, the average is 16.2. What is Paul’s mark?
 answer: "19"
-why: "The other 14 marks add up to 14 × 16 = 224 and all 15 to 15 × 16.2 = 243, so Paul’s mark is 243 − 224 = 19."
+why: >-
+  Paul’s mark lifts the average of the 15 students from 16 to 16.2: on top of 16, it brings 0.2 for each of the 15,
+  that is 3. So Paul’s mark is 16 + 3 = 19.
 official: "Par conséquent, Paul a obtenu 19 à l’examen."

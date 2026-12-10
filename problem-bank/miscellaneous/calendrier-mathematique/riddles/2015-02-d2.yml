@@ -11,7 +11,7 @@ en: >-
   languages?
 answer: "30 employees"
 why: >-
-  If b employees speak both, they are 3/8 of the Spanish speakers and 3/5 of the French speakers, who are
-  therefore 8b/3 and 5b/3. Counting everyone once, 8b/3 + 5b/3 − b = 10b/3 = 100, so b = 30 (80 speak Spanish and
-  50 French).
+  Those who speak both are 3/8 of the Spanish speakers and 3/5 of the French speakers: if they are 3 parts, the
+  Spanish speakers are 8 parts and the French speakers 5. Counting everyone once, 8 + 5 − 3 = 10 parts make the 100
+  employees, so a part is 10 employees and 30 speak both (80 speak Spanish and 50 French).
 official: "30 personnes."

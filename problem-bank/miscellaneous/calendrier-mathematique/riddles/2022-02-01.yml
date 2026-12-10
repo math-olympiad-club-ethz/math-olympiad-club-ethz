@@ -9,6 +9,6 @@ en: >-
   What is the value of BC/CA?
 answer: "√(15)/5 = √(3/5), about 0.77"
 why: >-
-  Take PB = 1, PC = 2 and PA = 3, so AB = 4. With the right angle C at the origin, A = (a, 0) and B = (0, b), the
-  point P, a quarter of the way from B to A, is (a/4, 3b/4), so PC = 2 gives a^{2} + 9b^{2} = 64, while AB = 4 gives
-  a^{2} + b^{2} = 16. Hence b^{2} = 6, a^{2} = 10 and BC/CA = √(6/10) = √(15)/5.
+  Take PB = 1, PC = 2 and PA = 3, so AB = 4. The midpoint M of the hypotenuse is 2 away from C, like P, so the foot H
+  of the height from C is the midpoint of [MP]: as MB = 2 and PB = 1, H is 1.5 from B and 2.5 from A. Then BC^{2} = BH
+  × BA = 6 and CA^{2} = AH × AB = 10, so BC/CA = √(6/10) = √(15)/5.

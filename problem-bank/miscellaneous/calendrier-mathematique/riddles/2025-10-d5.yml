@@ -9,6 +9,7 @@ en: >-
   largest possible product of the two numbers?
 answer: "21605 (5 × 4321)"
 why: >-
-  Whatever the one-digit number, the product is largest with the other four digits in decreasing order. The five cases
-  give 1 × 5432 = 5432, 2 × 5431 = 10862, 3 × 5421 = 16263, 4 × 5321 = 21284 and 5 × 4321 = 21605.
+  Whatever the one-digit number, the product is largest with the other four digits in decreasing order. With 1, 2 or 3
+  it stays below 3 × 6000 = 18000. That leaves 4 × 5321 = 20000 + 4 × 321 and 5 × 4321 = 20000 + 5 × 321, which is the
+  larger: 21605.
 official: "La réponse est 21 605."

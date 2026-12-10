@@ -12,5 +12,6 @@ en: >-
 answer: "4 km/h"
 why: >-
   From that point, it covers the remaining 58 % of the way with the current in the time it would cover 42 % against
-  it, so (25 + v)/(25 − v) = 58/42. Then 42(25 + v) = 58(25 − v) gives 100v = 400 and v = 4 km/h.
+  it, so the speeds 25 + v and 25 − v are in the ratio 58 to 42. They add up to 50, and 58 and 42 add up to 100, so
+  they are 29 and 21 km/h: v = 4 km/h.
 official: "La réponse est v = 4 km/h."

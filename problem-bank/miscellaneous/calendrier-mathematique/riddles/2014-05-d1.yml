@@ -9,6 +9,8 @@ en: >-
   2; a ⊗ b = b ⊗ a; (a ⊗ (a + b))/(a ⊗ b) = (a + b)/b. Find the value of 8 ⊗ 5.
 answer: "120"
 why: >-
-  Use the third rule down the chain 8, 5, 3, 2, 1, as in Euclid’s algorithm: 8 ⊗ 5 = (8/3)(5 ⊗ 3), 5 ⊗ 3 = (5/2)(3
-  ⊗ 2), 3 ⊗ 2 = 3(2 ⊗ 1), 2 ⊗ 1 = 2(1 ⊗ 1) and 1 ⊗ 1 = 3. So 8 ⊗ 5 = (8/3) × (5/2) × 3 × 2 × 3 = 120.
+  Dividing the third rule by a gives (a ⊗ (a + b))/(a(a + b)) = (a ⊗ b)/(ab): the quotient of a ⊗ b by ab does not
+  change when one number is added to the other or, read backwards and with the second rule, when the smaller is
+  subtracted from the larger. From (8, 5) down through (5, 3), (3, 2), (2, 1) to (1, 1), this quotient stays equal to
+  (1 ⊗ 1)/1 = 3, so 8 ⊗ 5 = 3 × 40 = 120.
 official: "120."

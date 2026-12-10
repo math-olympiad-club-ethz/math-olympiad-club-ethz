@@ -9,9 +9,9 @@ en: >-
   length of the segment PC?
 answer: "1 cm"
 why: >-
-  The angles of a regular pentagon are 108°. The triangle ABC is isosceles, so BCA = 36°, and likewise ABE = 36°, so
-  PBC = 108° − 36° = 72°. The triangle PBC thus has angles 36° at C and 72° at B, hence 72° at P: it is isosceles, and
-  CP = CB = 1 cm.
+  The pentagon is symmetric about its axis through B, and the diagonal AC and the side ED are both perpendicular to
+  that axis, so they are parallel; in the same way, with the axis through A, BE is parallel to CD. So PCDE is a
+  parallelogram, and PC = ED = 1 cm.
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 199.72 163"><path d="M56.2 14.59 L140.76 14.59 L166.89 95.01
   L98.48 144.71 L30.07 95.01 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><line

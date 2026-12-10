@@ -9,6 +9,6 @@ en: >-
   many men and how many women are in the gym?
 answer: "90 women and 120 men"
 why: >-
-  With w women and m men, w + m = 210 and w/2 + m/3 = 85, that is 3w + 2m = 510. Taking away twice the first equation
-  leaves w = 90, so m = 120.
+  If only a third of everybody cycled, 70 bikes would be in use. The 15 extra bikes come from the women, of whom a
+  half cycle instead of a third: a sixth of the women is 15, so there are 90 women and 120 men (45 + 40 = 85 bikes).
 official: "le nombre de femmes est 90, le nombre d’hommes est 120."

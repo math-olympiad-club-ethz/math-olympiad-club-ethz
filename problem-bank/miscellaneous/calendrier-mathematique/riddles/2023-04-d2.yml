@@ -12,6 +12,7 @@ en: >-
   and they agree to bury the money that remains. Which pirates received the same amount of money?
 answer: "Abel, Daniel and Éloïse (an eighth of the treasure each)"
 why: >-
-  Out of a treasure S, Abel takes S/8, leaving 7S/8; Betti takes 7S/48, leaving 35S/48; Clélia 5S/48, leaving 5S/8;
-  Daniel S/8, leaving S/2; and Éloïse S/8.
+  Count the treasure as 48 coins. Abel takes 6, leaving 42; Betti takes 7, leaving 35; Clélia takes 5, leaving 30;
+  Daniel takes 6, leaving 24; and Éloïse takes 6. Abel, Daniel and Éloïse have 6 coins of the 48 each, an eighth of
+  the treasure.
 official: "Abel, Daniel et Éloïse ont la même somme d’argent."

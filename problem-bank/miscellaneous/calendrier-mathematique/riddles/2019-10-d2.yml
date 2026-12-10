@@ -5,6 +5,6 @@ fr: "Calculer la somme de tous les nombres palindromes à 3 chiffres."
 en: "Work out the sum of all three-digit palindromes."
 answer: "49500"
 why: >-
-  A three-digit palindrome is aba = 101a + 10b, with a from 1 to 9 and b from 0 to 9. Over the 90 of them, the a’s
-  add up to 10 × 45 and the b’s to 9 × 45, so the sum is 101 × 450 + 10 × 405 = 49500.
+  Pair the palindrome aba with the one whose digits are 10 − a, 9 − b, 10 − a: the two add up to 101 × 10 + 10 × 9 =
+  1100. The 90 palindromes (a from 1 to 9, b from 0 to 9) form 45 such pairs, so their sum is 45 × 1100 = 49500.
 official: "49 500."

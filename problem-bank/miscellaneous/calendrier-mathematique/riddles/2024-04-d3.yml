@@ -7,6 +7,7 @@ fr: >-
 en: "A is the smallest positive integer such that 10 × A is a perfect square and 4 × A is a perfect cube. What is A?"
 answer: "250"
 why: >-
-  10A being a square forces A = 10y^{2}, and 4A being a cube forces A = 2n^{3}. Then n^{3} = 5y^{2}, whose smallest
-  solution is n = y = 5, so A = 250: 10A = 50^{2} and 4A = 10^{3}.
+  Only the primes 2 and 5 are needed in A. 10A is a square when their two exponents are odd, and 4A is a cube when the
+  exponent of 2, plus 2, and the exponent of 5 are multiples of 3: the smallest choices are 1 and 3. So A = 2 × 5^{3}
+  = 250, with 10A = 50^{2} and 4A = 10^{3}.
 official: "La réponse est 250."

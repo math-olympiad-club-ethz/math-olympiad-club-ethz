@@ -9,6 +9,6 @@ en: >-
   starting 2000 euros is there at the end?
 answer: "93.75 %"
 why: >-
-  Adding 25 % multiplies the amount by 1.25 and taking 25 % off multiplies it by 0.75: 1.25 × 0.75 = 0.9375, so 93.75
-  % is left (2500 euros, then 1875 euros).
+  Adding 25 % multiplies the amount by 1 + 1/4 and taking 25 % off multiplies it by 1 − 1/4: (1 + 1/4)(1 − 1/4) = 1 −
+  1/16. A sixteenth, 6.25 %, is lost, so 93.75 % is left (2500 euros, then 1875 euros).
 official: "Il nous reste donc 1875 euros, soit 1875/2000 × 100 = 93,75 % de 2000 euros."

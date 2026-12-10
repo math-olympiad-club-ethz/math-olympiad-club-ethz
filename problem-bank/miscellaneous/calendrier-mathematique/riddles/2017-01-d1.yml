@@ -10,7 +10,7 @@ en: >-
   possible to write 2017 as the sum of at least two consecutive positive odd numbers?
 answer: "No"
 why: >-
-  As 2017 is odd, the number of terms must be odd, and pairing the terms around the middle one, c, shows that the
-  sum is (number of terms) × c. Since 2017 is prime, at least two terms would mean 2017 terms around c = 1, which
-  reaches negative numbers.
+  The sum of the first m odd numbers is m^{2}, so a run of consecutive positive odd numbers adds up to a difference of
+  two squares, m^{2} − n^{2} = (m − n)(m + n), where m − n is the number of terms (64 = 10^{2} − 6^{2}). With at least
+  two terms both factors are at least 2, which is impossible for 2017, a prime number.
 official: "Non."

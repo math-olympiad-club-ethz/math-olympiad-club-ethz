@@ -9,6 +9,7 @@ en: >-
   this pentagon has an area of 90 cm^{2}, what is the area of the triangle ECA?
 answer: "42 cm^{2}"
 why: >-
-  The triangle BEC has area 90 − 64 = 26, so E is 6.5 cm from the side BC; being on the perpendicular bisector of
-  BC, it is 4 cm from the line AB. Then area(ECA) = area(ABC) + area(BEC) − area(ABE) = 32 + 26 − 16 = 42.
+  The diagonals AC and AE cut the pentagon into three triangles. ACD is half the square: 32. ABE has base AB = 8 and
+  height 4, since E, at the same distance from B and C, is 4 cm from the line AB: 16. What is left is ECA: 90 − 32 −
+  16 = 42.
 official: "42 cm^{2}."

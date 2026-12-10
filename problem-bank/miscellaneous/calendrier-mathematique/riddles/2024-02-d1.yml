@@ -9,9 +9,10 @@ en: >-
   have the same sum? Two placements that differ only by a rotation or a reflection of the triangle count as one.
 answer: "4"
 why: >-
-  Each corner lies on two sides, so three times the side sum is 21 plus the sum of the corners: the corners add up to
-  6, 9, 12 or 15. Each case allows one placement only: corners 1, 2, 3 with 6, 4, 5 between them (sides of 9); corners
-  1, 3, 5 with 6, 2, 4 (10); corners 2, 4, 6 with 5, 1, 3 (11); corners 4, 5, 6 with 3, 1, 2 (12).
+  On each side, the middle number minus the opposite corner equals the side sum minus the sum of the three corners:
+  the same difference for the three sides. So the six digits form three pairs with the same difference, which only
+  1-4, 2-5, 3-6 and 1-2, 3-4, 5-6 do, and the corners take either the three smaller or the three larger numbers of the
+  pairs: 2 × 2 = 4 placements, with side sums 9, 12, 10 and 11.
 official: "4 solutions possibles."
 figure: >-
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 164"><line x1="107.51" y1="30.99" x2="129.49" y2="69.01"

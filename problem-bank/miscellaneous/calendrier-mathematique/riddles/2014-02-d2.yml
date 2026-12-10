@@ -10,7 +10,7 @@ en: >-
   sum of the numbers in each pair is the same. Which number was not chosen?
 answer: "−5"
 why: >-
-  Only 0 and −4 are even, so the three pairs cannot all have an odd sum (each would need an even number): all sums
-  are even, 0 and −4 are paired together, and the common sum is −4. The other pairs are −9 and 5, −1 and −3, which
-  leaves −5.
+  Three pairs with the same sum: the six chosen numbers add up to a multiple of 3. The seven numbers add up to −17,
+  and removing one of them leaves a multiple of 3 only if it is −5, which leaves −12. Each pair then has sum −4: −9
+  and 5, 0 and −4, −1 and −3.
 official: "−5."

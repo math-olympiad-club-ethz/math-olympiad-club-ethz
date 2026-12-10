@@ -11,7 +11,7 @@ en: >-
   What is the initial population of the town?
 answer: "2401 people"
 why: >-
-  If the populations are a^{2}, b^{2} + 1 and c^{2}, then (c − a)(c + a) = 200, with both factors even, which
-  gives a = 49, 23 or 5. Only a = 49 also makes a^{2} + 99 a square (49^{2} + 99 = 50^{2}), so the town had 49^{2}
-  = 2401 people.
+  If the populations are a^{2}, b^{2} + 1 and c^{2}, the second increase says c^{2} − b^{2} = 101, which is prime: so
+  c − b = 1 and c + b = 101, that is b = 50 and c = 51. The town had 50^{2} + 1 − 100 = 2401 people, which is indeed a
+  square, 49^{2}.
 official: "2401 personnes."

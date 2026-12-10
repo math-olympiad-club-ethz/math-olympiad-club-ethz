@@ -12,7 +12,6 @@ en: >-
   of the numbers in each column. Can you fill in the second row so as to get 6 different differences?
 answer: "No"
 why: >-
-  Six different differences would be 0, 1, 2, 3, 4 and 5: three of them odd. A difference is odd exactly when its
-  column holds an odd and an even number; if k odd numbers of the second row stand under even ones, then k even
-  numbers stand under odd ones, so there are 2k odd differences, never 3.
+  Six different differences would be 0, 1, 2, 3, 4 and 5, whose sum 15 is odd. But a difference |a − b| has the parity
+  of a + b, so the sum of the six differences has the parity of the sum of the two rows, 21 + 21 = 42, which is even.
 official: "Non."

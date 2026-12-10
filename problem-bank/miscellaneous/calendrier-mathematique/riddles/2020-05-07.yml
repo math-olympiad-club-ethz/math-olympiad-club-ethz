@@ -9,7 +9,8 @@ en: >-
   small one. The two circles therefore meet at two points. Find the distance between these two points.
 answer: "√(15)/2 cm (about 1.94 cm)"
 why: >-
-  Let O and C be the centres of the large and the small circle and P a meeting point: triangle OCP has sides OC =
-  OP = 2 and CP = 1, so its area is √(15)/4 and P is at distance √(15)/4 from the line (OC). The two points are
-  symmetric about (OC), hence √(15)/2 cm apart.
+  Let C be the centre of the small circle, D the point of the large circle opposite C, and P a meeting point. Since
+  [CD] is a diameter of the large circle, triangle CPD is right-angled at P, with CP = 1 and CD = 4, so PD = √(15),
+  and P is at distance CP × PD/CD = √(15)/4 from the line (CD). The two points are symmetric about (CD), hence √(15)/2
+  cm apart.
 official: "√(15)/2 cm."

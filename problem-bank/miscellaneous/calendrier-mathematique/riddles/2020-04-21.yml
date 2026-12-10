@@ -9,6 +9,7 @@ en: >-
   and m is the number of − signs, what is p − m?
 answer: "p − m = −1"
 why: >-
-  The last three terms must add up to 100 − 123 = −23, and the only choice of signs that does it is −45 − 67 + 89:
-  123 − 45 − 67 + 89 = 100. So p = 1 and m = 2.
+  The last three terms must contribute 100 − 123 = −23. With three + signs they would give 45 + 67 + 89 = 201, and
+  changing the sign of a term t lowers this by 2t, so the terms that take a − add up to (201 + 23)/2 = 112: they can
+  only be 45 and 67. So 123 − 45 − 67 + 89 = 100, with p = 1 and m = 2.
 official: "p − m = −1."

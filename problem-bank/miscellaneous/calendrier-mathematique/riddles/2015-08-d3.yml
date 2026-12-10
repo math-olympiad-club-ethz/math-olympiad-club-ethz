@@ -8,6 +8,6 @@ en: >-
   Find the smallest positive integer N such that exactly 25 integers x satisfy the inequality 2 ≤ N/x ≤ 5.
 answer: "N = 80"
 why: >-
-  For N > 0 the inequality forces x > 0 and means N/5 ≤ x ≤ N/2. For N = 80 that is 16 ≤ x ≤ 40, exactly 25
-  integers, while for every smaller N the interval holds at most 24 of them (for N = 79, x runs from 16 to 39).
+  For N > 0 the inequality forces x > 0 and means N/5 ≤ x ≤ N/2, an interval of length 3N/10. To hold 25 integers it
+  must be at least 24 long, so N ≥ 80; and for N = 80 it is 16 ≤ x ≤ 40, exactly 25 integers.
 official: "80."

@@ -11,7 +11,7 @@ en: >-
   largest are 48 and 51. What is the value of e?
 answer: "e = 55/2 = 27.5"
 why: >-
-  The two smallest sums are a + b = 32 and a + c = 36, the two largest d + e = 51 and c + e = 48. Then a + d = 36
-  + 51 − 48 = 39 > 37, so the third smallest is b + c = 37, and 2e = 2(c + e) − (a + c) − (b + c) + (a + b) = 96 −
-  36 − 37 + 32 = 55.
+  The two smallest sums are a + b = 32 and a + c = 36, the two largest d + e = 51 and c + e = 48. Then a + d = 36 + 51
+  − 48 = 39 > 37, so the third smallest is b + c = 37. Now 2c = (a + c) + (b + c) − (a + b) = 36 + 37 − 32 = 41, so c
+  = 20.5 and e = 48 − 20.5 = 27.5.
 official: "e = 55/2."

@@ -6,7 +6,7 @@ fr: >-
 en: "What is the smallest positive multiple of 1998 whose only digits are 0 and 3?"
 answer: "3333333330 (= 1998 × 1668335)"
 why: >-
-  The number must be even, so it ends in 0, and dividing it by 3 gives a number written with 0s and 1s that must
-  be a multiple of 9 (1998 = 2 × 27 × 37): it needs at least nine 1s. The smallest candidate, 1111111110, works:
-  3333333330 = 1998 × 1668335.
+  The number must be even, so it ends in 0, and dividing it by 3 gives a number written with 0s and 1s that must be a
+  multiple of 9 (1998 = 2 × 27 × 37): it needs at least nine 1s. The smallest candidate, 1111111110, works, since it
+  is also a multiple of 37: 111 = 3 × 37 and 111111111 = 111 × 1001001. The answer is 3333333330 = 1998 × 1668335.
 official: "3 333 333 330."

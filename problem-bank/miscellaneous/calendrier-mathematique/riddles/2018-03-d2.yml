@@ -13,10 +13,10 @@ en: >-
   are registered in each discipline?
 answer: "25 in athletics, 27 in swimming and 33 in cycling"
 why: >-
-  Call x, y, z the members doing only athletics, only swimming, only cycling, and u, v, w those doing athletics
-  and swimming, swimming and cycling, athletics and cycling. The three takings add up to 49(x + y + z) + 80(u + v
-  + w) = 4039, which with the 78 members gives u + v + w = 7. Then 49x = 1198 − 40(7 − v) forces v = 4 and x = 22,
-  and in the same way w = 1, y = 21, u = 2 and z = 28: athletics has 22 + 2 + 1 = 25 members, swimming 21 + 2 + 4
-  = 27 and cycling 28 + 4 + 1 = 33.
+  A discipline with n members, a of whom do nothing else, takes 49a + 40(n − a) = 40n + 9a euros with a ≤ n: so n lies
+  between the takings divided by 49 and the takings divided by 40, and the takings minus 40n is a multiple of 9.
+  Athletics: n is from 25 to 29, and 1198 − 40 × 25 = 198 = 9 × 22. Swimming: n is from 26 to 31, and 1269 − 40 × 27 =
+  189 = 9 × 21. Cycling: n is from 33 to 39, and 1572 − 40 × 33 = 252 = 9 × 28; in each range no other n works, since
+  moving n by less than 9 changes 40n by a number that is not a multiple of 9.
 official: >-
   25 membres pratiquant l'athlétisme, 27 membres pratiquant la natation et 33 membres pratiquant le cyclisme.

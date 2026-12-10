@@ -13,7 +13,8 @@ en: >-
   have scored in the 10th game?
 answer: "28 points"
 why: >-
-  Her ten scores add up to 10 × 18 = 180, so the 10th is 180 − 68 − S = 112 − S, where S is the total of the first
-  five games. The average after nine games beats the one after five when (S + 68)/9 > S/5, that is 4S < 340, so S
-  ≤ 84 and the 10th game brought at least 28 points (for instance after 17, 17, 17, 17 and 16).
+  Games 6 to 9 brought 68 points, an average of 17. The average after nine games lies between the average of the first
+  five and this 17, so it is above the average of the first five exactly when that average is below 17: the first five
+  games total at most 84 points. The ten scores add up to 10 × 18 = 180, so the 10th game brought at least 180 − 68 −
+  84 = 28 points (for instance after 17, 17, 17, 17 and 16).
 official: "28 points."
