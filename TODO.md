@@ -107,10 +107,33 @@ How to read this list: one idea per step, in order. Each step has a nickname, wh
 - [ ] **Two source links to judge** (2026-11-24). The link of 0039 is the full text of the IMO Compendium on archive.org, and the link of 0084 a copy of Atiyah and Macdonald's book on a university page: both books are in copyright. To stop linking a host, add it to `NOT_LINKED` in `sources.py` (the next address of the line is then taken); or put another address first in the header.
 - Shared **appendix of reusable results** (`problem-bank/appendix/`, see problem-bank/README.md, "Shared results"), follow-ups:
   - [ ] Gauss's Lemma (I, II, III) is cited by name in 0035 and 0041 but never stated or proved anywhere: a candidate result for the library (a human writes it).
+  - [ ] **L'Hôpital's rule** (2026-12-01, at Antoine's request): an AI-written shared result, `problem-bank/seminar_antoine_problems_solutions/appendix/lhopital-rule.tex`. Theorem: the \( \liminf \)/\( \limsup \) chain, as for Stolz–Cesàro, in case (a) (the denominator tends to an infinity, no hypothesis on the numerator) and case (b) (0/0), at a finite or infinite end, with the limit form \( L \in \left[-\infty;+\infty\right] \) as a corollary. Lemma: Cauchy's mean value theorem, with Antoine's proof from 0112's footnote. Two proofs after a shared start: an auxiliary function (\( p-Nq \) decreasing), and the Stolz–Cesàro theorem. Review it; it enters `problem-bank/appendix/` with Differential inequalities 7, which cites its case (a). Then 0013, 0092, 0093 and 0096, which use L'Hôpital's rule, could cite it (0013's hypotheses are not checked where it is used: review of 2026-11-30), and 0112 could cite the lemma instead of its footnote.
   - [ ] Candidates found inside solutions (could become shared results): 0049 (injective continuous => monotone; periodic point => fixed point; iterative square roots), 0030's footnote on Legendre's formula, the two footnotes of `appendix/unipotent-finite-order.tex` (commuting nilpotents; unit + nilpotent), 0070 (uniqueness of base-b expansion; evaluation at a transcendental is injective on N[X]), 0034 (definitions of real powers), 0031 (Simon's factoring identity).
   - [ ] Two results have no proof: `appendix/spectral-mapping-theorem.tex` recalls the theorem without one, and `appendix/gelfond-schneider-theorem.tex` says "Proof not yet written" (0034's known error). Write the proofs, or cite a reference instead.
+  - [ ] **Trigonometry help with proofs** (Antoine's notes): the identities used in competitions, each with its proof. As shared results in `appendix/` (the seminar copy's `trig-identities` sheet could cite them), or as one standalone handout?
+  - [ ] **The generalised (power) mean inequality, with proof** (Antoine's notes, "semaine 6"): see Wikipedia and the videos https://youtu.be/ymKeddX61eA and https://youtu.be/fddgKeguVl4. The `am-gm` tag mentions power means, but no shared result proves the inequality yet.
+- [ ] **Two sources of new problems** (Antoine's notes): Tadashi Tokieda, for more physical and visual problems (they may fit the magic category of `work-in-progress/magic/`, next to hat problems and picture hanging); Martin Gardner, already cited in 0020 and 0056, as a mine for more.
+
+## Miscellaneous — the riddles (`problem-bank/miscellaneous/calendrier-mathematique/`)
+
+Nothing here has been read by a person: every file still says `review: ai` (Antoine, 2026-12-10). What is left is a human reading; a file read goes to `review: human`, set by the person who read it, never by a tool.
+
+- [ ] **Read the riddles and their solutions** (979 files in `riddles/`): for each one the statement shown (`en`, against the French `fr`), the `answer` and its justification (`why`), and the figure when there is one. Sources to compare with: his printed calendar for 2020; for the other years the publisher's samples and the weekly challenges of Images des Mathématiques (links in `problem-bank/README.md`, "The riddles").
+- [ ] **Read the texts of the months** (21 files in `texts/`): the French as printed and its English translation.
+- [x] **Elegance pass with Fable 5.2** (2026-12-10): every riddle was looked at (five agents, then January 2020 again), and 119 of the 979 got a more natural justification; Antoine accepted them all without reading them ("je te fais confiance, écris tout") and only the new texts are kept (only `why` changed; the old ones are in git's history). They are AI-written like the rest, so the reading above covers them too.
+
+What we lack of the calendars: `missing.txt`.
+
+## Problem sets — hints and informal solutions (idea, from Antoine's notes, 2026-12-08)
+
+- [ ] **Four versions of a problem set** instead of the two the Problems page makes today ("Problem set" and "Problem set with solutions"): the problem set; the problem set with hints, printed reversed so that a reader cherry-picks only the hints they want; the problem set with informal solutions (the ideas only); the problem set with the solutions we have now, renamed "semi-formal solutions".
+  - Needs two new optional blocks in the problem files, for example `\begin{hints}` and `\begin{idea}`: `website-code/bank/problems.py` accepts only problem, solution and bibentries, in that order, and anything else never reaches the website.
+  - Then: the environments in `problem-bank/preamble.tex` (where `solution` prints "Solution."), the validator, the PDF cards of the Problems page, and a section of `writing-style.md` on how to write a hint and an idea.
+  - To decide: "reversed" as upside down, or as a shuffled list at the end? And does "semi-formal" rename the label printed in each PDF, or only the name of the version?
 
 ## Website — later
+
+- [ ] **Adam's two ideas still open** (from his video of 2026-12-03, deleted on 2026-12-05 once all else was taken from it). His one sentence in place of the home page's two paragraphs, which Antoine left "for the end": "Every Wednesday evening, students meet to work on olympiad problems together. No experience needed, only some patience." And the next event in one line on the home page, once there are events.
 
 - [ ] Idea (Antoine, 2026-09-22), not now: a **track record** page listing what club members achieved in competitions (IMC, ICMC, …). The 2025 lines about IMC and ICMC were removed from the home page for that reason.
 
