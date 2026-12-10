@@ -1,11 +1,27 @@
 {% extends "base.html" %}
 
 {% block content %}
+<!-- The club's own competitions, the latest first: a folder each in problem-bank/competitions/ (bank/competitions.py), with
+     the paper and an event.yml, whose title and line are shown here. The page links the paper, a PDF that the build
+     compiles (static/competitions/), and the paper with its solutions once the event.yml says solutions: yes. -->
 <section class="sec">
     <h1 class="node lit">Events</h1>
+    {%- if competitions %}
+    <div class="events">
+        {%- for c in competitions %}
+        <article class="item event">
+            <h2>{{ c.title|e }}</h2>
+            <p class="when">{{ c.day }}</p>
+            <p>{{ c.line|e }}</p>
+            <p class="event-files"><a href="{{ url_for('static', filename='competitions/' ~ c.paper) }}" type="application/pdf">Paper</a>{% if c.solutions %}<a href="{{ url_for('static', filename='competitions/' ~ c.solutions) }}" type="application/pdf">Solutions</a>{% endif %}</p>
+        </article>
+        {%- endfor %}
+    </div>
+    {%- else %}
     <div class="prose">
         <p>No event is announced yet.</p>
     </div>
+    {%- endif %}
 </section>
 
 <!-- The competitions we prepare for, one at a time (static/js/carousel.js; without it the row still slides by hand), each

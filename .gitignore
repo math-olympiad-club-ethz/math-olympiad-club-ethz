@@ -72,3 +72,6 @@ website-code/site/*.html
 problem-bank/problems/*.pdf
 problem-bank/appendix/*.pdf
 problem-bank/*.pdf
+# The club's own competitions: the two PDFs of each paper are written by website-code/build.py (bank/competitions.py).
+# (PDFs next to a paper, in problem-bank/competitions/, are not ignored: one may be a figure that the paper needs.)
+website-code/site/static/competitions/

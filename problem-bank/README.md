@@ -13,6 +13,7 @@ appendix/_template.tex          ← copy this to add a shared result
 miscellaneous/calendrier-mathematique/riddles/  ← the riddles of the website's Miscellaneous corner, one file per riddle (see below)
 miscellaneous/calendrier-mathematique/texts/    ← the calendar's texts that open each month, one file per month
 miscellaneous/calendrier-mathematique/missing.txt  ← what we do not have of the calendars
+competitions/<date>-<name>/     ← one of the club's own competitions: its paper <name>.tex and event.yml (see below)
 tags.yml                        ← the ONLY list of allowed tags (areas as a tree, methods, difficulty, origins)
 preamble.tex                    ← shared preamble (author/CI mode with TikZ + biblatex; stitched browser mode)
 references.bib                  ← shared bibliography for \cite
@@ -102,6 +103,15 @@ The texts that open the months are in `texts/`, one file per month (`2020-01.txt
 - Text is plain, with `^{...}` for an exponent and `_{...}` for an index. A figure is one `<svg>` of plain shapes, `stroke="currentColor"`, with no style or colour of its own (`class="shade"` for what the calendar shades): the website colours it in both themes.
 - A riddle is shown as soon as it has no `hold:`. A riddle that a calendar prints again in a later year is kept once only. To check the files: `python3 -m bank.riddles` in `website-code/` (the build runs the same check and stops on an error).
 - Which riddle a day gets is not chosen by anyone: the build mixes them once and for all, and the page takes the one whose turn it is (`website-code/bank/riddles.py`, `site/static/js/riddle.js`).
+
+## The club's own competitions
+
+A competition that the club sets itself has a folder in `competitions/`, named after its day and its name: `competitions/2026-12-09-combinatorics-cup/`. It holds two files:
+
+- `combinatorics-cup.tex`, the paper: a LaTeX document of its own (its margins, its masthead with the club's seal, its numbered problems) on the shared `preamble.tex`, so that it is set in the same letters as the bank's problem sets. It prints each solution after its problem when `\withsolutions` is defined, and writes its date itself (never `\today`). The seal of its masthead, `logo.pdf`, is the one of `../association-documents/logo/`. British spelling and `\( \)` for formulas, as in the bank.
+- `event.yml`: `title:` and `line:`, what the website's Events page says of it, and `solutions: yes` once its solutions may be shown.
+
+The website's build compiles the paper as it was given and with its solutions. The Events page links the paper; the paper with its solutions is put on the site and linked only when `event.yml` says `solutions: yes` (until then it is compiled all the same, to know that it compiles). To make the PDFs by hand: `python3 -m bank.competitions` in `website-code/`, which says where they are; or `pdflatex combinatorics-cup.tex` in the folder (set `solutions` to `true` in the file for the solutions). The problems of a paper are not bank problems: one enters the bank like any other problem, through `problems/`.
 
 ## Rules
 

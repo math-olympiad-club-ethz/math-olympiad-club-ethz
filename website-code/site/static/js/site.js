@@ -64,7 +64,7 @@
   function warmOtherTheme(e) {
     if (warmed || !staticBase || !e.target.closest || !e.target.closest('#theme-toggle')) return;
     warmed = true;
-    new Image().src = staticBase + 'images/club_logo_' + (root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark') + '_176.webp?v=2';
+    new Image().src = staticBase + 'images/seal-' + (root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark') + '.svg';
   }
   ['pointerover', 'pointerdown', 'focusin'].forEach(function (ev) { document.addEventListener(ev, warmOtherTheme, true); });
 

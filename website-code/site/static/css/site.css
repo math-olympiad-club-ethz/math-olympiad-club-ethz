@@ -220,10 +220,11 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
   display: inline-flex; align-items: center; justify-content: center; width: var(--seal); height: var(--seal);
   margin-left: calc((var(--logo) - var(--seal)) / 2);
 }
-/* logos are CSS backgrounds, so a visitor downloads only the current theme's file (176 px, the seal cropped tight: sharp up to 3x screens;
-   made from the 1024 px originals in association-documents/logo/; a recut keeps the name, so raise the ?v=) */
-.club-logo { flex: none; width: calc(var(--seal) - 4px); height: calc(var(--seal) - 4px); background: url("../images/club_logo_light_176.webp?v=2") center / contain no-repeat; }
-[data-theme="dark"] .club-logo { background-image: url("../images/club_logo_dark_176.webp?v=2"); }
+/* the seal is a CSS background, so a visitor downloads only the current theme's file: the club's drawing in lines (images/seal-light.svg,
+   and seal-dark.svg with a white sigma and white letters), cropped tight and sharp at any zoom; a redrawn seal keeps the names, so give
+   them a ?v= then, here, in base.html's preloads and in site.js */
+.club-logo { flex: none; width: calc(var(--seal) - 4px); height: calc(var(--seal) - 4px); background: url("../images/seal-light.svg") center / contain no-repeat; }
+[data-theme="dark"] .club-logo { background-image: url("../images/seal-dark.svg"); }
 .site-nav { justify-self: end; }
 .site-nav ul { display: flex; column-gap: 6px; list-style: none; white-space: nowrap; }
 .site-nav a {
@@ -483,6 +484,11 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 .months-js .riddle-month.is-open { display: block; }
 
 /* ===================== events page ===================== */
+/* The club's own competitions, the latest first: each an item (the home page's: an amber tick, its name, its day in grey, a
+   line), then the link to its paper, a PDF, and to the paper with its solutions once they are shown. */
+.events { max-width: 33em; margin-top: calc(var(--u) * 3); }
+.event + .event { margin-top: calc(var(--u) * 3); }
+.event-files { display: flex; flex-wrap: wrap; gap: 4px 2.5ch; margin-top: var(--u); }
 /* The competitions we prepare for, one at a time: a row that slides and stops on each (a finger, a trackpad, the
    keyboard), and two round buttons of the header's glass over the picture (carousel.js). Each competition's own logo, on
    the squared paper, in a frame of the page's hairline, clear of the buttons; the ICMC's and the SMMC's have a copy with
@@ -1138,7 +1144,7 @@ a, button, input, label, summary, .bank-option, .bank-chip-clickable { touch-act
   .site-head { position: absolute; }
   .club-logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   [data-theme="dark"] .sponsor-logo { fill: #231f20; }
-  [data-theme="dark"] .club-logo { background-image: url("../images/club_logo_light_176.webp?v=2"); }
+  [data-theme="dark"] .club-logo { background-image: url("../images/seal-light.svg"); }
   .item, .team > div, .bank-row, .slide { break-inside: avoid; }
   .carousel-track { display: block; overflow: visible; }     /* on paper, the competitions one under the other */
   .slide + .slide { margin-top: calc(var(--u) * 2); }

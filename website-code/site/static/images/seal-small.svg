@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-67 -67 134 134">
+<!-- The club's seal for small sizes: the ring, the hexagon and the sigma alone (no letters, no inner lines), from the club's vector drawing of December 2026. No page shows this file: the tab icons and the phone icon are pictures of it, made by website-code/tools/seal_images.mjs (the dark tab icon with a white sigma). -->
+<title>Math Olympiad Club at ETHZ</title>
+<g fill="none" stroke="#b88e42" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="4.483" d="M64.63 0C64.63 -35.695 35.695 -64.63 0 -64.63C-35.695 -64.63 -64.63 -35.695 -64.63 0C-64.63 35.695 -35.695 64.63 0 64.63C35.695 64.63 64.63 35.695 64.63 0Z"/>
+<path stroke-width="3.985" d="M0 -50.336L41.635 -25.487L41.635 25.486L0 50.336L-41.635 25.486L-41.635 -25.487Z"/>
+</g>
+<g fill="#06325d">
+<path d="M-28.267 -30.071L23.548 -30.071L23.948 -15.078L21.94 -15.078C20.997 -22.579 16.447 -25.52 8.955 -25.657L-14.074 -25.657L9.891 -0.086L-14.346 24.151L13.504 24.151C19.662 24.015 23.948 20.801 25.419 15.179L27.698 15.043L23.948 31.643L-28.403 31.643L-28.403 29.373L-0.289 0.85L-26.796 -27.401L-28.267 -27.401"/>
+</g>
+</svg>

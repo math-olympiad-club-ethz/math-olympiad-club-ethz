@@ -8,7 +8,7 @@ The repository of the Math Olympiad Club at ETH Zürich: the club's documents, i
 
 | Where | What |
 |---|---|
-| [`association-documents/`](association-documents/) | The club as an association: statutes (`.tex` + PDF) and the signed founding minutes |
+| [`association-documents/`](association-documents/) | The club as an association: statutes (`.tex` + PDF), the signed founding minutes, and the seal for documents (`logo/logo.pdf`) |
 | [`problem-bank/`](problem-bank/) | The problem bank: one LaTeX file per problem, the tag list, preamble and bibliography, work in progress |
 | [`website-code/`](website-code/) | The website: build script, templates, tests, and the generated pages deployed to GitHub Pages |
 
@@ -60,20 +60,22 @@ Then open http://localhost:8000/problems.html. `python3 -m venv .venv`, `pip ins
 
 ```
 association-documents/      ← statutes.tex + statutes.pdf, signed founding minutes
+  logo/logo.pdf             ← the club's seal for documents (LaTeX, print); the website's drawings of it are in website-code/site/static/images/seal-*.svg
 problem-bank/
   problems/                 ← one .tex per problem; _template.tex; _preview.tex (VS Code)
   appendix/                 ← shared results (theorem + proof), cited from solutions with \appendixref{name}
   miscellaneous/            ← the riddles of the website's Miscellaneous corner (a riddle a day on the home page)
+  competitions/             ← the club's own competitions, a folder each: the paper (.tex, on the shared preamble) and event.yml
   tags.yml, preamble.tex, references.bib
   work-in-progress/         ← problems still in construction (magic problems), git-ignored, local only
   known-errors.md           ← mistakes in statements/solutions still to fix (temporary)
   history-review.md         ← AI history pass results to review (temporary)
 website-code/
   build.py                  ← validates, compiles, writes site data + engine bundle, renders templates/ into site/
-  bank/                     ← Python library: paths, tags, problem parser/validator, shared results, stitch, data, riddles
+  bank/                     ← Python library: paths, tags, problem parser/validator, shared results, stitch, data, riddles, competitions
   templates/                ← Jinja2 templates (base, index, events, riddles, problems, propose; sponsor-logo.svg is a part of index)
   site/                     ← the site as served (GitHub Pages); site/static/js/bank-*.js is the page's code
-  tools/                    ← busytex_bundle.py (in-browser TeX engine bundle)
+  tools/                    ← busytex_bundle.py (in-browser TeX engine bundle), subset_fonts.py (web fonts), seal_images.mjs (icons and link preview from the seal)
   tests/                    ← unit (node:test), python (unittest), e2e (Playwright)
 .github/workflows/          ← deploy.yml: TeX Live + build + tests; on main a broken problem file is left out and the run
                                ends red, any other failure → nothing deploys;

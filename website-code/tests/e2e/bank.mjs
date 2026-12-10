@@ -1481,7 +1481,7 @@ try {
     const p3 = await ctx.newPage();
     watch(p3);
     const logos = [];
-    p3.on('request', r => { if (/club_logo|janestreet/.test(r.url())) logos.push(r.url().split('/').pop()); });
+    p3.on('request', r => { if (/seal-(light|dark)\.svg|janestreet/.test(r.url())) logos.push(r.url().split('/').pop()); });
     await p3.goto(`${base}/problems.html?sm=1`);
     await p3.waitForSelector('html[data-ready]');
     const phone = () => p3.evaluate(() => {

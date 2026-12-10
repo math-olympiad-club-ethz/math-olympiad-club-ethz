@@ -10,6 +10,8 @@ shared results that the solutions of the reviewed ones cite (bank/appendix.py), 
 index and in their PDF origin line and without their solution (bank/data.py::mask_solutions), the index must be the
 public one, both pages must carry the tag catalogue, the statements typeset in advance (static/bank/previews/,
 bank/stitch.py::build_previews) must be those of the published problems, and the engine bundle must be complete.
+The Events page must link the paper of each of the club's own competitions (bank/competitions.py), which must be there,
+and the paper with its solutions only when its event.yml shows them: otherwise that PDF must not be on the site at all.
 """
 import argparse
 import json
@@ -20,6 +22,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # website-code/
 sys.path.insert(0, ROOT)
 from bank import appendix as A  # noqa: E402
+from bank import competitions as C  # noqa: E402
 from bank import paths  # noqa: E402
 from bank import problems as P  # noqa: E402
 from bank.data import MASKED_SOLUTION, PROPOSED_NOTE, is_proposed, visible_problems  # noqa: E402
@@ -162,12 +165,34 @@ def check(site_dir, problems, items=()):
     return errors
 
 
+def competition_errors(site_dir, competitions):
+    """The club's own competitions: the Events page links each one's paper, a PDF that is there; the paper with its
+    solutions is linked and there when the competition shows them (event.yml), and neither linked nor there otherwise."""
+    try:
+        with open(os.path.join(site_dir, "events.html"), encoding="utf-8") as f:
+            page = f.read()
+    except OSError:
+        return []                       # check() says that the page is missing
+    errors = []
+    for c in competitions:
+        for name, shown in ((c["slug"] + ".pdf", True), (c["slug"] + "-solutions.pdf", c["show_solutions"])):
+            linked = f'href="static/competitions/{name}"' in page
+            there = os.path.isfile(os.path.join(site_dir, "static", "competitions", name))
+            if shown and not linked:
+                errors.append(f"events.html does not link static/competitions/{name}")
+            if shown and not there:
+                errors.append(f"static/competitions/{name} is missing")
+            if not shown and (linked or there):
+                errors.append(f"static/competitions/{name} is {'linked' if linked else 'on the site'}, but these solutions are not shown yet")
+    return errors
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--site", default=paths.SITE_DIR)
     a = ap.parse_args(argv)
     problems = P.load_problems(paths.PROBLEMS_DIR)
-    errors = check(a.site, problems, A.load_items())
+    errors = check(a.site, problems, A.load_items()) + competition_errors(a.site, C.load())
     for msg in errors:
         print(f"public build: {msg}")
     n = len(visible_problems(problems))

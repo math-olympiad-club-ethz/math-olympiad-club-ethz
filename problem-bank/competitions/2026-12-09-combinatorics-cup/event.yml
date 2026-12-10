@@ -1,0 +1,5 @@
+# What the Events page says of this competition (its date is the folder's; website-code/bank/competitions.py).
+# solutions: yes puts the paper with its solutions on the page too.
+title: Combinatorics Cup
+line: "The first competition of the club: a set of five combinatorics questions!"
+solutions: no

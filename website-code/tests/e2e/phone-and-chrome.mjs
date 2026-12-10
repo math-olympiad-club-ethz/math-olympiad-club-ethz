@@ -490,7 +490,7 @@ try {
     for (const v of [here, far, west]) await v.c.close();
   }
 
-  console.log('10. the Events page: the competitions, one at a time');
+  console.log('10. the Events page: our own competitions with their paper, then the competitions we prepare for, one at a time');
   {
     const c = await browser.newContext({ ...devices['iPhone 14'], reducedMotion: 'reduce' });
     const p = watch(await c.newPage());
@@ -503,6 +503,21 @@ try {
       wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
     check(m.slides === 3 && m.links.join() === 'IMC,ICMC,SMMC' && seen.join() === '0,1,2,0,2' && m.wide <= 0,
       `three competitions, one at a time: the arrows go on and back round, and the page stays as wide as a phone (places ${seen.join(', ')})`);
+    // each competition links its paper, a PDF that is there; its solutions only once they are shown (event.yml), and until
+    // then the PDF with the solutions is not on the site at all
+    const own = await p.evaluate(async () => {
+      const events = [];
+      for (const e of document.querySelectorAll('.event')) {
+        const links = [...e.querySelectorAll('.event-files a')], got = [];
+        for (const a of links) { const r = await fetch(a.href); got.push(`${a.textContent} ${r.status} ${r.headers.get('content-type')}`); }
+        const hidden = links.length === 1 ? (await fetch(links[0].href.replace(/\.pdf$/, '-solutions.pdf'))).status : null;
+        events.push({ name: e.querySelector('h2').textContent, got, hidden });
+      }
+      return { events, first: document.querySelector('.events').compareDocumentPosition(document.querySelector('.carousel')) & Node.DOCUMENT_POSITION_FOLLOWING };
+    });
+    const cup = own.events.find(e => e.name === 'Combinatorics Cup');
+    check(cup && own.first && own.events.every(e => e.got[0] === 'Paper 200 application/pdf' && (e.got.length === 1 ? e.hidden === 404 : e.got.length === 2 && e.got[1] === 'Solutions 200 application/pdf')),
+      `the club's own competitions come first, each with its paper, a PDF that is there, and its solutions only once they are shown (${own.events.map(e => `${e.name}: ${e.got.join('; ')}${e.hidden ? `; its solutions answer ${e.hidden}` : ''}`).join(' | ')})`);
     await c.close();
   }
 

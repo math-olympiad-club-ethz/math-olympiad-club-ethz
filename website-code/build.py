@@ -32,9 +32,12 @@ Steps (any failure stops the build — nothing deploys):
      Propose page's sheet.
   7. the riddles of the Miscellaneous corner (problem-bank/miscellaneous/calendrier-mathematique/, bank/riddles.py) are checked, and each one
      that is shown is written to site/static/riddles/: the home page fetches the one of the day.
-  8. the HTML pages from templates/ into site/.
-Everything this script writes (site/static/bank/, site/static/riddles/, site/static/busytex/, site/static/pdfjs/, site/*.html) is a build
-output and git-ignored: CI runs the build and deploys its own copies. Only the sources are committed.
+  8. the club's own competitions (problem-bank/competitions/, bank/competitions.py): each paper is compiled as it was
+     given and with its solutions; the paper is written to site/static/competitions/ for the Events page, and the
+     paper with its solutions too once its event.yml says so.
+  9. the HTML pages from templates/ into site/.
+Everything this script writes (site/static/bank/, site/static/riddles/, site/static/competitions/, site/static/busytex/,
+site/static/pdfjs/, site/*.html) is a build output and git-ignored: CI runs the build and deploys its own copies. Only the sources are committed.
 On main, CI first runs bank/leave_out.py, which deletes broken problem files from its own checkout (the run still
 ends red), so one broken file no longer stops the deploy; this script itself stays strict.
 """
@@ -54,6 +57,7 @@ from jinja2 import Environment, FileSystemLoader
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bank import appendix as A  # noqa: E402
+from bank import competitions as C  # noqa: E402
 from bank import paths  # noqa: E402
 from bank import problems as P  # noqa: E402
 from bank import riddles as R  # noqa: E402
@@ -362,7 +366,21 @@ def write_riddles():
     return riddles
 
 
-def render_pages(index, catalogue, build=None, items=(), pdfjs=None, forms=None, previews=None, riddles=()):
+def write_competitions():
+    """The club's own competitions (bank/competitions.py): checked, each paper compiled as it was given and with its
+    solutions, the paper written to site/static/competitions/ (and its solutions, once shown).  Returns them, the
+    latest first."""
+    try:
+        competitions = C.build()
+    except ValueError as e:
+        fail("competitions (problem-bank/competitions/):\n" + str(e))
+    shown = sum(1 for c in competitions if c["solutions"])
+    print(f"{len(competitions)} competition{'' if len(competitions) == 1 else 's'} → site/static/competitions/: {len(competitions)} "
+          f"paper{'' if len(competitions) == 1 else 's'}, {shown} with the solutions shown")
+    return competitions
+
+
+def render_pages(index, catalogue, build=None, items=(), pdfjs=None, forms=None, previews=None, riddles=(), competitions=()):
     env = Environment(loader=FileSystemLoader(TEMPLATES_DIR), autoescape=False)
 
     def url_for(endpoint, **kw):
@@ -391,7 +409,7 @@ def render_pages(index, catalogue, build=None, items=(), pdfjs=None, forms=None,
     propose_data = inline_json({"tags": propose_tags, "appendix": results, "pdfjs": pdfjs, "originForms": forms or {}})
     # the home page shows the riddle of the day: it needs to know how many there are (site/static/js/riddle.js)
     pages = [("index.html", {"page": "home", "riddle_count": len(R.shown(riddles))}),
-             ("events.html", {"page": "events", "page_title": "Events"}),
+             ("events.html", {"page": "events", "page_title": "Events", "competitions": competitions}),
              ("riddles.html", {"page": "riddles", "page_title": "Miscellaneous", "riddle_months": R.by_month(riddles)}),
              ("problems.html", {"page": "problems", "page_title": "Problems", "bank_data_json": bank_data, **tree_top(index)}),
              ("propose.html", {"page": "propose", "page_title": "Propose a problem", "propose_data_json": propose_data,
@@ -466,8 +484,11 @@ def main(argv=None):
     step("riddles")
     riddles = write_riddles()
 
+    step("competitions")
+    competitions = write_competitions()
+
     step("HTML pages")
-    render_pages(index, catalogue, build, items, pdfjs, origin_forms(probs), previews, riddles)
+    render_pages(index, catalogue, build, items, pdfjs, origin_forms(probs), previews, riddles, competitions)
     month_files = sorted(os.path.relpath(f, OUTPUT_DIR) for f in glob.glob(os.path.join(paths.RIDDLES_DATA_DIR, "months", "*.html")))
     check_fonts(catalogue, index, ("index.html", "events.html", "riddles.html", "problems.html", "propose.html", "404.html", *month_files))
     print(f"\n🎉 Site built in 'website-code/site/'{' (preview)' if a.preview else ''}. Serve it from website-code/ with: python3 -m http.server 8000 --directory site")
