@@ -1,0 +1,17 @@
+date: 2026-04, week 14
+review: ai
+
+fr: >-
+  Dans un groupe d’amis, neuf pratiquent la natation, huit le tennis et sept l’escrime. On sait aussi que cinq d’entre
+  eux pratiquent la natation et le tennis, quatre le tennis et l’escrime et trois l’escrime et la natation. De plus,
+  seuls deux d’entre eux pratiquent les trois sports. Combien y a-t-il d’amis et combien, parmi eux, ne pratiquent que
+  le tennis ?
+en: >-
+  In a group of friends, each of whom does at least one of these sports, nine swim, eight play tennis and seven fence.
+  We also know that five of them swim and play tennis, four play tennis and fence, and three fence and swim. Moreover,
+  only two of them do all three sports. How many friends are there, and how many of them play only tennis?
+answer: "14 friends, of whom 1 plays only tennis"
+why: >-
+  Counting each sport and correcting for those counted twice or three times, there are 9 + 8 + 7 − 5 − 4 − 3 + 2 = 14
+  friends. Of the 8 tennis players, 5 + 4 − 2 = 7 also swim or fence, so only 1 plays tennis alone.
+official: "un seul ami ne pratique que le tennis et le nombre total d’amis est 14."

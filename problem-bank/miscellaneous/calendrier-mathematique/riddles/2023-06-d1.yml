@@ -1,0 +1,17 @@
+date: 2023-06, week 26
+review: ai
+
+fr: >-
+  Avec 100 cartes numérotées de 1 à 100, on doit former des paquets de trois cartes de sorte que dans chaque paquet,
+  le nombre d’une des cartes soit le produit des deux autres. Par exemple {3, 32, 96} est un tel paquet. Quel est le
+  nombre maximal de paquets que l’on peut former ?
+en: >-
+  With 100 cards numbered 1 to 100, packs of three cards are made so that in each pack the number on one card is the
+  product of the other two. For example {3, 32, 96} is such a pack. What is the largest number of packs that can be
+  made?
+answer: "8"
+why: >-
+  In a pack a < b < ab, a = 1 is impossible (b would equal ab) and a^{2} < ab ≤ 100, so the smallest cards of the
+  packs are different numbers among 2 to 9: at most 8 packs. Eight can be made: {9, 11, 99}, {8, 12, 96}, {7, 13, 91},
+  {6, 15, 90}, {5, 17, 85}, {4, 21, 84}, {3, 26, 78} and {2, 34, 68}.
+official: "huit paquets"

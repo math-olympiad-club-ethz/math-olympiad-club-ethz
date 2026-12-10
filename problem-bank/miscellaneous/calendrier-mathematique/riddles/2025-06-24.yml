@@ -1,0 +1,14 @@
+date: 2025-06-24
+review: ai
+
+fr: >-
+  Un artiste a réalisé une sculpture en forme de polyèdre. La surface de la sculpture a 31 faces triangulaires, 18
+  faces de forme quadrilatérale, 11 faces pentagonales et 7 faces hexagonales. Combien d’arêtes la sculpture
+  a-t-elle ?
+en: >-
+  An artist has made a sculpture in the shape of a polyhedron. Its surface has 31 triangular faces, 18 quadrilateral
+  faces, 11 pentagonal faces and 7 hexagonal faces. How many edges does the sculpture have?
+answer: "131"
+why: >-
+  Each edge is a side of exactly two faces, so adding up the sides of all the faces counts every edge twice: (31 × 3 +
+  18 × 4 + 11 × 5 + 7 × 6)/2 = (93 + 72 + 55 + 42)/2 = 262/2 = 131.

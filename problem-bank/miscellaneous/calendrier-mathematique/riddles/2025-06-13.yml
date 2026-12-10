@@ -1,0 +1,8 @@
+date: 2025-06-13
+review: ai
+
+fr: "Calculer la valeur de (1/2)^{1/2} × 2^{3/2}."
+en: "Work out the value of (1/2)^{1/2} × 2^{3/2}."
+answer: "2"
+why: "(1/2)^{1/2} = 2^{−1/2}, so the product is 2^{−1/2 + 3/2} = 2^{1} = 2. In other words, 1/√(2) × 2√(2) = 2."
+official: "(1/2)^{1/2} × 2^{3/2} = (1/√(2)) × (2√(2)) = 2."

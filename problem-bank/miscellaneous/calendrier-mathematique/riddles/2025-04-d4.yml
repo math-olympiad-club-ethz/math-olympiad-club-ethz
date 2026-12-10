@@ -1,0 +1,14 @@
+date: 2025-04, week 17
+review: ai
+
+fr: >-
+  On a six nombres entiers distincts dont la somme vaut 63 et, à chaque fois que l’on prend deux de ces nombres, l’un
+  est multiple de l’autre. Quel est le plus grand de ces nombres ?
+en: >-
+  Six different positive integers add up to 63, and whenever two of them are taken, one is a multiple of the other.
+  What is the largest of them?
+answer: "32"
+why: >-
+  In increasing order, each number is a multiple of the one before, so at least twice as large: the numbers are at
+  least 1, 2, 4, 8, 16 and 32, which already add up to 63. So they are exactly these, and the largest is 32.
+official: "32 est le plus grand des nombres."

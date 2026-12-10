@@ -1,0 +1,13 @@
+date: 2025-06-17
+review: ai
+
+fr: >-
+  Une boîte contient des pièces triangulaires et carrées. Il y a 25 pièces dans la boîte et le nombre total de côtés,
+  si l’on considère toutes les pièces, est de 84. Combien y a-t-il de pièces carrées dans la boîte ?
+en: >-
+  A box holds triangular pieces and square pieces. There are 25 pieces in the box, and all the pieces together have 84
+  sides. How many square pieces are there in the box?
+answer: "9"
+why: >-
+  If all 25 pieces were triangles they would have 75 sides. Each square has one side more than a triangle, and there
+  are 84 − 75 = 9 sides more, so there are 9 squares (and 16 triangles).

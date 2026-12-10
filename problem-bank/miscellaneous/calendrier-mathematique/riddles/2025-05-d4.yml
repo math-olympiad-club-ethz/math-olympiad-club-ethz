@@ -1,0 +1,17 @@
+date: 2025-05, week 22
+review: ai
+
+fr: >-
+  José a plus de sous-pulls que de pantalons et affirme qu’il peut s’habiller tous les jours d’une année non
+  bissextile en utilisant un ensemble sous-pull/pantalon différent. George lui fait remarquer que si c’était une année
+  bissextile, il ne pourrait pas faire cela. Trouver le nombre de sous-pulls et de pantalons que José possède, sachant
+  qu’il a plus d’un pantalon.
+en: >-
+  José has more polo necks than pairs of trousers, and says he can wear a different polo neck and trousers outfit
+  every day of a non-leap year. George points out that in a leap year he could not do so. Find how many polo necks and
+  pairs of trousers José has, given that he has more than one pair of trousers.
+answer: "73 polo necks and 5 pairs of trousers"
+why: >-
+  The number of outfits is at least 365 but less than 366, so it is 365 = 5 × 73. With more polo necks than trousers
+  and more than one pair of trousers, he has 73 and 5.
+official: "La réponse est 73 sous-pulls et 5 pantalons."

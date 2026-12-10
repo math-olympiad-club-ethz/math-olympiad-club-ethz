@@ -1,0 +1,12 @@
+date: 2024-04, week 18
+review: ai
+
+fr: >-
+  Le nombre A est le plus petit entier positif non nul tel que 10 × A est un carré parfait et 4 × A est un cube
+  parfait. Que vaut A ?
+en: "A is the smallest positive integer such that 10 × A is a perfect square and 4 × A is a perfect cube. What is A?"
+answer: "250"
+why: >-
+  10A being a square forces A = 10y^{2}, and 4A being a cube forces A = 2n^{3}. Then n^{3} = 5y^{2}, whose smallest
+  solution is n = y = 5, so A = 250: 10A = 50^{2} and 4A = 10^{3}.
+official: "La réponse est 250."

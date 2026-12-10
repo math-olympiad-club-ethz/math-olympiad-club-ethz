@@ -1,0 +1,17 @@
+date: 2025-06-12
+review: ai
+
+fr: >-
+  L’équipe des Gothiques et celle des Dragons ont disputé trois matchs de hockey sur glace et les Dragons ont remporté
+  deux des trois rencontres. Mais les deux équipes ont ensuite joué N matchs supplémentaires et l’équipe des Gothiques
+  a fini par gagner 95 % du total des rencontres jouées. Quelle est la valeur minimale possible pour N ?
+en: >-
+  The Gothiques and the Dragons played three ice hockey matches, and the Dragons won two of the three. The two teams
+  then played N more matches, and in the end the Gothiques had won 95 % of all the matches played. What is the
+  smallest possible value of N?
+answer: "37"
+why: >-
+  At least 2 matches were not won by the Gothiques, and these make up 5 %, a twentieth, of all the matches: so at
+  least 40 matches were played, and N ≥ 37. With N = 37 matches, all won by the Gothiques, they have 38 wins out of
+  40, exactly 95 %.
+official: "ce qui donne N = 37."

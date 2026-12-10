@@ -1,0 +1,17 @@
+date: 2022-09, week 37
+review: ai
+
+fr: >-
+  On écrit un nombre entier à trois chiffres distincts. On écrit ensuite ce nombre à l’envers et on calcule la
+  différence positive entre ces deux nombres. Si le nombre obtenu n’a que deux chiffres, on ajoute un zéro devant (par
+  exemple, on écrit 099 pour 99). On ajoute à ce nombre, ce même nombre lu à l’envers. Quel est le résultat ?
+en: >-
+  Write down a three-digit whole number whose three digits are different. Then write it backwards and take the
+  positive difference of the two numbers. If the result has only two digits, put a zero in front (for example, write
+  099 for 99). Add to this number the same number read backwards. What is the result?
+answer: "1089, whatever the number"
+why: >-
+  If the number is abc with a > c, the difference is 99(a − c), whose digits are a − c − 1, 9 and 10 + c − a. Read
+  backwards and added, its hundreds and units digits make 9 each and its tens 9 + 9, so the sum is 900 + 180 + 9 =
+  1089.
+official: "1089."

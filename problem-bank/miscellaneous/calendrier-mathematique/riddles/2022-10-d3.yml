@@ -1,0 +1,50 @@
+date: 2022-10, week 42
+review: ai
+
+fr: >-
+  Chaque nombre indique la somme des valeurs des symboles sur la ligne ou la colonne correspondante. Combien vaut x ?
+en: "Each number is the sum of the values of the symbols in its row or column. What is x?"
+answer: "34"
+why: >-
+  The first row, four circles, gives a circle 10, and the second, two circles and two triangles, a triangle 6. Rows 3
+  and 4 then give square + trapezium = 15 and square + 2 trapeziums = 23, so a trapezium is 8. The first column holds
+  two circles, a triangle and a trapezium: x = 10 + 10 + 6 + 8 = 34.
+official: "34."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 156"><line x1="12" y1="30" x2="12" y2="150"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="12" y1="30" x2="132" y2="30" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="42" y1="30" x2="42" y2="150" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="12" y1="60" x2="132" y2="60" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="72" y1="30" x2="72" y2="150" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="12" y1="90" x2="132" y2="90" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="102" y1="30" x2="102" y2="150" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="12" y1="120" x2="132" y2="120" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="132" y1="30" x2="132" y2="150" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="12" y1="150" x2="132" y2="150" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="27" cy="45" r="9" stroke="currentColor" fill="none" stroke-width="1.5"/><circle
+  cx="57" cy="45" r="9" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="87" cy="45" r="9"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="117" cy="45" r="9" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><circle cx="27" cy="75" r="9" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="57" cy="75" r="9" stroke="currentColor" fill="none" stroke-width="1.5"/><polygon
+  points="87,65 77,83 97,83" stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="117,65 107,83
+  127,83" stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="27,95 17,113 37,113"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="48.5" y="96.5" width="17" height="17"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="82,96 92,96 97,114 77,114"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="117" cy="105" r="9" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><polygon points="22,126 32,126 37,144 17,144" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="52,126 62,126 67,144 47,144" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><rect x="78.5" y="126.5" width="17" height="17" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="117,125 107,143 127,143" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="27" y="22" font-size="12" font-style="italic" fill="currentColor" stroke="none"
+  text-anchor="middle">x</text><text x="57" y="22" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">35</text><text x="87" y="22" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">31</text><text x="117" y="22" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">32</text><text x="138" y="49.5" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="start">40</text><text x="138" y="79.5" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="start">32</text><text x="138" y="109.5" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="start">31</text><text x="138" y="139.5" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="start">29</text></svg>
+figure-alt: >-
+  A 4 by 4 grid with a symbol in each square. Row 1: four circles. Row 2: circle, circle, triangle, triangle. Row 3:
+  triangle, square, trapezium, circle. Row 4: trapezium, trapezium, square, triangle. The row sums written on the
+  right are 40, 32, 31 and 29; the column sums written above are x, 35, 31 and 32.

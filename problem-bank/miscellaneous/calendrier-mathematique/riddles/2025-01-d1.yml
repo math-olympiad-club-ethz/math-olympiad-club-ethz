@@ -1,0 +1,18 @@
+date: 2025-01, week 6
+review: ai
+
+fr: >-
+  Si un tuyau d’orgue de longueur ℓ émet une certaine note, alors un tuyau de longueur 2ℓ sonne une octave plus grave
+  et un tuyau de longueur ℓ/2 sonne une octave plus aiguë. Les trois notes portent alors le même nom, par exemple
+  trois do. Combien de noms différents portent les notes émises par un orgue de tuyaux de longueurs 12, 13, 14, …, 95
+  et 96 cm ?
+en: >-
+  If an organ pipe of length ℓ plays a certain note, a pipe of length 2ℓ sounds an octave lower and a pipe of length
+  ℓ/2 an octave higher; the three notes then have the same name, three Cs for example. Two pipes give notes of the
+  same name only in this way, when one is a power of 2 times as long as the other. How many different names do the
+  notes of an organ with pipes of lengths 12, 13, 14, …, 95 and 96 cm have?
+answer: "48"
+why: >-
+  Two pipes give the same name exactly when their lengths have the same odd part. The odd lengths from 13 to 95 give
+  42 names, and the odd parts 1, 3, 5, 7, 9 and 11 (of the pipes of 16, 12, 20, 14, 18 and 22 cm) give 6 more: 48.
+official: "48 notes de noms différents."

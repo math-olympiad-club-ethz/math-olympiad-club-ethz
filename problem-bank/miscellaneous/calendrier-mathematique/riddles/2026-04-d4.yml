@@ -1,0 +1,16 @@
+date: 2026-04, week 14
+review: ai
+
+fr: >-
+  Dans l’addition suivante, chaque lettre code pour un chiffre et on sait déjà que O = 0. Quel est le résultat de
+  l’addition ? SEND + MORE = MONEY
+en: >-
+  In the addition SEND + MORE = MONEY, each letter stands for a digit (different letters for different digits), and we
+  already know that O = 0. What is the result of the addition?
+answer: "MONEY = 10652 (9567 + 1085)"
+why: >-
+  The sum is below 20000, so M = 1. In the thousands, S + 1 (plus any carry) must give 10, which forces S = 9 and no
+  carry from the hundreds, where E + 0 + carry = N: so N = E + 1. In the tens, N + R + carry = E + 10 then gives R = 8
+  with a carry from the units, so D + E = 10 + Y ≥ 12 with digits from 2 to 7: only E = 5, N = 6, D = 7, Y = 2 work,
+  and 9567 + 1085 = 10652.
+official: "MONEY = 10 652."

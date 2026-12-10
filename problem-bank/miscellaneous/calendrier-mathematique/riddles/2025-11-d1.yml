@@ -1,0 +1,17 @@
+date: 2025-11, week 45
+review: ai
+
+fr: >-
+  Un rythme canon mosaïque de huit temps est une succession de claps et de silences qui se répètent tous les huit
+  temps et telle que si plusieurs personnes frappent ce rythme de façon décalée dans le temps, alors il y aura
+  toujours exactement un clap par temps. Combien y a-t-il de tels rythmes ?
+en: >-
+  A mosaic canon rhythm of eight beats is a pattern of claps and silences, repeated every eight beats, such that when
+  one or more people clap it, each starting at a different time, there is always exactly one clap on each beat. How
+  many such rhythms are there, a rhythm and its shifts in time counting as one?
+answer: "10"
+why: >-
+  If n people clap a rhythm of p claps, n × p = 8, so p is 1, 2, 4 or 8. Up to a shift there is 1 rhythm with one
+  clap, 4 with two claps (1, 2, 3 or 4 beats apart, all of which work), 4 with four claps (××××····, ××··××··,
+  ××·×··×· and ×·×·×·×·) and 1 with eight: 10 in all.
+official: "Au total, il y a donc dix canons rythmiques possibles sur une période de huit temps."

@@ -1,0 +1,14 @@
+date: 2015-01-15
+review: ai
+
+fr: >-
+  Combien de nombres distincts peuvent être exprimés comme somme de trois nombres différents de l’ensemble {1, 4, 7,
+  10, 13, 16, 19} ?
+en: >-
+  How many distinct numbers can be written as the sum of three different numbers from the set {1, 4, 7, 10, 13, 16,
+  19}?
+answer: "13"
+why: >-
+  The numbers are 1 + 3k for k = 0, 1, …, 6, so a sum of three of them is 3 + 3(i + j + k) with i < j < k between 0
+  and 6. Then i + j + k takes every value from 0 + 1 + 2 = 3 to 4 + 5 + 6 = 15, which gives 13 sums: 12, 15, 18, …,
+  48.

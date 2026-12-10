@@ -1,0 +1,14 @@
+date: 2023-07, week 30
+review: ai
+
+fr: >-
+  Dans la suite 1, 2, 1, 2, 3, 2, 1, 2, 3, 4, 3, 2, 1, 2, 3, 4, 5, 4, 3, 2, 1, ..., quel est le nombre se trouvant en
+  position 2023?
+en: >-
+  In the sequence 1, 2, 1, 2, 3, 2, 1, 2, 3, 4, 3, 2, 1, 2, 3, 4, 5, 4, 3, 2, 1, ..., what number is in position 2023?
+answer: "43"
+why: >-
+  The sequence is made of cycles 1, 2; 1, 2, 3, 2; 1, 2, 3, 4, 3, 2; …, the n-th of 2n terms, so n cycles make n(n +
+  1) terms. 44 cycles make 1980 terms; the 45th starts 1, 2, 3, … at position 1981, so position 2023 holds 2023 − 1980
+  = 43.
+official: "43."

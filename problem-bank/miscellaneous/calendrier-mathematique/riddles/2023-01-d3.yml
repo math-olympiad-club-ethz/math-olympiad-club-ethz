@@ -1,0 +1,37 @@
+date: 2023-01, week 4
+review: ai
+
+fr: >-
+  Dans la grille ci-dessous, Gaby a barré quatre cases et Pénélope en a barré quatre autres. Si l’on sait que la somme
+  des nombres barrés par Pénélope est le triple de la somme de ceux barrés par Gaby, quel nombre n’a pas été barré ?
+en: >-
+  In the grid below, Gaby crossed out four squares and Pénélope crossed out four others. The sum of the numbers
+  Pénélope crossed out is three times the sum of those Gaby crossed out. Which number was not crossed out?
+answer: "5"
+why: >-
+  If Gaby’s numbers add up to v and x is left, v + 3v + x = 45, so 45 − x is a multiple of 4: x is 1, 5 or 9. x = 9
+  gives v = 9, less than the smallest possible 1 + 2 + 3 + 4 = 10, and x = 1 gives 3v = 33, more than the largest
+  possible 6 + 7 + 8 + 9 = 30. So x = 5 (Gaby crossed out 1 to 4, Pénélope 6 to 9).
+official: "5."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110"><line x1="10" y1="10" x2="10" y2="100"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="10" x2="100" y2="10" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="40" y1="10" x2="40" y2="100" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="10" y1="40" x2="100" y2="40" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="70" y1="10" x2="70" y2="100" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="10" y1="70" x2="100" y2="70" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="100" y1="10" x2="100" y2="100" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="10" y1="100" x2="100" y2="100" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="25" y="31" font-size="16" fill="currentColor" stroke="none"
+  text-anchor="middle">1</text><text x="55" y="31" font-size="16" fill="currentColor" stroke="none"
+  text-anchor="middle">2</text><text x="85" y="31" font-size="16" fill="currentColor" stroke="none"
+  text-anchor="middle">3</text><text x="25" y="61" font-size="16" fill="currentColor" stroke="none"
+  text-anchor="middle">4</text><text x="55" y="61" font-size="16" fill="currentColor" stroke="none"
+  text-anchor="middle">5</text><text x="85" y="61" font-size="16" fill="currentColor" stroke="none"
+  text-anchor="middle">6</text><text x="25" y="91" font-size="16" fill="currentColor" stroke="none"
+  text-anchor="middle">7</text><text x="55" y="91" font-size="16" fill="currentColor" stroke="none"
+  text-anchor="middle">8</text><text x="85" y="91" font-size="16" fill="currentColor" stroke="none"
+  text-anchor="middle">9</text></svg>
+figure-alt: >-
+  A 3 by 3 grid holding the numbers 1 to 9 in order, row by row: 1, 2, 3 at the top, 4, 5, 6 in the middle, 7, 8, 9 at
+  the bottom.

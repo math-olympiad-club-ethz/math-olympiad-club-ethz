@@ -1,0 +1,11 @@
+date: 2015-01-06
+review: ai
+
+fr: >-
+  Si n est un entier positif, S_{n} désigne la somme des dix premiers multiples de n. Par exemple, S_{2} = 2 + 4 + 6 +
+  8 + 10 + 12 + 14 + 16 + 18 + 20. Combien vaut S_{1} + S_{2} + S_{3} + … + S_{10} ?
+en: >-
+  If n is a positive integer, S_{n} denotes the sum of the first ten multiples of n. For example, S_{2} = 2 + 4 + 6 +
+  8 + 10 + 12 + 14 + 16 + 18 + 20. What is S_{1} + S_{2} + S_{3} + … + S_{10}?
+answer: "3025"
+why: "S_{n} = n × (1 + 2 + … + 10) = 55n, so the sum is 55 × (1 + 2 + … + 10) = 55 × 55 = 3025."

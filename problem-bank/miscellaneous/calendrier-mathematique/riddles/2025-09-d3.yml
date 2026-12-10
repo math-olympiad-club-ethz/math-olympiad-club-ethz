@@ -1,0 +1,18 @@
+date: 2025-09, week 39
+review: ai
+
+fr: >-
+  Parmi les élèves d’une école, un tiers pratique le basket, la moitié pratique le foot, un cinquième pratique les
+  échecs et un septième pratique le tennis. De plus, on sait qu’aucun élève ne pratique à la fois le foot et les
+  échecs. L’école compte 210 élèves. Quel est le nombre maximal d’élèves qui ne pratiquent potentiellement aucune de
+  ces quatre activités ?
+en: >-
+  Of the pupils in a school, a third play basketball, half play football, a fifth play chess and a seventh play
+  tennis. Moreover, no pupil plays both football and chess. The school has 210 pupils. What is the largest possible
+  number of pupils who take part in none of these four activities?
+answer: "63"
+why: >-
+  The 105 football players and the 42 chess players are different pupils, 147 in all, so at most 210 − 147 = 63 do
+  none of the four. That happens when the 70 basketball players and the 30 tennis players are all among the
+  footballers.
+official: "63"

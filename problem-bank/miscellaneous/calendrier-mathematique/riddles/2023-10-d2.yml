@@ -1,0 +1,15 @@
+date: 2023-10, week 44
+review: ai
+
+fr: >-
+  Xavier a trouvé une carte au trésor. À partir d’un arbre, il doit marcher : 35 pas vers l’est; 30 pas vers le nord;
+  15 pas vers l’ouest; 10 pas vers le nord; 60 pas vers l’est; 20 pas vers le nord. À quelle distance de l’arbre se
+  trouve le trésor ?
+en: >-
+  Xavier has found a treasure map. Starting from a tree, he must walk 35 steps east, 30 steps north, 15 steps west, 10
+  steps north, 60 steps east and 20 steps north. How far from the tree is the treasure?
+answer: "100 steps"
+why: >-
+  In all he goes 35 − 15 + 60 = 80 steps east and 30 + 10 + 20 = 60 steps north, so the treasure is √(80^{2} + 60^{2})
+  = 100 steps from the tree.
+official: "100 pas."

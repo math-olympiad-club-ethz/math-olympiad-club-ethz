@@ -1,0 +1,39 @@
+date: 2026-07, week 31
+review: ai
+
+fr: "Placer les nombres de 2 à 7 dans les cercles de façon qu’aucun trait ne connecte deux nombres consécutifs."
+en: "Place the numbers from 2 to 7 in the empty circles so that no line joins two consecutive numbers."
+answer: "6 at the top, 4 and 2 below it (left, right), 7 and 5 lower down (left, right), 3 at the bottom"
+why: >-
+  The lower left circle is joined to every circle except the top one and the 8, so it must hold 7: any other number n
+  would need both n − 1 and n + 1 out of its reach, and only the top is left. So 6 is at the top. In the same way the
+  upper right circle, joined to all but the 1 and the bottom, holds 2, with 3 at the bottom; 5 may not touch the 6, so
+  it goes lower right, and 4 upper left.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190"><line x1="90.81" y1="27.19" x2="71.19" y2="46.81"
+  stroke="currentColor" stroke-width="2.5"/><line x1="109.19" y1="27.19" x2="128.81" y2="46.81" stroke="currentColor"
+  stroke-width="2.5"/><line x1="75" y1="56" x2="125" y2="56" stroke="currentColor" stroke-width="2.5"/><line
+  x1="33.19" y1="84.81" x2="52.81" y2="65.19" stroke="currentColor" stroke-width="2.5"/><line x1="33.19" y1="103.19"
+  x2="52.81" y2="122.81" stroke="currentColor" stroke-width="2.5"/><line x1="62" y1="69" x2="62" y2="119"
+  stroke="currentColor" stroke-width="2.5"/><line x1="128.81" y1="65.19" x2="71.19" y2="122.81" stroke="currentColor"
+  stroke-width="2.5"/><line x1="138" y1="69" x2="138" y2="119" stroke="currentColor" stroke-width="2.5"/><line
+  x1="147.19" y1="65.19" x2="166.81" y2="84.81" stroke="currentColor" stroke-width="2.5"/><line x1="166.81"
+  y1="103.19" x2="147.19" y2="122.81" stroke="currentColor" stroke-width="2.5"/><line x1="75" y1="132" x2="125"
+  y2="132" stroke="currentColor" stroke-width="2.5"/><line x1="71.19" y1="141.19" x2="90.81" y2="160.81"
+  stroke="currentColor" stroke-width="2.5"/><line x1="128.81" y1="141.19" x2="109.19" y2="160.81"
+  stroke="currentColor" stroke-width="2.5"/><circle cx="100" cy="18" r="13" fill="none" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="62" cy="56" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><circle
+  cx="138" cy="56" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="94" r="13"
+  fill="none" stroke="currentColor" stroke-width="1.5"/><text x="24" y="94" font-size="16" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">1</text><circle cx="176" cy="94" r="13" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><text x="176" y="94" font-size="16" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">8</text><circle cx="62" cy="132" r="13" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="138" cy="132" r="13" fill="none" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="100" cy="170" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+figure-alt: >-
+  Eight circles joined by lines, in the shape of a diamond: one at the top; two side by side below it, upper left and
+  upper right; the circle marked 1 at the far left and the circle marked 8 at the far right; two side by side lower
+  down, lower left and lower right; and one at the bottom. Lines join the top to upper left and upper right; upper
+  left to upper right; 1 to upper left and to lower left; upper left to lower left; upper right to lower left (a
+  diagonal); upper right to lower right and to 8; 8 to lower right; lower left to lower right; and the bottom to lower
+  left and lower right. The six circles other than 1 and 8 are empty.

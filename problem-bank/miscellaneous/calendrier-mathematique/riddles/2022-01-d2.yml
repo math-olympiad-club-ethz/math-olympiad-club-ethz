@@ -1,0 +1,17 @@
+date: 2022-01, week 2
+review: ai
+
+fr: >-
+  Un carré est divisé en un nombre impair de bandes verticales de même dimension. Ces bandes sont alternativement
+  colorées et blanches, avec une bande colorée de plus. La fraction du périmètre qui est blanche est égale à 6/25.
+  Combien y a-t-il de bandes ?
+en: >-
+  A square is divided into an odd number of vertical strips of the same width. The strips are alternately coloured and
+  white, with one more coloured strip than white ones. The white part of the perimeter is 6/25 of it. How many strips
+  are there?
+answer: "25"
+why: >-
+  With 2n + 1 strips, n of them white, the left and right sides are coloured, and n/(2n + 1) of the top and of the
+  bottom is white. So the white fraction is 2n/(4(2n + 1)) = n/(4n + 2) = 6/25, which gives 25n = 24n + 12, n = 12,
+  and 25 strips.
+official: "25 bandes."

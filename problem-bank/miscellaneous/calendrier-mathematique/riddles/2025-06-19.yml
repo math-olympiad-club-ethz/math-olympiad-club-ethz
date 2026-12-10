@@ -1,0 +1,15 @@
+date: 2025-06-19
+review: ai
+
+fr: >-
+  Paul-Félix fabrique des colliers de perles jaunes et bleues. Chaque collier contient plus de perles jaunes que de
+  bleues et chaque collier contient au maximum 25 perles. Si, dans chaque collier, les perles de même couleur sont
+  placées consécutivement, combien de colliers différents Paul-Félix peut-il réaliser ?
+en: >-
+  Paul-Félix makes necklaces of yellow and blue beads, with beads of both colours in each. Each necklace has more
+  yellow beads than blue ones, and each necklace has at most 25 beads. If in each necklace the beads of the same
+  colour are all next to each other, how many different necklaces can Paul-Félix make?
+answer: "144"
+why: >-
+  A necklace is fixed by its numbers y of yellow beads and b of blue beads, with 1 ≤ b < y and y + b ≤ 25. For b = 1,
+  2, …, 12, y goes from b + 1 to 25 − b, which is 25 − 2b choices, and 23 + 21 + … + 3 + 1 = 12^{2} = 144.

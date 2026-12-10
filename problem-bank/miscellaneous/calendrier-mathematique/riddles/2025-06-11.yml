@@ -1,0 +1,16 @@
+date: 2025-06-11
+review: ai
+
+fr: >-
+  David et Jonathan habitent dans le même immeuble. L’appartement de Jonathan est situé 12 étages au-dessus de celui
+  de David. Un jour, David se rend chez Jonathan en prenant les escaliers. Arrivé au huitième étage, il se trouve à
+  mi-chemin. À quel étage habite Jonathan ?
+en: >-
+  David and Jonathan live in the same block of flats. Jonathan’s flat is 12 floors above David’s. One day David goes
+  to Jonathan’s, taking the stairs. When he reaches the eighth floor, he is halfway there. On which floor does
+  Jonathan live?
+answer: "On the 14th floor"
+why: >-
+  Halfway up 12 floors is 6 floors from each end, so Jonathan lives 6 floors above the eighth: on the 14th (and David
+  on the 2nd).
+official: "ce dernier habite à l’étage 8 + 6 = 14."

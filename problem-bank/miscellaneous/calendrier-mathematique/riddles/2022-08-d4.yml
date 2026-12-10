@@ -1,0 +1,16 @@
+date: 2022-08, week 34
+review: ai
+
+fr: >-
+  Un point à l’intérieur d’un carré est tel que les distances qui le séparent de trois des quatre sommets du carré
+  valent 3 cm, 3 cm et 7 cm. Combien vaut la distance qui le sépare du quatrième sommet ?
+en: >-
+  A point is 3 cm, 3 cm and 7 cm away from three of the four vertices of a square. How far is it from the fourth
+  vertex?
+answer: "7 cm"
+why: >-
+  For any point P and any square ABCD, PA^{2} + PC^{2} = PB^{2} + PD^{2}: with the square on axes, both sides are
+  x^{2} + y^{2} + (s − x)^{2} + (s − y)^{2}. The two vertices 3 cm away cannot be opposite, since 9 + 9 is less than
+  49; so one of them is opposite the vertex 7 cm away, and the fourth distance d satisfies 9 + 49 = 9 + d^{2}, d = 7 cm.
+  Such a point is outside the square, on the perpendicular bisector of a side.
+official: "7 cm."

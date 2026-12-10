@@ -1,0 +1,10 @@
+date: 2023-05, week 22
+review: ai
+
+fr: >-
+  Si l’on effectue le produit de tous les nombres impairs entre 7 et 2023 inclus, quel est le chiffre des unités du
+  résultat ?
+en: "If all the odd numbers from 7 to 2023 inclusive are multiplied together, what is the units digit of the result?"
+answer: "5"
+why: "The product is odd and has 15 among its factors, so it is an odd multiple of 5: it ends in 5."
+official: "5"

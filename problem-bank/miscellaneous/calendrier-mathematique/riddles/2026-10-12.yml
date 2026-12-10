@@ -1,0 +1,15 @@
+date: 2026-10-12
+review: ai
+
+fr: >-
+  Alex ment tous les lundis, mardis, samedis et dimanches ; le reste de la semaine, il dit la vérité. Victor ment les
+  mercredis, jeudis, vendredis et samedis ; le reste de la semaine, il dit la vérité. Un jour, Alex dit : « Victor ne
+  ment pas aujourd’hui. » Quel jour est-ce ?
+en: >-
+  Alex lies every Monday, Tuesday, Saturday and Sunday; the rest of the week he tells the truth. Victor lies on
+  Wednesdays, Thursdays, Fridays and Saturdays; the rest of the week he tells the truth. One day, Alex says: “Victor
+  is not lying today.” What day is it?
+answer: "Saturday"
+why: >-
+  On the days Alex tells the truth (Wednesday, Thursday, Friday) Victor lies, so the sentence would be false: Alex
+  must be lying. Then Victor lies too that day, and the only day they both lie is Saturday.

@@ -1,0 +1,12 @@
+date: 2023-01, week 4
+review: ai
+
+fr: >-
+  En faisant la somme d’un nombre à quatre chiffres abcd avec le nombre bcd, le nombre cd et 4, on obtient 2023. Quel
+  est ce nombre abcd ?
+en: "Adding a four-digit number abcd, the number bcd, the number cd and 4 gives 2023. What is the number abcd?"
+answer: "1473"
+why: >-
+  Units: 3d + 4 ends in 3, so d = 3, carry 1. Tens: 3c + 1 ends in 2, so c = 7, carry 2. Hundreds: 2b + 2 ends in 0,
+  so b is 4 or 9, and b = 9 would leave a = 0; so b = 4, carry 1, and a = 1: 1473 + 473 + 73 + 4 = 2023.
+official: "abcd = 1473."

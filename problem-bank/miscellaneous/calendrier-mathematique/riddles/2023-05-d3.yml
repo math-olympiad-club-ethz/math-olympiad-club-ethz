@@ -1,0 +1,14 @@
+date: 2023-05, week 22
+review: ai
+
+fr: >-
+  Dans le triangle rectangle ABC, [AD] est la hauteur issue de A, BD = 3 cm et DC = 12 cm. Que vaut l’aire du triangle
+  ?
+en: >-
+  In the right-angled triangle ABC, AD is the altitude from A, BD = 3 cm and DC = 12 cm. What is the area of the
+  triangle?
+answer: "45 cm^{2}"
+why: >-
+  The altitude from the right angle cuts the triangle into two triangles similar to each other, so BD/AD = AD/DC,
+  AD^{2} = 3 × 12 = 36 and AD = 6 cm. The area is BC × AD/2 = 15 × 6/2 = 45 cm^{2}.
+official: "L’aire du triangle vaut 45 cm^{2}."

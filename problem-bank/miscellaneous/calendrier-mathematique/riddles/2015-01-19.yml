@@ -1,0 +1,9 @@
+date: 2015-01-19
+review: ai
+
+fr: "Trouver le plus petit nombre divisible par 15 qui s’écrit uniquement avec des 0 et des 1."
+en: "Find the smallest number divisible by 15 that is written only with 0s and 1s."
+answer: "1110"
+why: >-
+  Divisible by 5, the number ends in 0; divisible by 3, it has a digit sum, here its number of 1s, that is a multiple
+  of 3. So it has at least three 1s followed by a 0, and the smallest is 1110 = 15 × 74.

@@ -2,6 +2,7 @@
 what the build writes for the pages.
 Run:  python3 -m unittest discover -s tests/python -v
 """
+import collections
 import json
 import os
 import sys
@@ -110,7 +111,7 @@ class Reading(unittest.TestCase):
             riddle(d, "2020-13-d1.yml", plain("2020-13, week 60"))
             riddles, _ = R.load(d)
         self.assertEqual([r["id"] for r in riddles], ["2020-01-01", "2020-01-d1", "2020-03-d2", "2020-13-d1"])   # a month and a rank: no day of its own
-        self.assertEqual((riddles[2]["day"], riddles[2]["n"], riddles[2]["date"]), (None, 2, "2020-03, week 10"))
+        self.assertEqual([(r["day"], r["n"], r["date"]) for r in riddles[1:3]], [(None, 1, "2020-01, week 2"), (None, 2, "2020-03, week 10")])
         self.assertEqual(R.errors(riddles), ["challenge 1 of 13 2020: no such challenge"])   # and no weekday to check
         by = R.by_month(riddles[:-1])
         self.assertEqual([(m["name"], [r["id"] for r in m["riddles"]]) for m in by], [("January", ["2020-01-01", "2020-01-d1"]), ("March", ["2020-03-d2"])])
@@ -215,7 +216,8 @@ class TheClubsOwn(unittest.TestCase):
         riddles, texts = R.load()
         self.assertEqual(R.errors(riddles, texts), [])
         self.assertTrue(R.shown(riddles), "no riddle to show")
-        self.assertEqual(sorted(texts), sorted({(r["year"], r["month"]) for r in riddles if r["day"] is not None}))   # a month we have day by day has its text; the weeks' challenges have none
+        whole = {k for k, n in collections.Counter((r["year"], r["month"]) for r in riddles if r["day"] is not None).items() if n >= 15}
+        self.assertEqual(sorted(texts), sorted(whole))       # a month we have whole has its text, and a text goes with such a month
         # a figure the statement needs is also said in words, for a visitor who cannot see it
         self.assertEqual([r["id"] for r in riddles if r["figure"] and not r["alt"]], [])
 

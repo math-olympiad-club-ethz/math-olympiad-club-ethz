@@ -1,0 +1,11 @@
+date: 2015-01-30
+review: ai
+
+fr: "Diviser un rectangle de côtés 9 cm et 3 cm en 8 carrés."
+en: "Divide a rectangle with sides of 9 cm and 3 cm into 8 squares."
+answer: >-
+  For example, two squares of side 3 cm, and a third square of side 3 cm cut into one square of side 2 cm and five of
+  side 1 cm
+why: >-
+  Three squares of side 3 cm fill the rectangle. Cut one of them into a 2 cm square in a corner and five 1 cm squares
+  along its other two sides: 2 + 1 + 5 = 8 squares, of total area 9 + 9 + 4 + 5 = 27 cm^{2}, the rectangle’s.

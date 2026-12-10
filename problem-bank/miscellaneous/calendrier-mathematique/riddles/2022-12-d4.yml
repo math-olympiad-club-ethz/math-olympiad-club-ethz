@@ -1,0 +1,21 @@
+date: 2022-12, week 51
+review: ai
+
+fr: "Dans ce trapèze isocèle, AB = 9 cm, AD = BC = 4 cm et CD = 5 cm. Combien mesure l’angle marqué ?"
+en: "In this isosceles trapezium, AB = 9 cm, AD = BC = 4 cm and CD = 5 cm. What is the size of the marked angle?"
+answer: "60°"
+why: >-
+  The perpendiculars from D and C to AB meet it at F and E, with FE = CD = 5 cm, so AF = (9 − 5)/2 = 2 cm. The right
+  triangle AFD has hypotenuse AD = 4 cm, twice AF: it is half an equilateral triangle, and the angle at A is 60°.
+official: "60°."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 94"><polygon points="14,78 158,78 126,22.57 46,22.57"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M27,78 A13,13 0 0 0 20.5,66.74" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><text x="8" y="90" font-size="12" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="middle">A</text><text x="164" y="90" font-size="12" font-style="italic"
+  fill="currentColor" stroke="none" text-anchor="middle">B</text><text x="132" y="17.57" font-size="12"
+  font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">C</text><text x="40" y="17.57"
+  font-size="12" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">D</text></svg>
+figure-alt: >-
+  An isosceles trapezium ABCD with the long side AB at the bottom (A on the left, B on the right) and the short side
+  DC at the top (D on the left, C on the right). The angle at A, between AB and AD, is marked with an arc.

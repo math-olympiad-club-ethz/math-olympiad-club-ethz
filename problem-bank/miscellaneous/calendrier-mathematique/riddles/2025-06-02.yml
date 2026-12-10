@@ -1,0 +1,14 @@
+date: 2025-06-02
+review: ai
+
+fr: >-
+  En multipliant deux nombres choisis dans l’ensemble {38, 55, 68, 104, 175, 375}, on obtient le nombre N. Quel est le
+  nombre maximal de zéros par lequel peut se terminer le nombre N ?
+en: >-
+  Multiplying two numbers chosen from the set {38, 55, 68, 104, 175, 375} gives the number N. What is the largest
+  number of zeros that N can end with?
+answer: "3 (104 × 375 = 39000)"
+why: >-
+  Each final zero needs a factor 2 and a factor 5. The numbers divisible by 5 (55, 175 and 375) are odd, so the 2s
+  come from one factor and the 5s from the other: at most 2^{3} (from 104 = 8 × 13) and 5^{3} (from 375 = 3 × 125),
+  and 104 × 375 = 39000 does end in three zeros.

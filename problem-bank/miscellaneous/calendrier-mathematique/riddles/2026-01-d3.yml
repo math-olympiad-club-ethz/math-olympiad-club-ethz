@@ -1,0 +1,16 @@
+date: 2026-01, week 2
+review: ai
+
+fr: >-
+  Un jeu de vingt cartes, numérotées de 1 à 20, est posé sur une table. Milos en prend six, dont la somme des numéros
+  vaut 23. Asha en prend deux parmi celles qui restent et la somme de leurs numéros vaut 14. Quelles sont les cartes
+  d’Asha?
+en: >-
+  A pack of twenty cards, numbered from 1 to 20, lies on a table. Milos takes six of them, whose numbers add up to 23.
+  Asha takes two of the cards that are left, and their numbers add up to 14. Which are Asha’s cards?
+answer: "5 and 9"
+why: >-
+  Six cards add up to at least 1 + 2 + ... + 6 = 21, so Milos has 1, 2, 3, 4 and either 5 and 8 or 6 and 7. Two cards
+  make 14 only as 1 + 13, 2 + 12, 3 + 11, 4 + 10 (Milos holds the small one), 6 + 8 (he holds one of them) or 5 + 9:
+  so Asha has 5 and 9, and Milos 1, 2, 3, 4, 6 and 7.
+official: "5 et 9."

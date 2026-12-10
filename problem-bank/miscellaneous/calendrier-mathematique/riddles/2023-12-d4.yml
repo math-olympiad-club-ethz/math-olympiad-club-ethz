@@ -1,0 +1,16 @@
+date: 2023-12, week 52
+review: ai
+
+fr: >-
+  Pierre, Paul et Jacques partent en balade. Au moment de déjeuner, ils partagent équitablement les boissons. Pierre a
+  apporté quatre boissons et Paul trois. Jacques n’en a pas, mais il met 2 euros et 10 centimes au pot commun. Comment
+  Pierre et Paul doivent-ils se répartir cette somme ?
+en: >-
+  Pierre, Paul and Jacques go for a walk. At lunchtime they share the drinks equally. Pierre brought four drinks and
+  Paul three. Jacques brought none, but puts 2 euros 10 cents into the kitty. How should Pierre and Paul share this
+  sum?
+answer: "Pierre 1.50 euros, Paul 60 cents"
+why: >-
+  Each drinks 7/3 drinks, so Pierre gives Jacques 4 − 7/3 = 5/3 drinks and Paul 3 − 7/3 = 2/3. The 2.10 euros are
+  shared in the ratio 5 to 2: 1.50 euros for Pierre and 0.60 for Paul.
+official: "Pierre récupère 1 euro et 50 centimes et Paul récupère 60 centimes."

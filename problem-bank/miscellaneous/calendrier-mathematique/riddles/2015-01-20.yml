@@ -1,0 +1,13 @@
+date: 2015-01-20
+review: ai
+
+fr: >-
+  Sophie possède 20 billets dont certains valent 5 € et les autres 10 €. Si ses billets de 5 € étaient des billets de
+  10 € et ceux de 10 € des billets de 5 €, elle aurait 70 € de plus. Combien d’argent a Sophie ?
+en: >-
+  Sophie has 20 banknotes, some worth €5 and the others €10. If her €5 notes were €10 notes and her €10 notes were €5
+  notes, she would have €70 more. How much money does Sophie have?
+answer: "€115 (17 notes of €5 and 3 of €10)"
+why: >-
+  The swap gains €5 on each €5 note and loses €5 on each €10 note, so she has 70 / 5 = 14 more €5 notes than €10
+  notes: 17 and 3, which make 85 + 30 = €115.

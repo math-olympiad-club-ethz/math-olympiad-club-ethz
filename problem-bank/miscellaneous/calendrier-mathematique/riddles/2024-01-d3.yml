@@ -1,0 +1,18 @@
+date: 2024-01, week 5
+review: ai
+
+fr: >-
+  Un sac contient 100 boules de trois couleurs: rouge, blanche et verte. On sait que si l’on sort 26 boules du sac,
+  quelles qu’elles soient, on aura obligatoirement sorti au moins 10 boules d’une même couleur. Quel est le nombre
+  minimal de boules qu’il faut sortir pour être sûr•e d’en sortir 30 d’une même couleur ?
+en: >-
+  A bag holds 100 balls of three colours: red, white and green. Whichever 26 balls are taken out of the bag, at least
+  10 of them are bound to be of the same colour. What is the smallest number of balls that must be taken out to be
+  sure of getting 30 of the same colour?
+answer: "66"
+why: >-
+  If two colours had 9 balls or more and the third 8 or more, one could take out 9 + 9 + 8 = 26 balls with no 10 of a
+  colour; so one colour has at most 7 balls, or two colours have at most 8 each. Either way at most 7 + 29 + 29 = 65
+  balls can come out without 30 of a colour, and a bag of 7 red, 46 white and 47 green balls, which meets the
+  condition, allows exactly that.
+official: "66"

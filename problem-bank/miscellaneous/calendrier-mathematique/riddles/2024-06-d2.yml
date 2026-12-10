@@ -1,0 +1,34 @@
+date: 2024-06, week 26
+review: ai
+
+fr: >-
+  En tournant un cube de droite à gauche, face à soi, on peut y lire le mot « RARE ». Quelle est la position des
+  lettres R et E dans le patron dessiné ci-dessous ?
+en: >-
+  As a cube in front of you is turned from right to left, the word “RARE” can be read on it. Where are the letters R
+  and E on the net drawn below?
+answer: >-
+  E in the left-hand square of the middle row and R in the square below it, both turned a quarter turn anticlockwise
+  (their tops towards the left)
+why: >-
+  Fold the net with the R square at the front and the A square on the right: the square under R becomes the bottom,
+  the square to its left the left-hand face, and the square under that the back. Turning the cube brings the right,
+  back and left faces to the front in turn, so the back carries the second R and the left the E, each with its top
+  towards the left of the net.
+official: >-
+  On obtient le patron suivant : [E dans la case de gauche de la deuxième ligne, R dans la case en dessous, tous deux
+  couchés]
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 126"><rect x="82" y="6" width="38" height="38" fill="none"
+  stroke="currentColor" stroke-width="2"/><text x="101" y="26" font-size="26" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">R</text><rect x="120" y="6" width="38" height="38" fill="none"
+  stroke="currentColor" stroke-width="2"/><text x="139" y="26" font-size="26" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">A</text><rect x="44" y="44" width="38" height="38" fill="none"
+  stroke="currentColor" stroke-width="2"/><rect x="82" y="44" width="38" height="38" fill="none" stroke="currentColor"
+  stroke-width="2"/><rect x="6" y="82" width="38" height="38" fill="none" stroke="currentColor"
+  stroke-width="2"/><rect x="44" y="82" width="38" height="38" fill="none" stroke="currentColor"
+  stroke-width="2"/></svg>
+figure-alt: >-
+  The net of a cube in three rows of squares, in steps: top row, two squares on the right, with R and A; middle row,
+  two squares, shifted one square to the left; bottom row, two squares, shifted one more square to the left. Only R
+  and A are written.

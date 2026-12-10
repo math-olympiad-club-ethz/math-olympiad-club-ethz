@@ -1,0 +1,15 @@
+date: 2023-07, week 30
+review: ai
+
+fr: >-
+  Déterminer le nombre de paires (a, b) d’entiers strictement positifs tels que l’équation x^{3} − 10x^{2} + ax − b =
+  0 d’inconnue x possède trois solutions entières strictement positives.
+en: >-
+  Find the number of pairs (a, b) of strictly positive integers for which the equation x^{3} − 10x^{2} + ax − b = 0 in
+  x has three strictly positive integer solutions, counted with multiplicity.
+answer: "8"
+why: >-
+  If the solutions are r ≤ s ≤ t, then r + s + t = 10, a = rs + st + tr and b = rst. The triples adding up to 10 are
+  (1, 1, 8), (1, 2, 7), (1, 3, 6), (1, 4, 5), (2, 2, 6), (2, 3, 5), (2, 4, 4) and (3, 3, 4), and they give 8 different
+  pairs (a, b).
+official: "on obtient huit paires d’entiers possibles."

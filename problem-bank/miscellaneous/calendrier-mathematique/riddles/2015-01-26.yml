@@ -1,0 +1,14 @@
+date: 2015-01-26
+review: ai
+
+fr: >-
+  Si n est un entier positif, le n-ième nombre triangulaire est défini comme la somme T_{n} = 1 + 2 + 3 + … + n.
+  Trouver tous les couples de nombres triangulaires dont la différence est 2011.
+en: >-
+  If n is a positive integer, the n-th triangular number is defined as the sum T_{n} = 1 + 2 + 3 + … + n. Find all the
+  pairs of triangular numbers whose difference is 2011.
+answer: "T_{2011} = 2023066 and T_{2010} = 2021055; T_{1006} = 506521 and T_{1004} = 504510"
+why: >-
+  T_{m} − T_{n} = (m − n)(m + n + 1)/2, so (m − n)(m + n + 1) = 4022 = 2 × 2011, where 2011 is prime. The smaller
+  factor m − n is 1 or 2: m − n = 1 with m + n + 1 = 4022 gives m = 2011, n = 2010, and m − n = 2 with m + n + 1 =
+  2011 gives m = 1006, n = 1004.

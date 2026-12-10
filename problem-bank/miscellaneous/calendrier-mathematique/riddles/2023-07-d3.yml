@@ -1,0 +1,35 @@
+date: 2023-07, week 30
+review: ai
+
+fr: "Diviser la figure suivante en quatre parties égales."
+en: "Divide the following figure into four identical parts."
+answer: "Four 2 × 2 blocks, each with a quarter disc cut out at one corner and a half disc added at the next corner"
+why: >-
+  With the side of a small square as unit, the figure has area 16 + π, so each part has 4 + π/4. Take the four 2 × 2
+  quarters: the lower ones keep the half discs on the left and at the bottom, the top right one takes the half disc on
+  its top left corner (the quarter disc on top and the quarter disc under it), and the top left one takes instead the
+  half disc below its bottom right corner, the centre of the grid.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 198"><line x1="40" y1="40" x2="40" y2="160"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="70" y1="40" x2="70" y2="160" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="100" y1="40" x2="100" y2="160" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="130" y1="40" x2="130" y2="160" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="160" y1="70" x2="160" y2="160" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="40" y1="40" x2="130" y2="40" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="40" y1="70" x2="160" y2="70" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="40" y1="100" x2="160" y2="100" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="40" y1="130" x2="160" y2="130" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="40" y1="160" x2="160" y2="160" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><path d="M130,40 A30,30 0 0 0 160,70" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><path d="M70,40 A30,30 0 0 1 100,10" stroke="currentColor" fill="none" stroke-width="1.5"/><line
+  x1="100" y1="10" x2="100" y2="40" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M40,70 A30,30 0 0 0
+  40,130" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="100" x2="40" y2="100"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M70,160 A30,30 0 0 0 130,160" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="100" y1="160" x2="100" y2="190" stroke="currentColor" fill="none"
+  stroke-width="1.5"/></svg>
+figure-alt: >-
+  A 4 by 4 grid of squares with four round pieces. On top, above the second square of the top row, a quarter disc
+  stands on its left half, its straight side rising from the corner between the second and third squares. The top
+  right square has a quarter disc cut out of its top right corner. On the left, a half disc is attached against the
+  2nd and 3rd rows, divided by the line between them; at the bottom, a half disc hangs under the 2nd and 3rd columns,
+  divided by the line between them.

@@ -1,0 +1,11 @@
+date: 2022-07, week 28
+review: ai
+
+fr: >-
+  Déterminer la plus grande valeur de a + b lorsque a et b sont des entiers inférieurs à 500 vérifiant 15a − 13b = 1 ?
+en: "Find the largest value of a + b when a and b are integers less than 500 such that 15a − 13b = 1."
+answer: "911 (a = 423, b = 488)"
+why: >-
+  Since 15 × (−6) − 13 × (−7) = 1, the solutions are a = 13n − 6, b = 15n − 7, and a + b = 28n − 13 grows with n. For
+  n ≥ 1, b is the larger and b < 500 gives n ≤ 33. So n = 33: a = 423, b = 488 and a + b = 911.
+official: "a + b = 911."

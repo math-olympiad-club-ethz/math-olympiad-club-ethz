@@ -1,0 +1,11 @@
+date: 2026-10-30
+review: ai
+
+fr: >-
+  Combien de couples (x, y) d’entiers positifs tels que 2026 < x < y < 2050 vérifient l’équation y^{2} − x^{2} = 2x +
+  1 ?
+en: "How many pairs (x, y) of positive integers with 2026 < x < y < 2050 satisfy the equation y^{2} − x^{2} = 2x + 1?"
+answer: "22"
+why: >-
+  The equation says y^{2} = x^{2} + 2x + 1 = (x + 1)^{2}, so y = x + 1. Then x can be any of 2027, 2028, …, 2048: 22
+  pairs.

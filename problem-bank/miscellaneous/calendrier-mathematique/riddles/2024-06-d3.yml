@@ -1,0 +1,14 @@
+date: 2024-06, week 26
+review: ai
+
+fr: >-
+  On note respectivement S(n) et P(n) la somme et le produit des chiffres de l’entier n. Par exemple, S(23) = 5 et
+  P(23) = 6. Si N est un nombre à deux chiffres tel que N = S(N) + P(N), quel est le chiffre des unités de N ?
+en: >-
+  S(n) and P(n) denote the sum and the product of the digits of the integer n; for example, S(23) = 5 and P(23) = 6.
+  If N is a two-digit number with N = S(N) + P(N), what is the units digit of N?
+answer: "9"
+why: >-
+  With N = 10a + b, the condition reads 10a + b = a + b + ab, that is a(b − 9) = 0. Since a ≠ 0, b = 9 (and 19, 29, …,
+  99 all work).
+official: "autrement dit b = 9."

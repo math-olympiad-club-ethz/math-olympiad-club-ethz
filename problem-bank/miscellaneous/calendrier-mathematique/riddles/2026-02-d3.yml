@@ -1,0 +1,16 @@
+date: 2026-02, week 6
+review: ai
+
+fr: >-
+  Iliès doit déménager tous ses livres. Avec l’aide de Léa et Théo, il mettrait une heure. Mais Théo n’a pas pu venir
+  et Iliès et Léa ont mis une heure et vingt minutes à transporter les livres. Sachant qu’Iliès est deux fois plus
+  rapide que Théo, combien de temps aurait-il mis pour déménager sa bibliothèque sans aucune aide ?
+en: >-
+  Iliès has to move all his books. With the help of Léa and Théo, it would take him an hour. But Théo could not come,
+  and Iliès and Léa took an hour and twenty minutes to carry the books. Given that Iliès is twice as fast as Théo, how
+  long would it have taken him to move his library with no help at all?
+answer: "2 hours"
+why: >-
+  In an hour the three of them move the whole library, while Iliès and Léa, who need 4/3 of an hour, move 3/4 of it.
+  So Théo moves 1/4 of the library an hour and Iliès, twice as fast, 1/2: alone he needs 2 hours.
+official: "2 heures."

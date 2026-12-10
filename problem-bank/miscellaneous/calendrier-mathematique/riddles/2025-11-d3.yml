@@ -1,0 +1,16 @@
+date: 2025-11, week 45
+review: ai
+
+fr: >-
+  On dispose de deux bougies de longueurs et diamètres différents. La plus longue met sept heures pour se consumer en
+  entier, tandis que la plus courte met dix heures. Après s’être consumées quatre heures, les deux bougies ont la même
+  hauteur. Quel est le rapport entre les longueurs des deux bougies ?
+en: >-
+  There are two candles of different lengths and thicknesses. The longer one takes seven hours to burn down
+  completely, the shorter one ten hours. After burning for four hours, the two candles are the same height. What is
+  the ratio of the lengths of the two candles?
+answer: "5/7: the shorter candle is 5/7 as long as the longer one"
+why: >-
+  After 4 hours the longer candle has 3/7 of its length L left and the shorter one 6/10 of its length ℓ. So 3L/7 =
+  3ℓ/5, which gives ℓ/L = 5/7.
+official: "Réponse : 5/7"

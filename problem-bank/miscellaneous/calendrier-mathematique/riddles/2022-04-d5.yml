@@ -1,0 +1,10 @@
+date: 2022-04, week 17
+review: ai
+
+fr: "Combien de triplets d’entiers positifs a, b, c sont tels que a × b = 100 et b × c = 140 ?"
+en: "How many triples of positive integers a, b, c satisfy a × b = 100 and b × c = 140?"
+answer: "6"
+why: >-
+  b divides both 100 and 140, so it divides their greatest common divisor 20, and each divisor of 20 gives exactly one
+  a and one c. 20 has 6 divisors: (100, 1, 140), (50, 2, 70), (25, 4, 35), (20, 5, 28), (10, 10, 14) and (5, 20, 7).
+official: "Six triplets."

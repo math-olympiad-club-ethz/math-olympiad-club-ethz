@@ -1,0 +1,18 @@
+date: 2024-10, week 44
+review: ai
+
+fr: >-
+  En écrivant bout à bout l’âge de Marie puis celui de Bruno, on obtient un nombre à quatre chiffres qui a la
+  particularité d’être un carré parfait. Dans 31 ans, si l’on écrit à nouveau leurs âges bout à bout, on obtiendra
+  également un nombre à quatre chiffres et ce nombre sera, là encore, un carré parfait. Déterminer les âges de Marie
+  et Bruno.
+en: >-
+  Writing Marie’s age followed by Bruno’s gives a four-digit number that is a perfect square. In 31 years’ time,
+  writing their ages side by side again will also give a four-digit number, and that number too will be a perfect
+  square. Find the ages of Marie and Bruno.
+answer: "Marie is 12 and Bruno 25"
+why: >-
+  Both ages have two digits (otherwise the other would be 100 or more and the number in 31 years would have five
+  digits), so 31 years add 3131 to the number: y^{2} − x^{2} = 3131 = 31 × 101. Then y − x = 31 and y + x = 101 give x
+  = 35 and y = 66: 1225 becomes 4356.
+official: "Marie a 12 ans et Bruno a 25 ans."

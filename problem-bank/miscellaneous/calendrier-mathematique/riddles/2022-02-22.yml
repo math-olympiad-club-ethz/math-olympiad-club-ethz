@@ -1,0 +1,11 @@
+date: 2022-02-22
+review: ai
+
+fr: >-
+  Considérons les deux équations suivantes 8^{x}/2^{x+y} = 64 et 9^{x+y}/3^{4y} = 243. Trouver la valeur de 2xy.
+en: >-
+  Consider the following two equations: 8^{x}/2^{x+y} = 64 and 9^{x+y}/3^{4y} = 243. Find the value of 2xy.
+answer: "7 (x = 7/2, y = 1)"
+why: >-
+  In powers of 2 the first equation reads 2^{3x − x − y} = 2^{6}, so 2x − y = 6; in powers of 3 the second reads 3^{2x
+  + 2y − 4y} = 3^{5}, so 2x − 2y = 5. Subtracting gives y = 1, then x = 7/2 and 2xy = 7.

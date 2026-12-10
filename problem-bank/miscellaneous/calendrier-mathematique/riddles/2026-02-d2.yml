@@ -1,0 +1,14 @@
+date: 2026-02, week 6
+review: ai
+
+fr: >-
+  En utilisant les chiffres 1, 9, 9 et 8 dans cet ordre, ainsi que les symboles +, −, × et ÷, exprimer les nombres 7
+  et 10.
+en: >-
+  Using the digits 1, 9, 9 and 8 in this order, together with the signs +, −, × and ÷ (a − may also stand in front of
+  the 1), express the numbers 7 and 10.
+answer: "For example 7 = −1 − 9 + 9 + 8 and 10 = 1 + 9 ÷ 9 + 8"
+why: >-
+  −1 − 9 + 9 + 8 = −10 + 17 = 7, and 1 + 9 ÷ 9 + 8 = 1 + 1 + 8 = 10 (or 1 × 9 + 9 − 8 = 10). Without a minus sign in
+  front of the 1, no choice of the three signs, even with brackets, gives 7.
+official: "7 = −1 − 9 + 9 + 8 et 10 = 1 + 9 ÷ 9 + 8."

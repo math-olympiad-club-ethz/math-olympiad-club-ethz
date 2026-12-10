@@ -1,0 +1,15 @@
+date: 2022-02-23
+review: ai
+
+fr: >-
+  De combien de manières peut-on placer d’affilée les chiffres de 1 à 9 de telle sorte que les chiffres 1, 2, 3, 4, 5,
+  6, 7 apparaissent dans cet ordre, mais que les chiffres 1, 2, 3, 4, 5, 6, 7, 8, 9 n’apparaissent pas dans cet ordre
+  ? (Une telle façon est par exemple 129384567.)
+en: >-
+  In how many ways can the digits from 1 to 9 be written in a row so that the digits 1, 2, 3, 4, 5, 6, 7 appear in
+  that order, but the digits 1, 2, 3, 4, 5, 6, 7, 8, 9 do not appear in that order? (One such way is, for example,
+  129384567.)
+answer: "71"
+why: >-
+  Put 9 in one of the 9 places and 8 in one of the 8 left; the digits 1 to 7 then fill the other 7 places in their
+  order. That makes 9 × 8 = 72 ways, of which only 123456789 has all nine in order: 71.

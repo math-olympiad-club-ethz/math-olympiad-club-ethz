@@ -1,0 +1,14 @@
+date: 2022-02-08
+review: ai
+
+fr: >-
+  Les boîtes A et B contiennent respectivement p et q chocolats, où p et q sont des nombres impairs tels que p > q.
+  Quel nombre minimal de chocolats doit-on déplacer de la boîte A vers la boîte B pour que celle-ci contienne plus de
+  chocolats que la boîte A ?
+en: >-
+  Boxes A and B hold p and q chocolates respectively, where p and q are odd numbers with p > q. What is the smallest
+  number of chocolates that must be moved from box A to box B for B to hold more chocolates than box A?
+answer: "(p − q)/2 + 1"
+why: >-
+  After k chocolates have been moved, A holds p − k and B holds q + k, and q + k > p − k means k > (p − q)/2. As p and
+  q are both odd, (p − q)/2 is a whole number, so the least k is (p − q)/2 + 1.

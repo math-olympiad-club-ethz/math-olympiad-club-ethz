@@ -1,0 +1,17 @@
+date: 2023-07, week 30
+review: ai
+
+fr: >-
+  Deux nageuses, placées chacune d’un côté du bassin d’une piscine, démarrent en même temps. La première traverse le
+  bassin en 45 secondes, la deuxième en 30 secondes. Elles font ainsi des allers-retours durant 12 minutes sans
+  s’arrêter. Combien de fois vont-elles se croiser (ou se doubler) durant tout ce temps ?
+en: >-
+  Two swimmers, one at each end of a pool, start at the same moment. The first swims a length in 45 seconds, the
+  second in 30 seconds. They swim back and forth for 12 minutes without stopping. How many times do they pass each
+  other (crossing or overtaking) in all that time?
+answer: "20"
+why: >-
+  After 180 seconds both are back where they started (4 lengths for one, 6 for the other), and in each such period
+  they meet 5 times, after 18, 54, 90, 126 and 162 seconds (at 90 seconds both are at the same end). 12 minutes are 4
+  periods: 20 times.
+official: "20 fois"

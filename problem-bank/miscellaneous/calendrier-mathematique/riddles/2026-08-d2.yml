@@ -1,0 +1,17 @@
+date: 2026-08, week 35
+review: ai
+
+fr: >-
+  Joo, Kamal, Nouri, Manon et Louis ont leur anniversaire cinq jours consécutifs, mais pas dans cet ordre. Joo fête
+  son anniversaire avec autant de jours d’avance sur Nouri que Louis sur Kamal. Manon fête son anniversaire deux jours
+  avant Louis et Nouri le fête mercredi. Quel est le jour de l’anniversaire de Louis ?
+en: >-
+  Joo, Kamal, Nouri, Manon and Louis have their birthdays on five consecutive days, but not in that order. Joo’s
+  birthday comes as many days before Nouri’s as Louis’s comes before Kamal’s. Manon’s birthday is two days before
+  Louis’s, and Nouri’s is on a Wednesday. On which day of the week is Louis’s birthday?
+answer: "Tuesday"
+why: >-
+  The day between Manon’s and Louis’s birthdays is Joo’s or Nouri’s. If it were Nouri’s, Joo’s would be at least two
+  days before it and Kamal’s at least two days after Louis’s, more than five days in all. So the order is Manon, Joo,
+  Louis, Nouri, Kamal, and Louis’s birthday is the day before Nouri’s: Tuesday.
+official: "le mardi"

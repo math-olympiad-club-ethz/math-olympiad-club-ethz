@@ -1,0 +1,11 @@
+date: 2021-05-17
+review: ai
+
+fr: >-
+  On lance trois dés. Quelle est la probabilité que la somme soit strictement supérieure à 15 ?
+en: "Three dice are thrown. What is the probability that the sum is strictly greater than 15?"
+answer: "5/108"
+why: >-
+  A sum of 16, 17 or 18 comes from 6, 5, 5 or 6, 6, 4 (3 orders each), from 6, 6, 5 (3 orders) or from 6, 6, 6: 10
+  of the 6^{3} = 216 outcomes, and 10/216 = 5/108.
+official: "5/108."

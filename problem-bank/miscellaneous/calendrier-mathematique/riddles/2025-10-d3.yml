@@ -1,0 +1,15 @@
+date: 2025-10, week 44
+review: ai
+
+fr: >-
+  Sur une table se trouvent six cartes retournées parmi lesquelles on sait qu’exactement deux sont des rois, sans
+  savoir lesquelles. On prend deux cartes au hasard. Qu’est-ce qui est le plus probable : obtenir au moins un roi ou
+  bien n’obtenir aucun roi ?
+en: >-
+  Six cards lie face down on a table; exactly two of them are kings, but we do not know which. Two cards are taken at
+  random. Which is more likely: getting at least one king, or getting no king?
+answer: "At least one king (3/5 against 2/5)"
+why: >-
+  There are 15 pairs of cards, and 6 of them are pairs of the four cards that are not kings. So no king has
+  probability 6/15 = 2/5, and at least one king 9/15 = 3/5.
+official: "obtenir au moins un roi"

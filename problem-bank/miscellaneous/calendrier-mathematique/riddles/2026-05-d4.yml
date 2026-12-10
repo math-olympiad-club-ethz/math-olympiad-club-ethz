@@ -1,0 +1,15 @@
+date: 2026-05, week 18
+review: ai
+
+fr: >-
+  Combien y a-t-il de nombres entre 1 et 2026 dont l’écriture n’utilise que deux chiffres distincts ? Par exemple,
+  1122 remplit cette condition, mais pas 1123 ni 1111.
+en: >-
+  How many numbers between 1 and 2026 are written with exactly two different digits? For example, 1122 meets this
+  condition, but 1123 and 1111 do not.
+answer: "391"
+why: >-
+  Two-digit numbers: all 90 but the 9 with equal digits, so 81. Three-digit numbers: 81 of each of the forms aab, aba
+  and abb (a ≠ 0, b ≠ a), so 243. From 1000 to 1999: the 7 forms 1a11, 11a1, 111a, 1aa1, 1a1a, 11aa and 1aaa with a ≠
+  1, so 63; and from 2000 to 2026: 2000, 2002, 2020 and 2022. In all 81 + 243 + 63 + 4 = 391.
+official: "391"

@@ -1,0 +1,14 @@
+date: 2026-10-13
+review: ai
+
+fr: >-
+  Résoudre l’équation n! + 1 = (m! − 1)^{2} avec n et m des entiers strictement positifs. On rappelle que n! = 1 × 2 ×
+  … × n.
+en: >-
+  Solve the equation n! + 1 = (m! − 1)^{2}, where n and m are strictly positive integers. Recall that n! = 1 × 2 × … ×
+  n.
+answer: "n = 4 and m = 3"
+why: >-
+  Expanding gives n! = m!(m! − 2), so m ≥ 3, n > m and (m + 1)(m + 2)⋯n = m! − 2. The right side is 1 more than a
+  multiple of 3, which a product of two or more consecutive integers never is, so n = m + 1 and m + 1 = m! − 2, which
+  holds only for m = 3. So m = 3, n = 4, and indeed 4! + 1 = 25 = 5^{2}.

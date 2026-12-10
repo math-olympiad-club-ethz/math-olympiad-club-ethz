@@ -1,0 +1,16 @@
+date: 2025-03, week 10
+review: ai
+
+fr: >-
+  Une montre digitale indique 2:35. C’est la première fois depuis minuit que les trois chiffres affichés sont des
+  nombres premiers différents. Avant midi, à quelle heure la montre affichera pour la dernière fois trois chiffres qui
+  sont des nombres premiers différents ?
+en: >-
+  A digital watch shows 2:35. It is the first time since midnight that the three digits displayed are different prime
+  numbers. Before noon, at what time will the watch last show three digits that are different primes?
+answer: "7:53"
+why: >-
+  From 10:00 to 11:59 the hour shows 1 and 0 or 1 and 1, which are not prime. Before 10 o’clock the latest such time
+  takes the largest prime digit, 7, for the hour, then 5, the largest prime digit possible for the tens of minutes,
+  and 3: 7:53.
+official: "La réponse est : 7:53"

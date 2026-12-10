@@ -1,0 +1,16 @@
+date: 2025-12, week 49
+review: ai
+
+fr: >-
+  Chaque case d’un tableau de 7 × 7 contient un nombre compris entre 1 et 7 de telle sorte que chaque colonne contient
+  des nombres deux à deux distincts. Sachant que le tableau est symétrique par rapport à la diagonale allant de la
+  case en haut à gauche à la case en bas à droite, quels sont les nombres sur la diagonale ?
+en: >-
+  Each square of a 7 × 7 table holds a number from 1 to 7, in such a way that the numbers in each column are all
+  different. Given that the table is symmetrical about the diagonal from the top left-hand square to the bottom
+  right-hand square, which numbers are on the diagonal?
+answer: "1, 2, 3, 4, 5, 6 and 7, each exactly once"
+why: >-
+  Each column holds every number from 1 to 7 once, so each number appears 7 times in the table. Off the diagonal its
+  places come in symmetrical pairs, so it appears an odd number of times on the diagonal, at least once; with seven
+  numbers and seven diagonal squares, each appears there exactly once.

@@ -1,0 +1,15 @@
+date: 2026-07, week 31
+review: ai
+
+fr: >-
+  Considérons le nombre 0,133355555777777799…13131315151515…, où les nombres impairs successifs sont répétés autant de
+  fois que leur valeur. Quel est le centième chiffre après la virgule ?
+en: >-
+  Consider the number 0.133355555777777799…13131315151515…, whose digits after the decimal point are the successive
+  odd numbers, each written as many times as its value. What is the hundredth digit after the decimal point?
+answer: "1"
+why: >-
+  The one-digit odd numbers fill 1 + 3 + 5 + 7 + 9 = 25 places, 11 written eleven times fills 22 more and 13 written
+  thirteen times 26 more, so the block 1515… of the fifteen 15s starts at place 74. It has a 1 at places 74, 76, 78,
+  ..., and 100 = 74 + 26, so the hundredth digit is a 1.
+official: "Le centième chiffre après la virgule est un 1."

@@ -1,0 +1,14 @@
+date: 2022-01, week 4
+review: ai
+
+fr: >-
+  Soient a et b deux entiers naturels non nuls. On suppose que 4 est leur plus grand diviseur commun et que 24 est
+  leur plus petit multiple commun. Combien de valeurs distinctes peut prendre la quantité a + b ?
+en: >-
+  Let a and b be two non-zero natural numbers whose greatest common divisor is 4 and whose least common multiple is
+  24. How many different values can a + b take?
+answer: "2 (a + b = 28 or 20)"
+why: >-
+  a and b are multiples of 4 that divide 24, so they are among 4, 8, 12 and 24. The pairs with greatest common divisor
+  4 and least common multiple 24 are {4, 24} and {8, 12}, with sums 28 and 20.
+official: "Deux valeurs."

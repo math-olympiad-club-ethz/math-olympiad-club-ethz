@@ -1,0 +1,13 @@
+date: 2025-06-06
+review: ai
+
+fr: >-
+  Si l’on calcule le produit 99…99 × 44…44 de deux nombres formés respectivement de 2025 chiffres 9 et de 2025
+  chiffres 4, puis que l’on fait la somme des chiffres du résultat obtenu, quel nombre obtient-on ?
+en: >-
+  The product 99…99 × 44…44 of two numbers, made of 2025 nines and of 2025 fours respectively, is worked out, and then
+  the digits of the result are added up. What number is obtained?
+answer: "18225"
+why: >-
+  99…99 × 44…44 = 44…44 × 10^{2025} − 44…44, which is written with 2024 fours, a 3, 2024 fives and a 6 (as 99 × 44 =
+  4356 and 999 × 444 = 443556). Its digits add up to 2024 × 4 + 3 + 2024 × 5 + 6 = 9 × 2025 = 18225.

@@ -1,0 +1,42 @@
+date: 2025-10, week 44
+review: ai
+
+fr: >-
+  Déplacer un cavalier sur les cases ci-dessous, selon les règles de déplacement des échecs, de façon à obtenir une
+  mélodie la plus longue possible sans passer deux fois par la même case.
+en: >-
+  Move a knight over the squares below, as in chess, so as to play the longest possible melody without landing on any
+  square twice.
+answer: "All eleven squares, for example F G C F♯ G♯ C♯ A♯ E D A D♯"
+why: >-
+  The knight on the middle F square has a single move (to G), so a path through every square must start or end there;
+  from F the next two moves are forced (G, then C), and continuing gives F G C F♯ G♯ C♯ A♯ E D A D♯, which lands on
+  all eleven squares.
+official: "Réponse : fa sol do fa♯ sol♯ do♯ la♯ mi ré la ré♯."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 110"><rect x="50" y="4" width="46" height="34" fill="none"
+  stroke="currentColor" stroke-width="2"/><text x="73" y="22" font-size="15" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">C</text><rect x="96" y="4" width="46" height="34" fill="none"
+  stroke="currentColor" stroke-width="2"/><text x="119" y="22" font-size="15" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">C♯</text><rect x="142" y="4" width="46" height="34" fill="none"
+  stroke="currentColor" stroke-width="2"/><text x="165" y="22" font-size="15" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">D</text><rect x="4" y="38" width="46" height="34" fill="none"
+  stroke="currentColor" stroke-width="2"/><text x="27" y="56" font-size="15" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">D♯</text><rect x="50" y="38" width="46" height="34" fill="none"
+  stroke="currentColor" stroke-width="2"/><text x="73" y="56" font-size="15" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">E</text><rect x="96" y="38" width="46" height="34" fill="none"
+  stroke="currentColor" stroke-width="2"/><text x="119" y="56" font-size="15" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">F</text><rect x="142" y="38" width="46" height="34" fill="none"
+  stroke="currentColor" stroke-width="2"/><text x="165" y="56" font-size="15" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">F♯</text><rect x="4" y="72" width="46" height="34" fill="none"
+  stroke="currentColor" stroke-width="2"/><text x="27" y="90" font-size="15" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">G</text><rect x="50" y="72" width="46" height="34" fill="none"
+  stroke="currentColor" stroke-width="2"/><text x="73" y="90" font-size="15" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">G♯</text><rect x="96" y="72" width="46" height="34" fill="none"
+  stroke="currentColor" stroke-width="2"/><text x="119" y="90" font-size="15" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">A</text><rect x="142" y="72" width="46" height="34" fill="none"
+  stroke="currentColor" stroke-width="2"/><text x="165" y="90" font-size="15" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">A♯</text></svg>
+figure-alt: >-
+  Eleven squares, each with a note name, in three rows: top row (three squares, starting one square in from the left)
+  C, C♯, D; middle row D♯, E, F, F♯; bottom row G, G♯, A, A♯.

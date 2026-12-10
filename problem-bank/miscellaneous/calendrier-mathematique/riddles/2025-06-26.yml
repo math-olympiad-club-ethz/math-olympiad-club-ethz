@@ -1,0 +1,32 @@
+date: 2025-06-26
+review: ai
+
+fr: >-
+  Soit ABCDE un pentagone régulier de côté 1 cm. Si P est l’intersection des diagonales [AC] et [BE], quelle est la
+  longueur du segment [PC] ?
+en: >-
+  ABCDE is a regular pentagon with sides of 1 cm. If P is the point where the diagonals AC and BE cross, what is the
+  length of the segment PC?
+answer: "1 cm"
+why: >-
+  The angles of a regular pentagon are 108°. The triangle ABC is isosceles, so BCA = 36°, and likewise ABE = 36°, so
+  PBC = 108° − 36° = 72°. The triangle PBC thus has angles 36° at C and 72° at B, hence 72° at P: it is isosceles, and
+  CP = CB = 1 cm.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 199.72 163"><path d="M56.2 14.59 L140.76 14.59 L166.89 95.01
+  L98.48 144.71 L30.07 95.01 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><line
+  x1="56.2" y1="14.59" x2="166.89" y2="95.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line
+  x1="30.07" y1="95.01" x2="140.76" y2="14.59" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><text
+  x="39.17" y="15.2" font-size="14" font-style="italic" text-anchor="middle" dominant-baseline="central"
+  fill="currentColor" stroke="none">A</text><text x="155.45" y="14.86" font-size="14" font-style="italic"
+  text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">B</text><text x="185.2" y="94.59"
+  font-size="14" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">C</text><text x="76.57" y="148.14" font-size="14" font-style="italic" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">D</text><text x="14.69" y="94.08" font-size="14"
+  font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">E</text><text
+  x="98.16" y="66.71" font-size="14" font-style="italic" text-anchor="middle" dominant-baseline="central"
+  fill="currentColor" stroke="none">P</text></svg>
+figure-alt: >-
+  A regular pentagon ABCDE with its side AB horizontal at the top (A on the left, B on the right), C on the right, D
+  at the bottom and E on the left. The diagonals AC and BE are drawn; they cross at P, a little below the middle of
+  AB.

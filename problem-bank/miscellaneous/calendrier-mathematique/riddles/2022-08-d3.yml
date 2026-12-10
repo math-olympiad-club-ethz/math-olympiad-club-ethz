@@ -1,0 +1,15 @@
+date: 2022-08, week 33
+review: ai
+
+fr: >-
+  Combien de mots de cinq lettres peut-on former avec les lettres A, B, C, D et E sans utiliser deux fois la même
+  lettre et sans que deux voyelles ou deux consonnes ne se suivent ? (On ne demande pas que les mots existent
+  réellement.)
+en: >-
+  How many five-letter words can be made with the letters A, B, C, D and E, using no letter twice and with no two
+  vowels and no two consonants next to each other? (The words need not really exist.)
+answer: "12"
+why: >-
+  With two vowels (A, E) and three consonants (B, C, D) alternating, the word must be consonant, vowel, consonant,
+  vowel, consonant. The vowels can be placed in 2 ways and the consonants in 3! = 6 ways: 12 words.
+official: "12"

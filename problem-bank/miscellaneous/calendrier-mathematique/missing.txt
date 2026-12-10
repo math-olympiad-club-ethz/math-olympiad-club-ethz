@@ -1,18 +1,35 @@
-WHAT WE DO NOT HAVE OF THE CALENDRIER MATHÉMATIQUE (7 December 2026)
+WHAT WE DO NOT HAVE OF THE CALENDRIER MATHÉMATIQUE (10 December 2026)
 
 A calendar has a riddle for each weekday (262 in 2020) and a text that opens each month. Images des
 Mathématiques (CNRS) published one riddle a week of each calendar, with the authors' solution: those
-weekly challenges are riddles of the calendar, but their day in it is not known, only their week.
-The counts of missing riddles are rough: they assume a riddle for each weekday, as in 2020.
+weekly challenges are riddles of the calendar, filed under their day when we know it, otherwise
+under their month and rank (2016-06-d4). The counts of missing riddles are rough: they assume a
+riddle for each weekday, as in 2020. A riddle that a calendar printed again in a later year is kept
+once, under the date where we have it ("kept elsewhere" below).
 
-Year   Riddles we have                            Riddles missing   Month texts missing
-2014   34 weekly challenges                       about 227         all 12
-2015   52 weekly challenges                       about 209         all 12
-2016   52 weekly challenges                       about 209         all 12
-2017   52 weekly challenges                       about 208         all 12
-2018   52 weekly challenges                       about 209         all 12
-2019   March and September (42), 43 challenges    about 176         10 (all but March and September)
-2020   all 262                                    none              none
-2021   April and June (44), 44 challenges         about 173         10 (all but April and June)
+Year   Riddles we have                                          Riddles missing   Month texts missing
+2014   34 (18 more kept elsewhere)                              about 209         all 12
+2015   69: January whole, 3 April, 46 challenges                about 192         11 (all but January)
+2016   52 challenges (1 more kept elsewhere)                    about 208         all 12
+2017   52 challenges                                            about 208         all 12
+2018   52 challenges: there was no printed calendar in 2018     none              none
+2019   85: March and September whole, 9 January, 42 challenges  about 176         10 (all but March and September)
+2020   all 262                                                  none              none
+2021   87: April and June whole, 43 more days, 1 challenge      about 173         10 (all but April and June)
+2022   67: February whole, 47 challenges (1 more elsewhere)     about 192         11 (all but February)
+2023   49 challenges (3 more kept elsewhere)                    about 208         all 12
+2024   64: August whole, 44 challenges (5 more elsewhere)       about 193         11 (all but August)
+2025   68: June whole, 22 September, 46 challenges (2 more)     about 191         11 (all but June)
+2026   38: October whole, 22 challenges (28 more elsewhere)     about 195         11 (all but October)
 
-In all, of 2014 to 2021: about 1,411 riddles and 80 month texts.
+In all, of 2014 to 2026: about 2,145 riddles and 123 month texts.
+
+Where they come from: the publisher's samples (pug.fr), Images des Mathématiques (the weekly
+challenges of 2014 to 2026), Antoine's printed calendar of 2020, and single riddles quoted with
+their day (Sésamath's leaflet of 2015 with all of January, Daniel Perrin, Étienne Ghys in Le Monde,
+the Bibm@th forum). The day of 43 challenges of 2021 comes from René D.'s solutions
+(rene-d.github.io/calendrier-math), matched with their statements.
+
+Not found: any sample of 2014 to 2018 or of 2023 at the publishers, and any French calendar before
+2014 (the French calendar, which starts in 2014, is the French edition of the Mexican Calendario
+Matemático, published since 2002).

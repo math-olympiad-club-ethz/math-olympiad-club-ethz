@@ -1,0 +1,16 @@
+date: 2025-05, week 22
+review: ai
+
+fr: >-
+  Un pays possède quatre types de pièces : les doublons, les rials, les dinars et les dongs. Un doublon vaut la même
+  chose qu’un rial, un dinar et un dong réunis. Deux doublons valent un rial, trois dinars et cinq dongs réunis. Un
+  homme paye ses achats avec un rial et repart avec un dinar. Combien de dongs l’homme a-t-il payés ?
+en: >-
+  A country has four kinds of coin: doubloons, rials, dinars and dongs. A doubloon is worth as much as a rial, a dinar
+  and a dong together. Two doubloons are worth as much as a rial, three dinars and five dongs together. A man pays for
+  his shopping with a rial and leaves with a dinar. How many dongs did he pay?
+answer: "3"
+why: >-
+  Doubling the first rule, 2 doubloons = 2 rials + 2 dinars + 2 dongs = 1 rial + 3 dinars + 5 dongs, so a rial is
+  worth a dinar and 3 dongs. Paying a rial and getting a dinar back costs 3 dongs.
+official: "3 dongs."

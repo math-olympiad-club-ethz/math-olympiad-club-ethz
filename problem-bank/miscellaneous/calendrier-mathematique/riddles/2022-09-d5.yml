@@ -1,0 +1,14 @@
+date: 2022-09, week 39
+review: ai
+
+fr: >-
+  Jean propose un jeu à Xavier : « on lance six dés. Si au moins un dé donne un 3, alors je te donne 100 euros. Sinon,
+  tu me donnes 200 euros ». Est-ce un jeu équitable ?
+en: >-
+  Jean offers Xavier a game: “we throw six dice. If at least one die shows a 3, I give you 100 euros. Otherwise, you
+  give me 200 euros.” Is the game fair?
+answer: "No: it slightly favours Jean"
+why: >-
+  For a fair game, Xavier, who pays twice as much, would have to lose with probability 1/3. But no 3 on six dice has
+  probability (5/6)^{6} = 15625/46656 ≈ 0.335, so Xavier loses about 0.47 euro per game on average.
+official: "Non."

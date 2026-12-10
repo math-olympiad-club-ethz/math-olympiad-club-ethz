@@ -1,0 +1,14 @@
+date: 2022-04, week 13
+review: ai
+
+fr: >-
+  Considérons le nombre : (5^{5} − 1)(5^{55} − 1) ··· (5^{55…5} − 1) dans lequel il y a cent 5 en exposant dans le
+  dernier facteur. Quel est l’exposant de 2 dans la décomposition en facteurs premiers de ce nombre ?
+en: >-
+  Consider the number (5^{5} − 1)(5^{55} − 1) ··· (5^{55…5} − 1), where the exponent in the last factor is written
+  with a hundred 5s. What is the exponent of 2 in the prime factorisation of this number?
+answer: "200"
+why: >-
+  There are 100 factors 5^{k} − 1, all with k odd. An odd power of 5 leaves remainder 5 when divided by 8, so each
+  factor is 4 more than a multiple of 8: divisible by 4 but not by 8. The exponent of 2 is 2 × 100 = 200.
+official: "200."

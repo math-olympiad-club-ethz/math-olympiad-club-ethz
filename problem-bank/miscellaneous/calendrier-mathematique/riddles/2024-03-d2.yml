@@ -1,0 +1,14 @@
+date: 2024-03, week 13
+review: ai
+
+fr: >-
+  Marc avait 84 timbres dans son album rouge et 20 dans son album bleu. Aujourd’hui, il a collé le même nombre de
+  timbres dans chaque album. Si l’album rouge contient maintenant trois fois plus de timbres que l’album bleu, combien
+  de timbres a-t-il collés dans chaque album ?
+en: >-
+  Marc had 84 stamps in his red album and 20 in his blue album. Today he stuck the same number of stamps into each
+  album. If the red album now holds three times as many stamps as the blue one, how many stamps did he stick into each
+  album?
+answer: "12"
+why: "84 + x = 3(20 + x) gives 2x = 24, so x = 12: the albums now hold 96 and 32 stamps."
+official: "Marc a donc collé 12 timbres dans chaque album."

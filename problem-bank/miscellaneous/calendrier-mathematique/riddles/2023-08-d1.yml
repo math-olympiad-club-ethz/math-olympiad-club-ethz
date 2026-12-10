@@ -1,0 +1,14 @@
+date: 2023-08, week 35
+review: ai
+
+fr: >-
+  Combien peut-on former de triangles rectangles dont les longueurs des côtés de l’angle droit sont entières et dont
+  la longueur de l’hypoténuse est √(2023)?
+en: >-
+  How many right-angled triangles are there whose two shorter sides have whole-number lengths and whose hypotenuse has
+  length √(2023)?
+answer: "None"
+why: >-
+  The two shorter sides x and y would satisfy x^{2} + y^{2} = 2023. A square leaves remainder 0 or 1 on division by 4,
+  so a sum of two squares leaves 0, 1 or 2, but 2023 leaves 3.
+official: "aucun."

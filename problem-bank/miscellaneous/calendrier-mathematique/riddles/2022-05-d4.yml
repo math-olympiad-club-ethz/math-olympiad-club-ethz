@@ -1,0 +1,10 @@
+date: 2022-05, week 21
+review: ai
+
+fr: "Parmi les entiers x tels que 1 ≤ x ≤ 100, combien y en a-t-il tels que x divise (x + 20)(x + 5) ?"
+en: "Among the integers x with 1 ≤ x ≤ 100, how many are such that x divides (x + 20)(x + 5)?"
+answer: "9"
+why: >-
+  (x + 20)(x + 5) = x^{2} + 25x + 100 and x divides x^{2} + 25x, so x divides the product exactly when it divides 100.
+  100 = 2^{2} × 5^{2} has 9 divisors, all between 1 and 100.
+official: "9 entiers."

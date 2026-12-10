@@ -1,0 +1,73 @@
+date: 2021-05-11
+review: ai
+
+fr: >-
+  Dans la figure, combien y a-t-il de rectangles dont les quatre sommets sont de couleur identique et les côtés
+  sont sur les lignes noires ?
+en: >-
+  In the figure, how many rectangles are there whose four corners are all of the same colour and whose sides lie
+  on the lines of the grid?
+answer: "16, squares included"
+why: >-
+  The two colours alternate along every line, so a rectangle with its four corners of one colour has sides of even
+  length: 2 × 2 (9 of them), 2 × 4 (6) or 4 × 4 (1), which makes 16.
+official: "16."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><line x1="28.5" y1="20" x2="51.5" y2="20"
+  stroke="currentColor" stroke-width="1.5"/><line x1="20" y1="28.5" x2="20" y2="51.5" stroke="currentColor"
+  stroke-width="1.5"/><line x1="68.5" y1="20" x2="91.5" y2="20" stroke="currentColor" stroke-width="1.5"/><line
+  x1="60" y1="28.5" x2="60" y2="51.5" stroke="currentColor" stroke-width="1.5"/><line x1="108.5" y1="20"
+  x2="131.5" y2="20" stroke="currentColor" stroke-width="1.5"/><line x1="100" y1="28.5" x2="100" y2="51.5"
+  stroke="currentColor" stroke-width="1.5"/><line x1="148.5" y1="20" x2="171.5" y2="20" stroke="currentColor"
+  stroke-width="1.5"/><line x1="140" y1="28.5" x2="140" y2="51.5" stroke="currentColor" stroke-width="1.5"/><line
+  x1="180" y1="28.5" x2="180" y2="51.5" stroke="currentColor" stroke-width="1.5"/><line x1="28.5" y1="60"
+  x2="51.5" y2="60" stroke="currentColor" stroke-width="1.5"/><line x1="20" y1="68.5" x2="20" y2="91.5"
+  stroke="currentColor" stroke-width="1.5"/><line x1="68.5" y1="60" x2="91.5" y2="60" stroke="currentColor"
+  stroke-width="1.5"/><line x1="60" y1="68.5" x2="60" y2="91.5" stroke="currentColor" stroke-width="1.5"/><line
+  x1="108.5" y1="60" x2="131.5" y2="60" stroke="currentColor" stroke-width="1.5"/><line x1="100" y1="68.5"
+  x2="100" y2="91.5" stroke="currentColor" stroke-width="1.5"/><line x1="148.5" y1="60" x2="171.5" y2="60"
+  stroke="currentColor" stroke-width="1.5"/><line x1="140" y1="68.5" x2="140" y2="91.5" stroke="currentColor"
+  stroke-width="1.5"/><line x1="180" y1="68.5" x2="180" y2="91.5" stroke="currentColor" stroke-width="1.5"/><line
+  x1="28.5" y1="100" x2="51.5" y2="100" stroke="currentColor" stroke-width="1.5"/><line x1="20" y1="108.5" x2="20"
+  y2="131.5" stroke="currentColor" stroke-width="1.5"/><line x1="68.5" y1="100" x2="91.5" y2="100"
+  stroke="currentColor" stroke-width="1.5"/><line x1="60" y1="108.5" x2="60" y2="131.5" stroke="currentColor"
+  stroke-width="1.5"/><line x1="108.5" y1="100" x2="131.5" y2="100" stroke="currentColor"
+  stroke-width="1.5"/><line x1="100" y1="108.5" x2="100" y2="131.5" stroke="currentColor"
+  stroke-width="1.5"/><line x1="148.5" y1="100" x2="171.5" y2="100" stroke="currentColor"
+  stroke-width="1.5"/><line x1="140" y1="108.5" x2="140" y2="131.5" stroke="currentColor"
+  stroke-width="1.5"/><line x1="180" y1="108.5" x2="180" y2="131.5" stroke="currentColor"
+  stroke-width="1.5"/><line x1="28.5" y1="140" x2="51.5" y2="140" stroke="currentColor" stroke-width="1.5"/><line
+  x1="20" y1="148.5" x2="20" y2="171.5" stroke="currentColor" stroke-width="1.5"/><line x1="68.5" y1="140"
+  x2="91.5" y2="140" stroke="currentColor" stroke-width="1.5"/><line x1="60" y1="148.5" x2="60" y2="171.5"
+  stroke="currentColor" stroke-width="1.5"/><line x1="108.5" y1="140" x2="131.5" y2="140" stroke="currentColor"
+  stroke-width="1.5"/><line x1="100" y1="148.5" x2="100" y2="171.5" stroke="currentColor"
+  stroke-width="1.5"/><line x1="148.5" y1="140" x2="171.5" y2="140" stroke="currentColor"
+  stroke-width="1.5"/><line x1="140" y1="148.5" x2="140" y2="171.5" stroke="currentColor"
+  stroke-width="1.5"/><line x1="180" y1="148.5" x2="180" y2="171.5" stroke="currentColor"
+  stroke-width="1.5"/><line x1="28.5" y1="180" x2="51.5" y2="180" stroke="currentColor" stroke-width="1.5"/><line
+  x1="68.5" y1="180" x2="91.5" y2="180" stroke="currentColor" stroke-width="1.5"/><line x1="108.5" y1="180"
+  x2="131.5" y2="180" stroke="currentColor" stroke-width="1.5"/><line x1="148.5" y1="180" x2="171.5" y2="180"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="8.5" fill="currentColor"
+  stroke="none"/><circle cx="60" cy="20" r="7.8" class="shade" stroke="currentColor" stroke-width="1.5"/><circle
+  cx="100" cy="20" r="8.5" fill="currentColor" stroke="none"/><circle cx="140" cy="20" r="7.8" class="shade"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="180" cy="20" r="8.5" fill="currentColor"
+  stroke="none"/><circle cx="20" cy="60" r="7.8" class="shade" stroke="currentColor" stroke-width="1.5"/><circle
+  cx="60" cy="60" r="8.5" fill="currentColor" stroke="none"/><circle cx="100" cy="60" r="7.8" class="shade"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="140" cy="60" r="8.5" fill="currentColor"
+  stroke="none"/><circle cx="180" cy="60" r="7.8" class="shade" stroke="currentColor" stroke-width="1.5"/><circle
+  cx="20" cy="100" r="8.5" fill="currentColor" stroke="none"/><circle cx="60" cy="100" r="7.8" class="shade"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="100" r="8.5" fill="currentColor"
+  stroke="none"/><circle cx="140" cy="100" r="7.8" class="shade" stroke="currentColor" stroke-width="1.5"/><circle
+  cx="180" cy="100" r="8.5" fill="currentColor" stroke="none"/><circle cx="20" cy="140" r="7.8" class="shade"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="60" cy="140" r="8.5" fill="currentColor"
+  stroke="none"/><circle cx="100" cy="140" r="7.8" class="shade" stroke="currentColor" stroke-width="1.5"/><circle
+  cx="140" cy="140" r="8.5" fill="currentColor" stroke="none"/><circle cx="180" cy="140" r="7.8" class="shade"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="180" r="8.5" fill="currentColor"
+  stroke="none"/><circle cx="60" cy="180" r="7.8" class="shade" stroke="currentColor" stroke-width="1.5"/><circle
+  cx="100" cy="180" r="8.5" fill="currentColor" stroke="none"/><circle cx="140" cy="180" r="7.8" class="shade"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="180" cy="180" r="8.5" fill="currentColor"
+  stroke="none"/></svg>
+figure-alt: >-
+  Twenty-five dots in a square grid of 5 rows and 5 columns, joined by the lines of the grid, which make 4 × 4
+  small squares. The dots are of two colours that alternate like a chessboard along every row and column: the four
+  corners and the dots in the same pattern are dark, the others light.

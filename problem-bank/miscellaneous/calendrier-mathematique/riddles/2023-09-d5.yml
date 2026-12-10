@@ -1,0 +1,25 @@
+date: 2023-09, week 39
+review: ai
+
+fr: >-
+  Quatre cercles de même rayon sont tangents entre eux et à deux cercles concentriques. Le petit cercle a un rayon de
+  1cm. Quel est le rayon du plus grand cercle ?
+en: >-
+  Four circles of the same radius touch one another and two concentric circles. The small circle has radius 1 cm. What
+  is the radius of the largest circle?
+answer: "3 + 2√(2) cm, about 5.83 cm"
+why: >-
+  If the four circles have radius x, their centres are 1 + x from the common centre and form a square of side 2x, so
+  (1 + x)√(2) = 2x, which gives x = 1 + √(2). The large circle has radius 1 + 2x = 3 + 2√(2) cm.
+official: "3 + 2√(2) cm"
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124.57 124.57"><circle cx="62.28" cy="62.28" r="58.28"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="62.28" cy="62.28" r="10" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><circle cx="96.43" cy="62.28" r="24.14" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="62.28" cy="96.43" r="24.14" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="28.14" cy="62.28" r="24.14" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="62.28" cy="28.14" r="24.14" stroke="currentColor" fill="none"
+  stroke-width="1.5"/></svg>
+figure-alt: >-
+  A small circle in the middle, surrounded by four equal circles above, below, left and right of it, each touching it
+  and its two neighbours; a large circle around them touches all four.

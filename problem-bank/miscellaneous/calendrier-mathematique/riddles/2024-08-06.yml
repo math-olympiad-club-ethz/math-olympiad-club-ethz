@@ -1,0 +1,15 @@
+date: 2024-08-06
+review: ai
+
+fr: >-
+  Soit ABC un triangle rectangle en A possédant un angle de 60°. Si l’hypoténuse mesure 4 cm, quelle est la distance
+  entre A et le point d’intersection des bissectrices ?
+en: >-
+  Let ABC be a triangle with a right angle at A and an angle of 60°. If the hypotenuse is 4 cm long, what is the
+  distance between A and the point where the angle bisectors meet?
+answer: "√(6) − √(2) cm, about 1.04 cm"
+why: >-
+  The legs are 2 cm (opposite the 30° angle, half the hypotenuse) and 2√(3) cm. The bisectors meet at the centre I of
+  the inscribed circle, of radius r, which touches the legs at two corners of a square of side r whose other corners
+  are A and I; the tangent lengths from B and C then give (2 − r) + (2√(3) − r) = 4, so r = √(3) − 1. AI is the
+  diagonal of that square: AI = r√(2) = √(6) − √(2) cm.

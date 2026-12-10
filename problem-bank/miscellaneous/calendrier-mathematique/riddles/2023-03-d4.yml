@@ -1,0 +1,12 @@
+date: 2023-03, week 13
+review: ai
+
+fr: >-
+  Un triangle ABC est rectangle en B et vérifie AB = 3 cm et AC = 5 cm. La bissectrice issue de A recoupe le segment
+  [BC] en un point D. Que vaut BD/DC ?
+en: >-
+  A triangle ABC has a right angle at B, AB = 3 cm and AC = 5 cm. The bisector of the angle at A meets the segment BC
+  at a point D. What is BD/DC?
+answer: "3/5"
+why: "By the angle bisector theorem, BD/DC = AB/AC = 3/5."
+official: "3/5."

@@ -1,0 +1,14 @@
+date: 2022-01, week 1
+review: ai
+
+fr: >-
+  Dans la fraction 952 473/18, quelle paire de chiffres adjacents du numérateur doit-on permuter pour que le résultat
+  diminue de 1500 ?
+en: >-
+  In the fraction 952 473/18, which two adjacent digits of the numerator must be swapped for the result to decrease by
+  1500?
+answer: "The 2 and the 5 (giving 925 473/18)"
+why: >-
+  The fraction must lose 1500, so its numerator must lose 1500 × 18 = 27 000: the new numerator is 952 473 − 27 000 =
+  925 473, which is 952 473 with its 5 and 2 swapped.
+official: "le 2 et le 5"

@@ -1,0 +1,27 @@
+date: 2026-11, week 48
+review: ai
+
+fr: >-
+  On divise un rectangle comme indiqué sur la figure. Les nombres inscrits représentent les aires de chaque partie.
+  Quelle est l’aire totale du rectangle ?
+en: >-
+  A rectangle is divided as shown in the figure. The numbers written in it are the areas of the parts. What is the
+  total area of the rectangle?
+answer: "40"
+why: >-
+  The parts 6 and 10 have the same height, as do 9 and X, so X/10 = 9/6 (both are the ratio of the bottom row’s height
+  to the top row’s). So X = 15, and the area is 6 + 10 + 9 + 15 = 40.
+official: "40."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 150"><rect x="10" y="10" width="192" height="130"
+  fill="none" stroke="currentColor" stroke-width="3"/><line x1="82" y1="10" x2="82" y2="140" stroke="currentColor"
+  stroke-width="1.5"/><line x1="10" y1="62" x2="202" y2="62" stroke="currentColor" stroke-width="1.5"/><text x="46"
+  y="36" font-size="20" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">6</text><text x="142" y="36" font-size="20" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">10</text><text x="46" y="101" font-size="20" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">9</text><text x="142" y="101" font-size="20"
+  font-style="italic" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">X</text></svg>
+figure-alt: >-
+  A rectangle divided by one vertical and one horizontal line into four rectangles: top left, narrow and short, marked
+  6; top right, wider, marked 10; bottom left, taller, marked 9; bottom right marked X.

@@ -1,0 +1,13 @@
+date: 2022-02-16
+review: ai
+
+fr: >-
+  Afin de laver une vitre se trouvant sur un mur à 4 m du sol, Marc utilise une échelle de 6 m de long et l’appuie sur
+  le bord inférieur de la fenêtre. Quelle est la distance entre le pied de l’échelle et le mur ?
+en: >-
+  To wash a window pane in a wall 4 m above the ground, Marc uses a ladder 6 m long and leans it against the lower
+  edge of the window. How far is the foot of the ladder from the wall?
+answer: "2√(5) m, about 4.47 m"
+why: >-
+  The ladder, the wall and the ground make a right-angled triangle with hypotenuse 6 m and a vertical side of 4 m, so
+  the distance is √(6^{2} − 4^{2}) = √(20) = 2√(5) m.

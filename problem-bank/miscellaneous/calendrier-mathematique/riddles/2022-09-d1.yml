@@ -1,0 +1,15 @@
+date: 2022-09, week 35
+review: ai
+
+fr: >-
+  Un dresseur de fauves a cinq tigres et quatre lions. Il souhaite les placer en ligne de telle sorte qu’il n’y ait ni
+  deux tigres ni deux lions côte à côte. En considérant chaque fauve distinct des autres, de combien de manières
+  peut-il former sa ligne ?
+en: >-
+  An animal trainer has five tigers and four lions. He wants to line them up so that no two tigers and no two lions
+  are side by side. Counting each animal as different from the others, in how many ways can he form his line?
+answer: "2880"
+why: >-
+  Five tigers and four lions alternating must go tiger, lion, tiger, …, tiger. The tigers can then be placed in 5! =
+  120 ways and the lions in 4! = 24 ways: 120 × 24 = 2880.
+official: "2880 manières."

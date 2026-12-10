@@ -1,0 +1,15 @@
+date: 2022-05, week 18
+review: ai
+
+fr: >-
+  Combien mesure le périmètre d’un triangle rectangle dont l’hypoténuse mesure 39 cm et dont le cercle inscrit a un
+  rayon de 6 cm ?
+en: >-
+  What is the perimeter of a right-angled triangle whose hypotenuse is 39 cm and whose inscribed circle has radius 6
+  cm?
+answer: "90 cm"
+why: >-
+  The two tangents to the inscribed circle from the right-angle vertex are 6 cm long each, and those from the other
+  two vertices add up to the hypotenuse, 39 cm. So the perimeter is 2 × 6 + 2 × 39 = 90 cm (the triangle has sides 15,
+  36 and 39 cm).
+official: "90 cm."

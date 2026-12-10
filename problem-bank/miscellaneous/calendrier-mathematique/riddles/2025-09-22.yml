@@ -1,0 +1,9 @@
+date: 2025-09-22
+review: ai
+
+fr: "Combien y-a-t-il de nombres à quatre chiffres dont le produit des chiffres est égal à 343 ?"
+en: "How many four-digit numbers are there whose digits have a product equal to 343?"
+answer: "4: 1777, 7177, 7717 and 7771"
+why: >-
+  343 = 7^{3} with 7 prime, and 49 is not a digit, so the digits are three 7s and a 1, which can stand in any of the
+  four places.

@@ -1,0 +1,16 @@
+date: 2022-12, week 49
+review: ai
+
+fr: >-
+  Trouver tous les nombres entiers k à cinq chiffres vérifiant les conditions suivantes : (a) Le premier chiffre vaut
+  1 de plus que le second. (b) Le dernier chiffre vaut 4 de moins que le premier. (c) Le quatrième vaut 1 de plus que
+  le dernier. (d) La somme de tous les chiffres vaut 35.
+en: >-
+  Find all the five-digit whole numbers k such that: (a) the first digit is 1 more than the second; (b) the last digit
+  is 4 less than the first; (c) the fourth digit is 1 more than the last; (d) the digits add up to 35.
+answer: "98765 only"
+why: >-
+  If the second digit is b, the first is b + 1, the last b − 3 and the fourth b − 2, so with c the middle digit the
+  sum is 4b − 4 + c = 35 and c = 39 − 4b. For c to be a digit, b is 8 or 9, and b = 9 would make the first digit 10.
+  So b = 8, c = 7: 98765.
+official: "98 765"

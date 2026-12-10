@@ -1,0 +1,16 @@
+date: 2023-09, week 39
+review: ai
+
+fr: >-
+  Placer huit entiers distincts entre 0 et 12 (inclus) sur les sommets d’un cube de telle sorte que si l’on associe à
+  chaque arête la différence des deux nombres placés à ses extrémités, on obtienne tous les nombres entre 1 et 12.
+en: >-
+  Place eight different integers from 0 to 12 (inclusive) on the vertices of a cube so that, if each edge is given the
+  difference of the numbers at its two ends, all the numbers from 1 to 12 are obtained.
+answer: >-
+  For example 0, 12, 3, 10 round one face and 5, 1, 9, 8 round the opposite face, with 5 joined to 0, 1 to 12, 9 to 3
+  and 8 to 10
+why: >-
+  The edges then give 12, 9, 7 and 10 round the first face, 4, 8, 1 and 3 round the opposite one, and 5, 11, 6 and 2
+  between them: each number from 1 to 12 once. (The difference 12 forces 0 and 12 onto neighbouring vertices, which is
+  where a search starts.)

@@ -1,0 +1,18 @@
+date: 2022-03, week 11
+review: ai
+
+fr: >-
+  Alex, Daniel et Manu discutent d’un nombre à deux chiffres. Chacun d’eux dit une chose vraie et une chose fausse.
+  Alex : « il est pair et multiple de 3 » ; Daniel : « il est multiple de 3 et son chiffre des unités est 5 » ; Manu :
+  « il est multiple de 5 et la somme de ses chiffres vaut 12 ». Combien de valeurs différentes peut prendre ce nombre
+  ?
+en: >-
+  Alex, Daniel and Manu are talking about a two-digit number. Each of them says one true thing and one false thing.
+  Alex: “it is even and a multiple of 3”; Daniel: “it is a multiple of 3 and its units digit is 5”; Manu: “it is a
+  multiple of 5 and the sum of its digits is 12”. How many different values can the number take?
+answer: "3 (39, 57 and 93)"
+why: >-
+  If it were even, it would not be a multiple of 3 (Alex), so it would end in 5 (Daniel): impossible. So it is odd and
+  a multiple of 3, does not end in 5, and, being odd, is not a multiple of 5 either: its digit sum is 12. The odd
+  numbers with digit sum 12 not ending in 5 are 39, 57 and 93.
+official: "Trois valeurs."

@@ -1,0 +1,11 @@
+date: 2024-08-12
+review: ai
+
+fr: >-
+  Dans un magasin, 360 oranges n’ont pas été vendues, ce qui correspond à 12 % du nombre total d’oranges proposées à
+  la vente. Combien d’oranges ont été vendues ?
+en: >-
+  In a shop, 360 oranges were not sold, which is 12% of the total number of oranges offered for sale. How many oranges
+  were sold?
+answer: "2640"
+why: "12% of the oranges are 360, so 1% is 30 and there were 3000 oranges; 3000 − 360 = 2640 were sold."

@@ -1,0 +1,16 @@
+date: 2025-10, week 44
+review: ai
+
+fr: >-
+  Le trajet en train entre Metz et Nancy dure 45 minutes et des trains partent simultanément toutes les dix minutes
+  dans les deux sens. Angela prend le Metz-Nancy de midi pour aller assister à une conférence de mathématiques à
+  Nancy. Combien de trains Nancy-Metz croise-t-elle avant d’arriver à destination?
+en: >-
+  The train journey between Metz and Nancy takes 45 minutes, and trains leave in both directions at the same times,
+  every ten minutes. Angela takes the 12:00 Metz–Nancy train to go to a mathematics conference in Nancy. How many
+  Nancy–Metz trains does she pass before she arrives?
+answer: "9"
+why: >-
+  She meets the trains that reach Metz after she leaves at 12:00, so left Nancy after 11:15, and that leave Nancy
+  before she arrives at 12:45: those leaving at 11:20, 11:30, …, 12:40, which makes 9.
+official: "Réponse : 9"

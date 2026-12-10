@@ -1,0 +1,14 @@
+date: 2023-09, week 39
+review: ai
+
+fr: >-
+  Trouver cinq entiers strictement positifs consécutifs ayant la propriété suivante : la somme des carrés des deux
+  plus grands nombres est égale à la somme des carrés des trois autres nombres.
+en: >-
+  Find five consecutive strictly positive integers such that the sum of the squares of the two largest equals the sum
+  of the squares of the other three.
+answer: "10, 11, 12, 13 and 14"
+why: >-
+  With x − 2, x − 1, x, x + 1, x + 2, the condition (x + 1)^{2} + (x + 2)^{2} = (x − 2)^{2} + (x − 1)^{2} + x^{2}
+  reduces to x^{2} = 12x, so x = 12 (x = 0 would give negative numbers): 100 + 121 + 144 = 365 = 169 + 196.
+official: "10, 11, 12, 13 et 14."

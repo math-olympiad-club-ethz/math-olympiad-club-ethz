@@ -1,0 +1,35 @@
+date: 2024-06, week 26
+review: ai
+
+fr: >-
+  Deux cercles de rayons respectifs 3 cm et 8 cm sont touchés par une tangente commune aux points C et D. Sachant que
+  (AB) et (CD) se croisent en E et que AE = 5 cm, quelle est la longueur de [CD]?
+en: >-
+  Two circles with centres A and B and radii 3 cm and 8 cm touch a common tangent at C and D. The lines AB and CD
+  cross at E, and AE = 5 cm. How long is CD?
+answer: "44/3 cm (about 14.7 cm)"
+why: >-
+  The triangles ACE and BDE have right angles at C and D and equal angles at E, so they are similar in the ratio 3 to
+  8. CE = √(5^{2} − 3^{2}) = 4, so ED = 32/3 and CD = 4 + 32/3 = 44/3 cm.
+official: "On obtient donc CD = 32/3 + 4 = 44/3 cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277 162"><circle cx="34" cy="84" r="27" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="199" cy="84" r="72" fill="none" stroke="currentColor"
+  stroke-width="1.5"/><line x1="34" y1="84" x2="199" y2="84" stroke="currentColor" stroke-width="1.2"/><line x1="50.2"
+  y1="105.6" x2="155.8" y2="26.4" stroke="currentColor" stroke-width="1.2"/><line x1="34" y1="84" x2="50.2" y2="105.6"
+  stroke="currentColor" stroke-width="1.2"/><line x1="199" y1="84" x2="155.8" y2="26.4" stroke="currentColor"
+  stroke-width="1.2"/><circle cx="34" cy="84" r="2.2" fill="currentColor" stroke="none"/><circle cx="199" cy="84"
+  r="2.2" fill="currentColor" stroke="none"/><circle cx="50.2" cy="105.6" r="1.8" fill="currentColor"
+  stroke="none"/><circle cx="155.8" cy="26.4" r="1.8" fill="currentColor" stroke="none"/><circle cx="79" cy="84"
+  r="1.8" fill="currentColor" stroke="none"/><text x="32" y="75" font-size="16" font-style="italic"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">A</text><text x="208" y="77"
+  font-size="16" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">B</text><text x="52.2" y="115.6" font-size="16" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">C</text><text x="153.8" y="16.4" font-size="16"
+  font-style="italic" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">D</text><text
+  x="80" y="74" font-size="16" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">E</text></svg>
+figure-alt: >-
+  A small circle with centre A on the left and a large circle with centre B on the right, the segment AB joining the
+  centres. A common tangent crosses AB at E between the circles: it touches the small circle at C, below and to the
+  right of A, and the large circle at D, above and to the left of B. The radii AC and BD are drawn.

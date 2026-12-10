@@ -1,0 +1,29 @@
+date: 2021-10-01
+review: ai
+
+fr: >-
+  Si le rayon du grand cercle est de 8 cm, que celui des deux petits cercles est de 2 cm et que le segment dessiné
+  est un diamètre, quelle est la distance entre les centres des petits cercles ?
+en: >-
+  If the radius of the large circle is 8 cm, that of the two small circles is 2 cm, and the segment drawn is a
+  diameter, what is the distance between the centres of the small circles?
+answer: "12 cm"
+why: >-
+  Each small circle touches the large one from inside, so its centre is 8 − 2 = 6 cm from the centre of the large
+  circle. The figure is symmetric about that centre, so the two small centres lie on a diameter, on either side of
+  it: 6 + 6 = 12 cm apart.
+official: "12 cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 176"><circle cx="100" cy="88" r="80" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><line x1="20" y1="88" x2="180" y2="88" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="43.4" cy="68" r="20" fill="none" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="156.6" cy="108" r="20" fill="none" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="20" cy="88" r="2.6" fill="currentColor" stroke="none"/><circle cx="180" cy="88"
+  r="2.6" fill="currentColor" stroke="none"/><circle cx="100" cy="88" r="2.6" fill="currentColor"
+  stroke="none"/><circle cx="43.4" cy="68" r="2.6" fill="currentColor" stroke="none"/><circle cx="156.6" cy="108"
+  r="2.6" fill="currentColor" stroke="none"/></svg>
+figure-alt: >-
+  A large circle with a horizontal diameter drawn; the diameter’s two ends and the centre are marked with dots.
+  Inside are two equal small circles, their centres marked with dots: one on the left, above the diameter, and one
+  on the right, below it. Each small circle touches the large circle and the diameter, and the two are placed
+  symmetrically about the centre.

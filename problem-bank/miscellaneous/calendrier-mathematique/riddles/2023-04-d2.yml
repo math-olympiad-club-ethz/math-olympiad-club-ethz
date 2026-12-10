@@ -1,0 +1,17 @@
+date: 2023-04, week 17
+review: ai
+
+fr: >-
+  Cinq pirates se partagent le contenu d’un coffre au trésor. Abel prend un huitième du total. Ensuite, Betti prend un
+  sixième de ce qui reste, puis Clélia un septième du reste, puis Daniel un cinquième du reste, puis Éloïse un quart
+  du reste et ils conviennent d’enterrer l’argent restant. Quels sont les pirates qui ont reçu la même somme d’argent
+  ?
+en: >-
+  Five pirates share the contents of a treasure chest. Abel takes an eighth of the total. Then Betti takes a sixth of
+  what is left, then Clélia a seventh of the rest, then Daniel a fifth of the rest, then Éloïse a quarter of the rest,
+  and they agree to bury the money that remains. Which pirates received the same amount of money?
+answer: "Abel, Daniel and Éloïse (an eighth of the treasure each)"
+why: >-
+  Out of a treasure S, Abel takes S/8, leaving 7S/8; Betti takes 7S/48, leaving 35S/48; Clélia 5S/48, leaving 5S/8;
+  Daniel S/8, leaving S/2; and Éloïse S/8.
+official: "Abel, Daniel et Éloïse ont la même somme d’argent."

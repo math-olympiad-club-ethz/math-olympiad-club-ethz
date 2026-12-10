@@ -1,0 +1,19 @@
+date: 2024-08-21
+review: ai
+
+fr: >-
+  Les épouses de Ben, Issa et Tao sont Léa, Aimée et Mira. Chaque couple a un fils, dont les noms sont Alex, Naël et
+  Victor. Tao n’est ni le mari de Léa ni le père de Naël. Aimée n’est ni l’épouse d’Issa ni la mère d’Alex. Si le père
+  d’Alex est Issa ou Tao, alors Léa est la mère de Victor. Si Léa est l’épouse d’Issa, Mira n’est pas la mère d’Alex.
+  Trouvez les membres de chaque famille.
+en: >-
+  The wives of Ben, Issa and Tao are Léa, Aimée and Mira. Each couple has one son, and the sons are called Alex, Naël
+  and Victor. Tao is neither Léa's husband nor Naël's father. Aimée is neither Issa's wife nor Alex's mother. If
+  Alex's father is Issa or Tao, then Léa is Victor's mother. If Léa is Issa's wife, Mira is not Alex's mother. Find
+  the members of each family.
+answer: "Ben, Léa and Alex; Issa, Mira and Naël; Tao, Aimée and Victor"
+why: >-
+  If Léa were Issa's wife, Alex's mother would be neither Mira nor Aimée, so Léa, making Issa Alex's father; but then
+  Léa would also have to be Victor's mother. So Léa is Ben's wife (not Tao's), Mira is Issa's (Aimée is not) and Aimée
+  is Tao's. Tao's son is neither Naël nor Alex (Aimée is not Alex's mother), so Victor; Alex's father is not Issa
+  either (Léa would then be Victor's mother), so it is Ben, and Naël is Issa's son.

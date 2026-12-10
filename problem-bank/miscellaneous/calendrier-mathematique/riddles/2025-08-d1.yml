@@ -1,0 +1,14 @@
+date: 2025-08, week 35
+review: ai
+
+fr: >-
+  On attribue à chaque entier n successivement une des notes de la gamme chromatique : 1 = do, 2 = do♯, 3 = ré… 11 =
+  la♯, 12 = si, 13 = do, 14 = do♯… Trouver tous les entiers n pour lesquels n^{2} + n est un do.
+en: >-
+  Each whole number n is given, in turn, a note of the chromatic scale: 1 = C, 2 = C♯, 3 = D, …, 11 = A♯, 12 = B, 13 =
+  C, 14 = C♯, … Find all the whole numbers n for which n^{2} + n is a C.
+answer: "There are none"
+why: >-
+  The numbers that are a C are 1, 13, 25, …, of the form 12k + 1, so all odd. But n^{2} + n = n(n + 1) is a product of
+  two consecutive numbers, so it is always even.
+official: "aucun ne peut être un do."

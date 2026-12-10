@@ -1,0 +1,14 @@
+date: 2022-02-11
+review: ai
+
+fr: >-
+  Une suite commence par les deux valeurs 1 et 2. Si chaque terme de cette suite est la somme des termes qui le
+  précèdent, quel est le 20^{e} terme de la suite ?
+en: >-
+  A sequence starts with the two values 1 and 2. If, from the third term on, each term of this sequence is the sum of
+  all the terms before it, what is the 20th term of the sequence?
+answer: "3 × 2^{17} = 393216"
+why: >-
+  The terms are 1, 2, 3, 6, 12, 24, …: from the fourth on, a term is the previous term plus the sum of all the terms
+  before that one, which is the previous term again, so each term doubles. The third term is 3, so the 20th is 3 ×
+  2^{17} = 393216.

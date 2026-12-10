@@ -1,0 +1,14 @@
+date: 2021-03-17
+review: ai
+
+fr: >-
+  En prenant un nombre à deux chiffres qui est le carré d'un entier, quelle est la probabilité qu'en ajoutant un
+  chiffre de 1 à 9 à sa gauche on obtienne un multiple de 11 ?
+en: >-
+  Take a two-digit number that is the square of an integer. What is the probability that writing a digit from 1 to
+  9 on its left gives a multiple of 11?
+answer: "1/9"
+why: >-
+  The two-digit squares are 16, 25, 36, 49, 64 and 81. Since 100 leaves remainder 1 when divided by 11, exactly
+  one digit works for each of them (616, 825, 836, 649, 264, 781): one digit in nine, whatever the square.
+official: "1/9."

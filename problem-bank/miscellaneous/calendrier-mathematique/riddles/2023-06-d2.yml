@@ -1,0 +1,19 @@
+date: 2023-06, week 26
+review: ai
+
+fr: >-
+  Sur un échiquier, on pose huit reines noires sur la première ligne et huit blanches sur la dernière. On les fait
+  bouger une à la fois, horizontalement, verticalement ou en diagonale, d’autant de cases que l’on veut, à condition
+  qu’il n’y ait pas d’autre reine sur le chemin. Quel est le nombre minimal de mouvements à effectuer pour échanger
+  les deux lignes ?
+en: >-
+  On a chessboard, eight black queens are placed on the first row and eight white queens on the last. They are moved
+  one at a time, horizontally, vertically or diagonally, as many squares as you like, as long as no other queen is in
+  the way. What is the smallest number of moves needed to swap the two rows?
+answer: "23"
+why: >-
+  Each of the 16 queens must move. One move to the far row is straight up or down its column (or along a long diagonal
+  from a corner), so in each of the six middle columns one of the two queens moves twice, and the first corner queen
+  to move finds the four far corners occupied and moves twice too: at least 16 + 6 + 1 = 23 moves. The published
+  solution does it in 23.
+official: "23 mouvements."

@@ -1,0 +1,46 @@
+date: 2024-06, week 26
+review: ai
+
+fr: "Si chaque lettre représente un chiffre différent, quel est le résultat de la multiplication ci-dessous ?"
+en: "If each letter stands for a different digit, what is the result of the long multiplication below?"
+answer: "32224 (152 × 212)"
+why: >-
+  The fourth column gives D + E = E, so D = 0; and E = 1 would make the first line 1A1, with B = 1 = E. The first line
+  1AE × E has three digits and a 0 in the middle, which only E = 2 with A = 5 allows: 152 × 2 = 304, so B = 3, F = 4
+  and 152 × 212 = 32224.
+official: "Donc la multiplication est : 152 × 212 = 32224."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 130"><text x="120" y="14" font-size="15"
+  font-style="italic" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">E</text><text
+  x="102" y="14" font-size="15" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">A</text><text x="84" y="14" font-size="15" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">1</text><text x="120" y="34" font-size="15" font-style="italic"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">E</text><text x="102" y="34"
+  font-size="15" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">1</text><text
+  x="84" y="34" font-size="15" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">E</text><text x="48" y="34" font-size="15" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">×</text><line x1="37.2" y1="44" x2="129" y2="44"
+  stroke="currentColor" stroke-width="1.2"/><text x="120" y="54" font-size="15" font-style="italic"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">F</text><text x="102" y="54"
+  font-size="15" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">D</text><text x="84" y="54" font-size="15" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">B</text><text x="102" y="74" font-size="15"
+  font-style="italic" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">E</text><text
+  x="84" y="74" font-size="15" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">A</text><text x="66" y="74" font-size="15" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">1</text><text x="84" y="94" font-size="15" font-style="italic"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">F</text><text x="66" y="94"
+  font-size="15" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">D</text><text x="48" y="94" font-size="15" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">B</text><line x1="37.2" y1="104" x2="129" y2="104"
+  stroke="currentColor" stroke-width="1.2"/><text x="120" y="114" font-size="15" font-style="italic"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">F</text><text x="102" y="114"
+  font-size="15" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">E</text><text x="84" y="114" font-size="15" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">E</text><text x="66" y="114" font-size="15"
+  font-style="italic" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">E</text><text
+  x="48" y="114" font-size="15" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">B</text></svg>
+figure-alt: >-
+  A long multiplication laid out in columns: 1 A E times E 1 E; partial products B D F, then 1 A E shifted one place
+  left, then B D F shifted two places left; result B E E E F.

@@ -1,0 +1,11 @@
+date: 2026-10-27
+review: ai
+
+fr: "Pour quelles valeurs de n 2^{8} + 2^{11} + 2^{n} est-il un carré parfait ?"
+en: "For which integers n is 2^{8} + 2^{11} + 2^{n} a perfect square?"
+answer: "n = 12"
+why: >-
+  2^{8} + 2^{11} = 2^{8} × 9 = 48^{2}, so if the sum is k^{2}, then 2^{n} = k^{2} − 48^{2} = (k − 48)(k + 48), two
+  powers of 2 that differ by 96 = 32 × 3, which can only be 32 and 128. So 2^{n} = 32 × 128 = 2^{12}, and indeed 2^{8}
+  + 2^{11} + 2^{12} = 6400 = 80^{2}.
+official: "La décomposition en facteurs premiers donne donc b = 5, 2^{a−b} = 4 et donc a = 7, et enfin n = 12."

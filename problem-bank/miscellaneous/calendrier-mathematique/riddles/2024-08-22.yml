@@ -1,0 +1,10 @@
+date: 2024-08-22
+review: ai
+
+fr: "Déterminer tous les entiers positifs n tels que n^{2} − 19n + 99 soit un carré parfait."
+en: "Find all the positive integers n such that n^{2} − 19n + 99 is a perfect square."
+answer: "n = 1, 9, 10 and 18"
+why: >-
+  If n^{2} − 19n + 99 = m^{2} with m ≥ 0, multiplying by 4 gives (2m)^{2} − (2n − 19)^{2} = 35, so (2m − |2n − 19|)(2m
+  + |2n − 19|) = 35 = 1 × 35 = 5 × 7. Hence 2m = 18 and |2n − 19| = 17, or 2m = 6 and |2n − 19| = 1: n = 1 or 18
+  (value 81), n = 9 or 10 (value 9).

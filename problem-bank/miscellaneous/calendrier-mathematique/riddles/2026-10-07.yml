@@ -1,0 +1,9 @@
+date: 2026-10-07
+review: ai
+
+fr: "W, X, Y et Z sont des entiers distincts entre 1 et 4. Si W/X − Y/Z = 1, quelle est la valeur de W + Y ?"
+en: "W, X, Y and Z are distinct integers between 1 and 4. If W/X − Y/Z = 1, what is the value of W + Y?"
+answer: "7"
+why: >-
+  W/X − 1 = Y/Z must be a quotient of the two numbers left over. Of the quotients W/X greater than 1 (2/1, 3/1, 4/1,
+  3/2, 4/2, 4/3), only 3/1 works: 3/1 − 4/2 = 1. So W = 3, Y = 4 and W + Y = 7.

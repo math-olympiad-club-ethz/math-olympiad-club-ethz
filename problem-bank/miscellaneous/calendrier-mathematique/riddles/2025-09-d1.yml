@@ -1,0 +1,16 @@
+date: 2025-09, week 39
+review: ai
+
+fr: >-
+  Sur un cercle, huit points sont également répartis. On en relie trois pour former un triangle le plus proche
+  possible d’un triangle équilatéral, (donnant le rythme répartissant au mieux trois claps sur huit temps). Quels sont
+  les angles de ce triangle?
+en: >-
+  Eight points are evenly spaced round a circle. Three of them are joined to form a triangle as close as possible to
+  an equilateral one (giving the rhythm that spreads three claps over eight beats as evenly as possible). What are the
+  angles of this triangle?
+answer: "45°, 67.5° and 67.5°"
+why: >-
+  The three corners split the eight gaps between neighbouring points as evenly as possible, into 3, 3 and 2. An angle
+  inscribed in a circle is half the arc it faces: 2 gaps of 45° give an angle of 45°, and 3 gaps an angle of 67.5°.
+official: "ACB = 45° et CAB = ABC = 67,5°."

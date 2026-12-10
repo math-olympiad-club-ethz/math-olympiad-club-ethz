@@ -1,0 +1,35 @@
+date: 2022-06, week 24
+review: ai
+
+fr: >-
+  Le côté de l’octogone mesure 1 cm. Quelle est la différence entre l’aire de la région rouge et celle de la région
+  jaune ?
+en: >-
+  The side of the regular octagon is 1 cm. What is the difference between the area of the darker region and that of
+  the lighter region?
+answer: "1/4 cm^{2} (the darker region is the larger)"
+why: >-
+  The lines cut the octagon into a central square of side 1 cm, four rectangles of 1 cm by √(2)/2 cm and four right
+  isosceles corner triangles of hypotenuse 1 cm, of area 1/4 cm^{2} each. The darker region is the square and two
+  rectangles, the lighter one two rectangles and three triangles: the difference is 1 − 3/4 = 1/4 cm^{2}.
+official: "1/4 cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160.85 160.85"><rect class="shade" x="50.43" y="8" width="60"
+  height="42.43" stroke="none"/><rect class="shade" x="50.43" y="50.43" width="60" height="60" stroke="none"/><rect
+  class="shade" x="110.43" y="50.43" width="42.43" height="60" stroke="none"/><polygon class="shade2" points="8,50.43
+  50.43,8 50.43,50.43" stroke="none"/><rect class="shade2" x="8" y="50.43" width="42.43" height="60"
+  stroke="none"/><polygon class="shade2" points="8,110.43 50.43,110.43 50.43,152.85" stroke="none"/><rect
+  class="shade2" x="50.43" y="110.43" width="60" height="42.43" stroke="none"/><polygon class="shade2"
+  points="110.43,110.43 152.85,110.43 110.43,152.85" stroke="none"/><polygon points="50.43,8 110.43,8 152.85,50.43
+  152.85,110.43 110.43,152.85 50.43,152.85 8,110.43 8,50.43" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="50.43" y1="8" x2="50.43" y2="152.85" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="110.43" y1="8" x2="110.43" y2="152.85" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="8" y1="50.43" x2="152.85" y2="50.43" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="8" y1="110.43" x2="152.85" y2="110.43" stroke="currentColor" fill="none"
+  stroke-width="1.5"/></svg>
+figure-alt: >-
+  A regular octagon cut by the two horizontal and two vertical lines that extend the sides of its central square: a 3
+  by 3 pattern of a central square, four rectangles on its sides and four triangles in the corners. Darker (red in the
+  calendar): the central square, the rectangle above it and the rectangle on its right. Lighter (yellow in the
+  calendar): the rectangle on its left, the rectangle below it and the top left, bottom left and bottom right
+  triangles. The top right triangle is white.

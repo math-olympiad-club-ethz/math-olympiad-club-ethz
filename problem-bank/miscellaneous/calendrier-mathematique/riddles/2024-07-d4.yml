@@ -1,0 +1,11 @@
+date: 2024-07, week 31
+review: ai
+
+fr: "Si chaque lettre représente un chiffre distinct, que vaut la somme ? DBDD + DBDD + DBDD = FD8EA"
+en: "In the addition DBDD + DBDD + DBDD = FD8EA, each letter stands for a different digit. What is the sum?"
+answer: "14832 (4944 + 4944 + 4944)"
+why: >-
+  The sum is 3 × DBDD, with five digits starting F D, so twice D plus the carry from the hundreds makes 10F; checking
+  the possible cases leaves only D = 4 with a carry of 2. Then 3 × 4 = 12 gives A = 2, 12 + 1 = 13 gives E = 3, and 3B
+  + 1 must end in 8 with a carry of 2, so B = 9: 3 × 4944 = 14832.
+official: "En conclusion, l’addition est 4944 + 4944 + 4944 = 14832."

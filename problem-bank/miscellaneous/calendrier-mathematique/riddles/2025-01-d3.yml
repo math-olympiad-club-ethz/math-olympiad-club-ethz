@@ -1,0 +1,40 @@
+date: 2025-01, week 6
+review: ai
+
+fr: >-
+  Chaque nombre dans la pyramide est la somme des nombres des cases en dessous de lui (sauf à la base). Combien vaut x
+  ?
+en: >-
+  Each number in the pyramid, apart from those in the bottom row, is the sum of the numbers in the two boxes below it.
+  What is x?
+answer: "3"
+why: >-
+  From the top: 105 − 47 = 58, then 58 − 31 = 27 and 47 − 27 = 20 in the third row, then 27 − 13 = 14 and 20 − 13 = 7
+  in the fourth. In the bottom row the box after the 9 holds 13 − 9 = 4, so x = 7 − 4 = 3.
+official: "on peut déjà trouver la valeur x = 7 − 4 = 3."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 178 138"><rect x="72" y="4" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><text x="89" y="18" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">105</text><rect x="55" y="30" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="89" y="30" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><text x="106" y="44" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">47</text><rect x="38" y="56" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><text x="55" y="70" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">31</text><rect x="72" y="56" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="106" y="56" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="21" y="82" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="55" y="82" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="89" y="82" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><text x="106" y="96" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">13</text><rect x="123" y="82" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="4" y="108" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="38" y="108" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="72" y="108" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><text x="89" y="122" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">9</text><rect x="106" y="108" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><rect x="140" y="108" width="34" height="26" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><text x="157" y="122" font-size="14" font-style="italic"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">x</text></svg>
+figure-alt: >-
+  A pyramid of boxes, from the top: one box with 105; two boxes, empty and 47; three boxes, 31 and two empty; four
+  boxes, empty, empty, 13 and empty; five boxes at the bottom, empty, empty, 9, empty and x.

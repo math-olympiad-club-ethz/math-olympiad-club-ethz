@@ -1,0 +1,17 @@
+date: 2024-11, week 48
+review: ai
+
+fr: >-
+  Jules commande quatre paires de chaussettes vertes et quelques paires rouges. Le prix unitaire des chaussettes
+  vertes est deux fois plus élevé que le prix des rouges. Le vendeur se trompe dans la commande et échange les nombres
+  de paires rouges et vertes. Le prix final est 50 % plus élevé que celui attendu par Jules. Combien de paires rouges
+  Jules avait-il commandées ?
+en: >-
+  Jules orders four pairs of green socks and some pairs of red socks. A pair of green socks costs twice as much as a
+  pair of red ones. The seller gets the order wrong and swaps the numbers of red and green pairs. The final price is
+  50 % higher than Jules expected. How many pairs of red socks had Jules ordered?
+answer: "16"
+why: >-
+  With r red pairs at price p, Jules expected to pay (r + 8)p and was charged (4 + 2r)p. Then 1.5(r + 8) = 4 + 2r
+  gives r = 16.
+official: "La réponse est : 16 paires."

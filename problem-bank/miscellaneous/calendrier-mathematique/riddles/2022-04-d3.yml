@@ -1,0 +1,15 @@
+date: 2022-04, week 15
+review: ai
+
+fr: >-
+  Avec des petits carrés de même taille, on construit une mosaïque carrée dont 1616 petits carrés bleus forment les
+  deux diagonales, tous les autres petits carrés étant rouges. Combien a-t-on utilisé de petits carrés rouges ?
+en: >-
+  With small squares all the same size, a square mosaic is built in which 1616 blue squares make up the two diagonals,
+  all the other small squares being red. How many red squares were used?
+answer: "651 248"
+why: >-
+  With an odd number of squares a side, the two diagonals would share their middle square and use an odd number of
+  squares; so the side has an even number n, the diagonals use 2n = 1616 squares, and n = 808. The red squares number
+  808^{2} − 1616 = 651 248.
+official: "651 248."

@@ -1,0 +1,14 @@
+date: 2025-06-09
+review: ai
+
+fr: >-
+  Malo fabrique des échiquiers carrés non conventionnels de 31 × 31 carreaux. Ces échiquiers ont un carré noir dans
+  chaque coin et des carrés rouges et noirs alternent dans chaque ligne et chaque colonne. Combien y a-t-il de carrés
+  noirs sur chaque échiquier ?
+en: >-
+  Malo makes unusual square chessboards of 31 × 31 squares. These boards have a black square in each corner, and red
+  and black squares alternate along every row and every column. How many black squares are there on each board?
+answer: "481"
+why: >-
+  The 16 rows that start with black have 16 black squares each (black, red, …, black), and the 15 rows in between
+  start with red and have 15 each: 16 × 16 + 15 × 15 = 256 + 225 = 481.

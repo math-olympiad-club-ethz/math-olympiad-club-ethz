@@ -1,0 +1,15 @@
+date: 2023-02, week 9
+review: ai
+
+fr: >-
+  À un goûter, l’âge moyen est égal au nombre de personnes présentes. Lorsque Takéo, qui a 29 ans, arrive à 18h30,
+  l’âge moyen continue de coïncider avec le nombre de présents. Combien de personnes étaient au goûter avant l’arrivée
+  de Takéo ?
+en: >-
+  At a tea party, the average age equals the number of people present. When Takéo, who is 29, arrives at 6.30 pm, the
+  average age still equals the number of people present. How many people were at the party before Takéo arrived?
+answer: "14"
+why: >-
+  With x people, their ages add up to x^{2}; after Takéo arrives they add up to (x + 1)^{2}. So x^{2} + 29 = x^{2} +
+  2x + 1 and x = 14.
+official: "Il y avait donc 14 personnes au goûter."

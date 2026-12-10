@@ -1,0 +1,15 @@
+date: 2025-06-04
+review: ai
+
+fr: >-
+  Une suite de nombres réels a_{1}, a_{2}, …, a_{100} est telle que la moyenne de deux nombres consécutifs de cette
+  suite est toujours égale à l’indice du deuxième de ces nombres : par exemple, (a_{4} + a_{5})/2 = 5. Que vaut la
+  somme de ces 100 nombres ?
+en: >-
+  A sequence of real numbers a_{1}, a_{2}, …, a_{100} is such that the mean of any two consecutive numbers of the
+  sequence always equals the index of the second of them: for example, (a_{4} + a_{5})/2 = 5. What is the sum of these
+  100 numbers?
+answer: "5100"
+why: >-
+  Group the numbers in pairs (a_{1}, a_{2}), (a_{3}, a_{4}), …, (a_{99}, a_{100}): the pair that ends with a_{2k} adds
+  up to 2 × 2k = 4k. The sum is 4 × (1 + 2 + … + 50) = 4 × 1275 = 5100.

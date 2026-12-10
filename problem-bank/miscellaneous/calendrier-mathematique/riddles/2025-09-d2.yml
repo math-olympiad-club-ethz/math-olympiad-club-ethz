@@ -1,0 +1,14 @@
+date: 2025-09, week 39
+review: ai
+
+fr: >-
+  Au cours de trois matchs de football, une même équipe a marqué trois buts et en a encaissé un. Sachant que cette
+  équipe a enregistré une victoire, une défaite et un match nul, quel est le score du match qu’elle a remporté ?
+en: >-
+  Over three football matches, a team scored three goals and conceded one. Given that the team had one win, one defeat
+  and one draw, what was the score of the match it won?
+answer: "3–0"
+why: >-
+  The match it lost had at least one goal against it, and only one was conceded, so it was lost 0–1. The draw then had
+  no goal against it, so it was 0–0, and all three goals came in the win: 3–0.
+official: "3-0"

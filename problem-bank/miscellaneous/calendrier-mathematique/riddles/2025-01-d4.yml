@@ -1,0 +1,16 @@
+date: 2025-01, week 6
+review: ai
+
+fr: >-
+  La professeure a écrit l’équation x^{2} + bx + c = 0. Kwami a copié b correctement, mais s’est trompée en copiant c
+  et les solutions de son équation sont 4 et 5. Jean a copié correctement c, mais s’est trompé en copiant b et les
+  solutions de son équation sont 2 et 4. Quelles sont les solutions de l’équation originale ?
+en: >-
+  The teacher wrote the equation x^{2} + bx + c = 0. Kwami copied b correctly but made a mistake copying c, and the
+  solutions of her equation are 4 and 5. Jean copied c correctly but made a mistake copying b, and the solutions of
+  his equation are 2 and 4. What are the solutions of the original equation?
+answer: "1 and 8"
+why: >-
+  Kwami’s equation is (x − 4)(x − 5) = x^{2} − 9x + 20 = 0, so b = −9; Jean’s is (x − 2)(x − 4) = x^{2} − 6x + 8 = 0,
+  so c = 8. The teacher’s equation is x^{2} − 9x + 8 = (x − 1)(x − 8) = 0.
+official: "les solutions sont x = 1 et x = 8."

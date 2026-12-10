@@ -1,0 +1,13 @@
+date: 2015-01-16
+review: ai
+
+fr: >-
+  Un sous-ensemble de {1, 2, 3, …, 20} est dit superpair si le produit de deux nombres quelconques de cet ensemble est
+  pair. Quel est le plus grand nombre d’éléments d’un sous-ensemble superpair ?
+en: >-
+  A subset of {1, 2, 3, …, 20} is called super-even if the product of any two numbers of the subset is even. What is
+  the largest number of elements of a super-even subset?
+answer: "11"
+why: >-
+  Two odd numbers have an odd product, so a super-even subset holds at most one odd number besides the 10 even
+  numbers: at most 11 elements. The 10 even numbers with 1, say, are a super-even subset of 11 elements.

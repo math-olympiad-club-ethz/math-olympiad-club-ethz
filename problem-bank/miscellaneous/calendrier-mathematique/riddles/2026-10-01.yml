@@ -1,0 +1,9 @@
+date: 2026-10-01
+review: ai
+
+fr: "Les aires de trois faces d’une brique sont égales à 6, 8 et 12. Quel est le volume de la brique ?"
+en: "The areas of three faces of a brick are 6, 8 and 12. What is the volume of the brick?"
+answer: "24"
+why: >-
+  If the edges are a, b and c, the three faces have areas ab, bc and ca, so (abc)^{2} = 6 × 8 × 12 = 576 = 24^{2} and
+  the volume abc is 24 (the brick is 3 × 2 × 4).

@@ -1,0 +1,13 @@
+date: 2015-01-22
+review: ai
+
+fr: >-
+  Soient a, b, c et d quatre entiers positifs tels que a < 2b, b < 3c, c < 4d et d < 40. Quelle est la plus grande
+  valeur possible de a ?
+en: >-
+  Let a, b, c and d be four positive integers such that a < 2b, b < 3c, c < 4d and d < 40. What is the largest
+  possible value of a?
+answer: "927"
+why: >-
+  As they are integers, d ≤ 39, c ≤ 4d − 1 ≤ 155, b ≤ 3c − 1 ≤ 464 and a ≤ 2b − 1 ≤ 927; and d = 39, c = 155, b = 464,
+  a = 927 meet every condition.

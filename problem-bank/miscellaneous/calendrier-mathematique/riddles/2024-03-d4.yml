@@ -1,0 +1,14 @@
+date: 2024-03, week 13
+review: ai
+
+fr: >-
+  Charlie fait la somme de tous les entiers entre deux entiers a et b, en comptant a et b. Si 1 ≤ a ≤ 10 et 11 ≤ b ≤
+  20, alors parmi les nombres 91, 92, 95, 98 et 99, lequel n’est pas une somme possible pour Charlie ?
+en: >-
+  Charlie adds up all the integers from a to b, a and b included. If 1 ≤ a ≤ 10 and 11 ≤ b ≤ 20, which of the numbers
+  91, 92, 95, 98 and 99 cannot be Charlie’s sum?
+answer: "98"
+why: >-
+  91 = 1 + … + 13, 92 = 8 + … + 15, 95 = 5 + … + 14 and 99 = 4 + … + 14. A sum of k + 1 consecutive integers from a is
+  (k + 1)(2a + k)/2, and 196 = 2^{2} × 7^{2} = (k + 1)(2a + k) has no solution with 1 ≤ a ≤ 10 and 11 ≤ a + k ≤ 20.
+official: "Il n’existe pas d’entiers a et b permettant d’obtenir une somme égale à 98."

@@ -1,0 +1,14 @@
+date: 2021-12-17
+review: ai
+
+fr: >-
+  Trouver tous les nombres à deux chiffres qui sont divisibles par 4 et pas par 5, et tels qu'en inversant les
+  deux chiffres, on obtient des nombres divisibles par 5 et pas par 4.
+en: >-
+  Find all two-digit numbers that are divisible by 4 but not by 5, and such that swapping their two digits gives
+  numbers divisible by 5 but not by 4.
+answer: "52 and 56"
+why: >-
+  The swapped number must end in 0 or 5, so the first digit is 5 (it cannot be 0). The multiples of 4 from 50 to
+  59 are 52 and 56, and 25 and 65 are divisible by 5 but not by 4.
+official: "52 et 56."

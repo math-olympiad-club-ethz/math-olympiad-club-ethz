@@ -1,0 +1,74 @@
+date: 2015-01
+review: ai
+
+LES ARCS-EN-CIEL
+
+Les arcs-en-ciel sont à la fois familiers et mystérieux. Nous savons qu’ils viennent de la réflexion
+et de la réfraction des rayons du Soleil par les gouttes de pluie. Nous avons tous vu en classe
+comment la lumière blanche, réfractée par un prisme, se scinde en différentes couleurs, qui émergent
+dans différentes directions. Et voilà, nous disait-on, cela explique l’arc-en-ciel. Faux ! Cela
+explique les couleurs, pas la forme. D’ailleurs, cela n’explique même pas les couleurs. Si des
+millions de gouttes de pluie émettent de la lumière de toutes les couleurs, pourquoi celles-ci ne se
+mélangent-elles pas ? Pourquoi le résultat n’est-il pas un méli-mélo terne et flou ? Un arc-en-ciel
+est un ensemble d’arcs colorés. Il nous faut comprendre pourquoi chaque couleur n’apparaît que sur
+un seul arc. Et il nous faut aussi comprendre la forme de ces arcs. En fait, ce sont des morceaux de
+cercles. Depuis un avion ou un ballon, s’ils sont assez haut et si le Soleil et la pluie sont bien
+placés, on voit un arc-en-ciel complet : un cercle parfait.
+
+Pour comprendre l’arc-en-ciel, il faut faire un peu de géométrie. Des rayons de lumière traversent
+une gouttelette d’eau. Comme le Soleil est très loin et la goutte très petite, ces rayons sont
+pratiquement parallèles. Concentrons-nous sur une couleur en particulier. Chaque rayon atteint
+l’avant de la goutte, où il est réfracté. Puis il est réfléchi par le fond de la goutte. Enfin, il
+est à nouveau réfracté et ressort par l’avant, repartant peu ou prou dans la direction du Soleil. La
+géométrie nous apprend que chaque rayon dans le groupe de rayons parallèles ressort à un angle
+différent, mais qu’ils se trouvent tous à proximité d’un angle critique. En fait, cet angle donne
+lieu à une singularité mathématique – un « pli », en théorie des catastrophes. Cela signifie que les
+rayons qui émergent à proximité de cet angle sont beaucoup plus colorés que les autres, car très
+resserrés.
+
+L’ensemble goutte + rayons incidents possède une symétrie rotationnelle autour de la droite qui
+relie le centre de la goutte au Soleil. La goutte émet une lumière vive à un certain angle de cette
+droite, et cette lumière émergente se concentre sur un cône, dont le sommet est au centre de la
+goutte. Un observateur au sol ne peut voir la lumière émise par une goutte donnée que si celle-ci se
+trouve sur un deuxième cône, dont le sommet est dans l’œil de l’observateur. Ainsi, ce dernier voit
+un arc circulaire – la base du cône – de la couleur en question.
+
+Le phénomène se répète pour chaque couleur, selon un angle différent. De ce fait, les arcs
+correspondants ne se superposent pas : ils forment des cercles concentriques. Voilà pourquoi les
+arcs-en-ciel nous présentent leurs couleurs bien séparées les unes des autres.
+
+---
+
+Rainbows
+
+Rainbows are both familiar and mysterious. We know that they come from the reflection and the
+refraction of the Sun’s rays by raindrops. We have all seen at school how white light, refracted by
+a prism, splits into different colours, which come out in different directions. And there you are,
+we were told, that explains the rainbow. Wrong! It explains the colours, not the shape. In fact it
+does not even explain the colours. If millions of raindrops give out light of every colour, why do
+the colours not mix? Why is the result not a dull, blurred jumble? A rainbow is a set of coloured
+arcs. We need to understand why each colour appears on one arc only. And we also need to understand
+the shape of these arcs. They are in fact pieces of circles. From an aeroplane or a balloon, if they
+are high enough and if the Sun and the rain are in the right places, one sees a complete rainbow: a
+perfect circle.
+
+To understand the rainbow, we need a little geometry. Rays of light pass through a droplet of water.
+As the Sun is very far away and the drop very small, these rays are practically parallel. Let us
+concentrate on one particular colour. Each ray reaches the front of the drop, where it is refracted.
+Then it is reflected by the back of the drop. Finally it is refracted again and leaves through the
+front, heading back more or less in the direction of the Sun. Geometry tells us that each ray of the
+group of parallel rays comes out at a different angle, but that they all lie close to a critical
+angle. In fact this angle gives rise to a mathematical singularity, a “fold” in catastrophe theory.
+This means that the rays that come out close to this angle are much more strongly coloured than the
+others, because they are packed closely together.
+
+The drop and the incoming rays together have rotational symmetry about the line joining the centre
+of the drop to the Sun. The drop gives out bright light at a certain angle to this line, and this
+outgoing light is concentrated on a cone whose apex is at the centre of the drop. An observer on the
+ground can see the light given out by a particular drop only if the drop lies on a second cone,
+whose apex is in the observer’s eye. So the observer sees a circular arc (the base of that cone) of
+the colour in question.
+
+The same happens for each colour, at a different angle. As a result the arcs of the different
+colours do not overlap: they form concentric circles. That is why rainbows show us their colours so
+clearly separated from one another.

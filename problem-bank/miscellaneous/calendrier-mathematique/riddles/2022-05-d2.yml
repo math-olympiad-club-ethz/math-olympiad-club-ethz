@@ -1,0 +1,11 @@
+date: 2022-05, week 19
+review: ai
+
+fr: "De combien de façons peut-on choisir trois des huit parts d’une pizza, sans choisir deux parts côte à côte ?"
+en: "In how many ways can three of the eight slices of a pizza be chosen without choosing two neighbouring slices?"
+answer: "16"
+why: >-
+  The 5 slices left must separate the three chosen ones, at least one in each of the three gaps around the pizza, so
+  the gaps hold 1, 1 and 3 slices or 1, 2 and 2. Each of these two patterns can be turned to 8 different positions: 16
+  ways.
+official: "16 façons."

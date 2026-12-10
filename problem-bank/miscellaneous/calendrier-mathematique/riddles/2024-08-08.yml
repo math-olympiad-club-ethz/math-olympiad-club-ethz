@@ -1,0 +1,9 @@
+date: 2024-08-08
+review: ai
+
+fr: "Trouver tous les entiers a et b qui satisfont l’équation b^{2} − 3 = a × (3b − 6)."
+en: "Find all the integers a and b that satisfy the equation b^{2} − 3 = a × (3b − 6)."
+answer: "a = 2 and b = 3"
+why: >-
+  b^{2} − 3 = (b − 2)(b + 2) + 1, and b − 2 divides the right-hand side 3a(b − 2), so b − 2 divides 1: b = 1 or b = 3.
+  For b = 1 the equation reads −2 = −3a, which has no integer solution; for b = 3 it reads 6 = 3a, so a = 2.

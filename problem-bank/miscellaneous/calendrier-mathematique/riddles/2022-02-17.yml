@@ -1,0 +1,15 @@
+date: 2022-02-17
+review: ai
+
+fr: >-
+  Une boîte de café coûte 100 € à l’achat et se vend 140 € : elle permet une marge de 40 %. Pour une boîte de cacao,
+  la marge est de 20 %. Si le nombre de boîtes de café vendues est le double du nombre de boîtes de cacao vendues, et
+  si la marge total est de 36 % (par rapport au prix d’achat), à quel prix s’est vendue chaque boîte de cacao ?
+en: >-
+  A tin of coffee costs €100 to buy and sells for €140: it gives a margin of 40 %. For a tin of cocoa, the margin is
+  20 %. If twice as many tins of coffee are sold as tins of cocoa, and the total margin is 36 % (of the purchase
+  price), at what price was each tin of cocoa sold?
+answer: "60 euros"
+why: >-
+  Take one tin of cocoa bought at c euros and two tins of coffee bought at 200 euros. The margins, 80 + 0.2c, make 36
+  % of 200 + c: 80 + 0.2c = 72 + 0.36c, so c = 50, and the cocoa sells for 1.2 × 50 = 60 euros.

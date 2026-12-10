@@ -1,0 +1,13 @@
+date: 2024-12, week 52
+review: ai
+
+fr: >-
+  Trouver un nombre entier r à trois chiffres dont les trois chiffres sont égaux et tel que r = 1 + 2 + … + n pour un
+  certain entier n.
+en: >-
+  Find a three-digit number r whose three digits are equal and such that r = 1 + 2 + … + n for some whole number n.
+answer: "666 = 1 + 2 + … + 36"
+why: >-
+  r = 111a = 3 × 37 × a and r = n(n + 1)/2, so n(n + 1) = 2 × 3 × 37 × a. One of n and n + 1 is a multiple of 37,
+  hence equal to 37 (both are below 45), and the other, 36 or 38, is 6a: only 36 works, with a = 6.
+official: "Le nombre cherché est donc r = 666 = 1 + 2 + … + 36."

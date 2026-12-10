@@ -1,0 +1,16 @@
+date: 2023-03, week 13
+review: ai
+
+fr: >-
+  Les entiers 22 , 23 et 24 ont la propriété que tous les exposants qui apparaissent dans leurs décompositions en
+  produits de facteurs premiers distincts sont impairs, puisque 22 = 2^{1} × 11^{1}, 23 = 23^{1} et 24 = 2^{3} ×
+  3^{1}. Quelle est la longueur maximale d’une suite d’entiers consécutifs ayant cette propriété ?
+en: >-
+  The integers 22, 23 and 24 have the property that all the exponents in their prime factorisations are odd, since 22
+  = 2^{1} × 11^{1}, 23 = 23^{1} and 24 = 2^{3} × 3^{1}. What is the longest possible run of consecutive integers with
+  this property?
+answer: "7 numbers (for example 29 to 35)"
+why: >-
+  Among eight consecutive integers, one is 4 more than a multiple of 8: divisible by 4 but not by 8, it has 2 with
+  exponent 2. So a run has at most 7 numbers, and 29, 30, 31, 32, 33, 34, 35 is one.
+official: "7."

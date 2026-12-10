@@ -1,0 +1,15 @@
+date: 2022-07, week 26
+review: ai
+
+fr: >-
+  À partir des trois chiffres a, b ≠ 0 et c ≠ 0, on forme les nombres entiers à deux chiffres x = 10b + a et y = 10c +
+  b. Si x^{2} = y^{3}, combien vaut a + b + c ?
+en: >-
+  From three digits a, b ≠ 0 and c ≠ 0, the two-digit numbers x = 10b + a and y = 10c + b are formed. If x^{2} =
+  y^{3}, what is a + b + c?
+answer: "11"
+why: >-
+  x^{2} = y^{3} forces x to be a cube and y a square. The two-digit cubes are 27 and 64. With x = 27, y would be a
+  square ending in 2, which does not exist. With x = 64, y = 16 and indeed 64^{2} = 16^{3} = 4096: a = 4, b = 6, c = 1
+  and a + b + c = 11.
+official: "11."

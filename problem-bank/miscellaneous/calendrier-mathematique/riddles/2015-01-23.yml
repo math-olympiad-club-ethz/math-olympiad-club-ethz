@@ -1,0 +1,15 @@
+date: 2015-01-23
+review: ai
+
+fr: >-
+  Hugo, Paco et Luis sont trois colocataires. L’un est médecin, l’autre ingénieur et le troisième mathématicien. Le
+  médecin est le plus jeune et il est fils unique. Luis est plus âgé que l’ingénieur et il est l’époux de la sœur
+  d’Hugo. Qui est le médecin, l’ingénieur, le mathématicien ? (Donner la réponse dans cet ordre.)
+en: >-
+  Hugo, Paco and Luis share a flat. One is a doctor, another an engineer and the third a mathematician. The doctor is
+  the youngest and an only child. Luis is older than the engineer and is the husband of Hugo’s sister. Who is the
+  doctor, the engineer, the mathematician? (Give the answer in that order.)
+answer: "Paco, Hugo, Luis"
+why: >-
+  Hugo has a sister, so he is not an only child; Luis is older than the engineer, so he is not the youngest: the
+  doctor is Paco. Luis is not the engineer either, so he is the mathematician and Hugo the engineer.

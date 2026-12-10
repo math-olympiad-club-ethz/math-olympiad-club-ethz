@@ -1,0 +1,15 @@
+date: 2023-01, week 4
+review: ai
+
+fr: >-
+  Paul a écrit un nombre et John l’a multiplié soit par 5, soit par 6. George a ajouté soit 5, soit 6 au résultat de
+  John et, finalement, Ringo a soustrait soit 5 , soit 6 au résultat de George et a obtenu 78. Quel est le nombre que
+  Paul a écrit ?
+en: >-
+  Paul wrote down a whole number and John multiplied it by either 5 or 6. George added either 5 or 6 to John’s result
+  and, finally, Ringo subtracted either 5 or 6 from George’s result and got 78. What number did Paul write?
+answer: "13"
+why: >-
+  Adding 5 or 6 and then taking away 5 or 6 changes John’s result by −1, 0 or +1, so John’s result was 77, 78 or 79, a
+  multiple of 5 or 6. Only 78 = 6 × 13 is, so Paul wrote 13.
+official: "13."

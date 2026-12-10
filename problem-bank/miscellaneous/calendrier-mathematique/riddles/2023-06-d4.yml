@@ -1,0 +1,16 @@
+date: 2023-06, week 26
+review: ai
+
+fr: >-
+  Le premier chiffre d’un nombre à quatre chiffres (donc le chiffre des milliers) est le nombre de chiffres 0 qui
+  apparaissent dans ce nombre, le deuxième chiffre est le nombre de 1, le troisième chiffre est le nombre de 2 et le
+  dernier chiffre est le nombre de 3. Quels nombres à quatre chiffres vérifient ces conditions ?
+en: >-
+  The first digit of a four-digit number (its thousands digit) is the number of 0s in it, the second digit the number
+  of 1s, the third the number of 2s and the last the number of 3s. Which four-digit numbers satisfy these conditions?
+answer: "1210 and 2020"
+why: >-
+  The digits count the 0s, 1s, 2s and 3s, so they add up to 4, and the first one is 1, 2 or 3. With 3, the other
+  digits would be 0 and the last should be 1. With 2, two digits are 0 and the remaining one is 2, which gives 2020;
+  with 1, the only fit is 1210.
+official: "les deux nombres possibles sont 2020 et 1210."

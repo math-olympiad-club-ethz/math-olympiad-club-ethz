@@ -1,0 +1,30 @@
+date: 2025-05, week 22
+review: ai
+
+fr: >-
+  Un carré est divisé en six rectangles, tous de même aire. La longueur du côté [AB] est égale à 5 cm. Quelle est la
+  longueur du côté [BC]?
+en: >-
+  A square is divided into six rectangles, all with the same area. The side AB is 5 cm long. How long is the side BC?
+answer: "24/5 cm (4.8 cm)"
+why: >-
+  The two right-hand rectangles share the side AB, so they are equal: each is x = BC high and has area 5x. The two
+  tall middle ones are 2x high, hence 5/2 wide; the bottom one is then 10 wide and x/2 high, and the left one 5x/2
+  high and 2 wide. The square’s sides give 5x/2 = 2 + 10 = 12, so x = 24/5.
+official: "il suit que 5x/2 = 12 et x = 24/5 cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 158"><rect x="6" y="8" width="144" height="144" fill="none"
+  stroke="currentColor" stroke-width="2"/><line x1="30" y1="8" x2="30" y2="152" stroke="currentColor"
+  stroke-width="1.5"/><line x1="30" y1="123.2" x2="150" y2="123.2" stroke="currentColor" stroke-width="1.5"/><line
+  x1="60" y1="8" x2="60" y2="123.2" stroke="currentColor" stroke-width="1.5"/><line x1="90" y1="8" x2="90" y2="123.2"
+  stroke="currentColor" stroke-width="1.5"/><line x1="90" y1="65.6" x2="150" y2="65.6" stroke="currentColor"
+  stroke-width="1.5"/><text x="82" y="64.6" font-size="12" font-style="italic" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">A</text><text x="159" y="65.6" font-size="12" font-style="italic"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">B</text><text x="159" y="7"
+  font-size="12" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">C</text></svg>
+figure-alt: >-
+  A square divided into six rectangles: a narrow strip down the whole left side; to its right, a strip along the
+  bottom; above that strip, two tall narrow rectangles side by side and, on the right, two rectangles one above the
+  other. A is where the line between these two right-hand rectangles meets the tall rectangle on its left, B where it
+  meets the right side of the square, and C is the top right corner of the square.

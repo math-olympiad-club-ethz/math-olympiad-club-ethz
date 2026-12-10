@@ -1,0 +1,18 @@
+date: 2024-12, week 52
+review: ai
+
+fr: >-
+  La police a appréhendé trois suspects d’un vol. On sait que l’un d’eux dit la vérité, un autre ment et le troisième
+  dit une information vraie et une fausse. A dit : « Je ne suis pas un voleur, et C est le voleur. » B dit : « C est
+  innocent et A est un voleur. » C dit : « Je ne suis pas un voleur et B est innocent. » Un seul d’entre eux est un
+  voleur. Lequel?
+en: >-
+  The police have arrested three suspects in a theft. One of them tells the truth, another lies, and the third says
+  one true thing and one false thing. A says: “I am not a thief, and C is the thief.” B says: “C is innocent and A is
+  a thief.” C says: “I am not a thief and B is innocent.” Only one of them is a thief. Which one?
+answer: "C"
+why: >-
+  If C told the truth, A would be the thief and B’s two statements would be true as well. If B told the truth, A would
+  be the thief and C’s two statements would be true too. So A tells the truth and C is the thief: B’s statements are
+  both false, and C has one false and one true.
+official: "C’est donc A qui dit la vérité, à savoir que C est le voleur."

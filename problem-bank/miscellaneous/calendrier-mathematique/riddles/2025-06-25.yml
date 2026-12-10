@@ -1,0 +1,15 @@
+date: 2025-06-25
+review: ai
+
+fr: >-
+  Dans une entreprise, chaque superviseur est responsable du même nombre d’ouvriers et gagne quatre fois plus que
+  chaque ouvrier. Le montant total que l’entreprise utilise pour payer ses employés est égal à six fois le montant
+  total versé aux superviseurs. De combien d’ouvriers est responsable chaque superviseur ?
+en: >-
+  In a company, each supervisor is in charge of the same number of workers and earns four times as much as each
+  worker. The total the company spends on paying its employees is six times the total paid to the supervisors. How
+  many workers is each supervisor in charge of?
+answer: "20"
+why: >-
+  Take one supervisor with the n workers in their charge, a worker earning 1 and the supervisor 4: the whole team
+  costs 4 + n, which must be six times 4, that is 24. So n = 20.

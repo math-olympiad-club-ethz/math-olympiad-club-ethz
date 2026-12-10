@@ -1,0 +1,12 @@
+date: 2024-03, week 13
+review: ai
+
+fr: >-
+  Un avion met sept heures de plus qu’un autre pour aller de A à B. Les vitesses de ces avions sont 660 km/h et 275
+  km/h. Quelle est la distance entre A et B ?
+en: >-
+  One plane takes seven hours longer than another to fly from A to B. The speeds of these planes are 660 km/h and 275
+  km/h. What is the distance between A and B?
+answer: "3300 km"
+why: "d/275 − d/660 = 7, and 1/275 − 1/660 = 12/3300 − 5/3300 = 7/3300, so d = 3300 km: 12 hours against 5."
+official: "La réponse est 3300 km."

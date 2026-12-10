@@ -1,0 +1,69 @@
+date: 2024-08
+review: ai
+
+MESURER ET REPRÉSENTER LA BIODIVERSITÉ
+
+La biodiversité – ou diversité biologique – est le tissu vivant de notre planète. Elle provient
+d’une longue évolution du monde vivant sur Terre, depuis les organismes pionniers présents il y a
+3,5 milliards d’années. Cette notion recouvre l’ensemble des milieux naturels, des formes de vie –
+plantes, animaux, champignons, bactéries… – et de leurs interactions.
+
+Les moyens de mesurer la biodiversité sont variés et ont évolué avec le temps. Les grandes
+expéditions scientifiques du XVIIIe siècle ont permis la classification systématique d’un grand
+nombre d’espèces. De nos jours, l’observation s’automatise avec des caméras à vision diurne ou
+nocturne, équipées de détecteurs de mouvement. Pour collecter des données sur la biodiversité, de
+nombreux chercheurs font aussi appel à des plateformes de science participative comme e-phytia,
+lancée par l’Inrae (Institut national de recherche pour l’agriculture, l’alimentation et
+l’environnement). Les données fournies par ces nouveaux types de détection ne peuvent être
+exploitées que grâce aux avancées récentes en informatique et en mathématiques. En effet, elles
+représentent une énorme quantité d’informations qui doivent être triées et traitées par divers
+outils, comme des algorithmes de détection d’image ou des analyses statistiques.
+
+La détection et la surveillance de la biodiversité ne s’arrêtent pas aux espèces visibles. Grâce à
+l’ADN environnemental laissé par les êtres vivants – par exemple dans l’eau, le sol ou la glace –,
+les chercheurs sont désormais capables d’identifier les espèces présentes dans ces environnements à
+l’aide de seuls prélèvements. Là encore, des modèles mathématiques et statistiques d’appariement
+sont indispensables pour faire le lien entre ADN et espèces.
+
+L’étude de la biodiversité passe également par l’analyse des interactions entre les différentes
+espèces. L’écologue anglais Charles Elton a, le premier, utilisé la théorie des graphes pour
+représenter les réseaux trophiques, qui décrivent l’ensemble des relations alimentaires entre
+organismes d’un même écosystème. Chaque organisme ou espèce est représenté par un nœud dans un
+graphe dont les arêtes correspondent à une relation entre ces individus. L’orientation des arêtes
+indique qui mange qui ou qui tire profit de qui. Ce formalisme mathématique permet d’une part de
+visualiser ces réseaux et, d’autre part, de récupérer des informations sur la structure du réseau
+trophique, comme les espèces indispensables à son fonctionnement, ainsi que les flux de biomasse, de
+carbone ou d’azote.
+
+---
+
+Measuring and representing biodiversity
+
+Biodiversity, or biological diversity, is the living fabric of our planet. It comes from a long
+evolution of the living world on Earth, since the pioneer organisms that were present 3.5 billion
+years ago. The notion covers all natural environments, all forms of life (plants, animals, fungi,
+bacteria and so on) and their interactions.
+
+The ways of measuring biodiversity are varied and have changed over time. The great scientific
+expeditions of the 18th century made possible the systematic classification of a large number of
+species. Today observation is becoming automatic, with day and night vision cameras fitted with
+motion detectors. To collect data on biodiversity, many researchers also turn to citizen science
+platforms such as e-phytia, launched by Inrae (the French national research institute for
+agriculture, food and the environment). The data supplied by these new kinds of detection can only
+be used thanks to recent advances in computer science and mathematics. Indeed, they amount to an
+enormous quantity of information, which must be sorted and processed by various tools, such as image
+detection algorithms or statistical analyses.
+
+The detection and monitoring of biodiversity do not stop at visible species. Thanks to the
+environmental DNA left by living beings, for example in water, soil or ice, researchers are now able
+to identify the species present in these environments from samples alone. Here again, mathematical
+and statistical matching models are essential to make the link between DNA and species.
+
+The study of biodiversity also involves analysing the interactions between different species. The
+English ecologist Charles Elton was the first to use graph theory to represent food webs, which
+describe all the feeding relationships between the organisms of one ecosystem. Each organism or
+species is represented by a node in a graph whose edges correspond to a relationship between these
+individuals. The direction of the edges shows who eats whom, or who benefits from whom. This
+mathematical formalism makes it possible on the one hand to visualise these networks and, on the
+other, to extract information about the structure of the food web, such as the species that are
+indispensable to its functioning, as well as the flows of biomass, carbon or nitrogen.

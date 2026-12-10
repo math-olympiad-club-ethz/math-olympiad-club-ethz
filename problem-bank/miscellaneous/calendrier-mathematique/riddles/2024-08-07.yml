@@ -1,0 +1,13 @@
+date: 2024-08-07
+review: ai
+
+fr: >-
+  À une certaine heure de la journée, un poteau téléphonique de 9 m de haut projette au sol une ombre de 3 m de long.
+  À la même heure de la journée, quelle hauteur doit mesurer un arbre pour projeter une ombre de 9 m de long ?
+en: >-
+  At a certain time of day, a telephone pole 9 m high casts a shadow 3 m long on the ground. At the same time of day,
+  how tall must a tree be to cast a shadow 9 m long?
+answer: "27 m"
+why: >-
+  At a given moment the sun's rays are parallel, so every upright object is the same number of times as tall as its
+  shadow: the pole is 3 times as tall as its shadow, so the tree must be 3 × 9 = 27 m tall.

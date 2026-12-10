@@ -1,0 +1,16 @@
+date: 2021-03-05
+review: ai
+
+fr: >-
+  On dispose d'un dé à seulement quatre faces numérotées 1, 3, 5, 7 et d'un autre dé à huit faces numérotées 2, 4,
+  6, 8, 10, 12, 14, 16. Pour les deux dés, chaque face a la même probabilité de sortir lors d'un lancer. Quelle
+  est la probabilité qu'en lançant les deux dés à la fois, la somme des deux faces soit de 11 ?
+en: >-
+  We have a die with only four faces, numbered 1, 3, 5, 7, and another die with eight faces, numbered 2, 4, 6, 8,
+  10, 12, 14, 16. For both dice, every face is equally likely to come up. What is the probability that, when both
+  dice are thrown together, the two faces add up to 11?
+answer: "1/8"
+why: >-
+  Of the 4 × 8 = 32 equally likely outcomes, four give 11: 1 + 10, 3 + 8, 5 + 6 and 7 + 4. So the probability is
+  4/32 = 1/8.
+official: "1/8."

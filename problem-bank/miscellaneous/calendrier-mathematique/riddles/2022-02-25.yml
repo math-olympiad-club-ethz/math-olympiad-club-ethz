@@ -1,0 +1,15 @@
+date: 2022-02-25
+review: ai
+
+fr: >-
+  Trois élèves par classe participent à un concours de mathématiques. Lorsque tous les participants sont en rang,
+  Sandra s’aperçoit qu’il y a autant d’élèves devant elle que derrière elle. De plus, Raoul et Thomas se trouvent
+  derrière elle en positions respectives 19 et 28. Quelle est la position de Sandra ?
+en: >-
+  Three pupils from each class take part in a maths competition. When all the participants stand in a line, Sandra
+  notices that there are as many pupils in front of her as behind her. Moreover, Raoul and Thomas are behind her, in
+  positions 19 and 28 respectively. What is Sandra’s position?
+answer: "17th"
+why: >-
+  If Sandra is s-th, there are 2s − 1 participants, a multiple of 3. Raoul, 19th, is behind her, so s ≤ 18, and Thomas
+  is 28th, so 2s − 1 ≥ 28: 2s − 1 is 29, 31, 33 or 35, and only 33 is a multiple of 3, so s = 17.

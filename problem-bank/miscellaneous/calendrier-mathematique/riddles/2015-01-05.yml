@@ -1,0 +1,16 @@
+date: 2015-01-05
+review: ai
+
+fr: >-
+  Un carré et un triangle vérifient les propriétés suivantes : lorsqu’on place le carré sur le triangle on peut
+  recouvrir les deux tiers de la surface du triangle ; si l’on place le triangle sur le carré on peut recouvrir les
+  trois quarts de la surface du carré. Déterminer le rapport entre l’aire du carré et celle du triangle.
+en: >-
+  A square and a triangle have the following properties: when the square is placed on the triangle, it can cover two
+  thirds of the triangle’s area; when the triangle is placed on the square, it can cover three quarters of the
+  square’s area. Find the ratio of the area of the square to that of the triangle.
+answer: "8/9"
+why: >-
+  Whichever lies on top, what it covers is the part where the two shapes overlap, so the same overlap is two thirds of
+  the triangle and three quarters of the square. With S and T their areas, (2/3)T = (3/4)S, so S/T = (2/3)/(3/4) =
+  8/9.

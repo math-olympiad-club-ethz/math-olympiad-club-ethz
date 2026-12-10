@@ -1,0 +1,40 @@
+date: 2025-08, week 35
+review: ai
+
+fr: >-
+  En repliant à plat l’anneau de papier carré de gauche de 4 × 4 × 1 cm, on obtient la figure de droite, où ABCD est
+  un carré. Quelle est la longueur du côté [AB] ?
+en: >-
+  Folding flat the square paper ring of 4 × 4 × 1 cm shown at the top gives the figure underneath it, in which ABCD is
+  a square. How long is the side AB?
+answer: "3 cm"
+why: >-
+  The ring is a band 16 cm long. Folded flat, it still runs once round the rectangle made of the square ABCD and the
+  two shaded strips, so that rectangle has a perimeter of 16 cm. The strips are 1 cm wide, so its sides are AB + 2,
+  AB, AB + 2 and AB: 4AB + 4 = 16 and AB = 3 cm.
+official: "3 cm"
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 296.5"><polygon class="shade" points="64.5,8 181.2,8
+  152.1,36.5 64.5,36.5" stroke="currentColor" stroke-width="1.5"/><polygon class="shade" points="6,66.5 64.5,8
+  64.5,36.5 34.5,66.5" stroke="currentColor" stroke-width="1.5"/><polygon points="6,66.5 122.1,66.5 122.1,95 6,95"
+  fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="122.1,66.5 181.2,8 181.2,36.5 122.1,95"
+  fill="none" stroke="currentColor" stroke-width="1.5"/><text x="64.2" y="104.9" font-size="14" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">4</text><text x="167.1" y="75.5" font-size="14"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">4</text><text x="191.1" y="22.1"
+  font-size="14" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">1</text><polygon
+  class="shade" points="58.5,148 146.4,148 146.4,175 58.5,175" stroke="currentColor" stroke-width="1.5"/><polygon
+  class="shade" points="58.5,262 146.4,262 146.4,290.5 58.5,290.5" stroke="currentColor" stroke-width="1.5"/><polygon
+  points="58.5,175 146.4,175 146.4,262 58.5,262" fill="none" stroke="currentColor" stroke-width="1.5"/><polyline
+  points="58.5,148 30,175 30,262 58.5,290.5" fill="none" stroke="currentColor" stroke-width="1.5"/><polyline
+  points="146.4,148 175.5,175 175.5,262 146.4,290.5" fill="none" stroke="currentColor" stroke-width="1.5"/><text
+  x="69" y="185.5" font-size="14" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">A</text><text x="135.9" y="185.5" font-size="14" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">D</text><text x="69" y="251.5" font-size="14"
+  font-style="italic" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">B</text><text
+  x="135.9" y="251.5" font-size="14" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">C</text></svg>
+figure-alt: >-
+  Top: a square paper ring, like a box with no top or bottom, 4 by 4 and 1 high, drawn in perspective with the insides
+  of the back and left walls shaded. Bottom: the ring folded flat: a square ABCD (A top left, D top right, B bottom
+  left, C bottom right) with a shaded strip across the top and another across the bottom, as wide as the square, and
+  on each side a flap whose outline is bevelled at the top and bottom corners.

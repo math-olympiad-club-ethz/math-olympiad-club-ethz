@@ -1,0 +1,17 @@
+date: 2024-07, week 31
+review: ai
+
+fr: >-
+  En utilisant les quatre opérations élémentaires (+, −, ×, ÷) et exactement quatre fois le nombre 4, obtenir tous les
+  nombres entiers de 0 à 5. Par exemple, pour obtenir 6, on pourrait écrire 6 = 4 + (4 + 4)/4.
+en: >-
+  Using the four basic operations (+, −, ×, ÷) and the number 4 exactly four times, make every whole number from 0 to
+  5. For example, 6 can be written 6 = 4 + (4 + 4)/4.
+answer: >-
+  0 = 4 + 4 − 4 − 4, 1 = (4 × 4)/(4 × 4), 2 = 4/4 + 4/4, 3 = (4 + 4 + 4)/4, 4 = 4 + (4 − 4)/4, 5 = (4 × 4 + 4)/4
+why: >-
+  Each expression uses exactly four 4s and only the four operations; for instance (4 + 4 + 4)/4 = 12/4 = 3 and (4 × 4
+  + 4)/4 = 20/4 = 5.
+official: >-
+  0 = 4 + 4 − 4 − 4 ; 1 = (4 × 4)/(4 × 4) ; 2 = 4/4 + 4/4 ; 3 = (4 + 4 + 4)/4 ; 4 = 4 + (4 − 4)/4 ; 5 = ((4 × 4) +
+  4)/4.

@@ -1,0 +1,14 @@
+date: 2022-11, week 47
+review: ai
+
+fr: >-
+  Si le produit de cinq nombres réels positifs est a × b × c × d × e = 1, quelle est la valeur minimale de a + b + c +
+  d + e ?
+en: >-
+  If the product of five positive real numbers is a × b × c × d × e = 1, what is the smallest possible value of a + b
+  + c + d + e?
+answer: "5"
+why: >-
+  The arithmetic mean of positive numbers is at least their geometric mean, so (a + b + c + d + e)/5 ≥ (abcde)^{1/5} =
+  1: the sum is at least 5, and a = b = c = d = e = 1 gives 5.
+official: "5."

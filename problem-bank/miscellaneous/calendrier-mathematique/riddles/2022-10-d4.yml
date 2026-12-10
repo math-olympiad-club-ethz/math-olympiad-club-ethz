@@ -1,0 +1,36 @@
+date: 2022-10, week 43
+review: ai
+
+fr: >-
+  Le rayon du grand cercle mesure 10 cm. Combien mesure le rayon du petit cercle si l’aire bleue est égale à l’aire
+  jaune ?
+en: >-
+  The radius of the large circle is 10 cm. What is the radius of the small circle if the darker area equals the
+  lighter area?
+answer: "5√(2) cm, about 7.07 cm"
+why: >-
+  The two circles are cut into 8 equal sectors. The darker area is 4 of the 8 pieces of the ring, π(100 − r^{2})/2,
+  and the lighter area 4 of the 8 sectors of the small disc, πr^{2}/2. They are equal when 100 − r^{2} = r^{2}, that
+  is r = 5√(2) cm.
+official: "5√(2) cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path class="shade" d="M163.64,36.36 A90,90 0 0 0
+  100,10 L100,46 A54,54 0 0 1 138.18,61.82 Z" stroke="none"/><path class="shade" d="M36.36,36.36 A90,90 0 0 0 10,100
+  L46,100 A54,54 0 0 1 61.82,61.82 Z" stroke="none"/><path class="shade" d="M36.36,163.64 A90,90 0 0 0 100,190
+  L100,154 A54,54 0 0 1 61.82,138.18 Z" stroke="none"/><path class="shade" d="M163.64,163.64 A90,90 0 0 0 190,100
+  L154,100 A54,54 0 0 1 138.18,138.18 Z" stroke="none"/><path class="shade2" d="M100,100 L154,100 A54,54 0 0 0
+  138.18,61.82 Z" stroke="none"/><path class="shade2" d="M100,100 L100,46 A54,54 0 0 0 61.82,61.82 Z"
+  stroke="none"/><path class="shade2" d="M100,100 L46,100 A54,54 0 0 0 61.82,138.18 Z" stroke="none"/><path
+  class="shade2" d="M100,100 L100,154 A54,54 0 0 0 138.18,138.18 Z" stroke="none"/><circle cx="100" cy="100" r="90"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="100" cy="100" r="54" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="190" y1="100" x2="10" y2="100" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="163.64" y1="36.36" x2="36.36" y2="163.64" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="100" y1="10" x2="100" y2="190" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="36.36" y1="36.36" x2="163.64" y2="163.64" stroke="currentColor" fill="none"
+  stroke-width="1.5"/></svg>
+figure-alt: >-
+  Two concentric circles cut into 8 equal sectors by four diameters of the large one (horizontal, vertical and the two
+  diagonals). In the ring between the circles every other piece is darker (blue in the calendar): from 12 to half past
+  1 o’clock, from 3 to half past 4, from 6 to half past 7 and from 9 to half past 10. In the small disc every other
+  sector is lighter (yellow in the calendar): the four sectors not next to a darker piece of the ring, that is from
+  half past 1 to 3, from half past 4 to 6, from half past 7 to 9 and from half past 10 to 12.

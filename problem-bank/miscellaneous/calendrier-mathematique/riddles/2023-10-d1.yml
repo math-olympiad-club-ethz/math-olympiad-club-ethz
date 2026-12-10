@@ -1,0 +1,15 @@
+date: 2023-10, week 44
+review: ai
+
+fr: >-
+  Annie possède un récipient de 10 litres de jus. Elle a également deux autres récipients, vides, de capacités 3 et 7
+  litres. En utilisant uniquement ces trois récipients, Annie peut-elle partager en deux parts égales les 10 litres de
+  jus ?
+en: >-
+  Annie has a container holding 10 litres of juice. She also has two other containers, empty, holding 3 and 7 litres.
+  Using only these three containers, can Annie divide the 10 litres of juice into two equal parts?
+answer: "Yes"
+why: >-
+  Writing the contents of the 10, 7 and 3 litre containers after each pouring: (10, 0, 0), (3, 7, 0), (3, 4, 3), (6,
+  4, 0), (6, 1, 3), (9, 1, 0), (9, 0, 1), (2, 7, 1), (2, 5, 3), (5, 5, 0).
+official: "oui."

@@ -1,0 +1,16 @@
+date: 2015-01-13
+review: ai
+
+fr: >-
+  Jean, Louis et Ana ont respectivement 99, 100 et 101 jetons. À chaque tour, le joueur ayant le plus de jetons en
+  donne un à chacun des deux autres et en pose un sur la table. Le jeu se termine quand l’un des joueurs n’a plus de
+  jetons. Combien vont-ils jouer de tours ?
+en: >-
+  Jean, Louis and Ana have 99, 100 and 101 tokens respectively. At each turn, the player with the most tokens gives
+  one to each of the other two and puts one on the table. The game ends when one of the players has no tokens left.
+  How many turns will they play?
+answer: "295"
+why: >-
+  In every three turns each player is the richest once, so each ends up with one token fewer and they still have three
+  consecutive numbers. After 3 × 98 = 294 turns they have 1, 2 and 3 tokens; at the next turn the one with 3 gives
+  them all away, and the game ends after 295 turns.

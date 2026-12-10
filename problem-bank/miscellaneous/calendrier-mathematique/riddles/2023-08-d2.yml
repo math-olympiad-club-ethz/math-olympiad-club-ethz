@@ -1,0 +1,17 @@
+date: 2023-08, week 35
+review: ai
+
+fr: >-
+  Claire, Marie, Louis, Peter et Julien vont au cinéma et s’installent sur cinq fauteuils consécutifs. Peter n’a pas
+  de femme à sa gauche ; Marie est assise entre deux hommes ; Julien est entre deux femmes ; Claire et Louis ont
+  chacun un homme à leur gauche. Comment sont-ils installés ?
+en: >-
+  Claire, Marie, Louis, Peter and Julien go to the cinema and sit in five seats next to each other. Peter has no woman
+  on his left; Marie sits between two men; Julien sits between two women; Claire and Louis each have a man on their
+  left. How are they seated?
+answer: "From left to right, as they see it: Peter, Louis, Marie, Julien, Claire"
+why: >-
+  Julien sits between the two women, and no one can sit just to the right of these three (Louis needs a man on his
+  left and Peter refuses a woman), so they take seats 3 to 5. Marie needs two neighbours, so she is in seat 3 and
+  Claire in seat 5. Louis needs a man on his left, so he takes seat 2 and Peter seat 1.
+official: "Peter, Louis, Marie, Julien et Claire"

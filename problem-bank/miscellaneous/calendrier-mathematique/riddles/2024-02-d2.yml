@@ -1,0 +1,16 @@
+date: 2024-02, week 9
+review: ai
+
+fr: >-
+  Un nombre à quatre chiffres, tous distincts de 0, possède la propriété suivante : si l’on supprime les deux chiffres
+  de gauche, le nombre restant est cinq fois plus grand que le nombre formé en supprimant les deux chiffres de droite.
+  Si son chiffre des dizaines est 6, quel est le nombre original ?
+en: >-
+  A four-digit number with no digit 0 has the following property: deleting its two left-hand digits leaves a number
+  five times as large as the number left by deleting its two right-hand digits. If its tens digit is 6, what is the
+  number?
+answer: "1365"
+why: >-
+  Its last two digits form a number 6c, five times its first two, so 6c is a multiple of 5 and c, not 0, is 5. The
+  first two digits then form 65/5 = 13: the number is 1365.
+official: "1365"

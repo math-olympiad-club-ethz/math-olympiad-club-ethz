@@ -1,0 +1,13 @@
+date: 2024-11, week 48
+review: ai
+
+fr: >-
+  Par quel jour doit commencer une année non bissextile pour qu’il y ait exactement cinq mois contenant cinq dimanches
+  chacun ?
+en: "On which day of the week must a non-leap year begin for exactly five of its months to contain five Sundays each?"
+answer: "Sunday"
+why: >-
+  A 31-day month has five Sundays when it starts on a Friday, Saturday or Sunday, a 30-day month when it starts on a
+  Saturday or Sunday, and February never. Going through the seven possible first days, a year starting on a Sunday
+  gets five such months (January, April, July, October and December), and every other year gets four.
+official: "La réponse est : le dimanche."

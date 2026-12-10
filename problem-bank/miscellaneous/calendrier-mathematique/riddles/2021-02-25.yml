@@ -1,0 +1,27 @@
+date: 2021-02-25
+review: ai
+
+fr: >-
+  Ces trois carrés sont égaux. Les aires de leurs intersections sont 2 cm^{2}, 5 cm^{2} et 8 cm^{2}. Si l'aire de
+  la réunion des carrés moins celle des intersections est 117 cm^{2}, quelle est la longueur d'un côté d'un carré
+  ?
+en: >-
+  These three squares are equal. The areas of their intersections are 2 cm^{2}, 5 cm^{2} and 8 cm^{2}. If the area
+  of the union of the squares minus that of the intersections is 117 cm^{2}, what is the length of a side of a
+  square?
+answer: "7 cm"
+why: >-
+  No point lies in all three squares, so each intersection is covered twice: the three squares together have area
+  117 + 2 × (2 + 5 + 8) = 147 cm^{2}. Each has area 49 cm^{2}, so its side is 7 cm.
+official: "7 cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176.5 196"><path d="M10 146.1 L86.8 146.1 L86.8 69.3 L10
+  69.3 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M112.2 116.7
+  L166.5 62.3 L112.2 8 L57.9 62.3 Z" fill="none" stroke="currentColor" stroke-width="1.5"
+  stroke-linejoin="round"/><path d="M92 188 L158.5 149.6 L120.1 83 L53.6 121.5 Z" fill="none"
+  stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+figure-alt: >-
+  Three equal squares, drawn as outlines, each overlapping the other two. One stands upright on the left; one,
+  turned by 45 degrees, is above and to the right of it and covers its top right corner; one, turned by about 30
+  degrees, is below and to the right and covers part of its right side and bottom; the square turned by 45 degrees
+  also dips into the top of the third one. No part is common to all three squares. Nothing is labelled or shaded.

@@ -1,0 +1,15 @@
+date: 2025-04, week 17
+review: ai
+
+fr: >-
+  Sophie a une collection de calendriers de 2012 à 2024, mais elle a perdu celui de 2021. De quelle année sera le
+  prochain calendrier avec les mêmes dates et jours que celui qu’elle a perdu ?
+en: >-
+  Sophie has a collection of calendars from 2012 to 2024, but she has lost the one for 2021. Which year will be the
+  next to have a calendar with the same dates on the same days as the one she lost?
+answer: "2027"
+why: >-
+  A year of 365 days starts the next year one weekday later, a leap year two. 2021 began on a Friday; 2022, 2023 and
+  2024 began one, two and three days later, 2025 five (2024 is a leap year), 2026 six and 2027 seven: on a Friday
+  again, and 2027, like 2021, is not a leap year.
+official: "La réponse est : 2027"

@@ -1,0 +1,40 @@
+date: 2022-11, week 46
+review: ai
+
+fr: "Les deux carrés sont de même taille. Quelle est la surface colorée la plus grande ?"
+en: "The two squares are the same size. Which shaded area is the larger?"
+answer: "Neither: they are equal"
+why: >-
+  If the large circle has radius 1, the squares have side 2 and the first shaded area is 4 − π. In the second square
+  the 16 circles have radius 1/4 and cover 16 × π/16 = π, which leaves the same 4 − π.
+official: "Elles sont égales."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><path class="shade" d="M10,10 H90 V90 H10 Z M90,50
+  A40,40 0 1 0 10,50 A40,40 0 1 0 90,50 Z" stroke="none"/><path class="shade" d="M110,10 H190 V90 H110 Z M130,20
+  A10,10 0 1 0 110,20 A10,10 0 1 0 130,20 Z M130,40 A10,10 0 1 0 110,40 A10,10 0 1 0 130,40 Z M130,60 A10,10 0 1 0
+  110,60 A10,10 0 1 0 130,60 Z M130,80 A10,10 0 1 0 110,80 A10,10 0 1 0 130,80 Z M150,20 A10,10 0 1 0 130,20 A10,10 0
+  1 0 150,20 Z M150,40 A10,10 0 1 0 130,40 A10,10 0 1 0 150,40 Z M150,60 A10,10 0 1 0 130,60 A10,10 0 1 0 150,60 Z
+  M150,80 A10,10 0 1 0 130,80 A10,10 0 1 0 150,80 Z M170,20 A10,10 0 1 0 150,20 A10,10 0 1 0 170,20 Z M170,40 A10,10 0
+  1 0 150,40 A10,10 0 1 0 170,40 Z M170,60 A10,10 0 1 0 150,60 A10,10 0 1 0 170,60 Z M170,80 A10,10 0 1 0 150,80
+  A10,10 0 1 0 170,80 Z M190,20 A10,10 0 1 0 170,20 A10,10 0 1 0 190,20 Z M190,40 A10,10 0 1 0 170,40 A10,10 0 1 0
+  190,40 Z M190,60 A10,10 0 1 0 170,60 A10,10 0 1 0 190,60 Z M190,80 A10,10 0 1 0 170,80 A10,10 0 1 0 190,80 Z"
+  stroke="none"/><rect x="10" y="10" width="80" height="80" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="50" cy="50" r="40" stroke="currentColor" fill="none" stroke-width="1.5"/><rect
+  x="110" y="10" width="80" height="80" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="120" cy="20"
+  r="10" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="120" cy="40" r="10" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><circle cx="120" cy="60" r="10" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="120" cy="80" r="10" stroke="currentColor" fill="none" stroke-width="1.5"/><circle
+  cx="140" cy="20" r="10" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="140" cy="40" r="10"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="140" cy="60" r="10" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><circle cx="140" cy="80" r="10" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="160" cy="20" r="10" stroke="currentColor" fill="none" stroke-width="1.5"/><circle
+  cx="160" cy="40" r="10" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="160" cy="60" r="10"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="160" cy="80" r="10" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><circle cx="180" cy="20" r="10" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="180" cy="40" r="10" stroke="currentColor" fill="none" stroke-width="1.5"/><circle
+  cx="180" cy="60" r="10" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="180" cy="80" r="10"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  Two equal squares side by side, shaded except inside their circles. The left square holds one circle touching its
+  four sides. The right square holds 16 equal circles in 4 rows of 4, each touching its neighbours and the sides next
+  to it.

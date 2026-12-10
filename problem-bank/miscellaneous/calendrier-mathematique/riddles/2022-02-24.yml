@@ -1,0 +1,10 @@
+date: 2022-02-24
+review: ai
+
+fr: >-
+  Un supermarché emploie 75 personnes dont 20 % sont à temps partiel. Combien d’employés sont embauchés à temps plein
+  ?
+en: >-
+  A supermarket employs 75 people, 20 % of whom work part-time. How many employees work full-time?
+answer: "60"
+why: "20 % of 75 is 15 part-time employees, which leaves 75 − 15 = 60 full-time ones."

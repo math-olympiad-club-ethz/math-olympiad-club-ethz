@@ -1,0 +1,16 @@
+date: 2023-10, week 44
+review: ai
+
+fr: >-
+  Carmen se sert une tasse de café, en boit la moitié et se rend compte qu’il est trop fort. Elle remplit alors la
+  tasse de lait et mélange. Elle boit alors un quart de tasse et, trouvant que, décidément, le café est toujours trop
+  fort, complète ce qui reste avec du lait. Quelle proportion de café reste-t-il dans la tasse ?
+en: >-
+  Carmen pours herself a cup of coffee, drinks half of it and finds it too strong. She fills the cup up with milk and
+  stirs. Then she drinks a quarter of a cup and, finding the coffee still far too strong, tops up what is left with
+  milk. What proportion of the cup is now coffee?
+answer: "3/8"
+why: >-
+  After the first top-up the cup is half coffee. Drinking a quarter of a cup leaves 3/4 of a cup, half of it coffee,
+  that is 3/8 of a cup, and the milk added last does not change that.
+official: "3/8 de tasse de café et le reste est du lait."

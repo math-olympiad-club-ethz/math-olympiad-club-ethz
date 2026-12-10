@@ -1,0 +1,14 @@
+date: 2025-07, week 30
+review: ai
+
+fr: >-
+  Soit a, b et c des nombres entiers. On note a_{1}, b_{1} et c_{1} les mêmes nombres, mais dans un ordre quelconque.
+  Le nombre (a + a_{1})(b + b_{1})(c + c_{1}) est-il pair ou impair ?
+en: >-
+  Let a, b and c be integers, and let a_{1}, b_{1} and c_{1} be the same numbers in some order. Is the number (a +
+  a_{1})(b + b_{1})(c + c_{1}) even or odd?
+answer: "Even"
+why: >-
+  If all three factors were odd, a and a_{1}, b and b_{1}, c and c_{1} would each be of different parity, and the sum
+  of the six numbers would be odd. But that sum is 2(a + b + c), which is even.
+official: "pair"

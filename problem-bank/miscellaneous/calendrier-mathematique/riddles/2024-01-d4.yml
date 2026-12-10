@@ -1,0 +1,16 @@
+date: 2024-01, week 5
+review: ai
+
+fr: >-
+  Prenons un nombre abcd à quatre chiffres. En intervertissant l’ordre des chiffres, nous obtenons le nombre dcba. En
+  retranchant le plus petit de ces deux nombres au plus grand, nous obtenons un nombre à quatre chiffres dont trois
+  d’entre eux sont 1, 7 et 9. Quel est le chiffre manquant?
+en: >-
+  Take a four-digit number abcd. Reversing the order of its digits gives the number dcba. Subtracting the smaller of
+  these two numbers from the larger gives a four-digit number, three of whose digits are 1, 7 and 9. What is the
+  missing digit?
+answer: "1"
+why: >-
+  abcd − dcba = 999(a − d) + 90(b − c) is a multiple of 9, so the sum of its digits, 1 + 7 + 9 + x = 17 + x, is a
+  multiple of 9: the missing digit x is 1, as in 2201 − 1022 = 1179.
+official: "Le chiffre manquant est 1"

@@ -1,0 +1,32 @@
+date: 2024-08-23
+review: ai
+
+fr: >-
+  On coupe une feuille rectangulaire en quatre morceaux. Si A est un carré d’aire 144 cm^{2}, B un carré d’aire 81
+  cm^{2} et C a pour aire 102 cm^{2}, quelle est l’aire du morceau D qui reste ?
+en: >-
+  A rectangular sheet is cut into four pieces. If A is a square of area 144 cm^{2}, B a square of area 81 cm^{2} and C
+  has area 102 cm^{2}, what is the area of the piece D that is left?
+answer: "282 cm^{2}"
+why: >-
+  The squares have sides 12 cm and 9 cm, so the sheet is 9 + 12 = 21 cm high. C is a right-angled triangle whose
+  vertical side is the 12 cm side of A, so its base is 2 × 102/12 = 17 cm and the sheet is 12 + 17 = 29 cm wide. D =
+  21 × 29 − 144 − 81 − 102 = 609 − 327 = 282 cm^{2}.
+official: "Au total, l’aire du morceau D = D′ + D′′ est 180 + 102 = 282 cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 194 146"><rect x="10" y="10" width="174" height="126"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="10" y="10" width="54" height="54"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="10" y="64" width="72" height="72"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="82" y1="64" x2="184" y2="136" stroke="currentColor"
+  stroke-width="1.5"/><text x="37" y="42" font-size="14" font-style="italic" fill="currentColor" stroke="none"
+  text-anchor="middle">B</text><text x="46" y="105" font-size="14" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="middle">A</text><text x="103" y="120" font-size="14" font-style="italic"
+  fill="currentColor" stroke="none" text-anchor="middle">C</text><text x="124" y="51" font-size="14"
+  font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">D</text></svg>
+figure-alt: >-
+  A rectangle, 29 units wide and 21 high, cut into four pieces. In the top left corner the square B, 9 by 9. Below it,
+  in the bottom left corner, the square A, 12 by 12, so A sticks out 3 units to the right of B. To the right of A the
+  right-angled triangle C: its vertical side is the right side of A, its base runs along the bottom of the rectangle
+  to the bottom right corner, and its long side joins the top right corner of A to the bottom right corner of the
+  rectangle. The rest, above the triangle and to the right of B, is the piece D. The pieces are labelled with their
+  letters only.

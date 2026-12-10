@@ -1,0 +1,14 @@
+date: 2022-02-01
+review: ai
+
+fr: >-
+  Soit P un point de l’hypoténuse [AB] d’un triangle rectangle ABC. On suppose que PB/PC = 1/2 et PC/PA = 2/3. Quelle
+  est la valeur de BC/CA ?
+en: >-
+  Let P be a point on the hypotenuse [AB] of a right-angled triangle ABC. Suppose that PB/PC = 1/2 and PC/PA = 2/3.
+  What is the value of BC/CA?
+answer: "√(15)/5 = √(3/5), about 0.77"
+why: >-
+  Take PB = 1, PC = 2 and PA = 3, so AB = 4. With the right angle C at the origin, A = (a, 0) and B = (0, b), the
+  point P, a quarter of the way from B to A, is (a/4, 3b/4), so PC = 2 gives a^{2} + 9b^{2} = 64, while AB = 4 gives
+  a^{2} + b^{2} = 16. Hence b^{2} = 6, a^{2} = 10 and BC/CA = √(6/10) = √(15)/5.

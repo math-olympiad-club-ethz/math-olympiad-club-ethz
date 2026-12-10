@@ -1,0 +1,15 @@
+date: 2026-12, week 49
+review: ai
+
+fr: >-
+  La suite 1, 2, 4, 5, 7, 9, 10, 12, 14, 16… est formée de 1 puis des deux nombres pairs qui le suivent, puis des
+  trois nombres impairs qui suivent, puis des quatre nombres pairs qui suivent… Le nombre 2026 apparaît-il dans la
+  suite?
+en: >-
+  The sequence 1, 2, 4, 5, 7, 9, 10, 12, 14, 16, ... is made of 1, then the two even numbers that follow it, then the
+  next three odd numbers, then the next four even numbers, and so on. Does the number 2026 appear in the sequence?
+answer: "Yes: right after 2025 = 45^{2}, as the first of the 46 even numbers up to 46^{2} = 2116"
+why: >-
+  The k-th block, k numbers two apart, ends at k^{2} (1, 4, 9, 16, ...): it starts 1 after (k − 1)^{2} and rises 2(k −
+  1) more, and (k − 1)^{2} + 1 + 2(k − 1) = k^{2}. So the 45th block, of odd numbers, ends at 2025, and the 46th, of
+  even numbers, starts at 2026.

@@ -1,0 +1,16 @@
+date: 2022-06, week 23
+review: ai
+
+fr: >-
+  La moitié des sommets d’un dodécaèdre régulier est coloriée en rouge et l’autre moitié en bleu. Une face est
+  coloriée d’une couleur si au moins trois de ses sommets sont de cette couleur. Quel est le nombre minimal de faces
+  rouges ?
+en: >-
+  Half of the vertices of a regular dodecahedron are coloured red and the other half blue. A face takes a colour if at
+  least three of its vertices have that colour. What is the smallest possible number of red faces?
+answer: "2"
+why: >-
+  The 12 pentagonal faces meet three at each vertex, so there are 12 × 5/3 = 20 vertices, 10 blue. With at most one
+  red face, 11 faces would each need 3 blue vertices, 33 in all, while 10 blue vertices, each on 3 faces, give at most
+  30. So there are at least 2 red faces, and a colouring with exactly 2 exists.
+official: "deux faces."

@@ -1,0 +1,29 @@
+date: 2024-02, week 9
+review: ai
+
+fr: >-
+  Combien y a-t-il de façons de placer tous les chiffres de 1 à 6 dans les cercles de sorte que la somme des chiffres
+  sur chaque côté soit égale ?
+en: >-
+  In how many ways can all the digits from 1 to 6 be placed in the circles so that the three sides of the triangle
+  have the same sum? Two placements that differ only by a rotation or a reflection of the triangle count as one.
+answer: "4"
+why: >-
+  Each corner lies on two sides, so three times the side sum is 21 plus the sum of the corners: the corners add up to
+  6, 9, 12 or 15. Each case allows one placement only: corners 1, 2, 3 with 6, 4, 5 between them (sides of 9); corners
+  1, 3, 5 with 6, 2, 4 (10); corners 2, 4, 6 with 5, 1, 3 (11); corners 4, 5, 6 with 3, 1, 2 (12).
+official: "4 solutions possibles."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 164"><line x1="107.51" y1="30.99" x2="129.49" y2="69.01"
+  stroke="currentColor" stroke-width="3"/><line x1="144.51" y1="94.99" x2="166.49" y2="133.01" stroke="currentColor"
+  stroke-width="3"/><line x1="159" y1="146" x2="115" y2="146" stroke="currentColor" stroke-width="3"/><line x1="85"
+  y1="146" x2="41" y2="146" stroke="currentColor" stroke-width="3"/><line x1="33.51" y1="133.01" x2="55.49" y2="94.99"
+  stroke="currentColor" stroke-width="3"/><line x1="70.51" y1="69.01" x2="92.49" y2="30.99" stroke="currentColor"
+  stroke-width="3"/><circle cx="100" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><circle
+  cx="137" cy="82" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="174" cy="146" r="15"
+  fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="146" r="15" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><circle cx="26" cy="146" r="15" fill="none" stroke="currentColor"
+  stroke-width="1.5"/><circle cx="63" cy="82" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+figure-alt: >-
+  Six empty circles on the outline of a triangle: one at each corner and one in the middle of each side, joined by
+  thick lines along the sides.

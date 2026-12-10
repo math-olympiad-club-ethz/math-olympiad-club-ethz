@@ -1,0 +1,12 @@
+date: 2026-11, week 48
+review: ai
+
+fr: >-
+  Une fonction f est telle que, pour tout nombre x, on a f(x) + f(x − 1) = x^{2}. Si l’on sait que f(19) = 94, combien
+  vaut f(94) ?
+en: "A function f is such that f(x) + f(x − 1) = x^{2} for every number x. Given that f(19) = 94, what is f(94)?"
+answer: "4561"
+why: >-
+  f(94) = 94^{2} − f(93) = 94^{2} − 93^{2} + f(92) = ..., and each difference of consecutive squares is a sum: f(94) =
+  (94 + 93) + ... + (22 + 21) + 20^{2} − f(19) = (21 + 22 + ... + 94) + 400 − 94 = 4255 + 306 = 4561.
+official: "f(94) = 4561"

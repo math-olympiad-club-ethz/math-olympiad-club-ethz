@@ -1,0 +1,11 @@
+date: 2015-01-09
+review: ai
+
+fr: "Trouver les couples de chiffres (a, b) avec a et b non nuls tels que a89b − 5904 = b98a."
+en: >-
+  Find the pairs of digits (a, b), with a and b non-zero, such that a89b − 5904 = b98a, where a89b and b98a are the
+  four-digit numbers written with the digits a, 8, 9, b and b, 9, 8, a.
+answer: "(7, 1), (8, 2) and (9, 3)"
+why: >-
+  The subtraction says 1000a + 890 + b − 5904 = 1000b + 980 + a, that is 999(a − b) = 5994, so a − b = 6. With b at
+  least 1, this leaves (7, 1), (8, 2) and (9, 3): for instance 7891 − 5904 = 1987.

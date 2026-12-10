@@ -1,0 +1,9 @@
+date: 2025-06-18
+review: ai
+
+fr: "Peut-on trouver un parallélogramme dont le périmètre mesure 8 cm et dont l’aire vaut 4√(2) cm^{2} ?"
+en: "Is there a parallelogram whose perimeter is 8 cm and whose area is 4√(2) cm^{2}?"
+answer: "No"
+why: >-
+  With sides a and b, a + b = 4 cm. The area is at most a × b (the height on the side a is at most b), and a × b = a(4
+  − a) = 4 − (a − 2)^{2} is at most 4 cm^{2}, while 4√(2) ≈ 5.66 cm^{2}.

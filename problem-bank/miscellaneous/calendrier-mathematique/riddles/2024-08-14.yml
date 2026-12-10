@@ -1,0 +1,13 @@
+date: 2024-08-14
+review: ai
+
+fr: >-
+  On considère tous les nombres à six chiffres qui peuvent s’écrire en utilisant une fois et une seule chacun des
+  chiffres 1, 2, 3, 4, 5 et 6. Parmi ces nombres, combien sont des multiples de 6 ?
+en: >-
+  Consider all the six-digit numbers that can be written using each of the digits 1, 2, 3, 4, 5 and 6 exactly once.
+  How many of these numbers are multiples of 6?
+answer: "360"
+why: >-
+  The digits add up to 21, so every such number is a multiple of 3; it is a multiple of 6 exactly when it is even,
+  that is when it ends in 2, 4 or 6. That gives 3 × 5! = 3 × 120 = 360 numbers.

@@ -1,0 +1,17 @@
+date: 2023-09, week 39
+review: ai
+
+fr: >-
+  Dans une boutique de bière et de vin, il y a six fûts pleins qui contiennent 15, 16, 18, 19, 20 et 31 litres. Cinq
+  d’entre eux sont remplis de vin et l’autre de bière. Le propriétaire décide de garder le fût de bière et vend le vin
+  à deux clients différents. Si un des acheteurs a acheté le double de l’autre, quelle est la contenance du fût de
+  bière ?
+en: >-
+  In a beer and wine shop there are six full barrels holding 15, 16, 18, 19, 20 and 31 litres. Five of them are filled
+  with wine and the other with beer. The owner keeps the beer barrel and sells the wine barrels to two different
+  customers. If one buyer bought twice as much as the other, how much does the beer barrel hold?
+answer: "20 litres"
+why: >-
+  The six barrels hold 119 litres and the wine sold is y + 2y = 3y litres, a multiple of 3, so the beer barrel leaves
+  remainder 2 on division by 3, like 119: only 20 does. Indeed 15 + 18 = 33 and 16 + 19 + 31 = 66.
+official: "Le fût de bière contient 20 litres"

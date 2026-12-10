@@ -1,0 +1,22 @@
+date: 2015-01-27
+review: ai
+
+fr: "Quelle est l’aire du trapèze ?"
+en: "What is the area of the trapezium?"
+answer: "400 cm^{2}"
+why: >-
+  The heights dropped from the ends of the short side cut off two right-angled triangles with angles of 45°, as high
+  as they are wide, whose bases share the 50 − 30 = 20 cm: 10 cm each. So the height is 10 cm and the area (30 + 50)/2
+  × 10 = 400 cm^{2}.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 102"><path d="M 20 76 L 220 76 L 180 36 L 60 36 Z"
+  stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/><path d="M 34 76 A 14 14 0 0 0 29.90
+  66.10" stroke="currentColor" fill="none" stroke-width="1.2"/><path d="M 206 76 A 14 14 0 0 1 210.10 66.10"
+  stroke="currentColor" fill="none" stroke-width="1.2"/><text x="40" y="71" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="start">45°</text><text x="200" y="71" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="end">45°</text><text x="120" y="29" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">30 cm</text><text x="120" y="93" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">50 cm</text></svg>
+figure-alt: >-
+  A trapezium with its long side at the bottom, marked 50 cm, and its short side at the top, marked 30 cm. The two
+  angles at the ends of the long side are marked 45°, so the two slanting sides lean inwards equally.

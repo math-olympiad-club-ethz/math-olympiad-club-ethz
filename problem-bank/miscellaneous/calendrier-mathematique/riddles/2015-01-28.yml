@@ -1,0 +1,13 @@
+date: 2015-01-28
+review: ai
+
+fr: >-
+  Une classe compte 25 garçons et 20 filles. Pendant les vacances, 60% sont partis faire des travaux d’intérêt
+  général. Quel nombre minimal de filles y a participé ?
+en: >-
+  A class has 25 boys and 20 girls. During the holidays, 60% of the class went off to do community service. What is
+  the smallest number of girls who took part?
+answer: "2"
+why: >-
+  60% of the 45 pupils is 27. Even if all 25 boys went, at least 27 − 25 = 2 girls did, and 25 boys with 2 girls is
+  possible.

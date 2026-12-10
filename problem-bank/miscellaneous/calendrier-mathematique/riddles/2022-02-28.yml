@@ -1,0 +1,26 @@
+date: 2022-02-28
+review: ai
+
+fr: >-
+  La trajectoire reliant les points A et B forme sept triangles équilatéraux avec des parties de [AB]. Si AB = 20 cm,
+  quelle est la longueur de la trajectoire ?
+en: >-
+  The path joining the points A and B forms seven equilateral triangles with parts of [AB]. If AB = 20 cm, how long is
+  the path?
+answer: "40 cm"
+why: >-
+  In each triangle the path runs along the two sides that are not on [AB], twice the length of the side that is. These
+  seven sides on [AB] cover it end to end, so the path is 2 × 20 = 40 cm long.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 104.87"><line x1="24" y1="58.5" x2="248" y2="58.5"
+  stroke="currentColor" fill="none" stroke-width="1" stroke-dasharray="4.5 2.7"/><polyline points="24,58.5 52,10
+  80,58.5 87,46.37 104.5,76.68 129,34.25 164,94.87 202.5,28.19 234,82.75 248,58.5" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="13" y="73.5" font-size="15" font-style="italic" fill="currentColor" stroke="none"
+  text-anchor="middle">A</text><text x="259" y="73.5" font-size="15" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="middle">B</text></svg>
+figure-alt: >-
+  A dashed horizontal segment [AB], A on the left and B on the right. A zigzag path goes from A to B, crossing the
+  segment several times, and forms with it seven equilateral triangles whose bases lie side by side along [AB],
+  alternately above and below except for the first two, which are both above: from A, a large triangle above, a very
+  small one above, a small one below, a middle-sized one above, a large one below, a middle-sized one above and a
+  small one below, ending at B.

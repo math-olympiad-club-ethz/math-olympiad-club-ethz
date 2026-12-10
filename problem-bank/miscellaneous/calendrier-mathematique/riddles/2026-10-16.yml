@@ -1,0 +1,13 @@
+date: 2026-10-16
+review: ai
+
+fr: >-
+  Combien peut-on former de plaques d’immatriculation différentes à six caractères qui commencent par trois lettres
+  distinctes (parmi les 26 de l’alphabet) et se terminent par trois chiffres distincts ?
+en: >-
+  How many different six-character number plates can be made that begin with three distinct letters (out of the 26 of
+  the alphabet) and end with three distinct digits?
+answer: "11232000"
+why: >-
+  There are 26 × 25 × 24 = 15600 ways to choose the letters in order and 10 × 9 × 8 = 720 ways to choose the digits,
+  so 15600 × 720 = 11232000 plates.

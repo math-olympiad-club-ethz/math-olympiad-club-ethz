@@ -1,0 +1,23 @@
+date: 2024-11, week 48
+review: ai
+
+fr: "Quel est le carré de taille minimale que l’on peut recouvrir avec des pièces de la forme suivante?"
+en: "What is the smallest square that can be covered exactly, with no gaps or overlaps, by pieces of the shape below?"
+answer: "The 10 cm × 10 cm square"
+why: >-
+  A piece covers 5 cm^{2}, so the area of the square is a multiple of 5 and its side a multiple of 5 cm, and the 5 × 5
+  square cannot be covered (trying every placement shows it). Two pieces, one turned round, make a 2 × 5 rectangle,
+  and ten such rectangles fill the 10 × 10 square.
+official: "Par contre, il est possible de recouvrir un carré 10 cm × 10 cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 90"><rect class="shade" x="44" y="24" width="30"
+  height="30" stroke="currentColor" stroke-width="1.5"/><rect class="shade" x="74" y="24" width="30" height="30"
+  stroke="currentColor" stroke-width="1.5"/><rect class="shade" x="104" y="24" width="30" height="30"
+  stroke="currentColor" stroke-width="1.5"/><rect class="shade" x="134" y="24" width="30" height="30"
+  stroke="currentColor" stroke-width="1.5"/><rect class="shade" x="44" y="54" width="30" height="30"
+  stroke="currentColor" stroke-width="1.5"/><text x="59" y="13" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">1 cm</text><text x="24" y="39" font-size="12" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">1 cm</text></svg>
+figure-alt: >-
+  A shaded piece made of five 1 cm squares: a row of four squares with one more square under the left-hand end. Labels
+  “1 cm” above the first square and to the left of it.

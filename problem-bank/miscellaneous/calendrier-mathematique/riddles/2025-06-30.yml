@@ -1,0 +1,24 @@
+date: 2025-06-30
+review: ai
+
+fr: >-
+  De combien de façons peut-on placer les numéros de 1 à 5 dans les cinq secteurs ci-dessous, de telle sorte que les
+  numéros 4 et 5 ne soient pas voisins ?
+en: >-
+  In how many ways can the numbers 1 to 5 be placed in the five sectors below, one in each, so that the numbers 4 and
+  5 are not in neighbouring sectors? (The sectors stay where they are: two placements that differ by a turn of the
+  disc count as different.)
+answer: "60"
+why: >-
+  The 4 can go in any of the 5 sectors, the 5 in one of the 2 sectors that do not touch it, and 1, 2 and 3 in the
+  other three sectors in 3 × 2 × 1 = 6 ways: 5 × 2 × 6 = 60.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 187.5 187.5"><circle cx="93.75" cy="93.75" r="88.75"
+  fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="93.75" y1="93.75" x2="93.75" y2="5"
+  stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="93.75" y1="93.75" x2="178.16" y2="66.33"
+  stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="93.75" y1="93.75" x2="145.92" y2="165.55"
+  stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="93.75" y1="93.75" x2="41.59" y2="165.55"
+  stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="93.75" y1="93.75" x2="9.35" y2="66.33"
+  stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+figure-alt: >-
+  A disc cut into five equal sectors by five radii, like a pie cut into five slices; one radius points straight up.

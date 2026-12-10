@@ -1,0 +1,12 @@
+date: 2025-01, week 6
+review: ai
+
+fr: >-
+  Si l’on écrit tous les numéros de page d’un certain livre, on utilise 2025 chiffres. Combien de pages comporte ce
+  livre ?
+en: "Writing out all the page numbers of a certain book takes 2025 digits. How many pages does the book have?"
+answer: "711"
+why: >-
+  Pages 1 to 9 take 9 digits and pages 10 to 99 take 180, which leaves 2025 − 189 = 1836 digits, that is 612
+  three-digit page numbers: 9 + 90 + 612 = 711 pages.
+official: "711 pages."

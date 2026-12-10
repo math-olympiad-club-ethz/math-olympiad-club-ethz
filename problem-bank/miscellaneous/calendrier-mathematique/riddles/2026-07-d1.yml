@@ -1,0 +1,15 @@
+date: 2026-07, week 31
+review: ai
+
+fr: >-
+  Le parallélogramme ci-dessous a une aire de 36 cm^{2} et ses deux diagonales mesurent 10 cm et 12 cm. Quelles sont
+  les longueurs de ses côtés ?
+en: >-
+  A parallelogram has an area of 36 cm^{2}, and its two diagonals are 10 cm and 12 cm long. What are the lengths of
+  its sides?
+answer: "√(13) cm and √(109) cm"
+why: >-
+  The diagonals cut each other into halves of 5 and 6 cm, at an angle θ, and cut the parallelogram into four triangles
+  of area (1/2) × 5 × 6 × sin θ, so 60 sin θ = 36: sin θ = 3/5 and cos θ = 4/5. By the law of cosines, the sides are
+  √(25 + 36 − 60 × 4/5) = √(13) and √(25 + 36 + 60 × 4/5) = √(109).
+official: "AD = √(109) cm et AB = √(13) cm."

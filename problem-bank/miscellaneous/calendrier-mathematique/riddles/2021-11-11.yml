@@ -1,0 +1,17 @@
+date: 2021-11-11
+review: ai
+
+fr: >-
+  Ophélie rentre, dans un certain ordre, les nombres 71, 76, 80, 82 et 91 dans un tableur. Après chaque
+  inscription, le tableur calcule automatiquement la moyenne des nombres et Ophélie constate que celle-ci est
+  toujours entière. Quel est le dernier nombre qu'elle a rentré ?
+en: >-
+  Ophélie types the numbers 71, 76, 80, 82 and 91 into a spreadsheet, in some order. After each entry, the
+  spreadsheet automatically works out the average of the numbers, and Ophélie notices that it is always a whole
+  number. What was the last number she typed?
+answer: "80"
+why: >-
+  The five numbers add up to 400 and the first four to a multiple of 4, so the last one is a multiple of 4: 76 or
+  80. If it were 76, the first four would add up to 324 and the first three to a multiple of 3, so the fourth
+  would be a multiple of 3, and none of the numbers is. So the last one is 80.
+official: "80."

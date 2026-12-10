@@ -1,0 +1,16 @@
+date: 2025-03, week 10
+review: ai
+
+fr: >-
+  Ariiheiva habite sur une île. Il prend le bateau pour aller dans une île voisine qui n’est pas dans le même fuseau
+  horaire. Il part à 6 h du matin et arrive à 11 h, heures locales. Il reste cinq heures sur place et repart. En
+  sachant que l’aller-retour en bateau prend six heures, à quelle heure est-il de retour chez lui, heure locale?
+en: >-
+  Ariiheiva lives on an island. He takes the boat to a neighbouring island in a different time zone. He leaves at 6 in
+  the morning and arrives at 11, local times. He stays there five hours and sets off back. Given that the boat trip
+  there and back takes six hours, at what time, local time, is he back home?
+answer: "17:00 (5 p.m.)"
+why: >-
+  The time difference does not matter: he is away for 6 hours of boat trips and 5 hours on the other island, 11 hours
+  in all, so he is back at 6 + 11 = 17 h, his local time.
+official: "La réponse est 17."

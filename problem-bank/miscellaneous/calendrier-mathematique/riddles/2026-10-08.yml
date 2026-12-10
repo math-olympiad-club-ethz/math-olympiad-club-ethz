@@ -1,0 +1,14 @@
+date: 2026-10-08
+review: ai
+
+fr: >-
+  Si a, b et c sont des nombres entiers strictement positifs tels que 7 × (a + b + c) = a × b × c, quelle est la plus
+  petite valeur possible pour a + b + c ?
+en: >-
+  If a, b and c are strictly positive integers such that 7 × (a + b + c) = a × b × c, what is the smallest possible
+  value of a + b + c?
+answer: "15 (with 3, 5 and 7)"
+why: >-
+  7 divides abc, so one of the numbers, say c, is a multiple of 7. If c = 7, then ab = a + b + 7, that is (a − 1)(b −
+  1) = 8, so {a, b} = {2, 9} or {3, 5}, with sums 18 and 15; if c ≥ 14, the sum is at least 16. So the smallest is 15:
+  7 × 15 = 105 = 3 × 5 × 7.

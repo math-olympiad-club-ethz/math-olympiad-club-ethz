@@ -1,0 +1,81 @@
+date: 2026-10
+review: ai
+
+INSCRIRE LA SPHÈRE ENTRE DEUX PARAPLUIES
+
+Archimède est probablement l’un des plus grands mathématiciens de l’Histoire. Et ce qu’Archimède
+semblait considérer comme son plus grand accomplissement est le calcul de la surface et du volume de
+la sphère, vers −220. Son tombeau aurait ainsi porté la figure centrale de son argument : une sphère
+inscrite dans un cylindre.
+
+En Chine ancienne, la formule utilisée pour le volume de la sphère était 9/16 fois le cube du
+diamètre. Autrement dit, le rapport entre les volumes du cube et de la sphère inscrite était estimé
+à 16/9.
+
+Le commentateur Liu Hui observe, au IIIe siècle, que cette formule est inexacte. Il introduit pour
+cela un nouveau solide contenant la sphère, le « dais carré », et calcule le rapport entre les
+volumes du dais carré et de la sphère inscrite. Ce dais carré, aussi appelé bicylindre, et que Liu
+Hui nomme mou he fang gai (牟合方盖, solide formé de deux parapluies carrés), s’obtient en prenant
+l’intersection de deux cylindres transverses ayant le même diamètre que la sphère.
+
+Pour calculer le rapport entre les volumes du dais carré et de la sphère inscrite, Liu Hui considère
+une tranche horizontale de ces solides et observe qu’elles forment un disque inscrit dans un carré.
+Connaissant le rapport entre les aires de ces deux surfaces, et cela étant « continûment vrai » pour
+toute tranche horizontale, Liu Hui en déduit que ce même rapport existe entre les volumes engendrés.
+Il s’agit de ce que l’on nomme aujourd’hui le principe des indivisibles de Cavalieri, mathématicien
+italien qui redécouvrit ce résultat au XVIIe siècle. Le commentateur Li Chunfeng résume ce principe
+en ces termes au VIIe siècle : « Comme ces blocs superposés engendrent le volume, en raison du fait
+que les situations des aires sont toutes identiques, alors les volumes ne souffrent aucune
+différence ».
+
+Mais Liu Hui ne parvient pas à calculer le volume du dais carré et écrit : « Je n’oserai pas à la
+légère discuter ce point, mais attendrai quelqu’un capable d’en parler ».
+
+Ce « quelqu’un » sera Zu Gengzhi (429-500), qui achèvera deux siècles plus tard avec son père, Zu
+Chongzhi, le calcul du volume de la sphère. Il fera pour cela à nouveau usage du principe des
+indivisibles employé par Liu Hui.
+
+Il est remarquable que ce principe soit aussi au cœur de l’argument qu’avait développé Archimède. Ce
+dernier a eu lui aussi recours à un solide intermédiaire entre la sphère et le cylindre, en
+l’occurrence le cône, et sa méthode calculait les rapports de volumes en considérant des tranches de
+ces solides.
+
+---
+
+Inscribing the sphere between two umbrellas
+
+Archimedes is probably one of the greatest mathematicians in history. And what Archimedes seems to
+have regarded as his greatest achievement is the computation of the surface area and the volume of
+the sphere, around 220 BC. His tomb is said to have borne the central figure of his argument: a
+sphere inscribed in a cylinder.
+
+In ancient China, the formula used for the volume of the sphere was 9/16 times the cube of the
+diameter. In other words, the ratio of the volume of the cube to that of the inscribed sphere was
+estimated at 16/9.
+
+In the 3rd century, the commentator Liu Hui observed that this formula is wrong. To show it, he
+introduced a new solid containing the sphere, the “square canopy”, and computed the ratio of the
+volume of the square canopy to that of the inscribed sphere. This square canopy, also called a
+bicylinder, which Liu Hui named mou he fang gai (牟合方盖, a solid made of two square umbrellas), is
+obtained by taking the intersection of two cylinders that cross at right angles and have the same
+diameter as the sphere.
+
+To compute the ratio of the volume of the square canopy to that of the inscribed sphere, Liu Hui
+considered a horizontal slice of these solids and observed that the slices form a disc inscribed in
+a square. Knowing the ratio between the areas of these two shapes, and this being “continuously
+true” for every horizontal slice, Liu Hui deduced that the same ratio holds between the volumes they
+generate. This is what we now call the principle of indivisibles of Cavalieri, the Italian
+mathematician who rediscovered the result in the 17th century. In the 7th century, the commentator
+Li Chunfeng summed up this principle in these words: “As these stacked blocks make up the volume,
+and since the situations of the areas are all identical, the volumes cannot differ in any way.”
+
+But Liu Hui did not manage to compute the volume of the square canopy, and wrote: “I would not dare
+to discuss this point lightly, but will wait for someone able to speak of it.”
+
+This “someone” was Zu Gengzhi (429–500), who, two centuries later and with his father Zu Chongzhi,
+completed the computation of the volume of the sphere. To do so, he once again used the principle of
+indivisibles employed by Liu Hui.
+
+It is remarkable that this principle is also at the heart of the argument that Archimedes had
+developed. He too made use of a solid intermediate between the sphere and the cylinder, in this case
+the cone, and his method computed ratios of volumes by considering slices of these solids.

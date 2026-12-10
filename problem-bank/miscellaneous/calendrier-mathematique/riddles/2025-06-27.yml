@@ -1,0 +1,25 @@
+date: 2025-06-27
+review: ai
+
+fr: "Calculer l’aire de la région colorée, en fonction du côté L du grand carré."
+en: "Work out the area of the coloured region, in terms of the side L of the large square."
+answer: "11L^{2}/108"
+why: >-
+  The slanted line rises L over a run of 2L/3, from the foot of the first inner vertical line to the top right corner.
+  It meets the bottom of the middle square L/9 from its right end and its right side halfway up, L/6 above its bottom,
+  so it cuts off a right triangle with legs L/9 and L/6, of area L^{2}/108. The coloured region has area L^{2}/9 −
+  L^{2}/108 = 11L^{2}/108.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192.81 192.81"><polygon class="shade" points="65.93,126.87
+  65.93,65.93 126.87,65.93 126.87,96.4 106.56,126.87" stroke="none"/><path d="M5 5 L187.8 5 L187.8 187.8 L5 187.8 Z"
+  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><line x1="65.93" y1="5" x2="65.93"
+  y2="187.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="5" y1="65.93" x2="187.8"
+  y2="65.93" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="126.87" y1="5" x2="126.87"
+  y2="187.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="5" y1="126.87" x2="187.8"
+  y2="126.87" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="65.93" y1="187.8" x2="187.8"
+  y2="5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+figure-alt: >-
+  A large square divided into a 3 × 3 grid of equal small squares. A straight line goes from the bottom end of the
+  left inner vertical line up to the top right corner of the large square. The coloured region is the part of the
+  middle small square to the left of this line: the whole middle square except a small triangle at its bottom right
+  corner.

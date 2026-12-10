@@ -1,0 +1,16 @@
+date: 2025-05, week 22
+review: ai
+
+fr: >-
+  Pénélope court plus vite que Victor et Siloé bat toujours Thibault à la course. Chloé ne bat jamais ni Victor ni
+  Thibault. Un jour, ils font tous une course. Qui est arrivé à la troisième place, si Siloé est arrivée juste après
+  Pénélope, si Victor a battu Thibault et s’il n’y a pas eu d’égalité ?
+en: >-
+  Pénélope runs faster than Victor, and Siloé always beats Thibault in a race. Chloé never beats either Victor or
+  Thibault. One day they all run a race. Who came third, if Siloé finished just behind Pénélope, Victor beat Thibault
+  and there was no tie?
+answer: "Victor"
+why: >-
+  Pénélope is ahead of Victor, Siloé of Thibault, and Chloé behind both Victor and Thibault. With Siloé right behind
+  Pénélope and Victor ahead of Thibault, the only possible order is Pénélope, Siloé, Victor, Thibault, Chloé.
+official: "Victor"

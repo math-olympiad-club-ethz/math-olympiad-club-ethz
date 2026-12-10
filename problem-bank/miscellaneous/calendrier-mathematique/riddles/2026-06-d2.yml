@@ -1,0 +1,17 @@
+date: 2026-06, week 25
+review: ai
+
+fr: >-
+  Sur une table sont alignés trois sacs, chacun contenant une bille. Le sac noir se trouve plus à gauche que le sac
+  blanc ; la bille rouge se trouve plus à gauche que la bille verte ; le sac gris se trouve plus à droite que la bille
+  bleue et la bille verte se trouve plus à droite que le sac gris. Dans quel sac se trouve la bille bleue ?
+en: >-
+  Three bags stand in a row on a table, each holding one marble. The black bag is further left than the white bag; the
+  red marble is further left than the green marble; the grey bag is further right than the blue marble, and the green
+  marble is further right than the grey bag. Which bag holds the blue marble?
+answer: "The black bag"
+why: >-
+  The grey bag has the blue marble on its left and the green one on its right, so it is in the middle and holds the
+  red marble, with the blue marble on the left. The black bag is to the left of the white one, so it is the bag on the
+  left, and it holds the blue marble.
+official: "le sac noir."

@@ -1,0 +1,17 @@
+date: 2021-07-09
+review: ai
+
+fr: >-
+  Partant d'un triangle équilatéral de côté 1 cm, on place à l'extérieur des trois côtés trois copies d'un même
+  triangle isocèle. Si la somme des aires des trois triangles isocèles est égale à l'aire du triangle équilatéral,
+  quelle est la longueur des côtés égaux dans les triangles isocèles ?
+en: >-
+  Starting from an equilateral triangle of side 1 cm, three copies of the same isosceles triangle are placed
+  outside its three sides. If the areas of the three isosceles triangles add up to the area of the equilateral
+  triangle, what is the length of the equal sides of the isosceles triangles?
+answer: "1/√(3) = √(3)/3 cm, about 0.577 cm"
+why: >-
+  Joining the centre of the equilateral triangle to its vertices cuts it into three equal isosceles triangles on
+  its sides, whose areas add up to the whole: these are the triangles placed outside. Their equal sides are the
+  distance from the centre to a vertex, 2/3 of the height √(3)/2, that is √(3)/3 = 1/√(3) cm.
+official: "1/√(3) cm."

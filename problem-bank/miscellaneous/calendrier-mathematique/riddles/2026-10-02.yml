@@ -1,0 +1,13 @@
+date: 2026-10-02
+review: ai
+
+fr: >-
+  Dans un triangle ABC, on a AB = 25, BC = 23 et AC = 24. La perpendiculaire à (AC) passant par B coupe [AC] en D.
+  Quelle est la valeur de AD − DC ?
+en: >-
+  In a triangle ABC, AB = 25, BC = 23 and AC = 24. The perpendicular to (AC) through B meets [AC] at D. What is the
+  value of AD − DC?
+answer: "4"
+why: >-
+  By Pythagoras in the right triangles ABD and CBD, AD^{2} − DC^{2} = AB^{2} − BC^{2} = 625 − 529 = 96. As AD + DC =
+  AC = 24, AD − DC = 96/24 = 4 (AD = 14 and DC = 10).

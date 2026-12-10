@@ -1,0 +1,14 @@
+date: 2025-12, week 49
+review: ai
+
+fr: >-
+  On souhaite remplir une mesure à quatre temps d’un rythme composé d’une suite de noires, qui durent un temps, et de
+  croches, qui durent un demi-temps. Combien de tels rythmes sont possibles ?
+en: >-
+  A bar of four beats is to be filled with a rhythm made of a sequence of crotchets, which last one beat, and quavers,
+  which last half a beat. How many such rhythms are possible?
+answer: "34"
+why: >-
+  By the number of crotchets: 4 crotchets give 1 rhythm; 3 crotchets and 2 quavers can come in 10 orders; 2 crotchets
+  and 4 quavers in 15; 1 crotchet and 6 quavers in 7; and 8 quavers in 1. In all 1 + 10 + 15 + 7 + 1 = 34.
+official: "Réponse : 34 rythmes possibles"

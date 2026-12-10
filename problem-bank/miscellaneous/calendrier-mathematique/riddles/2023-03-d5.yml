@@ -1,0 +1,13 @@
+date: 2023-03, week 13
+review: ai
+
+fr: >-
+  Comment choisir deux nombres de l’ensemble {1, 2, 3, ..., 17} de sorte que leur produit soit égal à la somme des 15
+  nombres restants ?
+en: >-
+  How can two numbers be chosen from the set {1, 2, 3, ..., 17} so that their product equals the sum of the 15 others?
+answer: "10 and 13"
+why: >-
+  The numbers 1 to 17 add up to 153, so ab = 153 − a − b, that is (a + 1)(b + 1) = 154 = 2 × 7 × 11. With a + 1 and b
+  + 1 between 2 and 18, they can only be 11 and 14: a = 10 and b = 13 (and 10 × 13 = 130 = 153 − 23).
+official: "les nombres 10 et 13."

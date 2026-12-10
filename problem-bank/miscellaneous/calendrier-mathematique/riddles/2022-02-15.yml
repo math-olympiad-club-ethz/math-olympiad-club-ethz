@@ -1,0 +1,15 @@
+date: 2022-02-15
+review: ai
+
+fr: >-
+  Un tableau contient deux lignes et 1011 colonnes. Sur la première ligne, on inscrit tous les nombres en ordre
+  croissant de 1 à 1011 ; sur la seconde ligne, on inscrit tous les nombres, toujours en ordre croissant, de 1012 à
+  2022. Sur combien de colonnes le nombre de la deuxième ligne est un multiple de celui de la première ligne ?
+en: >-
+  A table has two rows and 1011 columns. In the first row, all the numbers from 1 to 1011 are written in increasing
+  order; in the second row, all the numbers from 1012 to 2022 are written, again in increasing order. In how many
+  columns is the number in the second row a multiple of the one in the first row?
+answer: "4"
+why: >-
+  Column k holds k above and k + 1011 below, and k divides k + 1011 exactly when k divides 1011 = 3 × 337, with 337
+  prime. So k = 1, 3, 337 or 1011.

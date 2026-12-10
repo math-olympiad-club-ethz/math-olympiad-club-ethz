@@ -1,0 +1,12 @@
+date: 2022-07, week 27
+review: ai
+
+fr: >-
+  Pour quelles valeurs de l’entier naturel non nul n le nombre n^{2} + 6n possède-t-il exactement un diviseur premier
+  ?
+en: "For which non-zero natural numbers n does n^{2} + 6n have exactly one prime divisor?"
+answer: "n = 1, 2 and 3"
+why: >-
+  n = 1 gives 7. For n > 1, n(n + 6) is a power of a prime p, which divides n and n + 6, hence 6: p = 2 or 3. The only
+  powers of 2 that differ by 6 are 2 and 8 (n = 2, giving 16), and the only powers of 3, 3 and 9 (n = 3, giving 27).
+official: "1, 2 ou 3"

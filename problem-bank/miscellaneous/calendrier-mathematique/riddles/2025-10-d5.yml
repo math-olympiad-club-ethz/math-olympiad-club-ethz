@@ -1,0 +1,14 @@
+date: 2025-10, week 44
+review: ai
+
+fr: >-
+  À l’aide des chiffres 1 à 5 utilisés chacun une seule fois, on forme un nombre à quatre chiffres et un nombre à un
+  chiffre. Quelle est la valeur maximale que peut prendre le produit de ces deux nombres ?
+en: >-
+  Using each of the digits 1 to 5 exactly once, a four-digit number and a one-digit number are formed. What is the
+  largest possible product of the two numbers?
+answer: "21605 (5 × 4321)"
+why: >-
+  Whatever the one-digit number, the product is largest with the other four digits in decreasing order. The five cases
+  give 1 × 5432 = 5432, 2 × 5431 = 10862, 3 × 5421 = 16263, 4 × 5321 = 21284 and 5 × 4321 = 21605.
+official: "La réponse est 21 605."

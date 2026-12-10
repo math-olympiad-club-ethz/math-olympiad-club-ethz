@@ -1,0 +1,11 @@
+date: 2021-01-25
+review: ai
+
+fr: >-
+  Combien de couples de nombres premiers (p, q) sont tels que p^{q} + 1 soit toujours un nombre premier ?
+en: "How many pairs of prime numbers (p, q) are such that p^{q} + 1 is a prime number too?"
+answer: "One: (2, 2), with 2^{2} + 1 = 5"
+why: >-
+  If p is odd, p^{q} + 1 is even and greater than 2. So p = 2, and for an odd prime q, 2^{q} + 1 is divisible by 2
+  + 1 = 3 and greater than 3. Only (2, 2) is left, and 2^{2} + 1 = 5 is prime.
+official: "1 couple."

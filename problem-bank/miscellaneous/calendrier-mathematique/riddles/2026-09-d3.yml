@@ -1,0 +1,15 @@
+date: 2026-09, week 39
+review: ai
+
+fr: >-
+  La somme de quatre entiers positifs est 125. Si l’on ajoute 4 au premier, si l’on soustrait 4 au second, si l’on
+  multiplie le troisième par 4 et si l’on divise le quatrième par 4, on obtient le même nombre. Quels sont les quatre
+  entiers de départ ?
+en: >-
+  The sum of four positive integers is 125. Adding 4 to the first, subtracting 4 from the second, multiplying the
+  third by 4 and dividing the fourth by 4 all give the same number. What are the four original integers?
+answer: "16, 24, 5 and 80"
+why: >-
+  If m is that common number, the integers are m − 4, m + 4, m/4 and 4m, whose sum is 2m + m/4 + 4m = 25m/4 = 125, so
+  m = 20: they are 16, 24, 5 and 80 (and 20 = 20 = 20 = 20).
+official: "x = 16, y = 24, z = 5 et w = 80."

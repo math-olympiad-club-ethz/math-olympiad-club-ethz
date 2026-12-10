@@ -1,0 +1,13 @@
+date: 2024-08-19
+review: ai
+
+fr: >-
+  Dans le quadrilatère ABCD, l’angle en B est droit, la diagonale (AC) est perpendiculaire à (CD), AB = 18 cm, BC = 21
+  cm et CD = 14 cm. Calculer le périmètre de ABCD.
+en: >-
+  In the quadrilateral ABCD, the angle at B is a right angle, the diagonal (AC) is perpendicular to (CD), AB = 18 cm,
+  BC = 21 cm and CD = 14 cm. Find the perimeter of ABCD.
+answer: "84 cm"
+why: >-
+  By Pythagoras in the right-angled triangle ABC, AC^{2} = 18^{2} + 21^{2} = 765; then in ACD, right-angled at C,
+  AD^{2} = 765 + 14^{2} = 961, so AD = 31 cm. The perimeter is 18 + 21 + 14 + 31 = 84 cm.

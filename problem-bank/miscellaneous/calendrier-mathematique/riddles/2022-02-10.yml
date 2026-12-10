@@ -1,0 +1,37 @@
+date: 2022-02-10
+review: ai
+
+fr: >-
+  On dessine un carré à partir de chaque côté d’un pentagone régulier. Quelle est la valeur de l’angle x ?
+en: >-
+  A square is drawn outwards on each side of a regular pentagon. What is the size of the angle x?
+answer: "54°"
+why: >-
+  Around a vertex of the pentagon lie its angle of 108°, two right angles of squares and the angle of the triangle
+  between them: 360° − 108° − 90° − 90° = 72°. That triangle has two sides equal to the pentagon’s side, so it is
+  isosceles and x = (180° − 72°)/2 = 54°.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156.81 149.91"><polygon points="78.4,40.36 110.76,63.87
+  134.28,31.51 101.91,8" stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="110.76,63.87
+  98.4,101.91 136.45,114.28 148.81,76.23" stroke="currentColor" fill="none" stroke-width="1.5"/><polygon
+  points="98.4,101.91 58.4,101.91 58.4,141.91 98.4,141.91" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="58.4,101.91 46.04,63.87 8,76.23 20.36,114.28" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><polygon points="46.04,63.87 78.4,40.36 54.89,8 22.53,31.51" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="54.89" y1="8" x2="101.91" y2="8" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="134.28" y1="31.51" x2="148.81" y2="76.23" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="136.45" y1="114.28" x2="98.4" y2="141.91" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="58.4" y1="141.91" x2="20.36" y2="114.28" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="8" y1="76.23" x2="22.53" y2="31.51" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="78.4" cy="40.36" r="2" fill="currentColor" stroke="none"/><circle cx="110.76"
+  cy="63.87" r="2" fill="currentColor" stroke="none"/><circle cx="98.4" cy="101.91" r="2" fill="currentColor"
+  stroke="none"/><circle cx="58.4" cy="101.91" r="2" fill="currentColor" stroke="none"/><circle cx="46.04" cy="63.87"
+  r="2" fill="currentColor" stroke="none"/><path d="M 63.89 8 A 9 9 0 0 1 60.18 15.28" stroke="currentColor"
+  fill="none" stroke-width="1"/><text x="76.05" y="22.21" font-size="14" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="middle">x</text></svg>
+figure-alt: >-
+  A regular pentagon with one vertex at the top and its bottom side horizontal; a dot marks each of its five vertices.
+  On each side a square is drawn outside the pentagon, and the outer corners of neighbouring squares are joined by a
+  segment, so that the outline is a ten-sided polygon and a triangle sits between each two neighbouring squares, its
+  apex at a vertex of the pentagon. The angle x is marked by a small arc at the left end of the horizontal top side of
+  the triangle above the pentagon’s top vertex, between that side and the side of the triangle going down to the
+  pentagon.

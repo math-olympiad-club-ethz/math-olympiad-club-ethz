@@ -1,0 +1,14 @@
+date: 2024-01, week 5
+review: ai
+
+fr: >-
+  Dans un gymnase, on compte 210 personnes. La moitié des femmes et un tiers des hommes font du vélo. Si 85 vélos sont
+  occupés, combien y a-t-il d’hommes et de femmes dans le gymnase?
+en: >-
+  There are 210 people in a gym. Half of the women and a third of the men are cycling. If 85 bikes are in use, how
+  many men and how many women are in the gym?
+answer: "90 women and 120 men"
+why: >-
+  With w women and m men, w + m = 210 and w/2 + m/3 = 85, that is 3w + 2m = 510. Taking away twice the first equation
+  leaves w = 90, so m = 120.
+official: "le nombre de femmes est 90, le nombre d’hommes est 120."

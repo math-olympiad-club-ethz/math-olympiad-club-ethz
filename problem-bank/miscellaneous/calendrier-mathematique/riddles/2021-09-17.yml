@@ -1,0 +1,10 @@
+date: 2021-09-17
+review: ai
+
+fr: "Combien y a-t-il de nombres à quatre chiffres dont le produit des chiffres vaut 1225 ?"
+en: "How many four-digit numbers are there whose digits multiply to 1225?"
+answer: "6: 5577, 5757, 5775, 7557, 7575 and 7755"
+why: >-
+  1225 = 5^{2} × 7^{2}, and no digit is 25, 35 or 49, so the four digits are 5, 5, 7 and 7. Choosing the two
+  places of the 5s gives 6 numbers.
+official: "Six."

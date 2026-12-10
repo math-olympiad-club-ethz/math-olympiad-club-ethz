@@ -1,0 +1,10 @@
+date: 2024-04, week 18
+review: ai
+
+fr: "Quelle est la plus petite valeur entière de n telle que le nombre 2^{2024} + 2^{n} + 1 soit un carré parfait ?"
+en: "What is the smallest integer n for which the number 2^{2024} + 2^{n} + 1 is a perfect square?"
+answer: "1013"
+why: >-
+  2^{2024} + 2^{1013} + 1 = (2^{1012} + 1)^{2}. For a smaller n ≥ 0 the number lies strictly between (2^{1012})^{2}
+  and (2^{1012} + 1)^{2}, so it is not a square, and for n < 0 it is not even a whole number.
+official: "La réponse est 1013."

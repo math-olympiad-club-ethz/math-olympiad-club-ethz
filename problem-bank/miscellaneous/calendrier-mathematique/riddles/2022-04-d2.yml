@@ -1,0 +1,10 @@
+date: 2022-04, week 14
+review: ai
+
+fr: "Combien vaut : (1 − 1/8^{2}) × (1 − 1/9^{2}) × (1 − 1/10^{2}) × ··· × (1 − 1/70^{2}) ?"
+en: "What is the value of (1 − 1/8^{2}) × (1 − 1/9^{2}) × (1 − 1/10^{2}) × ··· × (1 − 1/70^{2})?"
+answer: "71/80"
+why: >-
+  Each factor is 1 − 1/n^{2} = (n − 1)/n × (n + 1)/n. The product of the (n − 1)/n from 8 to 70 telescopes to 7/70 and
+  that of the (n + 1)/n to 71/8, so the whole product is 7/70 × 71/8 = 71/80.
+official: "71/80."

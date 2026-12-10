@@ -1,0 +1,14 @@
+date: 2024-05, week 22
+review: ai
+
+fr: >-
+  Un grand carré est partagé en 18 carrés plus petits, de telle manière que 17 d’entre eux ont un côté de 1 cm. Quelle
+  est l’aire du grand carré ?
+en: >-
+  A large square is cut into 18 smaller squares, 17 of which have sides of 1 cm. What is the area of the large square?
+answer: "81 cm^{2}"
+why: >-
+  At least one side of the large square is lined with 1 cm squares only, so its side n is a whole number of
+  centimetres, and so is the side a of the eighteenth square. Then n^{2} − a^{2} = (n − a)(n + a) = 17 forces n − a =
+  1 and n + a = 17: n = 9, an 8 cm square with 17 unit squares round two of its sides.
+official: "l’aire du grand carré vaut 81 cm^{2}."

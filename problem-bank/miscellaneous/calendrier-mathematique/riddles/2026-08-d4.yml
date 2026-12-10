@@ -1,0 +1,15 @@
+date: 2026-08, week 35
+review: ai
+
+fr: >-
+  Trouver tous les carrés parfaits à quatre chiffres, tous inférieurs à 6, tels qu’en augmentant chaque chiffre de 1,
+  le nombre obtenu soit un autre carré parfait.
+en: >-
+  Find all the four-digit perfect squares whose digits are all less than 6 and such that increasing each digit by 1
+  gives another perfect square.
+answer: "2025 (2025 = 45^{2} becomes 3136 = 56^{2})"
+why: >-
+  Increasing each of the four digits by 1 adds 1111, so y^{2} − x^{2} = (y − x)(y + x) = 1111 = 11 × 101. Taking 1 ×
+  1111 would give x = 555, far too large, so y − x = 11 and y + x = 101: x = 45, y = 56, and indeed 2025 + 1111 =
+  3136.
+official: "le seul entier qui convient est 2025."

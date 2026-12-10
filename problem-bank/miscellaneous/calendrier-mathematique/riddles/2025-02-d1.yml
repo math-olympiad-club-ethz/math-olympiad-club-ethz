@@ -1,0 +1,10 @@
+date: 2025-02, week 6
+review: ai
+
+fr: "Trouver tous les entiers relatifs p et q tels que (3/2)^{p} = 2^{q}."
+en: "Find all the integers p and q such that (3/2)^{p} = 2^{q}."
+answer: "Only p = q = 0"
+why: >-
+  The equation reads 3^{p} = 2^{p + q}. If p > 0, the left-hand side is odd and greater than 1, which no power of 2
+  is; if p < 0, the same holds for the inverses. So p = 0, and then 2^{q} = 1 gives q = 0.
+official: "La seule possibilité est donc p = q = 0."

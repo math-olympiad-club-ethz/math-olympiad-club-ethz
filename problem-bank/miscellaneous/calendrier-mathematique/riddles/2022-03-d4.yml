@@ -1,0 +1,14 @@
+date: 2022-03, week 12
+review: ai
+
+fr: >-
+  Sur la surface d’un cube de côté 1 cm, quelle est la longueur du chemin le plus court qui passe par tous les sommets
+  ?
+en: >-
+  On the surface of a cube of side 1 cm, what is the length of the shortest path that passes through all the vertices?
+answer: "7 cm"
+why: >-
+  Two different vertices are at least 1 cm apart, and a path through all 8 vertices goes from one to the next at least
+  7 times, so it is at least 7 cm long. Seven edges suffice, for example round the top face, down an edge and round
+  the bottom face.
+official: "7 cm."

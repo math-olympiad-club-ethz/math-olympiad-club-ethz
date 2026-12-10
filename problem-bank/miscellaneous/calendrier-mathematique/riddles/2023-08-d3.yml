@@ -1,0 +1,31 @@
+date: 2023-08, week 35
+review: ai
+
+fr: "Quelle est l’aire de la région coloriée ?"
+en: "What is the area of the shaded region?"
+answer: "3276π, about 10 292"
+why: >-
+  Let R and r be the radii. The circles touch at the top, so the gap of 36 at the bottom is 2R − 2r and the small
+  centre is 18 above the large one. On the horizontal diameter the small circle is R − 20 from the vertical one, so (R
+  − 20)^{2} + 18^{2} = r^{2} = (R − 18)^{2}, which gives R = 100 and r = 82: the area is (100^{2} − 82^{2})π = 3276π.
+official: "3276π"
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 184"><path class="shade" d="M172,92 A80,80 0 1 1 12,92
+  A80,80 0 1 1 172,92 Z M157.6,77.6 A65.6,65.6 0 1 0 26.4,77.6 A65.6,65.6 0 1 0 157.6,77.6 Z" stroke="none"/><circle
+  cx="92" cy="92" r="80" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="92" cy="77.6" r="65.6"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="12" y1="92" x2="172" y2="92" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="92" y1="12" x2="92" y2="172" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="12" y1="99" x2="28" y2="99" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="12" y1="96" x2="12" y2="102" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="28" y1="96" x2="28" y2="102" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="20" y="113" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle">20</text><line x1="99" y1="143.2" x2="99" y2="172" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="96" y1="143.2" x2="102" y2="143.2" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="96" y1="172" x2="102" y2="172" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="104" y="161.6" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="start">36</text></svg>
+figure-alt: >-
+  A large circle with its horizontal and vertical diameters, and a smaller circle inside it touching it at the top.
+  The crescent between them is shaded. On the horizontal diameter, the gap between the large circle and the small one
+  on the left is marked 20; on the vertical diameter, the gap between the bottom of the small circle and the bottom of
+  the large one is marked 36.

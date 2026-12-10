@@ -1,0 +1,16 @@
+date: 2025-11, week 45
+review: ai
+
+fr: >-
+  Alexeï Bob, Carlos et Dylan sont fiancés à Alice, Beate, Caroline et Daniela. Aucun garçon n’est fiancé à une fille
+  dont l’initiale est la même que la sienne. Si Carlos est fiancé à Beate et si Alice n’est pas fiancée à Dylan, qui
+  est la fiancée d’Alexeï?
+en: >-
+  Alexeï, Bob, Carlos and Dylan are engaged to Alice, Beate, Caroline and Daniela. No boy is engaged to a girl whose
+  initial is the same as his. If Carlos is engaged to Beate and Alice is not engaged to Dylan, who is Alexeï’s
+  fiancée?
+answer: "Daniela"
+why: >-
+  Alice is not engaged to Dylan, nor to Alexeï (same initial), nor to Carlos (engaged to Beate), so she is engaged to
+  Bob. Daniela is not engaged to Bob or Carlos, nor to Dylan (same initial), so she is Alexeï’s fiancée.
+official: "Daniela"

@@ -1,0 +1,14 @@
+date: 2023-12, week 52
+review: ai
+
+fr: >-
+  Considérons 20 nombres entiers consécutifs supérieurs à 50. Quelle est la quantité maximale de nombres premiers dans
+  cet ensemble ?
+en: >-
+  Consider 20 consecutive whole numbers greater than 50. What is the largest number of primes there can be among them?
+answer: "6 (for example from 97 to 116)"
+why: >-
+  Of 20 consecutive numbers, 10 are even and at least 3 more are odd multiples of 3; of the two odd multiples of 5,
+  which differ by 10, at least one is not a multiple of 3. That leaves at most 20 − 14 = 6 primes, and 97, 101, 103,
+  107, 109 and 113 lie between 97 and 116.
+official: "il y a au plus six nombres premiers."

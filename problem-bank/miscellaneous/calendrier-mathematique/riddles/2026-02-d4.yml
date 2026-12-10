@@ -1,0 +1,15 @@
+date: 2026-02, week 6
+review: ai
+
+fr: >-
+  Que valent A, B et C dans la multiplication suivante, en supposant que ce sont des chiffres tous distincts ? AAB × B
+  = CB5B
+en: >-
+  In the multiplication AAB × B = CB5B, each letter stands for a digit, the same letter always for the same digit, and
+  A, B and C are all different. What are A, B and C?
+answer: "A = 7, B = 6 and C = 4 (776 × 6 = 4656)"
+why: >-
+  B × B must end in B, so B is 0, 1, 5 or 6, and 0 and 1 give no four-digit product. With B = 5 the tens digit is that
+  of 5A + 2, which ends in 2 or 7, never 5; so B = 6, and 6A + 3 must end in 5: A = 2 or 7. A = 2 gives 226 × 6 =
+  1356, whose hundreds digit is not 6, and A = 7 gives 776 × 6 = 4656, so C = 4.
+official: "A = 7, B = 6 et C = 4."

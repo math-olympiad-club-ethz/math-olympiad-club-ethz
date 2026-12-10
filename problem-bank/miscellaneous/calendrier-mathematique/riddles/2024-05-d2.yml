@@ -1,0 +1,14 @@
+date: 2024-05, week 22
+review: ai
+
+fr: >-
+  Dans un club, 40 % des membres sont des hommes. Parmi les hommes, 35% ont plus de 25 ans. S’il y a 416 membres
+  masculins de moins de 25 ans, combien y a-t-il de femmes dans ce club ?
+en: >-
+  In a club, 40 % of the members are men. Of the men, 35 % are over 25. If 416 male members are under 25, how many
+  women are there in the club?
+answer: "960"
+why: >-
+  The 416 men under 25 are 65 % of the men, so there are 640 men. They are 40 % of the 1600 members, which leaves 960
+  women.
+official: "il y a 1600 membres et 1600 − 640 = 960 femmes dans le club."

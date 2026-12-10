@@ -1,0 +1,39 @@
+date: 2024-02, week 9
+review: ai
+
+fr: "Dessiner une figure qui a la même aire que la première et le même périmètre que la seconde."
+en: >-
+  On squared paper, draw a figure with the same area as the first figure below (on the left) and the same perimeter as
+  the second (on the right).
+answer: "For example, the hexagon with corners (0, 0), (2, 0), (2, 1), (4, 2), (2, 3) and (0, 1) on the grid"
+why: >-
+  The first figure covers 6 squares, and the second has perimeter 3 + 1 + 2√(2) + √(5) + √(5) = 4 + 2√(2) + 2√(5). The
+  hexagon keeps the second figure’s slanting sides and has straight sides 2, 1 and 1; its area is a 2 × 1 rectangle
+  plus two triangles of area 2, that is 6 squares.
+official: >-
+  Voici une possibilité : [dessin : l’hexagone de sommets (0, 0), (2, 0), (2, 1), (4, 2), (2, 3) et (0, 1) sur le
+  quadrillage]
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 88"><line x1="4" y1="4" x2="4" y2="84"
+  stroke="currentColor" stroke-width="0.5"/><line x1="20" y1="4" x2="20" y2="84" stroke="currentColor"
+  stroke-width="0.5"/><line x1="36" y1="4" x2="36" y2="84" stroke="currentColor" stroke-width="0.5"/><line x1="52"
+  y1="4" x2="52" y2="84" stroke="currentColor" stroke-width="0.5"/><line x1="68" y1="4" x2="68" y2="84"
+  stroke="currentColor" stroke-width="0.5"/><line x1="84" y1="4" x2="84" y2="84" stroke="currentColor"
+  stroke-width="0.5"/><line x1="100" y1="4" x2="100" y2="84" stroke="currentColor" stroke-width="0.5"/><line x1="116"
+  y1="4" x2="116" y2="84" stroke="currentColor" stroke-width="0.5"/><line x1="132" y1="4" x2="132" y2="84"
+  stroke="currentColor" stroke-width="0.5"/><line x1="148" y1="4" x2="148" y2="84" stroke="currentColor"
+  stroke-width="0.5"/><line x1="164" y1="4" x2="164" y2="84" stroke="currentColor" stroke-width="0.5"/><line x1="180"
+  y1="4" x2="180" y2="84" stroke="currentColor" stroke-width="0.5"/><line x1="196" y1="4" x2="196" y2="84"
+  stroke="currentColor" stroke-width="0.5"/><line x1="4" y1="4" x2="196" y2="4" stroke="currentColor"
+  stroke-width="0.5"/><line x1="4" y1="20" x2="196" y2="20" stroke="currentColor" stroke-width="0.5"/><line x1="4"
+  y1="36" x2="196" y2="36" stroke="currentColor" stroke-width="0.5"/><line x1="4" y1="52" x2="196" y2="52"
+  stroke="currentColor" stroke-width="0.5"/><line x1="4" y1="68" x2="196" y2="68" stroke="currentColor"
+  stroke-width="0.5"/><line x1="4" y1="84" x2="196" y2="84" stroke="currentColor" stroke-width="0.5"/><polygon
+  points="20,68 84,68 84,52 68,52 68,36 36,36 36,52 20,52" fill="none" stroke="currentColor"
+  stroke-width="2.5"/><polygon points="116,68 164,68 180,36 148,20 116,52" fill="none" stroke="currentColor"
+  stroke-width="2.5"/></svg>
+figure-alt: >-
+  A squared grid 12 squares wide and 5 high with two figures drawn along its lines. Left: a step shape, a row of 4
+  squares with a row of 2 squares centred on top of it (area 6). Right: a pentagon with a bottom side 3 squares long,
+  a left side 1 square high, a side rising from there 2 squares right and 2 up, a side going 2 right and 1 down, and a
+  side going 1 left and 2 down back to the bottom.

@@ -1,0 +1,10 @@
+date: 2023-08, week 35
+review: ai
+
+fr: >-
+  Combien de litres de lait à 4 % de matière grasse doit-on ajouter à du lait à 1 % de matière grasse pour obtenir 12
+  litres de lait à 2 % de matière grasse ?
+en: "How many litres of milk with 4% fat must be added to milk with 1% fat to make 12 litres of milk with 2% fat?"
+answer: "4 litres (to 8 litres of the 1% milk)"
+why: "With n litres at 4% and 12 − n at 1%, the fat is 0.04n + 0.01(12 − n) = 0.24 litre, so 0.03n = 0.12 and n = 4."
+official: "4 litres de lait à 4 % avec 8 litres de lait à 1 %."

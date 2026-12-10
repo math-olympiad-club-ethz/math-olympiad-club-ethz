@@ -1,0 +1,16 @@
+date: 2025-04, week 17
+review: ai
+
+fr: >-
+  Sept nénuphars, qu’on pourra numéroter de 1 à 7, sont alignés de gauche à droite. Une grenouille saute sur ces
+  nénuphars, mais avec des sauts de 3 ou 5 nénuphars à la fois. Si elle veut sauter sur chaque nénuphar exactement une
+  fois, en commençant et en terminant sur des nénuphars différents, sur quels nénuphars peut-elle commencer ?
+en: >-
+  Seven water lilies, numbered 1 to 7, are lined up from left to right. A frog jumps from lily to lily, but always 3
+  or 5 lilies along at a time. If it wants to land on every lily exactly once, starting and ending on different
+  lilies, on which lilies can it start?
+answer: "Lily 3 or lily 5"
+why: >-
+  Lily 3 can only be reached from lily 6 and lily 5 only from lily 2, while every other lily has two neighbours. So 3
+  and 5 must be the two ends of the frog’s path, and 3, 6, 1, 4, 7, 2, 5 (or its reverse) works.
+official: "La réponse est : les nénuphars 3 et 5."

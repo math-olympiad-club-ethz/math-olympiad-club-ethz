@@ -1,0 +1,11 @@
+date: 2025-01, week 6
+review: ai
+
+fr: "Si n, (n + 2), (n + 6), (n + 8) et (n + 14) sont des nombres premiers, que vaut n?"
+en: "If n, n + 2, n + 6, n + 8 and n + 14 are prime numbers, what is n?"
+answer: "5"
+why: >-
+  On division by 5 the five numbers leave the remainders of n, n + 2, n + 1, n + 3 and n + 4: all five remainders, so
+  one of them is a multiple of 5 and, being prime, is 5 itself. Only n = 5 works (n = 3 gives 9), and 5, 7, 11, 13 and
+  19 are all prime.
+official: "La réponse est : n = 5."

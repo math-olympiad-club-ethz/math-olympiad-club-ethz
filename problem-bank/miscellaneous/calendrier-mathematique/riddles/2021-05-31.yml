@@ -1,0 +1,15 @@
+date: 2021-05-31
+review: ai
+
+fr: >-
+  Considérons un quadrilatère ABCD dont les longueurs des côtés sont AB = 3 cm, BC = 4 cm, CD = 5 cm et DA = 6 cm.
+  Si ABC = 90°, quelle est l'aire du quadrilatère ?
+en: >-
+  Consider a quadrilateral ABCD whose sides measure AB = 3 cm, BC = 4 cm, CD = 5 cm and DA = 6 cm. If angle ABC =
+  90°, what is the area of the quadrilateral?
+answer: "18 cm^{2}"
+why: >-
+  Triangle ABC has area 3 × 4/2 = 6 cm^{2} and hypotenuse AC = 5 cm, so triangle ACD is isosceles with sides 5, 5
+  and 6: its height onto AD is √(5^{2} − 3^{2}) = 4 cm and its area 6 × 4/2 = 12 cm^{2}. In all, 6 + 12 = 18
+  cm^{2}.
+official: "18 cm^{2}."

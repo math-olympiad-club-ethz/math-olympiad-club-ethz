@@ -1,0 +1,16 @@
+date: 2025-04, week 17
+review: ai
+
+fr: >-
+  Avec son boîtier, un CD pèse 70 g et contient 700 Mo d’information. La musique y est codée au taux de 10 Mo par
+  minute. Si l’on utilise un format MP3, qui compresse la musique en 15 fois moins de place, sur une clé USB de 64 Go
+  (c’est-à-dire 64 000 Mo), combien de kilogrammes de CD pourra-t-on transférer sur la clé ?
+en: >-
+  With its case, a CD weighs 70 g and holds 700 MB of data. Music is stored on it at 10 MB a minute. In the MP3
+  format, which makes music take up 15 times less space, how many kilograms of CDs can be copied onto a 64 GB (that
+  is, 64 000 MB) USB stick?
+answer: "96 kg"
+why: >-
+  A CD holds 70 minutes of music and weighs 70 g: 1 g per minute. In MP3 a minute takes 10/15 = 2/3 MB, so the stick
+  holds 64000 × 3/2 = 96000 minutes, the music of 96000 g of CDs.
+official: "La réponse est 96 kg."

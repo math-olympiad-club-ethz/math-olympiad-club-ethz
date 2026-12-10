@@ -1,0 +1,16 @@
+date: 2022-08, week 32
+review: ai
+
+fr: >-
+  Dans la maison de Marie, on utilise l’eau d’un puits, mais il faut la faire bouillir, et dix litres d’eau du puits
+  ne donnent que huit litres d’eau purifiée. Sachant que la famille consomme dix litres d’eau par jour, combien de
+  litres d’eau devront-ils puiser pour le mois de juin ?
+en: >-
+  In Marie’s house the water comes from a well, but it has to be boiled, and ten litres of well water give only eight
+  litres of purified water. If the family uses ten litres of water a day, how many litres must they draw from the well
+  for the month of June?
+answer: "375 litres"
+why: >-
+  June has 30 days, so the family needs 300 litres of purified water, and each litre of it takes 10/8 litres of well
+  water: 300 × 10/8 = 375 litres.
+official: "375 litres."

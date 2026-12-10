@@ -1,0 +1,41 @@
+date: 2024-08-27
+review: ai
+
+fr: >-
+  La plus longue ligne de la mosaïque ci-dessous mesure 5 carreaux. Une autre mosaïque de même forme commence par un
+  carreau de couleur et a 23 carreaux dans sa rangée la plus longue. Combien contient-elle de carreaux blancs ?
+en: >-
+  The longest row of the mosaic below is 5 tiles long. Another mosaic of the same shape starts with a coloured tile
+  and has 23 tiles in its longest row. How many white tiles does it contain?
+answer: "121"
+why: >-
+  The mosaic is made of diagonal lines of tiles that are alternately all coloured and all white (in the drawing, 3
+  lines of 3 coloured tiles and 2 lines of 2 white ones). With 23 tiles in the longest row, beginning and ending with
+  a coloured tile, there are 12 lines of 12 coloured tiles and 11 lines of 11 white tiles: 11 × 11 = 121 white tiles.
+official: "On aura donc besoin de 11 × 11 = 121 carreaux blancs."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect class="shade" x="50" y="10" width="20"
+  height="20" stroke="none"/><rect class="shade" x="30" y="30" width="20" height="20" stroke="none"/><rect
+  class="shade" x="70" y="30" width="20" height="20" stroke="none"/><rect class="shade" x="10" y="50" width="20"
+  height="20" stroke="none"/><rect class="shade" x="50" y="50" width="20" height="20" stroke="none"/><rect
+  class="shade" x="90" y="50" width="20" height="20" stroke="none"/><rect class="shade" x="30" y="70" width="20"
+  height="20" stroke="none"/><rect class="shade" x="70" y="70" width="20" height="20" stroke="none"/><rect
+  class="shade" x="50" y="90" width="20" height="20" stroke="none"/><rect x="50" y="10" width="20" height="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="30" y="30" width="20" height="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="50" y="30" width="20" height="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="70" y="30" width="20" height="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="10" y="50" width="20" height="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="30" y="50" width="20" height="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="50" y="50" width="20" height="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="70" y="50" width="20" height="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="90" y="50" width="20" height="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="30" y="70" width="20" height="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="50" y="70" width="20" height="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="70" y="70" width="20" height="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><rect x="50" y="90" width="20" height="20"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A mosaic of 13 square tiles in the shape of a diamond: rows of 1, 3, 5, 3 and 1 tiles, centred on each other. The
+  tiles alternate as on a chessboard: the centre tile, the four tiles at the tips and the four between them are
+  coloured (9 tiles, shaded); the four tiles that touch the centre one by a side are white. The longest row, the
+  middle one, reads coloured, white, coloured, white, coloured.

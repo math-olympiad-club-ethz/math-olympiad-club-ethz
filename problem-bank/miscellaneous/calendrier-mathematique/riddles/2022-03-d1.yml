@@ -1,0 +1,20 @@
+date: 2022-03, week 9
+review: ai
+
+fr: "Combien de triangles non aplatis peut-on dessiner en utilisant les points comme sommets ?"
+en: "How many non-degenerate triangles can be drawn using the points as vertices?"
+answer: "64"
+why: >-
+  Of the 84 ways of choosing 3 of the 9 points, those on one line must go: the 10 triples of the horizontal row of
+  five and the 10 of the vertical one. That leaves 84 − 20 = 64.
+official: "64 triangles."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><circle cx="80" cy="20" r="7" fill="currentColor"
+  stroke="none"/><circle cx="80" cy="50" r="7" fill="currentColor" stroke="none"/><circle cx="80" cy="80" r="7"
+  fill="currentColor" stroke="none"/><circle cx="80" cy="110" r="7" fill="currentColor" stroke="none"/><circle cx="80"
+  cy="140" r="7" fill="currentColor" stroke="none"/><circle cx="20" cy="80" r="7" fill="currentColor"
+  stroke="none"/><circle cx="50" cy="80" r="7" fill="currentColor" stroke="none"/><circle cx="110" cy="80" r="7"
+  fill="currentColor" stroke="none"/><circle cx="140" cy="80" r="7" fill="currentColor" stroke="none"/></svg>
+figure-alt: >-
+  Nine dots in the shape of a plus sign: a horizontal row of five equally spaced dots and a vertical column of five
+  dots with the same spacing, the two sharing their middle dot.

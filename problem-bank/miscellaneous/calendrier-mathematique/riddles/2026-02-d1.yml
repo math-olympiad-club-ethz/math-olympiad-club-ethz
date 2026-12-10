@@ -1,0 +1,15 @@
+date: 2026-02, week 6
+review: ai
+
+fr: >-
+  Une réunion rassemble 60 participants. La probabilité que chaque participant ait une date d’anniversaire différente
+  de toutes celles des autres est-elle supérieure ou inférieure à 1 % ?
+en: >-
+  Sixty people attend a meeting. Is the probability that each of them has a birthday different from everyone else’s
+  greater or less than 1%?
+answer: "Less: it is about 0.6%"
+why: >-
+  Taking the 365 days as equally likely (29 February left out), all 60 birthdays differ with probability (364/365) ×
+  (363/365) × ... × (306/365) ≈ 0.0059. Without a calculator: each factor 1 − k/365 is below e^{−k/365}, so the
+  product is below e^{−(1 + 2 + ... + 59)/365} = e^{−1770/365} ≈ 0.008, less than 1%.
+official: "Cette probabilité est donc inférieure à 0,6 %."

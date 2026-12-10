@@ -1,0 +1,27 @@
+date: 2024-08-09
+review: ai
+
+fr: >-
+  On divise chaque côté d’un triangle équilatéral comme dans la figure ci-dessous, de sorte que la grande partie
+  mesure quatre fois la petite. Quel est le rapport entre les aires du petit triangle et du grand triangle ?
+en: >-
+  Each side of an equilateral triangle is divided as in the figure below, so that the larger part is four times the
+  smaller. What is the ratio of the area of the small triangle to that of the large triangle?
+answer: "13/25"
+why: >-
+  Take the side to be 5. Each corner triangle has sides 1 and 4 around a 60° angle, where the large triangle has sides
+  5 and 5 around the same angle, so its area is (1 × 4)/(5 × 5) = 4/25 of the large triangle's. The small triangle is
+  what is left: 1 − 3 × 4/25 = 13/25.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 205"><polygon class="shade2" points="42.2,190.2 228.4,190.2
+  135.3,28.9" stroke="none"/><polygon class="shade" points="116.7,61.2 79.5,190.2 209.8,157.9" stroke="none"/><polygon
+  points="42.2,190.2 228.4,190.2 135.3,28.9" stroke="currentColor" fill="none" stroke-width="1.5"/><polygon
+  points="116.7,61.2 79.5,190.2 209.8,157.9" stroke="currentColor" fill="none" stroke-width="1.5"/><text x="116.5"
+  y="39.5" font-size="14" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle"
+  transform="rotate(-60 116.5 39.5)">a</text><text x="69.9" y="120.2" font-size="14" font-style="italic"
+  fill="currentColor" stroke="none" text-anchor="middle" transform="rotate(-60 69.9 120.2)">4a</text></svg>
+figure-alt: >-
+  An equilateral triangle standing on its base, lightly shaded. Each side is cut at a fifth of its length: the left
+  side a fifth of the way down from the top vertex, the base a fifth of the way along from the bottom left vertex, the
+  right side a fifth of the way up from the bottom right vertex. Joining the three points gives a smaller, tilted
+  triangle inside, shaded darker. On the left side the short upper part is labelled a and the long lower part 4a.

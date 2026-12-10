@@ -1,0 +1,15 @@
+date: 2022-10, week 40
+review: ai
+
+fr: >-
+  On considère tous les nombres entiers constitués uniquement des chiffres 0, 1 et 2 et on écrit leur somme alternée :
+  1 − 2 + 10 − 11 + 12 − ··· ± 2022. Quelle est la valeur de cette somme ?
+en: >-
+  Take all the whole numbers written with the digits 0, 1 and 2 only, and form their alternating sum up to 2022: 1 − 2
+  + 10 − 11 + 12 − ··· ± 2022. What is its value?
+answer: "−1011"
+why: >-
+  The first eight terms give S = 1 − 2 + 10 − 11 + 12 − 20 + 21 − 22 = −11. Each next block of nine numbers with the
+  same leading digits gives 100 − S, −200 + S, 1000 − S, −1100 + S, 1200 − S and −2000 + S. The total is S + 100 − 200
+  + 1000 − 1100 + 1200 − 2000 = S − 1000 = −1011.
+official: "−989."

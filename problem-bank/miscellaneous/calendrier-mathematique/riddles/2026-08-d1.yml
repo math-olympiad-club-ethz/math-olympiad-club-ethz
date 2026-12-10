@@ -1,0 +1,18 @@
+date: 2026-08, week 35
+review: ai
+
+fr: >-
+  On assemble un certain nombre de petits cubes identiques pour former un plus grand cube. On peint ensuite certaines
+  faces du grand cube, puis on le démonte entièrement pour récupérer tous les petits cubes. On constate alors qu’il y
+  a exactement 45 petits cubes sans traces de peinture. Combien avait-on peint de faces du grand cube ?
+en: >-
+  A number of identical small cubes are put together to form a larger cube. Some faces of the large cube are then
+  painted, and it is taken apart completely to get all the small cubes back. Exactly 45 small cubes turn out to have
+  no trace of paint. How many small cubes long is an edge of the large cube, and how many of its faces were painted?
+answer: "The large cube is 5 × 5 × 5, and 4 of its faces were painted"
+why: >-
+  The clean cubes form a box of 45 = 3 × 3 × 5 cubes, each side of which is the edge n minus the number (0, 1 or 2) of
+  painted faces across it. So n ≥ 5; and n ≥ 6 is impossible, since even with every face painted (n − 2)^{3} ≥ 64
+  cubes would stay clean. With n = 5 the box, of sides 3, 4 or 5, can only be 3 × 3 × 5: the four faces around one
+  direction were painted.
+official: "N = 5"

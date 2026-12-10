@@ -1,0 +1,13 @@
+date: 2025-12, week 49
+review: ai
+
+fr: >-
+  Dans le calcul suivant, chaque lettre représente un chiffre distinct. Déterminer la somme obtenue. ABCD + ECF =
+  BGGDG
+en: "In the addition ABCD + ECF = BGGDG, each letter stands for a different digit. Find the sum."
+answer: "10030 (9163 + 867)"
+why: >-
+  A four-digit and a three-digit number give a five-digit sum only if A = 9, B = 1 and G = 0, and then E = 8. D + F =
+  10 brings a carry, so 2C + 1 = 10 + D; C = 5 would give D = 1 = B and C = 7 would give D = F = 5, so C = 6, D = 3
+  and F = 7: 9163 + 867 = 10030.
+official: "La solution unique est donc 9163 + 867 = 10030."

@@ -1,0 +1,51 @@
+date: 2023-09, week 39
+review: ai
+
+fr: >-
+  Placer tous les chiffres de 1 à 9 de sorte que le nombre indiqué dans chaque région soit la somme des chiffres des
+  cercles adjacents.
+en: >-
+  Place all the digits from 1 to 9 in the circles so that the number in each region is the sum of the digits in the
+  circles around it.
+answer: "Top 6; then 9 on the left and 5 on the right; then 7, 8, 4; bottom row 1, 2, 3"
+why: >-
+  24 can only be 9 + 8 + 7, and 28 is 9 + 8 + 6 + 5 or 9 + 8 + 7 + 4; the two regions share two circles, so 28 = 9 + 8
+  + 6 + 5 and 7 is at the left corner of 24. The middle circle is not 9 (the 18 below would need two digits adding up
+  to 2), so it is 8 and the circle above left is 9; then 17, 14, 9 and 18 settle the rest.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 166"><line x1="85.69" y1="24.76" x2="63.31" y2="52.24"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="98.31" y1="24.76" x2="120.69" y2="52.24"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="50.56" y1="67.65" x2="26.44" y2="96.35"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="63.23" y1="67.83" x2="85.77" y2="96.17"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="120.77" y1="67.83" x2="98.23" y2="96.17"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="133.44" y1="67.65" x2="157.56" y2="96.35"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="30" y1="104" x2="82" y2="104" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="102" y1="104" x2="154" y2="104" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="20" y1="114" x2="20" y2="139" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="92" y1="114" x2="92" y2="139" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="164" y1="114" x2="164" y2="139" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="30" y1="149" x2="82" y2="149" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="102" y1="149" x2="154" y2="149" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="100.48" y1="143.7" x2="155.52" y2="109.3" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="92" cy="17" r="10" stroke="currentColor" fill="none" stroke-width="1.5"/><circle
+  cx="57" cy="60" r="10" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="127" cy="60" r="10"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="20" cy="104" r="10" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><circle cx="92" cy="104" r="10" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><circle cx="164" cy="104" r="10" stroke="currentColor" fill="none" stroke-width="1.5"/><circle
+  cx="20" cy="149" r="10" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="92" cy="149" r="10"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="164" cy="149" r="10" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><text x="92" y="66" font-size="13" fill="currentColor" stroke="none"
+  text-anchor="middle">28</text><text x="57" y="94" font-size="13" fill="currentColor" stroke="none"
+  text-anchor="middle">24</text><text x="127" y="94" font-size="13" fill="currentColor" stroke="none"
+  text-anchor="middle">17</text><text x="56" y="133" font-size="13" fill="currentColor" stroke="none"
+  text-anchor="middle">18</text><text x="112" y="120" font-size="13" fill="currentColor" stroke="none"
+  text-anchor="middle">14</text><text x="142" y="138" font-size="13" fill="currentColor" stroke="none"
+  text-anchor="middle">9</text></svg>
+figure-alt: >-
+  Nine circles joined by lines like a house: one circle at the top, two in the second row, three in the third (left,
+  middle, right) and three in the bottom row. The regions hold numbers: 28 in the quadrilateral formed by the top
+  circle, the two circles of the second row and the middle circle of the third; 24 in the triangle on the left (second
+  row left, third row left and middle) and 17 in the one on the right (second row right, third row middle and right);
+  18 in the rectangle below on the left (third row left and middle, bottom left and middle); on the right, the square
+  below is cut by a diagonal from the bottom middle circle to the third row right circle into a triangle marked 14
+  (with the third row middle circle) and a triangle marked 9 (with the bottom right circle).

@@ -1,0 +1,17 @@
+date: 2023-04, week 17
+review: ai
+
+fr: >-
+  Simon et Noémie démarrent sur une piste circulaire en des points diamétralement opposés. Ils se mettent à courir à
+  vitesse constante dans des sens opposées. Ils se rencontrent une première fois alors que Simon a couru 100 m, puis
+  une seconde fois alors que Noémie a couru 150 m depuis la première fois qu’ils s’étaient rencontrés. Quelle est la
+  longueur de la piste ?
+en: >-
+  Simon and Noémie start from diametrically opposite points of a circular track. They run at constant speeds in
+  opposite directions. They meet a first time when Simon has run 100 m, and a second time when Noémie has run 150 m
+  since their first meeting. How long is the track?
+answer: "350 m"
+why: >-
+  By the first meeting they have run half the track together, L/2, Noémie L/2 − 100. By the second they run a whole
+  lap together, twice as much, so Noémie runs twice as far: 2(L/2 − 100) = 150, and L = 350 m.
+official: "la longueur de la piste est 350 mètres."

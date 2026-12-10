@@ -1,0 +1,14 @@
+date: 2022-08, week 31
+review: ai
+
+fr: >-
+  On considère un cube de 1 cm de côté. Parmi les 56 triangles formés de trois sommets du cube, combien sont
+  équilatéraux ?
+en: >-
+  Consider a cube of side 1 cm. Of the 56 triangles formed by three vertices of the cube, how many are equilateral?
+answer: "8"
+why: >-
+  The distances between vertices are 1 cm (edges), √(2) cm (face diagonals) and √(3) cm (long diagonals). No three
+  vertices are pairwise 1 or √(3) apart, so an equilateral triangle has three face diagonals as sides: it is a face of
+  one of the two regular tetrahedra inscribed in the cube, 2 × 4 = 8 triangles.
+official: "Huit triangles"

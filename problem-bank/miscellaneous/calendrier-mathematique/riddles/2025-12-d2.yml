@@ -1,0 +1,17 @@
+date: 2025-12, week 49
+review: ai
+
+fr: >-
+  On lance trois dés dont les faces sont numérotées de 1 à 6. On multiplie le nombre obtenu avec le premier dé par 2
+  et on lui ajoute 5. On multiplie alors le résultat par 5 et on lui ajoute le nombre obtenu avec le deuxième dé.
+  Enfin, on multiplie le résultat par 10 et on lui ajoute le nombre obtenu avec le troisième dé. Le résultat est 763.
+  Quel était le tirage des dés ?
+en: >-
+  Three dice with faces numbered 1 to 6 are thrown. The number on the first die is multiplied by 2 and 5 is added. The
+  result is multiplied by 5 and the number on the second die is added. Finally, that result is multiplied by 10 and
+  the number on the third die is added. The result is 763. What did the dice show?
+answer: "5, 1 and 3"
+why: >-
+  The result is ((2a + 5) × 5 + b) × 10 + c = 100a + 10b + c + 250. So 100a + 10b + c = 513, and the dice showed a =
+  5, b = 1 and c = 3.
+official: "Réponse : a = 5, b = 1 et c = 3."

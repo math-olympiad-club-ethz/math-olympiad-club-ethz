@@ -1,0 +1,16 @@
+date: 2025-10, week 44
+review: ai
+
+fr: >-
+  Une île est peuplée de 45 caméléons de trois types : 17 bleus, 15 rouges et 13 verts. À chaque fois que deux
+  caméléons de couleurs différentes se rencontrent, ils changent de couleur et adoptent tous deux la troisième
+  couleur. Est-il possible que tous les caméléons finissent par avoir la même couleur ?
+en: >-
+  An island is home to 45 chameleons of three kinds: 17 blue, 15 red and 13 green. Whenever two chameleons of
+  different colours meet, they both change to the third colour. Can all the chameleons end up the same colour?
+answer: "No"
+why: >-
+  A meeting takes 1 from two of the counts and adds 2 to the third, so the difference between any two counts changes
+  by 0 or 3 and keeps its remainder on division by 3. The differences start at 2, 2 and 4, none a multiple of 3, but
+  if all the chameleons had one colour, two counts would be 0, with difference 0.
+official: "La réponse est non."

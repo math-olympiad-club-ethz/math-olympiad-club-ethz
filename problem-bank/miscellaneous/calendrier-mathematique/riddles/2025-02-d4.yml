@@ -1,0 +1,16 @@
+date: 2025-02, week 6
+review: ai
+
+fr: >-
+  Un jet-ski avance à 25 km/h par rapport à l’eau. Il va de A à B, se déplaçant avec un courant constant. À un certain
+  point, il a parcouru 42 % de la distance totale et il lui faudrait le même temps pour atteindre B que pour retourner
+  à A. Quelle est la vitesse du courant ?
+en: >-
+  A jet ski moves at 25 km/h relative to the water. It goes from A to B, carried along by a steady current. At a
+  certain point it has covered 42 % of the whole distance, and it would take it as long to reach B as to go back to A.
+  What is the speed of the current?
+answer: "4 km/h"
+why: >-
+  From that point, it covers the remaining 58 % of the way with the current in the time it would cover 42 % against
+  it, so (25 + v)/(25 − v) = 58/42. Then 42(25 + v) = 58(25 − v) gives 100v = 400 and v = 4 km/h.
+official: "La réponse est v = 4 km/h."

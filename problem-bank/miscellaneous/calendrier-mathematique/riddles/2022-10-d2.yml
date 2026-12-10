@@ -1,0 +1,14 @@
+date: 2022-10, week 41
+review: ai
+
+fr: >-
+  J’ai autant de sœurs que de frères et chacune de mes sœurs a deux fois moins de sœurs que de frères. Combien
+  sommes-nous dans la fratrie ?
+en: >-
+  I have as many sisters as brothers, and each of my sisters has half as many sisters as brothers. How many children
+  are there in the family?
+answer: "7 (4 boys and 3 girls)"
+why: >-
+  My sisters have fewer sisters than brothers, so I am a boy. With b boys and g girls, b − 1 = g and g − 1 = b/2, so b
+  = 4 and g = 3: 7 children.
+official: "7."

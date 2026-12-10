@@ -1,0 +1,28 @@
+date: 2022-01, week 3
+review: ai
+
+fr: >-
+  De combien de façons peut-on choisir trois petits carrés dans cette grille de manière symétrique par rapport à l’axe
+  dessiné en pointillés ?
+en: >-
+  In how many ways can three small squares of this grid be chosen so that the choice is symmetric about the dashed
+  axis?
+answer: "10"
+why: >-
+  Squares off the axis come in mirror pairs, so the middle column holds one or three of the chosen squares. Three: 1
+  way. One: 3 places for it and 3 rows for the mirror pair, 9 ways. In all 1 + 9 = 10.
+official: "10 possibilités."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 154"><line x1="18" y1="26" x2="18" y2="128"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="18" y1="26" x2="120" y2="26" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="52" y1="26" x2="52" y2="128" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="18" y1="60" x2="120" y2="60" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="86" y1="26" x2="86" y2="128" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="18" y1="94" x2="120" y2="94" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="120" y1="26" x2="120" y2="128" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="18" y1="128" x2="120" y2="128" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="69" y1="6" x2="69" y2="148" stroke="currentColor" fill="none" stroke-width="1.5"
+  stroke-dasharray="6 4"/></svg>
+figure-alt: >-
+  A square grid of 3 × 3 small squares. A dashed vertical line runs through the middle of the middle column, from
+  above the grid to below it.

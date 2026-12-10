@@ -1,0 +1,10 @@
+date: 2015-01-14
+review: ai
+
+fr: >-
+  Quelle est la plus petite valeur possible de la somme de 18 entiers positifs consécutifs qui soit un carré parfait ?
+en: "What is the smallest possible value of the sum of 18 consecutive positive integers that is a perfect square?"
+answer: "225 = 4 + 5 + … + 21"
+why: >-
+  If the first integer is a, the sum is 18a + 153 = 9(2a + 17), a square exactly when the odd number 2a + 17 is one.
+  The smallest odd square above 17 is 25, so a = 4 and the sum is 225 = 15^{2}.

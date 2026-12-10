@@ -1,0 +1,13 @@
+date: 2025-08, week 35
+review: ai
+
+fr: >-
+  Trouver le plus grand nombre divisible par 11 et formé des chiffres de 0 à 9, chaque chiffre apparaissant exactement
+  une fois.
+en: "Find the largest number divisible by 11 that is made of the digits 0 to 9, each appearing exactly once."
+answer: "9876524130"
+why: >-
+  If A and B are the sums of the digits in odd and in even places, A + B = 45 and A − B is a multiple of 11; it is odd
+  and between −25 and 25, so A − B = ±11 and the two sums are 28 and 17. Putting the largest digits first, the odd
+  places take 9, 7, 5, 4, 3 (sum 28) and the even places 8, 6, 2, 1, 0 (sum 17): 9876524130.
+official: "La réponse est 9 876 524 130."

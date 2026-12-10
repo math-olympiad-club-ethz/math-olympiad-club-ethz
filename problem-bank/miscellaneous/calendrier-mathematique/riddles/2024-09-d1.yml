@@ -1,0 +1,25 @@
+date: 2024-09, week 40
+review: ai
+
+fr: >-
+  Dans la figure ci-dessous, un grand carré est découpé en deux rectangles et un petit carré rouge. Les aires des deux
+  rectangles sont 10 cm^{2} et 3 cm^{2}. Quelle est l’aire du petit carré rouge ?
+en: >-
+  In the figure below, a large square is cut into two rectangles and a small shaded square. The areas of the two
+  rectangles are 10 cm^{2} and 3 cm^{2}. What is the area of the small square?
+answer: "9/7 cm^{2}"
+why: >-
+  Cut from the left of the 10 cm^{2} rectangle the 3 cm^{2} rectangle above the small square, the mirror image of the
+  lower rectangle: what is left is a square of area 7, so of side √(7). The lower rectangle then has sides √(7) and
+  3/√(7), and its short side is the small square’s side, so the small square has area 9/7 cm^{2}.
+official: "celui-ci a pour surface 9/7 cm^{2}"
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 159.19 159.19"><rect x="4" y="4" width="151.19" height="105.83"
+  fill="none" stroke="currentColor" stroke-width="1.5"/><rect class="shade" x="4" y="109.83" width="45.36"
+  height="45.36" stroke="currentColor" stroke-width="1.5"/><rect x="49.36" y="109.83" width="105.83" height="45.36"
+  fill="none" stroke="currentColor" stroke-width="1.5"/><text x="79.59" y="56.92" font-size="16" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">10</text><text x="102.27" y="132.51" font-size="16"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">3</text></svg>
+figure-alt: >-
+  A large square cut by a horizontal line into a wide upper rectangle marked 10 and a lower strip; the strip is cut
+  into a small shaded square on the left and a rectangle marked 3 on the right.

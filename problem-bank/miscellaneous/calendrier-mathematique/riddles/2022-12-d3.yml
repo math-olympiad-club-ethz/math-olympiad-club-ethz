@@ -1,0 +1,10 @@
+date: 2022-12, week 50
+review: ai
+
+fr: "Si (a − 1/a)^{2} = 3, trouver la valeur de a^{4} + 1/a^{4}."
+en: "If (a − 1/a)^{2} = 3, find the value of a^{4} + 1/a^{4}."
+answer: "23"
+why: >-
+  Expanding, a^{2} − 2 + 1/a^{2} = 3, so a^{2} + 1/a^{2} = 5. Squaring this, a^{4} + 2 + 1/a^{4} = 25, so a^{4} +
+  1/a^{4} = 23.
+official: "23"

@@ -1,0 +1,18 @@
+date: 2024-05, week 22
+review: ai
+
+fr: >-
+  Il y a deux clans de martiens : les tuku, qui mentent toujours, et les taka, qui disent toujours la vérité. Un
+  voyageur rencontre trois martiens et leur demande leur clan. Le premier marmonne quelque chose que personne ne
+  comprend ; le deuxième répond : « il dit qu’il est un tuku » ; le troisième dit au deuxième : « tu es un menteur ».
+  À quel clan appartient le troisième martien ?
+en: >-
+  There are two clans of Martians: the tukus, who always lie, and the takas, who always tell the truth. A traveller
+  meets three Martians and asks them which clan they belong to. The first mumbles something nobody understands; the
+  second says: “He says he is a tuku”; the third says to the second: “You are a liar.” Which clan does the third
+  Martian belong to?
+answer: "The takas"
+why: >-
+  No Martian can say he is a tuku: a taka would be lying and a tuku would be telling the truth. So the second Martian
+  lies, and the third, who says so, tells the truth.
+official: "Le troisième martien dit donc la vérité : c’est un taka."

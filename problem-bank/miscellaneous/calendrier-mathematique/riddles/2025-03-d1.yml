@@ -1,0 +1,29 @@
+date: 2025-03, week 10
+review: ai
+
+fr: >-
+  La figure de noire ci-dessous est composée d’un disque et d’un rectangle. Les unités sont en centimètres. Quelle est
+  son aire?
+en: "The black figure below is made of a disc and a rectangle. The lengths are in centimetres. What is its area?"
+answer: "10 + 10π/3 + √(3)/2 cm^{2} (about 21.34 cm^{2})"
+why: >-
+  The disc has radius 2, and the 1 × 10 rectangle stands on the horizontal radius on the right, between 1 and 2 cm
+  from the centre. The part of the disc it covers is a 60° sector less a right triangle with sides 1 and √(3), of area
+  2π/3 − √(3)/2, so the figure has area 4π + 10 − 2π/3 + √(3)/2 = 10 + 10π/3 + √(3)/2.
+official: "la figure de noire a pour surface √3/2 + 10 + (10/3)π ≃ 21,34 cm^{2}."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 154"><circle cx="104" cy="110" r="16" fill="currentColor"
+  stroke="none"/><rect x="112" y="30" width="8" height="80" fill="currentColor" stroke="none"/><text x="116" y="21"
+  font-size="12" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">1</text><line
+  x1="127" y1="30" x2="127" y2="110" stroke="currentColor" stroke-width="1"/><polygon points="127,110 125.05,105.39
+  128.95,105.39" fill="currentColor" stroke="none"/><polygon points="127,30 128.95,34.61 125.05,34.61"
+  fill="currentColor" stroke="none"/><text x="140" y="70" font-size="12" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">10</text><line x1="88" y1="133" x2="120" y2="133"
+  stroke="currentColor" stroke-width="1"/><polygon points="120,133 115.39,134.95 115.39,131.05" fill="currentColor"
+  stroke="none"/><polygon points="88,133 92.61,131.05 92.61,134.95" fill="currentColor" stroke="none"/><text x="104"
+  y="145" font-size="12" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">4</text></svg>
+figure-alt: >-
+  A black shape like a musical note: a disc of diameter 4 (double arrow under it) with, rising from it, an upright bar
+  1 wide (label above it) and 10 long (double arrow beside it). The bar’s right edge is in line with the right-hand
+  edge of the disc, and the bar goes down as far as the level of the disc’s centre.

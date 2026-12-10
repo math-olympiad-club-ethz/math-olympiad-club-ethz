@@ -1,0 +1,12 @@
+date: 2022-02-02
+review: ai
+
+fr: >-
+  Les lettres représentent des chiffres distincts. Quelle est la valeur de Z ? XXXX + YYYY + ZZZZ = YXXXZ
+en: >-
+  The letters stand for different digits in the addition XXXX + YYYY + ZZZZ = YXXXZ. What is the value of Z?
+answer: "Z = 8 (9999 + 1111 + 8888 = 19998)"
+why: >-
+  In the units column X + Y + Z ends in Z, so X + Y = 10; the total, below 3 × 9999 < 30000, starts with Y = 1 or 2,
+  so X = 9 and Y = 1, or X = 8 and Y = 2. In the first case ZZZZ = 1999Z − 9999 − 1111 = 8880 + Z, so Z = 8; in the
+  second, ZZZZ = 2888Z − 8888 − 2222 would have five digits.

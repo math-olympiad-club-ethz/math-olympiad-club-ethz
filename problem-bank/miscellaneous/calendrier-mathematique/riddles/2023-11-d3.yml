@@ -1,0 +1,14 @@
+date: 2023-11, week 48
+review: ai
+
+fr: >-
+  Lorsque le chameau a soif, 84 % de son poids est de l’eau. Après avoir bu tout ce qu’il peut, son poids atteint 800
+  kg et l’eau représente alors 85 % de son poids. Combien pèse le chameau lorsqu’il a soif?
+en: >-
+  When the camel is thirsty, 84% of its weight is water. After drinking all it can, it weighs 800 kg and water is then
+  85% of its weight. How much does the camel weigh when it is thirsty?
+answer: "750 kg"
+why: >-
+  The part that is not water does not change: 15% of 800 kg, 120 kg. It is 16% of the thirsty camel’s weight, which is
+  therefore 120/0.16 = 750 kg.
+official: "750 kg"

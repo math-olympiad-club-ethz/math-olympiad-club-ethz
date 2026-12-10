@@ -1,0 +1,11 @@
+date: 2021-07-02
+review: ai
+
+fr: "Combien de nombres à deux chiffres sont divisibles par chacun de leurs deux chiffres ?"
+en: "How many two-digit numbers are divisible by each of their two digits?"
+answer: "14: 11, 22, ..., 99, 12, 24, 36, 48 and 15"
+why: >-
+  With digits a and b, a divides 10a + b exactly when b = ta for some whole number t, and then b divides 10a + b
+  exactly when t divides 10. t = 1 gives 11, 22, ..., 99, t = 2 gives 12, 24, 36, 48, and t = 5 gives 15: 9 + 4 +
+  1 = 14.
+official: "14 nombres."

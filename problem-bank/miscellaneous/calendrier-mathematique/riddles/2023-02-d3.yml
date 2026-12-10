@@ -1,0 +1,10 @@
+date: 2023-02, week 9
+review: ai
+
+fr: "L’hypoténuse d’un triangle rectangle mesure 17cm et son périmètre est de 40cm. Quelle est son aire ?"
+en: "The hypotenuse of a right-angled triangle is 17 cm long and its perimeter is 40 cm. What is its area?"
+answer: "60 cm^{2}"
+why: >-
+  The other two sides a and b satisfy a + b = 23 and a^{2} + b^{2} = 17^{2} = 289, so 2ab = 23^{2} − 289 = 240 and the
+  area ab/2 is 60 cm^{2} (the sides are 8 and 15 cm).
+official: "60cm^{2}"

@@ -1,0 +1,16 @@
+date: 2022-12, week 48
+review: ai
+
+fr: >-
+  La somme des carrés de trois nombres positifs est 160. L’un de ces nombres est égal à la somme des deux autres. La
+  différence entre les deux plus petits nombres vaut 4. Combien vaut la différence entre les cubes des deux plus
+  petits nombres ?
+en: >-
+  The sum of the squares of three positive numbers is 160. One of the numbers equals the sum of the other two. The
+  difference between the two smaller numbers is 4. What is the difference between the cubes of the two smaller
+  numbers?
+answer: "320"
+why: >-
+  Call the two smaller numbers a < b, so the third is a + b. Then a^{2} + b^{2} + (a + b)^{2} = 160 gives a^{2} + ab +
+  b^{2} = 80, and b^{3} − a^{3} = (b − a)(a^{2} + ab + b^{2}) = 4 × 80 = 320.
+official: "320"

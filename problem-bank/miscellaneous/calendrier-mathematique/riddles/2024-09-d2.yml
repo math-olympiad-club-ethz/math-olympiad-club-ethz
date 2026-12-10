@@ -1,0 +1,16 @@
+date: 2024-09, week 40
+review: ai
+
+fr: >-
+  Un tonneau est rempli d’eau. On vide la moitié de l’eau qu’il contient puis on ajoute un litre d’eau. Après avoir
+  répété ces deux opérations cinq fois de suite, il reste trois litres d’eau dans le tonneau. Quelle est la contenance
+  du tonneau ?
+en: >-
+  A barrel is full of water. Half of the water in it is poured out, then one litre of water is added. After these two
+  operations have been repeated five times in a row, three litres of water are left in the barrel. How much does the
+  barrel hold?
+answer: "34 litres"
+why: >-
+  Work backwards: before each round the barrel held twice what was left after it, minus 2 litres. From 3 litres this
+  gives 4, 6, 10, 18 and 34 litres.
+official: "On en déduit que V = 32 × 17/16 = 34."

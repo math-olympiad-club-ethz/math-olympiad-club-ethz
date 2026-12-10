@@ -1,0 +1,17 @@
+date: 2025-06-16
+review: ai
+
+fr: >-
+  Dans un groupe de rock, le batteur joue en boucle un rythme qui dure huit temps. Le guitariste joue lui un riff de
+  20 temps. Le guitariste commence deux temps après le batteur. Après avoir joué quatre fois son riff, il fait une
+  pause pour le reprendre au moment même où le batteur recommence le début de sa séquence rythmique. Combien de temps
+  doit attendre le guitariste ?
+en: >-
+  In a rock band, the drummer plays a rhythm eight beats long over and over. The guitarist, for his part, plays a riff
+  20 beats long. The guitarist starts two beats after the drummer. After playing his riff four times, he pauses, to
+  take it up again at the very moment the drummer starts his rhythm again from the beginning. How many beats must the
+  guitarist wait?
+answer: "6 beats"
+why: >-
+  The guitarist stops 2 + 4 × 20 = 82 beats after the drummer started. The drummer starts his rhythm again every 8
+  beats, after 80 and then after 88 beats, so the guitarist waits 88 − 82 = 6 beats.

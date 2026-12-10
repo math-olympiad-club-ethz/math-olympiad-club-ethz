@@ -1,0 +1,16 @@
+date: 2023-02, week 9
+review: ai
+
+fr: >-
+  Marie a invité 17 amis à sa fête d’anniversaire. Elle a attribué à chacun un nombre de 2 à 18, le 1 étant pour elle.
+  Quand tout le monde danse, elle se rend compte que la somme des numéros dans chaque couple est un carré parfait.
+  Quel est le numéro du partenaire de Marie ?
+en: >-
+  Marie invited 17 friends to her birthday party. She gave each of them a number from 2 to 18, keeping 1 for herself.
+  When everyone is dancing in couples, she notices that the two numbers of each couple add up to a perfect square.
+  What is the number of Marie’s partner?
+answer: "15"
+why: >-
+  The sums lie between 3 and 35, so they are 4, 9, 16 or 25. Then 18 can only dance with 7, 17 with 8 and 16 with 9; 2
+  is left with 14 only, so 11 dances with 5, 4 with 12, 13 with 3 and 6 with 10, and Marie, 1, with 15.
+official: "le 15"

@@ -1,0 +1,15 @@
+date: 2022-02-07
+review: ai
+
+fr: >-
+  Adèle écrit cinq entiers distincts strictement positifs sur son cahier. Elle ne dit à Rodolphe que la valeur de la
+  somme de ces entiers. Si cette information est suffisante pour retrouver les différentes valeurs écrites sur son
+  cahier, combien de valeurs peut prendre la somme des nombres écrits par Adèle ?
+en: >-
+  Adèle writes five distinct strictly positive integers in her exercise book. She tells Rodolphe only the value of
+  their sum. If this information is enough to work out the different numbers written in her exercise book, how many
+  values can the sum of Adèle’s numbers take?
+answer: "2 (the sums 15 and 16)"
+why: >-
+  The sum 15 can only be 1 + 2 + 3 + 4 + 5, and 16 only 1 + 2 + 3 + 4 + 6. Any sum S ≥ 17 can be made in at least two
+  ways, 1 + 2 + 3 + 4 + (S − 10) and 1 + 2 + 3 + 5 + (S − 11), since S − 11 ≥ 6.

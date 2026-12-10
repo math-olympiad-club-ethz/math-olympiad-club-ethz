@@ -1,0 +1,14 @@
+date: 2022-05, week 20
+review: ai
+
+fr: >-
+  Si a, b, c, d et e sont les nombres 3, 5, 9, 11 et 25 dans un certain ordre, quelle est la valeur maximale que peut
+  prendre (a + b + c + d)e ?
+en: >-
+  If a, b, c, d and e are the numbers 3, 5, 9, 11 and 25 in some order, what is the largest value that (a + b + c +
+  d)e can take?
+answer: "700"
+why: >-
+  The five numbers add up to 53, so the quantity is (53 − e)e, which is larger the closer e is to 26.5. The best
+  choice is e = 25: 28 × 25 = 700.
+official: "700."

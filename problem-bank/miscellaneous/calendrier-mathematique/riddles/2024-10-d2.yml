@@ -1,0 +1,37 @@
+date: 2024-10, week 44
+review: ai
+
+fr: >-
+  Sur la figure ci-dessous formée par des bâtonnets, on peut distinguer trois carrés : un grand et deux petits.
+  Déplacer quatre bâtonnets de sorte que la figure contienne alors quatre carrés de même taille.
+en: >-
+  In the figure below, made of sticks, three squares can be seen: a large one and two small ones. Move four sticks so
+  that the figure then contains four squares of the same size.
+answer: >-
+  Stand the four sticks of the top half upright in the bottom row, at a third and two thirds of each small square:
+  four overlapping squares one stick wide appear
+why: >-
+  Four squares that do not overlap would need at least 12 sticks, and there are 11, so the squares must overlap. With
+  uprights at 0, 1/3, 2/3, 1, 4/3, 5/3 and 2 between the two long horizontal lines, the pairs 0 and 1, 1/3 and 4/3,
+  2/3 and 5/3, 1 and 2 bound four squares of side 1.
+official: >-
+  [Dessin : les quatre bâtonnets du haut placés debout dans la rangée du bas, formant quatre carrés qui se
+  chevauchent.]
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132"><rect class="shade" x="15" y="7" width="46" height="6"
+  stroke="currentColor" stroke-width="0.8"/><rect class="shade" x="71" y="7" width="46" height="6"
+  stroke="currentColor" stroke-width="0.8"/><rect class="shade" x="15" y="63" width="46" height="6"
+  stroke="currentColor" stroke-width="0.8"/><rect class="shade" x="71" y="63" width="46" height="6"
+  stroke="currentColor" stroke-width="0.8"/><rect class="shade" x="15" y="119" width="46" height="6"
+  stroke="currentColor" stroke-width="0.8"/><rect class="shade" x="71" y="119" width="46" height="6"
+  stroke="currentColor" stroke-width="0.8"/><rect class="shade" x="7" y="15" width="6" height="46"
+  stroke="currentColor" stroke-width="0.8"/><rect class="shade" x="119" y="15" width="6" height="46"
+  stroke="currentColor" stroke-width="0.8"/><rect class="shade" x="7" y="71" width="6" height="46"
+  stroke="currentColor" stroke-width="0.8"/><rect class="shade" x="63" y="71" width="6" height="46"
+  stroke="currentColor" stroke-width="0.8"/><rect class="shade" x="119" y="71" width="6" height="46"
+  stroke="currentColor" stroke-width="0.8"/></svg>
+figure-alt: >-
+  Eleven sticks on a 2 × 2 grid of squares one stick wide: three rows of two horizontal sticks (top, middle and
+  bottom), two side sticks in the upper half and three upright sticks in the lower half (left, middle and right). The
+  upper half lacks its middle upright, so it is a 2 × 1 rectangle: one sees two small squares at the bottom and the
+  large square around everything.

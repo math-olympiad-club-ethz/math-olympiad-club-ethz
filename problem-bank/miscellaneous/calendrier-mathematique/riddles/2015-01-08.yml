@@ -1,0 +1,16 @@
+date: 2015-01-08
+review: ai
+
+fr: >-
+  Dans un triangle ABC, soit D un point du côté [BC] tel que BD = 14 cm, DA = 13 cm et DC = 4 cm. On sait que le rayon
+  du cercle circonscrit au triangle ABD est égal au rayon du cercle circonscrit au triangle ADC. Quelle est l’aire du
+  triangle ABC ?
+en: >-
+  In a triangle ABC, let D be a point on the side BC such that BD = 14 cm, DA = 13 cm and DC = 4 cm. The circle
+  circumscribed about triangle ABD is known to have the same radius as the circle circumscribed about triangle ADC.
+  What is the area of triangle ABC?
+answer: "108 cm^{2}"
+why: >-
+  By the law of sines the two radii are AB/(2 sin ∠ADB) and AC/(2 sin ∠ADC); the two angles at D add up to 180°, so
+  their sines are equal and AB = AC. The foot H of the height from A is then the midpoint of BC = 18 cm, so DH = 14 −
+  9 = 5, AH = √(13^{2} − 5^{2}) = 12 and the area is 18 × 12 / 2 = 108 cm^{2}.

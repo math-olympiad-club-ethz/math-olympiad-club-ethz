@@ -1,0 +1,14 @@
+date: 2023-04, week 17
+review: ai
+
+fr: >-
+  La suite 2, 3, 5, 6, 7, 10, 11, ... contient tous les nombres entiers positifs qui ne sont ni des carrés parfaits ni
+  des cubes parfaits. Déterminer le 500^{e} entier de cette suite.
+en: >-
+  The sequence 2, 3, 5, 6, 7, 10, 11, ... contains all the positive integers that are neither perfect squares nor
+  perfect cubes. Find its 500th term.
+answer: "528"
+why: >-
+  Up to 500 there are 22 squares and 7 cubes, two of which (1 and 64) are both, so 27 numbers are left out and 500 is
+  the 473rd term. From 501 to 528 the only square or cube is 512 = 8^{3}, so the 27 more terms needed end at 528.
+official: "528."

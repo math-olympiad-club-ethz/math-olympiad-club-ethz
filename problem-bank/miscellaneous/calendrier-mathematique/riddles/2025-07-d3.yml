@@ -1,0 +1,13 @@
+date: 2025-07, week 30
+review: ai
+
+fr: >-
+  Mila donne des cours à une classe de 15 étudiants. Quand elle corrige les examens, elle se rend compte qu’avec les
+  notes de tous, excepté celle de Paul, elle obtient une moyenne de 16. Mais si elle prend en compte la note de Paul,
+  la moyenne est de 16,2. Quelle est la note de Paul à l’examen ?
+en: >-
+  Mila teaches a class of 15 students. Marking the exams, she finds that the marks of everyone except Paul average 16.
+  Taking Paul’s mark into account, the average is 16.2. What is Paul’s mark?
+answer: "19"
+why: "The other 14 marks add up to 14 × 16 = 224 and all 15 to 15 × 16.2 = 243, so Paul’s mark is 243 − 224 = 19."
+official: "Par conséquent, Paul a obtenu 19 à l’examen."

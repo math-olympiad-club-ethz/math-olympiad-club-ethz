@@ -1,0 +1,15 @@
+date: 2022-02-04
+review: ai
+
+fr: >-
+  Une anagramme du mot AABBCC est dite acceptable si la séquence ABC apparaît au moins une fois. L’anagramme CBABCA
+  est par exemple acceptable, mais ACBCAB ne l’est pas. Combien d’anagrammes acceptables de AABBCC peut-on alors
+  former ?
+en: >-
+  An anagram of the word AABBCC is called acceptable if the sequence ABC appears in it, as three letters side by side,
+  at least once. For example, the anagram CBABCA is acceptable, but ACBCAB is not. How many acceptable anagrams of
+  AABBCC can be formed?
+answer: "23"
+why: >-
+  Glue one ABC into a block: with the remaining A, B and C that makes four different pieces, which can be put in order
+  in 4! = 24 ways. Only ABCABC is counted twice (either of its two ABC can be the block), so there are 24 − 1 = 23.

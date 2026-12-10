@@ -1,0 +1,8 @@
+date: 2023-03, week 13
+review: ai
+
+fr: "Un certain polygone régulier possède trois fois plus de diagonales que de côtés. Combien a-t-il alors de côtés ?"
+en: "A certain regular polygon has three times as many diagonals as sides. How many sides does it have?"
+answer: "9"
+why: "A polygon with n sides has n(n − 3)/2 diagonals. n(n − 3)/2 = 3n gives n − 3 = 6, so n = 9."
+official: "9 côtés."

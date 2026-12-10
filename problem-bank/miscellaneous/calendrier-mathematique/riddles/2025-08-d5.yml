@@ -1,0 +1,14 @@
+date: 2025-08, week 35
+review: ai
+
+fr: >-
+  Ma professeure dit que le produit de son âge et de celui de son père est 2010. Si l’anniversaire de ma professeure
+  est aujourd’hui, en quelle année est-elle née ?
+en: >-
+  My teacher says that the product of her age and her father’s age is 2010. If today, in 2025, is my teacher’s
+  birthday, in which year was she born?
+answer: "1995"
+why: >-
+  2010 = 2 × 3 × 5 × 67. The factor 67 is more than 2 × 3 × 5 = 30, so it must be part of the father’s age, which
+  cannot be 134 or more: the father is 67 and the teacher 30, born in 2025 − 30 = 1995.
+official: "La réponse est 1995."

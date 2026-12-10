@@ -1,0 +1,33 @@
+date: 2023-03, week 13
+review: ai
+
+fr: >-
+  Placer les nombres de 1 à 9 dans la grille de sorte que le produit des nombres de chaque ligne et de chaque colonne
+  soit égal au résultat affiché en fin de ligne ou colonne.
+en: >-
+  Place the numbers 1 to 9 in the grid so that the product of the numbers in each row and in each column is the number
+  shown at the end of that row or column.
+answer: "Row by row from the top: 2, 5, 7; 8, 1, 6; 4, 9, 3"
+why: >-
+  64 = 2^{6} forces 2, 4 and 8 into the first column, 45 forces 1, 5 and 9 into the second, which leaves 3, 6 and 7
+  for the third. 70 = 2 × 5 × 7 then gives the top row, 48 = 8 × 1 × 6 the middle one, and 4, 9, 3 remain for the
+  bottom, whose product is 108.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 124"><line x1="10" y1="10" x2="10" y2="100"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="10" x2="100" y2="10" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="40" y1="10" x2="40" y2="100" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="10" y1="40" x2="100" y2="40" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="70" y1="10" x2="70" y2="100" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="10" y1="70" x2="100" y2="70" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="100" y1="10" x2="100" y2="100" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="10" y1="100" x2="100" y2="100" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="105" y="30" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="start">70</text><text x="105" y="60" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="start">48</text><text x="105" y="90" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="start">108</text><text x="25" y="118" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">64</text><text x="55" y="118" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">45</text><text x="85" y="118" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle">126</text></svg>
+figure-alt: >-
+  An empty 3 by 3 grid. The row products written on the right are 70, 48 and 108 from top to bottom; the column
+  products written below are 64, 45 and 126 from left to right.

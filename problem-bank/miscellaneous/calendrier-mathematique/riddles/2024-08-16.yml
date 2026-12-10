@@ -1,0 +1,7 @@
+date: 2024-08-16
+review: ai
+
+fr: "Quelle est la somme des chiffres du produit 999 999 × 666 666 ?"
+en: "What is the sum of the digits of the product 999999 × 666666?"
+answer: "54"
+why: "999999 × 666666 = 666666000000 − 666666 = 666665333334, whose digits add up to 5 × 6 + 5 + 5 × 3 + 4 = 54."

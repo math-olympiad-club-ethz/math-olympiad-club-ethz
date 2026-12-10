@@ -1,0 +1,28 @@
+date: 2022-03, week 10
+review: ai
+
+fr: "Les nombres indiquent l’aire de chaque partie. Quelle est l’aire de la partie colorée ?"
+en: "The numbers give the area of each part. What is the area of the shaded part?"
+answer: "18/5"
+why: >-
+  Call B and C the bottom corners, D and E the points where the two lines from them meet the sides, and O their
+  crossing. Triangles BOC (5) and COE (6) have the same height from C, so BO/OE = 5/6; triangles BOD (3) and DOE have
+  the same height from D, so their areas are in the same ratio: the shaded area is 3 × 6/5 = 18/5.
+official: "18/5."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 215"><polygon class="shade" points="27.5,140 54.77,155.55
+  99.5,105" stroke="none"/><polygon points="60,10 11,205 141.5,205" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="11" y1="205" x2="99.5" y2="105" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="141.5" y1="205" x2="27.5" y2="140" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="27.5" y1="140" x2="99.5" y2="105" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><text x="29" y="172" font-size="13" fill="currentColor" stroke="none"
+  text-anchor="middle">3</text><text x="65" y="192" font-size="13" fill="currentColor" stroke="none"
+  text-anchor="middle">5</text><text x="101" y="158" font-size="13" fill="currentColor" stroke="none"
+  text-anchor="middle">6</text></svg>
+figure-alt: >-
+  A tall triangle standing on its base. A segment from each bottom corner goes to the opposite side: the one from the
+  bottom left corner ends on the right side, the one from the bottom right corner on the left side, and they cross
+  inside. A segment joins their two ends on the sides. Four parts touch the crossing point: the triangle at the
+  bottom, marked 5, the triangle on its left against the left side, marked 3, the triangle on its right against the
+  right side, marked 6, and the triangle above the crossing, between it and the segment joining the two ends, shaded.
+  The top part of the big triangle is white.

@@ -1,0 +1,10 @@
+date: 2026-10-14
+review: ai
+
+fr: "Déterminer les valeurs entières de x pour lesquelles x^{2} − 5x − 1 est un carré parfait."
+en: "Find the integer values of x for which x^{2} − 5x − 1 is a perfect square."
+answer: "x = −5 and x = 10"
+why: >-
+  If x^{2} − 5x − 1 = k^{2} with k ≥ 0, multiplying by 4 gives (2x − 5)^{2} − (2k)^{2} = 29. As 29 is prime, the two
+  factors 2x − 5 − 2k and 2x − 5 + 2k are 1 and 29, or −29 and −1, so 2k = 14 and 2x − 5 = ±15: x = 10 or x = −5 (both
+  give 49).

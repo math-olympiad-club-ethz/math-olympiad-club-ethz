@@ -1,0 +1,10 @@
+date: 2022-07, week 30
+review: ai
+
+fr: "Combien de couples (x, y) de nombres réels vérifient l’équation x^{40} + y^{40} = (xy)^{20} ?"
+en: "How many pairs (x, y) of real numbers satisfy x^{40} + y^{40} = (xy)^{20}?"
+answer: "1, the pair (0, 0)"
+why: >-
+  With u = x^{20} and v = y^{20}, the equation reads u^{2} − uv + v^{2} = 0, that is (u − v/2)^{2} + 3v^{2}/4 = 0,
+  which holds only for u = v = 0, so x = y = 0.
+official: "un couple"

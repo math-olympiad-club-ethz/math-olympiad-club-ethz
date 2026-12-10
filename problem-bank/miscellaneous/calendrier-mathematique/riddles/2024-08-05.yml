@@ -1,0 +1,25 @@
+date: 2024-08-05
+review: ai
+
+fr: >-
+  Dans le dessin ci-dessous, les nombres occupant des secteurs oppposés sont liés par une même relation. Laquelle ?
+en: "In the drawing below, the numbers in opposite sectors are linked by the same relation. Which one?"
+answer: "The larger number is 3 times the smaller one, minus 1"
+why: >-
+  The opposite pairs are 2 and 5, 4 and 11, 11 and 32, and indeed 3 × 2 − 1 = 5, 3 × 4 − 1 = 11 and 3 × 11 − 1 = 32.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><circle cx="90" cy="90" r="80" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="170.0" y1="90.0" x2="10.0" y2="90.0" stroke="currentColor"
+  stroke-width="1.5"/><line x1="130.0" y1="20.7" x2="50.0" y2="159.3" stroke="currentColor" stroke-width="1.5"/><line
+  x1="50.0" y1="20.7" x2="130.0" y2="159.3" stroke="currentColor" stroke-width="1.5"/><text x="90" y="48"
+  font-size="17" fill="currentColor" stroke="none" text-anchor="middle">11</text><text x="131.6" y="72" font-size="17"
+  fill="currentColor" stroke="none" text-anchor="middle">5</text><text x="48.4" y="72" font-size="17"
+  fill="currentColor" stroke="none" text-anchor="middle">11</text><text x="48.4" y="120" font-size="17"
+  fill="currentColor" stroke="none" text-anchor="middle">2</text><text x="90" y="144" font-size="17"
+  fill="currentColor" stroke="none" text-anchor="middle">32</text><text x="131.6" y="120" font-size="17"
+  fill="currentColor" stroke="none" text-anchor="middle">4</text></svg>
+figure-alt: >-
+  A disc cut into six equal sectors by three diameters, one of them horizontal. Going clockwise from the top, the
+  sectors hold 11, 5, 4, 32, 2 and 11: 11 at the top, 5 at the upper right, 4 at the lower right, 32 at the bottom, 2
+  at the lower left and 11 at the upper left. In the print, opposite sectors share a colour: pink for 11 and 32, blue
+  for 5 and 2, green for 4 and 11.

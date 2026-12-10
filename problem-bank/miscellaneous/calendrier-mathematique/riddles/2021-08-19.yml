@@ -1,0 +1,17 @@
+date: 2021-08-19
+review: ai
+
+fr: >-
+  Construisons une suite de nombres de cette manière : on écrit les quatre premiers entiers, puis on en saute un ;
+  on écrit les cinq entiers suivants, puis on en saute deux ; on écrit les six entiers suivants, puis on en saute
+  trois, et ainsi de suite : 1, 2, 3, 4, 6, 7, 8, 9, 10, 13, .... Quel est le nombre en position 500 000 de cette
+  suite ?
+en: >-
+  Let us build a sequence of numbers as follows: write the first four whole numbers, then skip one; write the next
+  five, then skip two; write the next six, then skip three, and so on: 1, 2, 3, 4, 6, 7, 8, 9, 10, 13, ... What is
+  the number in position 500000 of this sequence?
+answer: "996506"
+why: >-
+  The first 996 blocks hold 4 + 5 + ··· + 999 = 499494 numbers and skip 1 + 2 + ··· + 996 = 496506, so they end at
+  996000. Position 500000 is the 506th number of the next block, which starts at 996001: 996506.
+official: "996 506."

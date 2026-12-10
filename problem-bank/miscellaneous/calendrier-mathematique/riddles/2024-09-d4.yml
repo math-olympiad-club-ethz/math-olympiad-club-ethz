@@ -1,0 +1,16 @@
+date: 2024-09, week 40
+review: ai
+
+fr: >-
+  Combien de nombres premiers peuvent s’écrire de deux manières distinctes comme la somme de deux autres nombres
+  premiers ? L’ordre dans l’addition n’est pas pris en compte, autrement dit 2 + 3 et 3 + 2 ne comptent pas comme deux
+  sommes distinctes.
+en: >-
+  How many prime numbers can be written in two different ways as the sum of two other prime numbers? The order of the
+  terms does not count: 2 + 3 and 3 + 2 are not two different sums.
+answer: "None"
+why: >-
+  2 is not a sum of two primes. Any other prime p is odd, so one of the two primes must be even, that is 2, and the
+  other is p − 2: there is at most one way.
+official: >-
+  Il n’y a donc aucun nombre premier qui puisse s’écrire de deux manières distinctes comme somme de nombres premiers.

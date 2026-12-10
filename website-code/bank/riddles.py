@@ -5,7 +5,7 @@ calendrier-mathematique/: riddles/, one file per riddle, named after its date (2
 weekly challenge of June 2016, whose day in the calendar is not known), and texts/, the text that opens each month
 (2020-01.txt).  Each file starts with the same two-line header:
 
-    date: 2020-01-06            the riddle's date in the calendar (a challenge: 2016-06, week 26; a text: 2020-01)
+    date: 2020-01-06            the riddle's date in the calendar (a weekly challenge: 2016-06, week 26; a text: 2020-01)
     review: ai                  ai, or human once a person has checked it
 
 then, in a riddle's file:
@@ -82,7 +82,7 @@ def load(folder=None):
         riddles.append({"id": os.path.basename(path)[:-4], "year": year, "month": month, "day": day, "n": n, "date": text("date"),
                         "review": text("review"), "fr": text("fr"), "en": text("en"), "answer": text("answer"), "why": text("why"),
                         "figure": text("figure"), "alt": text("figure-alt"), "hold": text("hold")})
-    riddles.sort(key=lambda r: (r["year"], r["month"], r["day"] or 40 + r["n"]))
+    riddles.sort(key=lambda r: (r["year"], r["month"], _rank(r)))
     for path in sorted(glob.glob(os.path.join(folder, "texts", "*"))):
         name = os.path.relpath(path, paths.REPO)
         got = re.fullmatch(r"(\d{4})-(\d\d)\.txt", os.path.basename(path))
@@ -161,6 +161,11 @@ def errors(riddles, texts=None):
     return out
 
 
+def _rank(r):
+    """Where a riddle comes in its month: the days first, then the weekly challenges."""
+    return r["day"] if r["day"] is not None else 40 + r["n"]
+
+
 def _date(r):
     """A riddle's day, as a message names it: 4 January 2020, or challenge 2 of March 2019."""
     if r["day"] is None:
@@ -219,7 +224,7 @@ def by_month(riddles):
     out; a month's riddles of every year together, the earlier year first."""
     out = []
     for month in range(1, 13):
-        mine = [for_page(r) for r in sorted(shown(riddles), key=lambda r: (r["year"], r["day"] or 40 + r["n"])) if r["month"] == month]
+        mine = [for_page(r) for r in sorted(shown(riddles), key=lambda r: (r["year"], _rank(r))) if r["month"] == month]
         if mine:
             out.append({"name": MONTHS[month - 1], "number": month, "riddles": mine})
     return out

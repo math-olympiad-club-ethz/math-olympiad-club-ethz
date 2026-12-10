@@ -1,0 +1,13 @@
+date: 2022-02-21
+review: ai
+
+fr: >-
+  Si l’on choisit au hasard un diviseur positif de 8 et un diviseur positif de 10, quelle est la probabilité que leur
+  somme soit strictement supérieure à 8 ?
+en: >-
+  If a positive divisor of 8 and a positive divisor of 10 are chosen at random, what is the probability that their sum
+  is strictly greater than 8?
+answer: "1/2"
+why: >-
+  There are 4 × 4 = 16 equally likely pairs from 1, 2, 4, 8 and 1, 2, 5, 10. The sum is above 8 for the 4 pairs with
+  10, the 3 others with 8 (8 + 1, 8 + 2, 8 + 5) and 4 + 5: 8 pairs out of 16.

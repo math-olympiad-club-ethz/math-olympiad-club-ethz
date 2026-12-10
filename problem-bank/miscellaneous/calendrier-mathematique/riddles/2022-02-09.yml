@@ -1,0 +1,13 @@
+date: 2022-02-09
+review: ai
+
+fr: >-
+  Une seule des affirmations suivantes est vraie. Laquelle ? A : “B est vraie” ; B : “E n’est pas vraie” ; C : “les
+  affirmations de A à E sont vraies” ; D : “les affirmations de A à E sont fausses” ; E : “A n’est pas vraie”.
+en: >-
+  Only one of the following statements is true. Which one? A: “B is true”; B: “E is not true”; C: “statements A to E
+  are true”; D: “statements A to E are false”; E: “A is not true”.
+answer: "E"
+why: >-
+  C cannot be the true one, since it would make all five true, nor D, which would then be false itself. If A were
+  true, B would be true as well, so A is false; then E, which says so, is true, and B, which denies E, is false.

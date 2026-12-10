@@ -1,0 +1,17 @@
+date: 2025-07, week 30
+review: ai
+
+fr: >-
+  Alex, Bernard, Charles et David sont les fiancés d’Amal, Béatrice, Carole et Delphine. Alex est le fiancé de
+  Béatrice, David ne connaît pas Amal et seul un des quatre couples a des prénoms qui commencent par la même lettre.
+  Qui est le fiancé de Carole ?
+en: >-
+  Alex, Bernard, Charles and David are engaged to Amal, Béatrice, Carole and Delphine. Alex is engaged to Béatrice,
+  David does not know Amal, and only one of the four couples has names beginning with the same letter. Who is Carole’s
+  fiancé?
+answer: "Bernard"
+why: >-
+  David is engaged to Carole or Delphine. With Carole, the others (Bernard and Charles with Amal and Delphine) could
+  not make a couple with the same initial, so David is with Delphine. That is the one matching couple, so Charles is
+  not with Carole: he is with Amal, and Bernard with Carole.
+official: "Bernard"

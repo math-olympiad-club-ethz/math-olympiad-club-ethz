@@ -1,0 +1,43 @@
+date: 2025-06-10
+review: ai
+
+fr: >-
+  Trois carrés identiques ont le sommet A en commun et sont tels que les angles JAB, DAE et GAH sont égaux. Calculer
+  l’angle GBH.
+en: "Three identical squares share the vertex A, and the angles JAB, DAE and GAH are equal. Find the angle GBH."
+answer: "105°"
+why: >-
+  The squares take 3 × 90° round A, and each of the angles JAB, DAE and GAH is made of one right angle and two of the
+  three gaps between the squares; as they are equal, the gaps are equal, 90°/3 = 30° each. The triangle ABG is
+  isosceles (AB = AG) with a 30° angle at A, so ABG = 75°, and the triangle ABH is isosceles (AB = AH) with a 90° +
+  30° = 120° angle at A, so ABH = 30°. Hence GBH = 75° + 30° = 105°.
+official: "GBH = GBA + ABH = 105°."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 194.96 185.78"><polygon class="shade" points="29.58,107.65
+  29.58,168.68 90.61,168.68 90.61,107.65" stroke="none"/><path d="M29.58 107.65 L29.58 168.68 L90.61 168.68 L90.61
+  107.65 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><polygon class="shade"
+  points="116.62,51.34 61.3,25.54 35.5,80.85 90.82,106.66" stroke="none"/><path d="M116.62 51.34 L61.3 25.54 L35.5
+  80.85 L90.82 106.66 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><polygon
+  class="shade" points="175.95,121.93 140.93,71.91 90.95,106.93 125.97,156.95" stroke="none"/><path d="M175.95 121.93
+  L140.93 71.91 L90.95 106.93 L125.97 156.95 Z" fill="none" stroke="currentColor" stroke-width="1.8"
+  stroke-linejoin="round"/><text x="74.87" y="122.81" font-size="14" font-style="italic" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">A</text><text x="12.14" y="107.34" font-size="14"
+  font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">B</text><text
+  x="12.48" y="172.62" font-size="14" font-style="italic" text-anchor="middle" dominant-baseline="central"
+  fill="currentColor" stroke="none">C</text><text x="100.71" y="172.28" font-size="14" font-style="italic"
+  text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">D</text><text x="128.42"
+  y="42.74" font-size="14" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">E</text><text x="63.99" y="12.65" font-size="14" font-style="italic" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">F</text><text x="21.83" y="82.18" font-size="14"
+  font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">G</text><text
+  x="126.55" y="169.9" font-size="14" font-style="italic" text-anchor="middle" dominant-baseline="central"
+  fill="currentColor" stroke="none">H</text><text x="185.37" y="120.6" font-size="14" font-style="italic"
+  text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">I</text><text x="146.27"
+  y="55.83" font-size="14" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">J</text></svg>
+figure-alt: >-
+  Three identical shaded squares around the point A. The square ABCD lies below and to the left of A, with horizontal
+  and vertical sides: B above C on its left side, D at its bottom right. The square AEFG stands above A, tilted: G on
+  its left, F at the top, E on its right. The square AJIH lies to the right of A, tilted the other way: J at its top,
+  I on its far right, H at its bottom. Between the squares, at A, are three narrow gaps: between AG and AB, between AE
+  and AJ, and between AH and AD.

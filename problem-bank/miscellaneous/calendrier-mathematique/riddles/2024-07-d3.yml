@@ -1,0 +1,28 @@
+date: 2024-07, week 31
+review: ai
+
+fr: >-
+  Si les segments qui forment les croix mesurent 1 cm, quel est le périmètre extérieur d’une figure formée par 20
+  croix assemblées comme ci-dessous ?
+en: >-
+  The segments that form the crosses are 1 cm long. What is the outer perimeter of a figure made of 20 crosses fitted
+  together as below?
+answer: "126 cm"
+why: >-
+  One cross has a perimeter of 12 cm. Each new cross brings its 12 cm but shares 3 cm of outline with the previous
+  one, which takes 6 cm off the total: the perimeter grows by 6 cm each time, so 12 + 19 × 6 = 126 cm.
+official: "Donc le périmètre de la figure formée par 20 croix est 12 + 19 × 6 = 126 cm."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128.97 57.5"><polygon class="shade" points="6.56,22.35
+  16.94,14.53 24.76,24.91 35.15,17.09 42.97,27.47 32.59,35.29 40.41,45.68 30.03,53.5 22.21,43.12 11.82,50.94 4,40.56
+  14.38,32.74" stroke="currentColor" stroke-width="1.5"/><polygon class="shade" points="35.15,17.09 45.53,9.26
+  53.35,19.65 63.73,11.82 71.56,22.21 61.18,30.03 69,40.41 58.62,48.24 50.79,37.85 40.41,45.68 32.59,35.29
+  42.97,27.47" stroke="currentColor" stroke-width="1.5"/><polygon class="shade" points="63.73,11.82 74.12,4
+  81.94,14.38 92.32,6.56 100.15,16.94 89.76,24.76 97.59,35.15 87.21,42.97 79.38,32.59 69,40.41 61.18,30.03
+  71.56,22.21" stroke="currentColor" stroke-width="1.5"/><circle cx="104.96" cy="19.01" r="2.2" fill="currentColor"
+  stroke="none"/><circle cx="114.97" cy="17.17" r="2.2" fill="currentColor" stroke="none"/><circle cx="124.97"
+  cy="15.32" r="2.2" fill="currentColor" stroke="none"/></svg>
+figure-alt: >-
+  Three shaded crosses, each made of five unit squares (a centre square with one square on each side), tilted and
+  fitted together in a row rising slightly to the right, each cross nestled against the previous one along three unit
+  segments; three dots after them show that the row goes on.

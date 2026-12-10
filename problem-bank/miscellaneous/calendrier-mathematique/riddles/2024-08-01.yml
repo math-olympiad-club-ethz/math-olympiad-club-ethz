@@ -1,0 +1,14 @@
+date: 2024-08-01
+review: ai
+
+fr: >-
+  Dans un triangle ABC, l’angle en B mesure 90°. Soient E et F les points de l’hypoténuse [AC] tels que AE = AB et CF
+  = BC. Déterminer la mesure de l’angle EBF.
+en: >-
+  In a triangle ABC, the angle at B is 90°. Let E and F be the points of the hypotenuse [AC] such that AE = AB and CF
+  = BC. Find the angle EBF.
+answer: "45°"
+why: >-
+  The triangles ABE and CBF are isosceles, so the angle ABE is half of 180° minus the angle at A, and the angle CBF
+  half of 180° minus the angle at C; as the angles at A and C add up to 90°, these two add up to (360° − 90°)/2 =
+  135°. Together they cover the right angle ABC and overlap exactly in the angle EBF, so EBF = 135° − 90° = 45°.

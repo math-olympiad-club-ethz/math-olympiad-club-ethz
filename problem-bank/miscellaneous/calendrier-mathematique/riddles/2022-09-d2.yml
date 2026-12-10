@@ -1,0 +1,13 @@
+date: 2022-09, week 36
+review: ai
+
+fr: >-
+  De combien de manières peut-on choisir trois nombres entiers entre 1 et 10 compris de telle sorte que leur somme
+  soit divisible par 3 ?
+en: "In how many ways can three different whole numbers from 1 to 10 be chosen so that their sum is divisible by 3?"
+answer: "42"
+why: >-
+  By their remainders on division by 3, the numbers are 3, 6, 9 (remainder 0), 1, 4, 7, 10 (remainder 1) and 2, 5, 8
+  (remainder 2). The sum is divisible by 3 when the three numbers have the same remainder (1 + 4 + 1 = 6 ways) or
+  three different remainders (3 × 4 × 3 = 36 ways): 42 ways.
+official: "12 manières."

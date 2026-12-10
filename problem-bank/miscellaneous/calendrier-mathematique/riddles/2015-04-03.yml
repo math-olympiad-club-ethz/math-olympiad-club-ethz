@@ -1,0 +1,10 @@
+date: 2015-04-03
+review: ai
+
+fr: "Trouver le plus petit nombre premier p > 2 tel que p^{3} + 7p^{2} soit un carré."
+en: "Find the smallest prime number p > 2 such that p^{3} + 7p^{2} is a perfect square."
+answer: "p = 29"
+why: >-
+  p^{3} + 7p^{2} = p^{2}(p + 7) is a square exactly when p + 7 = n^{2} is one. n = 4 and n = 5 give p = 9 and p =
+  18, which are not prime, while n = 6 gives p = 29, which is (n = 3 gives p = 2, which is excluded).
+official: "p = 29."

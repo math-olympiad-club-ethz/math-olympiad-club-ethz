@@ -1,0 +1,13 @@
+date: 2022-02-03
+review: ai
+
+fr: >-
+  Considérons n nombres, avec n ≥ 2, dont la moyenne est égale à M. Soit a un de ces nombres et N la moyenne obtenue
+  sans ce nombre. Donner la valeur de M − N en fonction de M, n et a.
+en: >-
+  Consider n numbers, with n ≥ 2, whose mean is M. Let a be one of these numbers and N the mean of the others, without
+  it. Give the value of M − N in terms of M, n and a.
+answer: "M − N = (a − M)/(n − 1)"
+why: >-
+  The n numbers add up to nM, so the other n − 1 add up to nM − a and N = (nM − a)/(n − 1). Then M − N = ((n − 1)M −
+  nM + a)/(n − 1) = (a − M)/(n − 1).

@@ -1,0 +1,17 @@
+date: 2025-09, week 39
+review: ai
+
+fr: >-
+  Xavier dispose d’une grande quantité de petits cubes tous identiques. Il les empile de manière à obtenir un grand
+  cube de côté n, c’est-à-dire comprenant n petits cubes par côté. Il lui reste alors 57 cubes inutilisés. Il essaye
+  donc de former un plus grand cube, de côté n + 1, mais il lui manque 34 cubes pour y arriver. De combien de cubes
+  dispose Xavier ?
+en: >-
+  Xavier has a large number of identical small cubes. He stacks them into a large cube of side n, that is, with n
+  small cubes along each edge, and has 57 cubes left over. So he tries to build a larger cube, of side n + 1, but he
+  is 34 cubes short. How many cubes does Xavier have?
+answer: "182"
+why: >-
+  (n + 1)^{3} − n^{3} = 3n^{2} + 3n + 1 = 57 + 34 = 91, so n^{2} + n = 30 and n = 5. Xavier has 5^{3} + 57 = 182
+  cubes, and indeed 6^{3} − 34 = 182.
+official: "La réponse est 182."

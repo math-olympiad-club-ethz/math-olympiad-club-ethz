@@ -1,0 +1,15 @@
+date: 2022-02-18
+review: ai
+
+fr: >-
+  Juliette donne à Denis deux parts de gâteau en échange de trois verres de jus de fruits. Margaux donne à Juliette
+  cinq morceaux de pizza en échange de deux parts de gâteau. S’il reste à Margaux dix morceaux de pizza, contre
+  combien de verres de jus de fruits peut-elle les échanger ?
+en: >-
+  Juliette gives Denis two slices of cake in exchange for three glasses of fruit juice. Margaux gives Juliette five
+  pieces of pizza in exchange for two slices of cake. If Margaux has ten pieces of pizza left, for how many glasses of
+  fruit juice can she exchange them?
+answer: "6 glasses"
+why: >-
+  Five pieces of pizza are worth two slices of cake, which are worth three glasses of juice. Ten pieces of pizza are
+  therefore worth 2 × 3 = 6 glasses.

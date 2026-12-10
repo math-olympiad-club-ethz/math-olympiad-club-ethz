@@ -1,0 +1,15 @@
+date: 2026-10-28
+review: ai
+
+fr: >-
+  Les pièces d’un puzzle rectangulaire sont neuf carrés de côtés 1, 4, 7, 8, 9, 10, 14, 15 et 18. Quelles sont les
+  dimensions du puzzle une fois les pièces rassemblées ?
+en: >-
+  The pieces of a rectangular puzzle are nine squares with sides 1, 4, 7, 8, 9, 10, 14, 15 and 18. What are the
+  dimensions of the puzzle once the pieces are put together?
+answer: "32 × 33"
+why: >-
+  The areas add up to 1 + 16 + 49 + 64 + 81 + 100 + 196 + 225 + 324 = 1056 = 32 × 33, and the squares do fill a 33 by
+  32 rectangle: 9, 10 and 14 in a row along one side of length 33, 15 and 18 along the opposite side, and 8, 1, 7 and
+  4 in the gap between them. The other two shapes of area 1056 wide enough for the square of side 18, 22 × 48 and 24 ×
+  44, cannot be filled with these squares.

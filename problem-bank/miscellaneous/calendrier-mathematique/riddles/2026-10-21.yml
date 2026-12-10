@@ -1,0 +1,14 @@
+date: 2026-10-21
+review: ai
+
+fr: >-
+  À 2000 euros, on ajoute 25 % de cette quantité. Puis, au total obtenu, on retranche 25 %. Quel pourcentage des 2000
+  euros du début a-t-on à la fin ?
+en: >-
+  To 2000 euros, 25 % of that amount is added. Then 25 % is taken off the total obtained. What percentage of the
+  starting 2000 euros is there at the end?
+answer: "93.75 %"
+why: >-
+  Adding 25 % multiplies the amount by 1.25 and taking 25 % off multiplies it by 0.75: 1.25 × 0.75 = 0.9375, so 93.75
+  % is left (2500 euros, then 1875 euros).
+official: "Il nous reste donc 1875 euros, soit 1875/2000 × 100 = 93,75 % de 2000 euros."

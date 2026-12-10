@@ -1,0 +1,49 @@
+date: 2026-05, week 18
+review: ai
+
+fr: >-
+  On écrit les nombres entiers dans un tableau à cinq lignes comme ci-dessous. Dans quelle ligne se trouve le nombre
+  999 ?
+en: "The whole numbers are written in a table with five rows, as below. In which row is the number 999?"
+answer: "The fifth row (the bottom one)"
+why: >-
+  The pattern repeats every 8 numbers: the second row holds the numbers 4k + 2, the third the numbers 4k + 1, the
+  fourth the multiples of 4, and the numbers 4k + 3 go to the top row when they are 8k + 3 (3, 11, 19, ...) and to the
+  bottom row when they are 8k + 7 (7, 15, 23, ...). As 999 = 8 × 124 + 7, it is in the fifth row.
+official: "cinquième ligne"
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 96"><text x="14" y="48" font-size="14" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">1</text><text x="35" y="31" font-size="14"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">2</text><text x="56" y="14"
+  font-size="14" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">3</text><text
+  x="35" y="65" font-size="14" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">4</text><text x="56" y="48" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">5</text><text x="77" y="31" font-size="14" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">6</text><text x="56" y="82" font-size="14"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">7</text><text x="77" y="65"
+  font-size="14" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">8</text><text
+  x="98" y="48" font-size="14" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">9</text><text x="119" y="31" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">10</text><text x="140" y="14" font-size="14" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">11</text><text x="119" y="65" font-size="14"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">12</text><text x="140" y="48"
+  font-size="14" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">13</text><text
+  x="161" y="31" font-size="14" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">14</text><text x="140" y="82" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">15</text><text x="161" y="65" font-size="14" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">16</text><text x="182" y="48" font-size="14"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">17</text><text x="203" y="31"
+  font-size="14" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">18</text><text
+  x="224" y="14" font-size="14" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">19</text><text x="203" y="65" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">20</text><text x="224" y="48" font-size="14" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">21</text><text x="245" y="31" font-size="14"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">22</text><text x="224" y="82"
+  font-size="14" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">23</text><text
+  x="245" y="65" font-size="14" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">24</text><text x="266" y="48" font-size="14" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">…</text></svg>
+figure-alt: >-
+  Numbers in five rows, set out in a chain of diamonds. Row 1 (top): 3, 11, 19. Row 2: 2, 6, 10, 14, 18, 22. Row 3: 1,
+  5, 9, 13, 17, 21, then dots. Row 4: 4, 8, 12, 16, 20, 24. Row 5 (bottom): 7, 15, 23. Read by columns from the left:
+  1; 2 above 4; 3, 5 and 7; 6 above 8; 9; 10 above 12; 11, 13 and 15; 14 above 16; 17; and so on.

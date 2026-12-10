@@ -1,0 +1,28 @@
+date: 2026-11, week 48
+review: ai
+
+fr: >-
+  La pièce jaune a un diamètre deux fois plus petit que celui de la pièce grise. On la fait tourner sans glisser
+  autour de la pièce grise pendant un tour complet. Combien de fois le nombre 10 aura-t-il la tête en bas ?
+en: >-
+  The small coin, marked 10, has half the diameter of the large coin, marked 50. It is rolled without slipping once
+  all the way round the large coin. How many times will the number 10 be upside down?
+answer: "3 times"
+why: >-
+  The edge of the large coin is twice as long as that of the small one, so rolling along it turns the small coin twice
+  relative to the large coin; going once round the large coin adds one more turn. The small coin thus makes 3 turns,
+  and its 10 is upside down 3 times.
+official: "3 fois."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 146"><circle class="shade" cx="128" cy="88" r="50"
+  stroke="none"/><circle cx="128" cy="88" r="50" fill="none" stroke="currentColor" stroke-width="3"/><circle
+  class="shade2" cx="53" cy="88" r="25" stroke="none"/><circle cx="53" cy="88" r="25" fill="none"
+  stroke="currentColor" stroke-width="2"/><text x="53" y="89" font-size="20" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">10</text><text x="128" y="89" font-size="40" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">50</text><path d="M 62 53 Q 68 36 80 24" fill="none"
+  stroke="currentColor" stroke-width="2"/><polygon points="85,19 72,24 81,32" fill="currentColor"
+  stroke="none"/></svg>
+figure-alt: >-
+  Two coins side by side, touching: on the left a small coin marked 10 (yellow in the print), on the right a coin
+  twice as wide marked 50 (grey). A curved arrow above the small coin points up and to the right, along the edge of
+  the large coin: the way the small coin rolls.

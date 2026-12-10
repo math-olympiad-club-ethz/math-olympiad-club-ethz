@@ -1,0 +1,16 @@
+date: 2023-05, week 22
+review: ai
+
+fr: >-
+  Un concours de mathématiques est composé de 20 questions. Huit points sont accordés pour chaque réponse correcte et
+  cinq points sont perdus chaque mauvaise réponse. Si un problème reste non résolu, cela vaut zéro point. Si l’on a
+  obtenu 13 points, combien de problèmes a-t-on résolus ?
+en: >-
+  A mathematics competition has 20 questions. Eight points are given for each correct answer and five points are lost
+  for each wrong answer; a problem left unsolved scores nothing. If you scored 13 points, how many problems did you
+  solve?
+answer: "6 (with 7 wrong answers)"
+why: >-
+  With p right and n wrong, 8p − 5n = 13, that is 8(p − 1) = 5(n + 1), so n + 1 is a multiple of 8: n is 7 or 15. n =
+  15 gives p = 11 and 26 questions, too many; so n = 7 and p = 6.
+official: "On a résolu 6 problèmes."

@@ -1,0 +1,14 @@
+date: 2025-05, week 22
+review: ai
+
+fr: >-
+  La gamme pentatonique comprend cinq notes différentes. Combien de mélodies de six temps peut-on composer avec
+  exactement une note par temps et en utilisant au moins une fois chacune des cinq notes de la gamme pentatonique?
+en: >-
+  The pentatonic scale has five different notes. How many six-beat melodies can be composed with exactly one note on
+  each beat, using each of the five notes of the pentatonic scale at least once?
+answer: "1800"
+why: >-
+  One note is played twice and the other four once: 5 choices for the repeated note, 15 ways of choosing its two beats
+  and 4! = 24 orders for the other four notes, so 5 × 15 × 24 = 1800.
+official: "Au total, il y a 5 × 15 × 4 × 3 × 2 = 1800 mélodies possibles."

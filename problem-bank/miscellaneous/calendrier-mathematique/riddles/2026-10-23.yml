@@ -1,0 +1,26 @@
+date: 2026-10-23
+review: ai
+
+fr: "Dans le rectangle ci-dessous, quelle surface colorée a la plus grande aire ?"
+en: >-
+  In the rectangle below, the vertical line and the horizontal line meet on the diagonal. Which coloured region has
+  the larger area?
+answer: "Neither: they have the same area"
+why: >-
+  The diagonal cuts the whole rectangle into two triangles of equal area, and it also cuts each of the two white
+  rectangles it crosses into two equal triangles. Taking these away from the two halves leaves the coloured rectangle
+  at the bottom left in one half and the one at the top right in the other, so their areas are equal.
+official: "Par conséquent, les aires notées x et y sont aussi égales."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110"><rect class="shade" x="10" y="77.5" width="135"
+  height="22.5" stroke="none"/><rect class="shade2" x="145" y="10" width="45" height="67.5" stroke="none"/><rect
+  x="10" y="10" width="180" height="90" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="10"
+  x2="190" y2="100" stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="145" y1="10" x2="145" y2="100"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><line x1="10" y1="77.5" x2="190" y2="77.5"
+  stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+figure-alt: >-
+  A rectangle twice as wide as it is tall, with its diagonal from the top left corner to the bottom right corner. A
+  vertical line and a horizontal line across the whole rectangle meet on that diagonal, three quarters of the way
+  along it, and cut the rectangle into four smaller rectangles. The long flat one at the bottom left is coloured (blue
+  in the calendar) and the narrow tall one at the top right is coloured (orange in the calendar); the other two, which
+  the diagonal crosses, are white.

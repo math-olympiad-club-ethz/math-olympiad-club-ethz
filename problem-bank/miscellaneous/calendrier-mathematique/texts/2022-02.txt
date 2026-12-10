@@ -1,0 +1,75 @@
+date: 2022-02
+review: ai
+
+EMMY NOETHER, UNE FEMME DÉVOUÉE À LA SCIENCE
+
+Au début du XXe siècle, il est rare pour une femme d’aller à l’université. Mais en tant que fille du
+grand mathématicien allemand Max Noether, Emmy est aidée et encouragée à poursuivre ses études
+jusqu’à la thèse. Suivent alors plusieurs années sans véritable poste, bien que ses travaux
+mathématiques impressionnent. En 1915, David Hilbert la fait venir à Göttingen, qui constitue alors
+l’un des plus grands centres scientifiques de l’époque. Mais, là encore, l’université refuse
+d’offrir un poste officiel à une femme. Considérant que le sexe de la candidate n’a rien à voir avec
+son recrutement, Hilbert a cette fameuse phrase : “Nous sommes une université, pas des bains
+publics !” Malgré cet appui, Noether reste plusieurs années sans statut ni salaire et doit donner
+des cours sous le nom de Hilbert. N’étant ni de nature rebelle ni intéressée par la réussite
+sociale, elle se contentera de ces conditions toute sa vie.
+
+L’année 1915 est aussi celle de la publication, par Einstein, de la théorie de la relativité
+générale. Cette théorie pose un problème aux physiciens : ils ne sont pas sûrs qu’elle garantisse le
+grand principe de conservation de l’énergie. Noether va rapidement trouver la solution. Mieux, elle
+prouve un théorème général reliant les symétries mathématiques d’une théorie physique aux énergies
+qu’elle conserve. Ce théorème, qu’Einstein qualifiera de “monument de la pensée mathématique”, va
+devenir un pilier de la physique moderne.
+
+Dans cette époque charnière pour les sciences, Noether participe aussi à poser les bases des grandes
+structures de l’algèbre moderne que sont les groupes, les anneaux, les idéaux, les corps... Son nom
+va rester attaché à ces structures sous la forme de l’adjectif “noethérien”.
+
+Si Emmy Noether est discriminée en tant que femme, elle l’est aussi en tant que juive. En 1933,
+quand Hitler arrive au pouvoir, les universitaires juifs sont exclus de leurs postes. Devant une
+situation qui se dégrade dangereusement, Noether fuit le nazisme, comme de nombreux autres
+scientifiques parmi lesquels Einstein, Schrödinger, Gödel, Landau ou Hadamard. Parmi ceux restés en
+Europe, beaucoup meurent ou sont emprisonnés, comme Hausdorff, Schauder, Weil ou Fritz Noether,
+mathématicien et petit frère d’Emmy, qui est accusé à tort d’espionnage et fusillé par les
+Soviétiques.
+
+Emmy Noether meurt peu après avoir émigré aux États-Unis. À sa disparition, les hommages sont
+unanimes : elle a légué bien plus que ses théories car, durant toute sa vie, elle n’a eu de cesse de
+transmettre sa passion des mathématiques à ses nombreux étudiants et à ses collègues.
+
+---
+
+Emmy Noether, a Woman Devoted to Science
+
+At the beginning of the 20th century, it was rare for a woman to go to university. But as the
+daughter of the great German mathematician Max Noether, Emmy was helped and encouraged to pursue her
+studies up to the doctorate. There followed several years without a real post, although her
+mathematical work was impressive. In 1915 David Hilbert brought her to Göttingen, then one of the
+greatest scientific centres of the time. But there again, the university refused to give an official
+post to a woman. Holding that the candidate’s sex had nothing to do with her appointment, Hilbert
+made his famous remark: “We are a university, not a bathhouse!” Despite this support, Noether
+remained for several years without status or salary and had to teach under Hilbert’s name. Being
+neither rebellious by nature nor interested in social success, she would put up with these
+conditions all her life.
+
+1915 was also the year in which Einstein published the theory of general relativity. This theory
+posed a problem for physicists: they were not sure that it upheld the great principle of the
+conservation of energy. Noether soon found the solution. Better still, she proved a general theorem
+linking the mathematical symmetries of a physical theory to the energies it conserves. This theorem,
+which Einstein would call a “monument of mathematical thought”, was to become a pillar of modern
+physics.
+
+In this pivotal period for science, Noether also helped to lay the foundations of the great
+structures of modern algebra: groups, rings, ideals, fields... Her name has remained attached to
+these structures in the form of the adjective “Noetherian”.
+
+Emmy Noether suffered discrimination as a woman, and also as a Jew. In 1933, when Hitler came to
+power, Jewish academics were dismissed from their posts. As the situation grew dangerously worse,
+Noether fled Nazism, like many other scientists, among them Einstein, Schrödinger, Gödel, Landau and
+Hadamard. Of those who stayed in Europe, many died or were imprisoned, like Hausdorff, Schauder,
+Weil or Fritz Noether, a mathematician and Emmy’s younger brother, who was wrongly accused of spying
+and shot by the Soviets.
+
+Emmy Noether died shortly after emigrating to the United States. At her death the tributes were
+unanimous: she left far more than her theories for, throughout her life, she never stopped passing
+on her passion for mathematics to her many students and to her colleagues.

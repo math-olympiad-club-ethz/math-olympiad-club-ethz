@@ -1,0 +1,18 @@
+date: 2023-11, week 48
+review: ai
+
+fr: >-
+  Une voiture, un camion, un bus et une moto roulent à vitesse constante. La voiture dépasse le camion à 10h, puis
+  dépasse le bus à midi et enfin la moto à 14h. À 16h, le bus dépasse la moto et le camion rattrape le bus à 18h. Si
+  la voiture et le bus roulent respectivement à 120km/h et 80km/h, quelles sont les vitesses du camion et de la moto ?
+en: >-
+  A car, a lorry, a bus and a motorbike travel along the same road at constant speeds. The car passes the lorry at
+  10:00, then the bus at noon and finally the motorbike at 14:00. At 16:00 the bus passes the motorbike, and the lorry
+  catches up with the bus at 18:00. If the car travels at 120 km/h and the bus at 80 km/h, what are the speeds of the
+  lorry and the motorbike?
+answer: "Lorry 90 km/h, motorbike 40 km/h"
+why: >-
+  Measure distances from where the car passes the bus at noon. The car meets the motorbike at 14:00 at 240 km and the
+  bus meets it at 16:00 at 320 km, so the motorbike covers 80 km in 2 hours. The car passed the lorry at 10:00 at −240
+  km and the lorry reaches the bus at 18:00 at 480 km: 720 km in 8 hours.
+official: "Elle roule donc à 40 km/h. […] La vitesse du camion est donc 720/8 = 90 km/h."

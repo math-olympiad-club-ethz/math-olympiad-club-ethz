@@ -1,0 +1,10 @@
+date: 2024-08-28
+review: ai
+
+fr: "Quel est le dernier chiffre de 2^{2024} − 2 ?"
+en: "What is the last digit of 2^{2024} − 2?"
+answer: "4"
+why: >-
+  The last digits of 2, 4, 8, 16, 32, ... repeat 2, 4, 8, 6 with period 4. As 2024 is a multiple of 4, 2^{2024} ends
+  in 6, so 2^{2024} − 2 ends in 4.
+official: "Comme 2024 est un multiple de 4, 2^{2024} se termine par 6, donc 2^{2024} − 2 se termine par 4."

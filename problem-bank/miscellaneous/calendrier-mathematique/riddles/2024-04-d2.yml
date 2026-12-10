@@ -1,0 +1,16 @@
+date: 2024-04, week 18
+review: ai
+
+fr: >-
+  On veut colorier les cases d’une grille de dimensions 4 × 4 en blanc et noir, de sorte qu’il y ait exactement deux
+  cases noires et deux cases blanches dans chaque ligne et chaque colonne. Combien de manières de faire existe-t-il
+  pour cela ?
+en: >-
+  The squares of a 4 × 4 grid are to be coloured black and white so that every row and every column has exactly two
+  black squares and two white ones. In how many ways can this be done?
+answer: "90"
+why: >-
+  The first row can be chosen in 6 ways. If the second row has its black squares in the same columns, the last two
+  rows are forced (1 way); if in the other two columns, the third row can be any of 6 and the fourth is forced; if it
+  shares one column (4 ways), the third row has 2 choices. So 6 × (1 + 6 + 8) = 90.
+official: "La réponse est 90."

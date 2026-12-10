@@ -1,0 +1,26 @@
+date: 2025-06-23
+review: ai
+
+fr: "Si AB = AC, BC = BD et AD = DE = EB, quelle est la mesure de l’angle CAB ?"
+en: "If AB = AC, BC = BD and AD = DE = EB, what is the size of the angle CAB?"
+answer: "45°"
+why: >-
+  Call a the angle CAB. As DA = DE, the angle AED is a too, so the angle DEB is 180° − a and the two equal angles of
+  the isosceles triangle DEB add up to a: DBE = a/2. The angle BDC, outside the triangle ABD, is then a + a/2 = 3a/2;
+  it equals the angle BCD (BD = BC), which is (180° − a)/2 as AB = AC, so 3a/2 = 90° − a/2 and a = 45°.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 201.36 194.64"><path d="M100.42 28.68 L24.58 180.33 L176.23
+  180.33 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><line x1="24.58" y1="180.33"
+  x2="133.22" y2="94.28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="133.22" y1="94.28"
+  x2="58.7" y2="112.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><text x="99.24" y="13.96"
+  font-size="14" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">A</text><text x="13" y="180.2" font-size="14" font-style="italic" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">B</text><text x="188.04" y="180.36" font-size="14"
+  font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">C</text><text
+  x="148.84" y="88.84" font-size="14" font-style="italic" text-anchor="middle" dominant-baseline="central"
+  fill="currentColor" stroke="none">D</text><text x="45.48" y="110.28" font-size="14" font-style="italic"
+  text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">E</text></svg>
+figure-alt: >-
+  A tall isosceles triangle ABC, with its apex A at the top and its base BC horizontal at the bottom. D is a point on
+  the side AC, a little less than halfway down from A; E is a point on the side AB, a little more than halfway down.
+  The segments BD and DE are drawn, making a zigzag B, D, E inside the triangle.

@@ -1,0 +1,22 @@
+date: 2022-07, week 29
+review: ai
+
+fr: "Combien de triangles y a-t-il dans cette figure ?"
+en: "How many triangles are there in this figure?"
+answer: "20"
+why: >-
+  All the lines run in three directions, so every triangle is equilateral, with sides of 1, 2 or 3 small sides. There
+  are 12 small ones (6 in the central hexagon and the 6 points of the star), 6 of side 2 (3 in each big triangle) and
+  the 2 big triangles: 20.
+official: "20 triangles"
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 210"><polygon points="80,5 5,155 155,155"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="5,55 155,55 80,205" stroke="currentColor"
+  fill="none" stroke-width="1.5"/><line x1="30" y1="105" x2="130" y2="105" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="55" y1="55" x2="105" y2="155" stroke="currentColor" fill="none"
+  stroke-width="1.5"/><line x1="105" y1="55" x2="55" y2="155" stroke="currentColor" fill="none"
+  stroke-width="1.5"/></svg>
+figure-alt: >-
+  A six-pointed star made of two large equilateral triangles, one pointing up and one pointing down, each of side
+  three small sides. Their overlap is a regular hexagon, cut into six small triangles by its three long diagonals; the
+  six points of the star are small triangles of the same size.

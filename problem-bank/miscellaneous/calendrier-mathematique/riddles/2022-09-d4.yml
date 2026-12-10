@@ -1,0 +1,54 @@
+date: 2022-09, week 38
+review: ai
+
+fr: "Combien d’allumettes faut-il ajouter, au minimum, pour que l’on puisse voir 11 carrés ?"
+en: "What is the smallest number of matches that must be added to this figure so that 11 squares can be seen?"
+answer: "2"
+why: >-
+  The figure shows 8 squares: three of side 3 matches, two of side 2 where the big squares overlap, and three of side
+  1. One match adds at most one square, but in the overlap of the first two big squares, a horizontal and a vertical
+  match meeting at its centre make three new squares of side 1: 11.
+official: "deux allumettes"
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 174 174"><line x1="12" y1="16" x2="12" y2="38"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="16" y1="12" x2="38" y2="12"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="12" y1="46" x2="12" y2="68"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="12" y1="76" x2="12" y2="98"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="16" y1="102" x2="38" y2="102"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="46" y1="12" x2="68" y2="12"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="42" y1="46" x2="42" y2="68"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="46" y1="42" x2="68" y2="42"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="42" y1="76" x2="42" y2="98"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="42" y1="106" x2="42" y2="128"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="46" y1="102" x2="68" y2="102"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="46" y1="132" x2="68" y2="132"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="76" y1="12" x2="98" y2="12"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="76" y1="42" x2="98" y2="42"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="72" y1="76" x2="72" y2="98"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="76" y1="72" x2="98" y2="72"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="72" y1="106" x2="72" y2="128"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="76" y1="102" x2="98" y2="102"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="72" y1="136" x2="72" y2="158"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="76" y1="132" x2="98" y2="132"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="76" y1="162" x2="98" y2="162"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="102" y1="16" x2="102" y2="38"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="102" y1="46" x2="102" y2="68"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="106" y1="42" x2="128" y2="42"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="102" y1="76" x2="102" y2="98"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="106" y1="72" x2="128" y2="72"
+  stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="106" y1="132" x2="128"
+  y2="132" stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="106" y1="162"
+  x2="128" y2="162" stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="132"
+  y1="46" x2="132" y2="68" stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="132"
+  y1="76" x2="132" y2="98" stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="136"
+  y1="72" x2="158" y2="72" stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line x1="132"
+  y1="106" x2="132" y2="128" stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/><line
+  x1="136" y1="162" x2="158" y2="162" stroke="currentColor" fill="none" stroke-width="3.5"
+  stroke-linecap="round"/><line x1="162" y1="76" x2="162" y2="98" stroke="currentColor" fill="none" stroke-width="3.5"
+  stroke-linecap="round"/><line x1="162" y1="106" x2="162" y2="128" stroke="currentColor" fill="none"
+  stroke-width="3.5" stroke-linecap="round"/><line x1="162" y1="136" x2="162" y2="158" stroke="currentColor"
+  fill="none" stroke-width="3.5" stroke-linecap="round"/></svg>
+figure-alt: >-
+  Three squares made of matches, each side three matches long, overlapping diagonally: the second square is shifted
+  one match to the right and one match down from the first, and the third one match to the right and one down from the
+  second. 36 matches in all.

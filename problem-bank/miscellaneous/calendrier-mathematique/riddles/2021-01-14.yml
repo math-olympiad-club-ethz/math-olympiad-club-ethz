@@ -1,0 +1,14 @@
+date: 2021-01-14
+review: ai
+
+fr: >-
+  Toutes les longueurs des côtés d'un triangle isocèle sont des nombres entiers. Le périmètre de ce triangle
+  mesure 20 cm. Combien existe-t-il de possibilités pour les longueurs de ses côtés ?
+en: >-
+  The lengths of the sides of an isosceles triangle are all whole numbers. The perimeter of the triangle is 20 cm.
+  How many possibilities are there for the lengths of its sides?
+answer: "4: 6, 6, 8; 7, 7, 6; 8, 8, 4 and 9, 9, 2 (in cm)"
+why: >-
+  With equal sides a, the third side is 20 − 2a, which must be positive and shorter than 2a: 5 < a < 10, so a = 6,
+  7, 8 or 9.
+official: "4 possibilités."

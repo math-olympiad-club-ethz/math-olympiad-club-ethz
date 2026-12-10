@@ -1,0 +1,16 @@
+date: 2025-07, week 30
+review: ai
+
+fr: >-
+  On part de la mélodie do ré mi fa sol la. On passe à la mélodie suivante en permutant deux notes voisines,
+  c’est-à-dire en échangeant leurs places. On répète ce type de modifications d’étape en étape. Quel est le nombre
+  minimal d’étapes pour arriver à la mélodie fa do sol ré la mi ?
+en: >-
+  Start from the melody C D E F G A. Each step swaps two neighbouring notes, that is, exchanges their places, and the
+  steps are repeated. What is the smallest number of steps needed to reach the melody F C G D A E?
+answer: "6"
+why: >-
+  A swap of neighbours reverses the order of exactly one pair of notes, and six pairs must be reversed (F with C, D
+  and E; G with D and E; A with E). Six steps are enough: move F three places to the left, then E two places to the
+  right, then swap D and G.
+official: "Réponse : 6"

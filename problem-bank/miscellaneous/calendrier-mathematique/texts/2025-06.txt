@@ -1,0 +1,69 @@
+date: 2025-06
+review: ai
+
+LA MUSIQUE ALGORITHMIQUE
+
+Savez-vous qu’il est possible de créer une pièce musicale à partir d’un dé à six faces ? Il suffit
+d’attribuer une note à chaque face du dé et de laisser le hasard décider de la mélodie en lançant
+plusieurs fois le dé. Cette technique de composition, aussi appelée Musikalisches Würfelspiel (« jeu
+de dés musical » en allemand), est un exemple de musique algorithmique, car un ensemble de règles
+est utilisé de façon systématique pour générer de la musique.
+
+Si le Musikalisches Würfelspiel fut utilisé en Europe au XVIIIe siècle, la musique algorithmique a
+été popularisée avec l’arrivée des ordinateurs. Dans les années 1960, les compositeurs ont commencé
+à utiliser l’informatique pour générer des séquences musicales, explorer des structures harmoniques
+complexes et transcender les limites de la notation traditionnelle. Certains artistes ont adopté
+d’autres approches algorithmiques, comme le déphasage. Cette technique de composition musicale
+consiste à décaler temporellement deux motifs musicaux identiques pour voir émerger des structures
+complexes. Steve Reich a employé ce procédé dans de nombreuses œuvres de musique répétitive comme
+Clapping Music ou Music for 18 Musicians.
+
+L’essor des logiciels de composition assistée par ordinateur a permis aux artistes de manipuler des
+paramètres musicaux avec une précision inégalée. Des compositeurs de musique électronique comme
+Aphex Twin ont intégré des algorithmes dans leur processus créatif, en particulier les algorithmes
+génétiques. Ces artistes explorent alors la frontière entre la machine et la créativité humaine, en
+remettant en question les notions traditionnelles de composition musicale.
+
+La musique algorithmique a été employée dans de nombreux genres musicaux très différents. Par
+exemple, le groupe de métal Meshuggah a développé des règles musicales très précises permettant de
+générer des motifs rythmiques complexes. Il a aussi créé des motifs mélodiques très élaborés à
+partir d’éléments simples en utilisant l’isorythmie, un autre procédé algorithmique.
+
+La musique algorithmique, de ses modestes débuts en tant que jeu de dés musical jusqu’aux
+explorations avant-gardistes, incarne la fusion entre la créativité humaine et le potentiel des
+algorithmes. Cette évolution constante révèle un paysage musical dynamique où les frontières entre
+composition traditionnelle et innovation algorithmique s’estompent, laissant place à une exploration
+infinie de nouvelles possibilités sonores.
+
+---
+
+Algorithmic music
+
+Did you know that a piece of music can be created with a six-sided die? It is enough to give each
+face of the die a note and to let chance decide the melody by throwing the die several times. This
+technique of composition, also called Musikalisches Würfelspiel (“musical dice game” in German), is
+an example of algorithmic music, because a set of rules is used systematically to generate music.
+
+While the Musikalisches Würfelspiel was used in Europe in the 18th century, algorithmic music was
+popularised by the arrival of computers. In the 1960s, composers began to use computers to generate
+musical sequences, explore complex harmonic structures and go beyond the limits of traditional
+notation. Some artists adopted other algorithmic approaches, such as phasing. This technique of
+composition consists in shifting two identical musical patterns in time so as to watch complex
+structures emerge. Steve Reich used this process in many works of minimalist music, such as Clapping
+Music or Music for 18 Musicians.
+
+The rise of computer-assisted composition software allowed artists to handle musical parameters with
+unequalled precision. Composers of electronic music such as Aphex Twin built algorithms into their
+creative process, genetic algorithms in particular. These artists thus explore the border between
+the machine and human creativity, calling into question the traditional notions of musical
+composition.
+
+Algorithmic music has been used in many very different musical genres. For example, the metal band
+Meshuggah developed very precise musical rules for generating complex rhythmic patterns. It also
+created very elaborate melodic patterns from simple elements by using isorhythm, another algorithmic
+process.
+
+Algorithmic music, from its modest beginnings as a musical dice game to avant-garde explorations,
+embodies the fusion of human creativity and the potential of algorithms. This constant evolution
+reveals a dynamic musical landscape in which the borders between traditional composition and
+algorithmic innovation fade, making way for an endless exploration of new possibilities of sound.

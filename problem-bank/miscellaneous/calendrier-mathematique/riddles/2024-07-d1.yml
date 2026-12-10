@@ -1,0 +1,22 @@
+date: 2024-07, week 31
+review: ai
+
+fr: >-
+  Anna et Marine vident une boîte de 1001 bonbons. À tour de rôle, elles doivent prendre entre 1 et 101 bonbons ; Anna
+  doit en prendre une quantité sous la forme 3k ou 3k + 2, avec k entier ; Marine doit en prendre une quantité 3k ou
+  3k + 1. Celle qui perd est celle qui, à son tour de jeu, ne peut plus prendre de bonbons suivant la règle. Si Anna
+  commence, comment peut-elle gagner ?
+en: >-
+  Anna and Marine are emptying a box of 1001 sweets. Taking turns, each must take between 1 and 101 sweets; Anna must
+  take a number of the form 3k or 3k + 2, with k a whole number, and Marine a number of the form 3k or 3k + 1. The
+  loser is the one who, when her turn comes, cannot take sweets by the rule. If Anna starts, how can she win?
+answer: >-
+  Take 83 sweets, then each time take 102 minus what Marine has just taken, so that Marine always faces a multiple of
+  102
+why: >-
+  If Marine takes m sweets (3k or 3k + 1, between 1 and 101), Anna can take 102 − m, which is 3k or 3k + 2 and between
+  1 and 101. Since 1001 = 9 × 102 + 83 and 83 = 3 × 27 + 2, her first move leaves 918, and in the end Marine faces 0
+  sweets and loses.
+official: >-
+  Une stratégie gagnante pour Anna est de prendre 83 bonbons au premier tour puis, à chaque coup, de laisser à Marine
+  un multiple de 102 bonbons.

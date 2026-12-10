@@ -1,0 +1,7 @@
+date: 2026-10-29
+review: ai
+
+fr: "L’opération ⋄ est définie par a ⋄ b = a^{2} + 3^{b}. Combien vaut (2 ⋄ 0) ⋄ (0 ⋄ 1) ?"
+en: "The operation ⋄ is defined by a ⋄ b = a^{2} + 3^{b}. What is (2 ⋄ 0) ⋄ (0 ⋄ 1)?"
+answer: "52"
+why: "2 ⋄ 0 = 4 + 1 = 5 and 0 ⋄ 1 = 0 + 3 = 3, so the result is 5 ⋄ 3 = 25 + 27 = 52."

@@ -1,0 +1,16 @@
+date: 2022-06, week 25
+review: ai
+
+fr: >-
+  Nous disposons de cinq caisses de 72 bananes. Une des caisses contient un certain nombre de bananes très
+  radioactives. On sait que si l’on choisit au hasard deux caisses et une banane dans chaque caisse, la probabilité
+  d’avoir une banane très radioactive est de 5 %. Combien de bananes très radioactives y a-t-il au total ?
+en: >-
+  We have five crates of 72 bananas. One of the crates contains a certain number of very radioactive bananas. If two
+  crates are chosen at random and one banana is taken from each, the probability of getting a very radioactive banana
+  is 5%. How many very radioactive bananas are there in all?
+answer: "9"
+why: >-
+  The crate with the radioactive bananas is among the two chosen with probability 4/10 (4 of the 10 pairs of crates
+  contain it). If it holds x of them, 4/10 × x/72 = 5/100, so x = 9.
+official: "neuf bananes."

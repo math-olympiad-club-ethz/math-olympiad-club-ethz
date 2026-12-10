@@ -1,0 +1,14 @@
+date: 2025-06-20
+review: ai
+
+fr: >-
+  Si la fée rouge exauçait six souhaits de plus que la fée verte, ces fées réaliseraient à elles deux 34 souhaits.
+  Cependant, la fée rouge exauce six souhaits de moins que la fée verte. Combien de souhaits la fée rouge
+  exauce-t-elle ?
+en: >-
+  If the red fairy granted six more wishes than the green fairy, the two fairies together would grant 34 wishes. In
+  fact, the red fairy grants six fewer wishes than the green fairy. How many wishes does the red fairy grant?
+answer: "8"
+why: >-
+  If the green fairy grants g wishes, the first case gives g + (g + 6) = 34, so g = 14. The red fairy in fact grants
+  14 − 6 = 8.

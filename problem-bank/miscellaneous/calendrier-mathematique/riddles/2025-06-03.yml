@@ -1,0 +1,37 @@
+date: 2025-06-03
+review: ai
+
+fr: "Si la droite (PT) est la tangente au cercle au point A, quelles sont les mesures des angles x et y ?"
+en: "The line PT is tangent to the circle at the point A. What are the sizes of the angles x and y?"
+answer: "x = 56° and y = 49°"
+why: >-
+  The angle between a tangent and a chord equals the inscribed angle on the other side of the chord. So x, between the
+  tangent and AB, equals the angle ACB = 56°, and the 49° between the tangent and AC equals the angle ABC, which is y.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206.08 160.24"><circle cx="103.09" cy="72.25" r="66.67"
+  fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="27.34" y1="138.92" x2="179" y2="138.92"
+  stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M103.09 138.92 L145.31 20.65 L37.64 84.95
+  Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M116.62 138.92 A13.54
+  13.54 0 0 0 107.64 126.17" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M131.5 28.89 A16.08 16.08
+  0 0 0 139.9 35.79" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M53.67 75.37 A18.67 18.67 0 0 1
+  52.04 96.83" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M82.2 121.7 A27.07 27.07 0 0 0 76.02
+  138.92" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="27.34" cy="138.92" r="3.36"
+  fill="currentColor" stroke="none"/><circle cx="179" cy="138.92" r="3.36" fill="currentColor" stroke="none"/><text
+  x="102.2" y="148.52" font-size="14" font-style="italic" text-anchor="middle" dominant-baseline="central"
+  fill="currentColor" stroke="none">A</text><text x="11" y="138.92" font-size="14" font-style="italic"
+  text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">P</text><text x="155.72" y="11.6"
+  font-size="14" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">B</text><text x="24.92" y="84.8" font-size="14" font-style="italic" text-anchor="middle"
+  dominant-baseline="central" fill="currentColor" stroke="none">C</text><text x="195.32" y="138.92" font-size="14"
+  font-style="italic" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">T</text><text
+  x="121.64" y="122.6" font-size="14" font-style="italic" text-anchor="middle" dominant-baseline="central"
+  fill="currentColor" stroke="none">x</text><text x="127.16" y="47" font-size="14" font-style="italic"
+  text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">y</text><text x="75.44" y="84.8"
+  font-size="14" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none">56°</text><text
+  x="45.32" y="128.12" font-size="14" text-anchor="middle" dominant-baseline="central" fill="currentColor"
+  stroke="none">49°</text></svg>
+figure-alt: >-
+  A circle, and a horizontal line PT that touches it at its lowest point A (P on the left and T on the right, both
+  marked by dots). The triangle ABC is inscribed in the circle: B high up on the right, C on the left, a little below
+  the middle. The angle at C between CB and CA is marked 56°; the angle at A between AP and AC is marked 49°; the
+  angle at A between AB and AT is marked x; the angle at B between BC and BA is marked y.

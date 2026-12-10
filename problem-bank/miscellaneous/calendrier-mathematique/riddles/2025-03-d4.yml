@@ -1,0 +1,29 @@
+date: 2025-03, week 10
+review: ai
+
+fr: >-
+  Deux triangles de mêmes dimensions se superposent et forment six petits triangles. Chaque nombre inscrit à
+  l’intérieur indique son aire. Combien vaut x ?
+en: >-
+  Two triangles of the same size overlap and form six small triangles. The number inside each one gives its area. What
+  is x?
+answer: "5"
+why: >-
+  Each large triangle is the central hexagon plus three small triangles: one has the triangles 2, 2 and 4, the other
+  x, 2 and 1. The two large triangles have the same area, so x + 3 = 8 and x = 5.
+official: "La réponse est 5."
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 214"><polygon points="131,10 27,170 292,170" fill="none"
+  stroke="currentColor" stroke-width="1.5"/><polygon points="17,36 277,72 95,207" fill="none" stroke="currentColor"
+  stroke-width="1.5"/><text x="134" y="34" font-size="19" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">2</text><text x="58" y="66" font-size="19" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="middle" dominant-baseline="central">x</text><text x="230" y="92" font-size="19"
+  fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">2</text><text x="56" y="156"
+  font-size="19" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">2</text><text
+  x="221" y="152" font-size="19" fill="currentColor" stroke="none" text-anchor="middle"
+  dominant-baseline="central">4</text><text x="102" y="190" font-size="19" fill="currentColor" stroke="none"
+  text-anchor="middle" dominant-baseline="central">1</text></svg>
+figure-alt: >-
+  Two equal triangles overlap like a slanted star: their overlap is a hexagon, and six small triangles stick out. One
+  large triangle points up, with its tip marked 2 at the top, its bottom left corner 2 and its bottom right corner 4;
+  the other points down to the bottom, with its left corner x, its right corner 2 and its bottom tip 1.

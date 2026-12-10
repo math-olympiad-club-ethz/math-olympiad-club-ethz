@@ -1,0 +1,14 @@
+date: 2026-08, week 35
+review: ai
+
+fr: >-
+  Au basket, il est possible de marquer 1, 2 ou 3 points par panier. Lors d’une partie, une équipe a marqué 80 points
+  en 50 paniers. Quel est le nombre maximal de paniers ayant rapporté 3 points ?
+en: >-
+  In basketball, a basket can score 1, 2 or 3 points. In one game, a team scored 80 points with 50 baskets. What is
+  the largest possible number of 3-point baskets?
+answer: "15"
+why: >-
+  Each basket scores at least 1 point, so the points beyond 1 a basket add up to 80 − 50 = 30, two for each 3-pointer:
+  there are at most 15 of them. And 15 three-pointers with 35 one-pointers make 50 baskets and 45 + 35 = 80 points.
+official: "15."

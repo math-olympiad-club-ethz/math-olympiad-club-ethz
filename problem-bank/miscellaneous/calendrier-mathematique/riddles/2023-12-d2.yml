@@ -1,0 +1,15 @@
+date: 2023-12, week 52
+review: ai
+
+fr: >-
+  Les nacelles de la grande roue de Paris sont espacées de manière régulière et portent les numéros 1, 2, 3, ... Au
+  moment où la nacelle numérotée 25 est au point le plus bas, la nacelle numérotée 8 est au point le plus haut.
+  Combien la grande roue comporte-t-elle de nacelles?
+en: >-
+  The gondolas of the big wheel in Paris are evenly spaced and numbered 1, 2, 3, ... When gondola 25 is at the lowest
+  point, gondola 8 is at the highest. How many gondolas does the wheel have?
+answer: "34"
+why: >-
+  Between gondolas 8 and 25 there are 16 gondolas on one side, and since the two are diametrically opposite there are
+  16 on the other side too: 16 + 16 + 2 = 34.
+official: "34 nacelles."

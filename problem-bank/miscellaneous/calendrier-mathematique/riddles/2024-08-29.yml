@@ -1,0 +1,34 @@
+date: 2024-08-29
+review: ai
+
+fr: >-
+  Les rayons [AO] et [OB] sont perpendiculaires, (MN) est parallèle à (AB), MP = √(56) cm et PN = 12 cm. Combien
+  mesure le rayon du cercle ?
+en: >-
+  The radii [AO] and [OB] are perpendicular, (MN) is parallel to (AB), MP = √(56) cm and PN = 12 cm. What is the
+  radius of the circle?
+answer: "10 cm"
+why: >-
+  Let C be the midpoint of the chord [MN], so that (OC) is perpendicular to (MN). As (MN) is parallel to (AB), it
+  makes an angle of 45° with (OA), so the triangle OCP is right-angled and isosceles: OC = CP = (PN − MP)/2, while CM
+  = (MP + PN)/2. Hence the radius squared is OC^{2} + CM^{2} = ((12 − √(56))/2)^{2} + ((12 + √(56))/2)^{2} = (144 +
+  56)/2 = 100, and the radius is 10 cm.
+figure: >-
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 200"><circle cx="100" cy="105" r="85.5"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polygon points="100,105 100,19.5 185.5,105"
+  stroke="currentColor" fill="none" stroke-width="1.5"/><polyline points="111.5,105 111.5,93.5 100,93.5"
+  stroke="currentColor" fill="none" stroke-width="1"/><line x1="73.0" y1="23.8" x2="181.2" y2="132.0"
+  stroke="currentColor" stroke-width="1.5"/><text x="70" y="19.8" font-size="14" font-style="italic"
+  fill="currentColor" stroke="none" text-anchor="end">M</text><text x="103" y="14.5" font-size="14"
+  font-style="italic" fill="currentColor" stroke="none" text-anchor="start">A</text><text x="94" y="55.8"
+  font-size="14" font-style="italic" fill="currentColor" stroke="none" text-anchor="end">P</text><text x="94" y="122"
+  font-size="14" font-style="italic" fill="currentColor" stroke="none" text-anchor="end">O</text><text x="154.2"
+  y="123" font-size="14" font-style="italic" fill="currentColor" stroke="none" text-anchor="middle">Q</text><text
+  x="189.5" y="107" font-size="14" font-style="italic" fill="currentColor" stroke="none"
+  text-anchor="start">B</text><text x="185.2" y="144" font-size="14" font-style="italic" fill="currentColor"
+  stroke="none" text-anchor="start">N</text></svg>
+figure-alt: >-
+  A circle with centre O. The radius [OA] goes straight up and the radius [OB] straight to the right, with a
+  right-angle mark at O, and the chord [AB] is drawn. A second chord [MN], parallel to [AB], runs from M, on the
+  circle a little to the left of A, down to N, on the circle a little below B; it crosses [OA] at P and [OB] at Q. No
+  length is written on the drawing.

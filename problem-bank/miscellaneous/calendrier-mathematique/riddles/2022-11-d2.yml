@@ -1,0 +1,16 @@
+date: 2022-11, week 45
+review: ai
+
+fr: >-
+  Six musiciens participent à un festival. Pour chaque concert, quelques-uns d’entre eux jouent et les autres sont
+  spectateurs. Quel est le nombre minimal de concerts qu’ils doivent faire pour que chaque musicien ait écouté tous
+  les autres ?
+en: >-
+  Six musicians take part in a festival. At each concert, some of them play and the others listen. What is the
+  smallest number of concerts needed for every musician to have heard all the others?
+answer: "4"
+why: >-
+  Each musician must hear each of the other five, 30 (listener, player) pairs, and a concert with k players and 6 − k
+  listeners covers k(6 − k) ≤ 9 of them, so 3 concerts are not enough. Four work: with musicians A to F, the players
+  can be ABC, AEF, BDF and CDE.
+official: "Quatre concerts."
