@@ -978,7 +978,7 @@ try {
   const noViewer = await page.evaluate(() => navigator.pdfViewerEnabled === false);
   check(!noViewer || ((await page.locator('#bank-output iframe').count()) === 0 && (await page.locator('#bank-out-problems a', { hasText: 'Open PDF' }).count()) === 1),
     'no built-in PDF viewer: no PDF frame, an "Open PDF" and a "Download PDF" link instead');
-  const pdfBytes = (v) => page.evaluate(async (v) => Array.from(new Uint8Array(await (await fetch(document.querySelector(`#bank-out-${v} a[download$=".pdf"]`).href)).arrayBuffer())), v);
+  const pdfBytes = (v) => page.evaluate(v => Array.from(new Uint8Array(window.bank.output[v].pdf)), v);       // the one not on the screen too
   const askSolutions = async () => {
     await page.focus('#bank-make-solutions'); await page.keyboard.press('Enter');
     await waitPdf('solutions');
@@ -987,6 +987,22 @@ try {
   await askSolutions();
   await page.waitForFunction(() => document.activeElement && document.activeElement.closest('#bank-out-solutions'), null, { timeout: 5000 }).catch(() => {});
   check(await page.evaluate(() => !!(document.activeElement && document.activeElement.closest('#bank-out-solutions'))), 'the solutions PDF ready: focus moves to it');
+  // one PDF on the screen at a time: the solutions take the problem set's place, and each is offered back without a new compile
+  const onScreen = () => page.evaluate(() => ({ frames: document.querySelectorAll('#bank-output iframe').length, pdfs: [...document.querySelectorAll('#bank-output .card')].filter(c => c.querySelector('a[download$=".pdf"]')).map(c => c.id).join('+'),
+    offer: (document.querySelector('#bank-show-problems, #bank-make-solutions') || {}).textContent }));
+  const s1 = await onScreen();
+  check(s1.pdfs === 'bank-out-solutions' && s1.frames <= 1 && s1.offer === 'Show the problem set',
+    `the solutions PDF built: it alone is on the screen, the problem set offered above it (${s1.pdfs}, "${s1.offer}")`);
+  await page.evaluate(() => { window.bank.output.solutions.seen = true; });           // the same result object, or a new compile
+  await page.click('#bank-show-problems');
+  const s2 = await onScreen();
+  check(s2.pdfs === 'bank-out-problems' && s2.frames <= 1 && s2.offer === 'Show the PDF with the solutions' && await page.evaluate(() => document.activeElement && document.activeElement.closest('#bank-out-problems') !== null),
+    `"Show the problem set": the problem set alone, the solutions offered under it (${s2.pdfs}, "${s2.offer}")`);
+  await page.click('#bank-make-solutions');
+  const s3 = await onScreen();
+  check(s3.pdfs === 'bank-out-solutions' && await page.evaluate(() => window.bank.output.solutions.seen === true),
+    '"Show the PDF with the solutions": back at once, nothing compiled again');
+  await page.click('#bank-show-problems');
   const out = await page.evaluate(() => {
     const o = window.bank.output;
     return { p: { ids: o.problems.ids, tex: o.problems.mainTex }, s: { ids: o.solutions.ids, tex: o.solutions.mainTex } };

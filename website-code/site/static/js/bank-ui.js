@@ -743,8 +743,7 @@ function renderSelectionState() {
   create.disabled = n === 0;
   create.classList.toggle('disabled', state.busy && n > 0);
   if (state.busy && n > 0) create.setAttribute('aria-disabled', 'true'); else create.removeAttribute('aria-disabled');
-  const makeSolutions = $('bank-make-solutions');
-  if (makeSolutions) makeSolutions.disabled = state.busy;
+  for (const b of [$('bank-make-solutions'), $('bank-show-problems')]) if (b) b.disabled = state.busy;
   // PDF order keeps its place beside Create PDF; while a PDF is made, Cancel has that place
   const order = $('bank-order-btn');
   order.textContent = state.order ? 'PDF order: yours' : 'PDF order';
@@ -1027,6 +1026,7 @@ function startDrag(e, li) {
 
 /* ------------------------------------------------------------------ Create → the problems PDF, solutions on demand */
 const output = { problems: null, solutions: null };
+let shownPdf = 'problems';      // which of the two is on the screen (showPdf)
 let preambleText = null;
 let preambleReady = Promise.resolve();            // needed only for the .tex link: the PDF does not wait for it to start
 const preambleOrTimeout = () => Promise.race([preambleReady, new Promise(r => setTimeout(r, 1500))]);    // nor for long to show
@@ -1066,6 +1066,7 @@ function renderOutput(variant, res, err, idsForName) {
   dropUrls(card);
   const mk = (bytes, type) => { const u = URL.createObjectURL(new Blob([bytes], { type })); card._urls.push(u); return u; };
   const ids = res ? res.ids : idsForName;
+  if (res && res.pdf) shownPdf = variant;
   const actions = res && res.pdf ? pdfLinks(mk(res.pdf, 'application/pdf'), texFilename(ids, variant, '.pdf')) : el('div', { class: 'bank-out-actions' });
   const tex = res ? res.mainTex : err && err.mainTex;
   if (tex) {
@@ -1096,7 +1097,7 @@ function clearOutput(variant) {
   };
   drop('solutions');
   if (variant === 'problems') { drop('problems'); lastCreate = null; $('bank-output').hidden = true; }
-  else if (lastCreate) renderSolutionsOffer();
+  else if (lastCreate) showPdf('problems');
   const back = variant === 'problems' ? $('bank-create') : $('bank-make-solutions');
   if (inside || lost()) (back && !back.disabled ? back : $('bank-search')).focus({ preventScroll: true });
 }
@@ -1120,14 +1121,38 @@ async function onResetEngine() {
 }
 
 /* The solutions PDF is never built by itself: it is offered here, for exactly the problems of the PDF above,
-   so a projected or shared problem set can never give the solutions away by accident. */
+   so a projected or shared problem set can never give the solutions away by accident.  Built, it is offered here
+   again while the problem set is shown: one PDF on the screen at a time. */
 function renderSolutionsOffer() {
   const card = $('bank-out-solutions');
   card.hidden = false;
-  card.querySelector('.bank-out-x').hidden = true;      // an offer, not a PDF: nothing to clear
+  card.querySelector('.bank-out-x').hidden = !output.solutions;      // only an offer to build: nothing to clear
+  dropUrls(card);
+  card.querySelector('.bank-out-body').replaceChildren(output.solutions
+    ? el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary', id: 'bank-make-solutions', onclick: () => switchPdf('solutions') }, 'Show the PDF with the solutions')
+    : el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary', id: 'bank-make-solutions', onclick: onCreateSolutions }, 'Build the PDF with the solutions'));
+}
+
+/* While the solutions are shown, the problem set is offered in its card; its × still clears it with its solutions. */
+function renderProblemsOffer() {
+  const card = $('bank-out-problems');
+  card.hidden = false;
+  card.querySelector('.bank-out-x').hidden = false;
   dropUrls(card);
   card.querySelector('.bank-out-body').replaceChildren(
-    el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary', id: 'bank-make-solutions', onclick: onCreateSolutions }, 'Build the PDF with the solutions'));
+    el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary', id: 'bank-show-problems', onclick: () => switchPdf('problems') }, 'Show the problem set'));
+}
+
+/* One PDF on the screen at a time, the problem set or the PDF with its solutions: the other is offered in its card. */
+function showPdf(variant) {
+  if (variant === 'solutions' && output.solutions) { renderOutput('solutions', output.solutions, null, lastCreate.ids); renderProblemsOffer(); }
+  else { renderOutput('problems', output.problems, null, lastCreate.ids); renderSolutionsOffer(); }
+}
+
+function switchPdf(variant) {
+  if (state.busy || !lastCreate) return;
+  showPdf(variant);
+  focusOutput(variant);
 }
 
 /* Resolves 'ok', 'cancelled' or 'failed'. */
@@ -1164,7 +1189,7 @@ async function onCreate() {
   renderSelectionState();
   const ids = pdfOrder();
   const showMethods = state.filters.showMethods && state.filters.methodsInPdf;     // shown on screen is not printed: a switch of its own
-  const before = { problems: output.problems, solutions: output.solutions, lastCreate };
+  const before = { problems: output.problems, solutions: output.solutions, lastCreate, shown: shownPdf };
   output.solutions = null;
   lastCreate = null;
   $('bank-output').hidden = false;
@@ -1192,8 +1217,7 @@ async function onCreate() {
       setStatus('Cancelled.');
       if (before.problems && before.lastCreate) {
         output.problems = before.problems; output.solutions = before.solutions; lastCreate = before.lastCreate;
-        renderOutput('problems', before.problems, null, lastCreate.ids);
-        if (before.solutions) renderOutput('solutions', before.solutions, null, lastCreate.ids); else renderSolutionsOffer();
+        showPdf(before.shown);
       } else {
         $('bank-out-problems').hidden = true;
         $('bank-output').hidden = true;
@@ -1237,7 +1261,7 @@ async function onCreateSolutions() {
   let done = 'failed';
   try {
     done = await compileInto('solutions', ids, showMethods, 'The PDF with the solutions is ready.', mine.signal);
-    if (done === 'cancelled') renderSolutionsOffer();
+    if (done === 'ok') renderProblemsOffer(); else if (done === 'cancelled') renderSolutionsOffer();
   } finally {
     job = null;
     state.busy = false;
