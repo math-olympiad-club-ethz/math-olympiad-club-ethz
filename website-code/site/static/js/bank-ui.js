@@ -7,7 +7,7 @@ const V = new URL(import.meta.url).search;
 const [S, C, F, D] = await Promise.all([import(`./bank-search.js${V}`), import(`./bank-compile.js${V}`), import(`./tree-fold.js${V}`),
   import(`./bank-page.js${V}`)]);
 
-const { $, el, SHEET_PT, pxPerPt, PIXELS, magnified, freeCanvases } = D;
+const { $, el, SHEET_PT, pxPerPt, PIXELS, magnified, freeCanvases, pdfLinks, lost } = D;
 
 /* ------------------------------------------------------------------ state */
 const data = JSON.parse($('bank-data').textContent);
@@ -328,7 +328,6 @@ const FILTERS = [
 ].filter(Boolean);
 
 /* The focus fell with what had it (a button gone, hidden or disabled). */
-const lost = () => !document.activeElement || document.activeElement === document.body;
 function focusFilter(key, cross = false) {
   const e = document.querySelector(`.bank-filter-${cross ? 'x' : 'word'}[data-filter="${key}"]`) || document.querySelector(`.bank-filter-word[data-filter="${key}"]`);
   if (e) e.focus({ preventScroll: true });
@@ -577,13 +576,6 @@ async function showStatement(mine, p, first) {
   await morph(mine.panel, () => mine.panel.replaceChildren(body));
   for (const c of old) { c.width = 0; c.height = 0; }
   if (first && preview === mine) mine.panel.scrollIntoView({ behavior: smooth(), block: 'nearest' });
-}
-
-/* Open PDF and Download always; the PDF itself in the page only where the browser has a PDF viewer. */
-function pdfLinks(url, filename) {
-  return el('div', { class: 'bank-out-actions' },
-    el('a', { class: 'btn btn-sm btn-outline-primary', href: url, target: '_blank', rel: 'noopener', text: 'Open PDF' }),
-    el('a', { class: 'btn btn-sm btn-outline-primary', href: url, download: filename, text: 'Download PDF' }));
 }
 
 async function togglePreview(p, row, btn) {
@@ -1086,7 +1078,7 @@ function renderOutput(variant, res, err, idsForName) {
     body.append(el('div', { class: 'small text-muted', text: `${ids.length} problem${ids.length === 1 ? '' : 's'}${res.pages ? `, ${res.pages} page${res.pages === 1 ? '' : 's'}` : ''}` }));
     if (inlinePdf) body.append(el('iframe', { class: 'bank-pdf', src: card._urls[0], 'aria-label': `${variant} PDF` }));
   } else if (err) {
-    body.append(el('div', { class: 'alert alert-danger small mb-0', role: 'alert' }, el('strong', { text: 'Could not build this PDF. ' }), err.message, resetLink(err)));
+    body.append(D.failureBox(err.message, resetLink(err)));
   }
 }
 
@@ -1109,12 +1101,7 @@ function clearOutput(variant) {
   if (inside || lost()) (back && !back.disabled ? back : $('bank-search')).focus({ preventScroll: true });
 }
 
-/* After an engine or compile failure: start again from a fresh download of the engine (not for a cancel, nor when
-   the page itself is out of date, nor when the problem texts did not download). */
-function resetLink(err) {
-  if (err && (err.name === 'AbortError' || err.name === 'StaleError' || err.noReset)) return null;
-  return el('button', { type: 'button', class: 'btn btn-link btn-sm bank-reset-engine', onclick: onResetEngine }, 'Reset the LaTeX engine');
-}
+const resetLink = err => D.resetButton(err, onResetEngine);
 
 async function onResetEngine() {
   if (state.busy) return;

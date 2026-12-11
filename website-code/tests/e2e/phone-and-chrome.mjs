@@ -502,24 +502,42 @@ try {
       first: !!(document.querySelector('.events').compareDocumentPosition(document.querySelector('.carousel')) & Node.DOCUMENT_POSITION_FOLLOWING) }));
     check(own.names.includes('Combinatorics Cup') && own.first && own.links === 0 && own.buttons.every(b => b === 'Paper' || b === 'Paper+Solutions'),
       `the club's own competitions come first, each with its paper to make, and its solutions when some are shown (${own.names.map((n, i) => `${n}: ${own.buttons[i]}`).join(' | ')})`);
+    // the PDF is shown in a card as on the Problems page: its title, its ×, the problems and pages, the paper on top
+    const CARD = v => `.event .event-out > .card[data-variant="${v}"]`;
+    const shown = () => p.evaluate(() => [...document.querySelectorAll('.event .event-out > .card')].filter(c => !c.hidden).map(c => c.dataset.variant).join('+'));
+    await p.click('.event .event-make[data-variant="paper"]');                  // a fresh visit: the engine is downloaded, there is time to cancel
+    await p.waitForSelector('.event .event-cancel:not([hidden])');
+    const making = await p.evaluate(() => ({ body: document.querySelector('.event .event-out > .card[data-variant="paper"] .bank-out-body').textContent,
+      x: document.querySelector('.event .event-out > .card[data-variant="paper"] .bank-out-x').hidden, made: [...document.querySelectorAll('.event .event-make')].every(b => b.disabled) }));
+    await p.click('.event .event-cancel');
+    await p.waitForFunction(() => document.querySelector('.event .event-status').textContent === 'Cancelled.');
+    const cancelled = await p.evaluate(() => ({ cancel: document.querySelector('.event .event-cancel').hidden, made: [...document.querySelectorAll('.event .event-make')].some(b => b.disabled) }));
+    check(making.body === 'Compiling…' && making.x && making.made && cancelled.cancel && !cancelled.made && await shown() === '',
+      'while the paper is made its card says "Compiling…" and Cancel stands beside the buttons; Cancel stops it, says so, and takes the card away');
     const make = async variant => {
       await p.click(`.event .event-make[data-variant="${variant}"]`);
-      await p.waitForSelector(`.event-out[data-variant="${variant}"] a[download]`, { timeout: 180000 });
-      return p.evaluate(async () => {
-        const out = document.querySelector('.event-out'), a = out.querySelector('a[download]');
+      await p.waitForSelector(`${CARD(variant)} a[download]`, { timeout: 180000 });
+      return p.evaluate(async sel => {
+        const card = document.querySelector(sel), a = card.querySelector('a[download]');
         const bytes = new Uint8Array(await (await fetch(a.href)).arrayBuffer());
-        return { name: a.download, head: String.fromCharCode(...bytes.slice(0, 5)), bytes: bytes.length, open: out.querySelector('a[target="_blank"]').textContent,
-          status: document.querySelector('.event-status').textContent, pressed: document.querySelector('.event-make[aria-pressed="true"]').textContent,
-          wide: document.documentElement.scrollWidth - document.documentElement.clientWidth };
-      });
+        return { name: a.download, head: String.fromCharCode(...bytes.slice(0, 5)), bytes: bytes.length, open: card.querySelector('a[target="_blank"]').textContent,
+          title: card.querySelector('.card-header').firstChild.textContent, x: !card.querySelector('.bank-out-x').hidden, count: card.querySelector('.bank-out-body > .small').textContent,
+          status: document.querySelector('.event-status').textContent, wide: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      }, CARD(variant));
     };
     const paper = await make('paper');
-    check(paper.head === '%PDF-' && paper.bytes > 20000 && paper.name === '2026-12-09-combinatorics-cup.pdf' && paper.open === 'Open PDF' && paper.status === '' && paper.pressed === 'Paper' && paper.wide <= 0,
-      `a click on "Paper" makes the paper in the browser and shows it under the competition, with Open PDF and Download PDF (${paper.name}, ${paper.bytes} bytes)`);
+    check(paper.head === '%PDF-' && paper.bytes > 20000 && paper.name === '2026-12-09-combinatorics-cup.pdf' && paper.open === 'Open PDF' && paper.status === '' && paper.wide <= 0
+      && paper.title === 'Paper' && paper.x && /^5 problems(, \d+ pages?)?$/.test(paper.count),
+      `a click on "Paper" makes the paper in the browser and shows it in its card, with its ×, Open PDF and Download PDF (${paper.name}, ${paper.bytes} bytes, ${paper.count})`);
     if (own.buttons[own.names.indexOf('Combinatorics Cup')] === 'Paper+Solutions') {
       const solutions = await make('solutions');
-      check(solutions.head === '%PDF-' && solutions.bytes > paper.bytes && solutions.name === '2026-12-09-combinatorics-cup-solutions.pdf' && solutions.pressed === 'Solutions',
-        `and a click on "Solutions" the paper with its solutions, in its place (${solutions.name}, ${solutions.bytes} bytes)`);
+      const above = await p.evaluate(([a, b]) => document.querySelector(a).getBoundingClientRect().bottom <= document.querySelector(b).getBoundingClientRect().top, [CARD('paper'), CARD('solutions')]);
+      check(solutions.head === '%PDF-' && solutions.bytes > paper.bytes && solutions.name === '2026-12-09-combinatorics-cup-solutions.pdf' && solutions.title === 'Paper with solutions'
+        && await shown() === 'paper+solutions' && above,
+        `and a click on "Solutions" the paper with its solutions, in a second card under the paper (${solutions.name}, ${solutions.bytes} bytes)`);
+      await p.click(`${CARD('paper')} .bank-out-x`);
+      const focus = await p.evaluate(() => document.activeElement && document.activeElement.dataset.variant);
+      check(await shown() === 'solutions' && focus === 'paper', `the paper's × takes its card away and leaves the other, the focus back on "Paper" (${await shown()}, focus ${focus})`);
     }
     await c.close();
   }

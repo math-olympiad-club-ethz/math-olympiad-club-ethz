@@ -1,26 +1,37 @@
 /* events.js: the Events page.  A competition's paper, or the paper with its solutions, is compiled in the browser when
-   asked for (bank-compile.js::compileDocument, which also keeps the PDF).  The build writes both documents to
-   static/competitions/<folder>.json (bank/competitions.py): {title, paper, solutions, files}. */
+   asked for (bank-compile.js::compileDocument, which also keeps the PDF) and shown in its card, as on the Problems
+   page: the paper on top, each with its ×, Cancel while it is made, the same messages.  The build writes both
+   documents to static/competitions/<folder>.json (bank/competitions.py): {title, paper, solutions, files}. */
 
 // the other modules are imported with this file's own ?v=<build>, as in bank-ui.js
 const V = new URL(import.meta.url).search;
 const [C, D] = await Promise.all([import(`./bank-compile.js${V}`), import(`./bank-page.js${V}`)]);
-const { el } = D;
+const { el, pdfLinks, failureBox, resetButton, lost } = D;
 const inlinePdf = navigator.pdfViewerEnabled !== false;     // no built-in PDF viewer (Chrome on Android): links, no frame
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+const NAMES = { paper: 'the paper', solutions: 'the paper with its solutions' };
 
 const list = document.querySelector('.events');
 const announce = document.getElementById('event-announce');
-let busy = null;              // the competition whose paper is being made: one at a time
+let busy = null;              // {event, job}: one PDF at a time on the page, as the engine makes one at a time
 let said = '';
 
 if (list) {
   C.expectBuild({ engine: list.dataset.engine || null });     // an engine of another deploy: "reload the page", not a PDF of mixed parts
-  C.onStatus(msg => { if (busy && msg && msg.text) setStatus(busy, msg.text); });
+  C.onStatus(msg => { if (busy && msg && msg.text) setStatus(busy.event, msg.text); });
   list.addEventListener('click', e => {
-    const button = e.target.closest && e.target.closest('.event-make');
-    if (button && !button.disabled) make(button.closest('.event'), button);
+    const t = e.target.closest ? e.target : null;
+    const event = t && t.closest('.event');
+    if (!event) return;
+    const make = t.closest('.event-make'), x = t.closest('.bank-out-x');
+    if (make && !make.disabled) build(event, make.dataset.variant);
+    else if (t.closest('.event-cancel') && busy && busy.job) busy.job.abort();
+    else if (x && !x.disabled) clear(event, x.closest('.card').dataset.variant);
   });
 }
+
+const card = (event, variant) => event.querySelector(`.event-out > .card[data-variant="${variant}"]`);
+const maker = (event, variant) => event.querySelector(`.event-make[data-variant="${variant}"]`);
 
 /* The line under the buttons is seen, not read out at each step (the engine's bytes move every 100 ms): a screen reader
    is told each new stage, or an error, once and with the numbers left out. */
@@ -31,6 +42,13 @@ function setStatus(event, text, kind = 'muted') {
   const stage = text.replace(/[\d.,]+\s*(\/\s*[\d.,]+)?\s*(MB|kB|B|%)?/g, '').replace(/\s+/g, ' ').trim();
   if (announce && stage && stage !== said) announce.textContent = stage;
   said = stage;
+}
+
+/* While a PDF is made: nothing else is made, no card is cleared, and Cancel stands beside the buttons of its event. */
+function setBusy(now) {
+  busy = now;
+  for (const b of list.querySelectorAll('.event-make, .bank-out-x')) b.disabled = !!now;
+  for (const b of list.querySelectorAll('.event-cancel')) b.hidden = !(now && now.job && b.closest('.event') === now.event);
 }
 
 /* What the build wrote for this competition, read once (again after a failure). */
@@ -44,42 +62,97 @@ function documents(event) {
   return event._documents;
 }
 
-async function make(event, button) {
+async function build(event, variant) {
   if (busy) return;
-  busy = event;
-  const variant = button.dataset.variant;                 // "paper" or "solutions"
-  const buttons = [...list.querySelectorAll('.event-make')];
-  for (const b of buttons) b.disabled = true;
-  setStatus(event, variant === 'solutions' ? 'Making the paper with its solutions…' : 'Making the paper…');
+  const job = new AbortController();
+  setBusy({ event, job });
+  const c = card(event, variant), body = c.querySelector('.bank-out-body'), x = c.querySelector('.bank-out-x');
+  const before = { nodes: [...body.childNodes], hidden: c.hidden, x: x.hidden };      // what a cancel puts back
+  c.hidden = false;
+  x.hidden = true;
+  body.replaceChildren(el('div', { class: 'small text-muted', text: 'Compiling…' }));
+  c.scrollIntoView({ behavior: smooth(), block: 'nearest' });
+  setStatus(event, `Compiling ${NAMES[variant]}…`);
   try {
     const data = await documents(event);
-    if (!data || typeof data[variant] !== 'string') throw new Error('This page was updated. Reload it.');     // the page says more than the data: another deploy
-    const res = await C.compileDocument(data[variant], data.files || {}, { label: data.title || '' });
-    show(event, button, variant, res);
+    if (job.signal.aborted) throw Object.assign(new Error('Cancelled.'), { name: 'AbortError' });
+    if (!data || typeof data[variant] !== 'string') throw C.staleError();     // the page says more than the data: another deploy
+    const res = await C.compileDocument(data[variant], data.files || {}, { label: data.title || '', signal: job.signal });
+    show(event, variant, res);
     setStatus(event, '');
-    if (announce) announce.textContent = variant === 'solutions' ? 'The paper with its solutions is shown.' : 'The paper is shown.';
+    if (announce) announce.textContent = variant === 'solutions' ? 'The paper with its solutions is ready.' : 'The paper is ready.';
   } catch (err) {
-    console.error(err);
-    setStatus(event, 'Could not make this PDF. ' + (((err && err.message) || String(err)).split('\n')[0]), 'danger');
+    if (err && err.name === 'AbortError') {
+      body.replaceChildren(...before.nodes);
+      c.hidden = before.hidden;
+      x.hidden = before.x;
+      setStatus(event, 'Cancelled.');
+    } else {
+      console.error(err);
+      const message = ((err && err.message) || String(err)).split('\n')[0];
+      drop(c);
+      body.replaceChildren(failureBox(message, resetButton(err, () => reset(event))));
+      x.hidden = false;
+      setStatus(event, `${NAMES[variant][0].toUpperCase()}${NAMES[variant].slice(1)} could not be built: ${message}`, 'danger');
+    }
   } finally {
-    busy = null;
-    for (const b of buttons) b.disabled = false;
+    const button = maker(event, variant), a = document.activeElement;
+    const onCancel = a && a.classList.contains('event-cancel');
+    setBusy(null);
+    if (job.signal.aborted) { if (lost() || onCancel) button.focus({ preventScroll: true }); }
+    else if (!c.hidden && (lost() || a === button)) focusCard(c);
   }
 }
 
-/* The PDF under its competition: the two links always, the PDF itself where the browser has a viewer.  What was shown
-   before goes. */
-function show(event, button, variant, res) {
-  const out = event.querySelector('.event-out');
-  if (out._url) URL.revokeObjectURL(out._url);
-  const url = out._url = URL.createObjectURL(new Blob([res.pdf], { type: 'application/pdf' }));
+/* A PDF is ready: a keyboard user still on its button moves to its card, which comes into sight. */
+function focusCard(c) {
+  c.querySelector('.card-header').focus({ preventScroll: true });
+  const r = c.getBoundingClientRect();
+  if (r.top < 0 || r.top > innerHeight * .5) c.scrollIntoView({ block: 'start', behavior: smooth() });
+}
+
+function drop(c) {
+  if (c._url) URL.revokeObjectURL(c._url);
+  c._url = null;
+}
+
+/* The PDF in its card: the two links always, the problems and pages, the PDF itself where the browser has a viewer. */
+function show(event, variant, res) {
+  const c = card(event, variant), n = Number(event.querySelector('.event-out').dataset.problems) || 0;
+  drop(c);
+  const url = c._url = URL.createObjectURL(new Blob([res.pdf], { type: 'application/pdf' }));
   const name = event.dataset.paper.split('/').pop().replace(/\.json$/, '') + (variant === 'solutions' ? '-solutions' : '') + '.pdf';
   const title = event.querySelector('h2').textContent;
-  out.replaceChildren(el('div', { class: 'bank-out-actions' },
-    el('a', { class: 'btn btn-sm btn-outline-primary', href: url, target: '_blank', rel: 'noopener', text: 'Open PDF' }),
-    el('a', { class: 'btn btn-sm btn-outline-primary', href: url, download: name, text: 'Download PDF' })));
-  if (inlinePdf) out.append(el('iframe', { class: 'bank-pdf', src: url, 'aria-label': `${title}: ${variant === 'solutions' ? 'the paper with its solutions' : 'the paper'}` }));
-  out.hidden = false;
-  out.dataset.variant = variant;
-  for (const b of event.querySelectorAll('.event-make')) b.setAttribute('aria-pressed', String(b === button));
+  const body = c.querySelector('.bank-out-body');
+  body.replaceChildren(pdfLinks(url, name),
+    el('div', { class: 'small text-muted', text: `${n} problem${n === 1 ? '' : 's'}${res.pages ? `, ${res.pages} page${res.pages === 1 ? '' : 's'}` : ''}` }));
+  if (inlinePdf) body.append(el('iframe', { class: 'bank-pdf', src: url, 'aria-label': `${title}: ${NAMES[variant]}` }));
+  c.hidden = false;
+  c.querySelector('.bank-out-x').hidden = false;
+}
+
+/* A card's ×: its PDF goes, and a keyboard user goes back to the button that made it. */
+function clear(event, variant) {
+  if (busy) return;
+  const c = card(event, variant), inside = c.contains(document.activeElement);
+  drop(c);
+  c.querySelector('.bank-out-body').replaceChildren();
+  c.querySelector('.bank-out-x').hidden = true;
+  c.hidden = true;
+  if (inside || lost()) maker(event, variant).focus({ preventScroll: true });
+}
+
+/* "Reset the LaTeX engine", offered with a failure, as on the Problems page. */
+async function reset(event) {
+  if (busy) return;
+  setBusy({ event, job: null });
+  setStatus(event, 'Resetting the LaTeX engine…');
+  try {
+    await C.resetEngine();
+    setStatus(event, 'The LaTeX engine was reset. Try again.', 'success');
+  } catch (e) {
+    if (!(e && e.name === 'AbortError')) setStatus(event, 'The LaTeX engine could not be reset: ' + ((e && e.message) || e), 'danger');
+  } finally {
+    setBusy(null);
+  }
 }

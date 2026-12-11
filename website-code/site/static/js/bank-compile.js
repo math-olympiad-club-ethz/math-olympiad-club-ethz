@@ -21,7 +21,7 @@ const fmtBytes = n => n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : n >= 1e3 ? (n / 
 /* Messages shown to visitors (the page puts them after "Could not …:"). */
 const UNSUPPORTED = 'This browser cannot run the LaTeX engine.';
 function abortError() { const e = new Error('Cancelled.'); e.name = 'AbortError'; return e; }
-function staleError() { const e = new Error('The problem bank was updated. Reload the page.'); e.name = 'StaleError'; return e; }
+export function staleError() { const e = new Error('The site was updated. Reload the page.'); e.name = 'StaleError'; return e; }
 
 /* What the worker needs.  Not SubtleCrypto: without it (plain http) there is only no PDF cache. */
 export function engineSupported() {

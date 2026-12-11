@@ -4,8 +4,9 @@
 <!-- The club's own competitions, the latest first: a folder each in problem-bank/competitions/ (bank/competitions.py),
      whose own file gives the title and the line shown here. "Paper" and "Solutions" make the PDF when asked, in the
      browser, with the engine of the Problems page (static/js/events.js), from the document the build wrote
-     (static/competitions/<folder>.json). "Solutions" is there once a solution is shown, by the bank's rule: its
-     problem says review: human (a preview build shows them all). -->
+     (static/competitions/<folder>.json), and show it in a card like the Problems page's PDFs, the paper above the
+     paper with solutions. "Solutions" is there once a solution is shown, by the bank's rule: its problem says
+     review: human (a preview build shows them all). -->
 <section class="sec">
     <h1 class="node lit">Events</h1>
     {%- if competitions %}
@@ -15,9 +16,20 @@
             <h2>{{ c.title|e }}</h2>
             <p class="when">{{ c.day }}</p>
             <p>{{ c.line|e }}</p>
-            <p class="event-files"><button type="button" class="event-make" data-variant="paper">Paper</button>{% if c.solutions %}<button type="button" class="event-make" data-variant="solutions">Solutions</button>{% endif %}</p>
+            <p class="event-files"><button type="button" class="event-make" data-variant="paper">Paper</button>{% if c.solutions %}<button type="button" class="event-make" data-variant="solutions">Solutions</button>{% endif %}<button type="button" class="event-cancel" hidden>Cancel</button></p>
             <p class="event-status small text-muted" aria-live="off"></p>
-            <div class="event-out" hidden></div>
+            <div class="event-out" data-problems="{{ c.problems|length }}">
+                <div class="card" data-variant="paper" hidden>
+                    <div class="card-header bank-out-head" tabindex="-1">Paper<button type="button" class="bank-out-x" aria-label="Clear the paper" hidden></button></div>
+                    <div class="bank-out-body"></div>
+                </div>
+                {%- if c.solutions %}
+                <div class="card" data-variant="solutions" hidden>
+                    <div class="card-header bank-out-head" tabindex="-1">Paper with solutions<button type="button" class="bank-out-x" aria-label="Clear the paper with solutions" hidden></button></div>
+                    <div class="bank-out-body"></div>
+                </div>
+                {%- endif %}
+            </div>
         </article>
         {%- endfor %}
         <div id="event-announce" class="visually-hidden" role="status" aria-live="polite"></div>

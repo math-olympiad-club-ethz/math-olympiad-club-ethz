@@ -449,18 +449,18 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 .months-js .riddle-month.is-open { display: block; }
 
 /* ===================== events page ===================== */
-/* The club's own competitions. "Paper" and "Solutions" (.event-make) are buttons that look like the page's links: they
-   make a PDF here (events.js). */
+/* The club's own competitions. "Paper", "Solutions" and "Cancel" are buttons that look like the page's links: the first
+   two make a PDF here (events.js), shown in a card as on the Problems page (.card, .bank-out-*), the paper on top. */
 .events { margin-top: calc(var(--u) * 3); }
 .event > h2, .event > p { max-width: 33em; }
 .event + .event { margin-top: calc(var(--u) * 3); }
 .event-files { display: flex; flex-wrap: wrap; gap: 4px 2.5ch; margin-top: var(--u); }
-.event-make { padding: 0; border: 0; background: none; cursor: pointer; text-decoration: underline solid var(--accent) 1px; text-underline-offset: .2em; }
+.event-make, .event-cancel { padding: 0; border: 0; background: none; cursor: pointer; text-decoration: underline solid var(--accent) 1px; text-underline-offset: .2em; }
 .event-make:disabled { opacity: .45; cursor: default; }
-.event-make[aria-pressed="true"] { text-decoration-thickness: 2px; }
 .event-status { margin-top: 4px; }
 .event-status:empty { display: none; }
-.event-out { margin-top: var(--u); }
+.event-out > .card:not([hidden]) { margin-top: var(--u); }
+.event-out > .card:not([hidden]) + .card { margin-top: calc(var(--u) * 2); }
 /* The competitions we prepare for (carousel.js): a row that slides and stops on each, two round buttons over the
    picture. A logo stays clear of the buttons (.slide-logo's max-width). */
 .carousel { position: relative; --art-h: clamp(11rem, 24vw, 15rem); }
@@ -585,6 +585,7 @@ input[type="checkbox"]:indeterminate::before { width: 10px; height: 0; border-le
 .alert { margin: 0 0 var(--u); padding: 8px 14px; border-left: 2px solid var(--ink-dim); background: var(--wash); color: var(--ink); }
 .alert-danger { border-left-color: var(--danger); }
 .alert-danger strong { color: var(--danger); }
+.alert .bank-reset-engine { margin-left: 1ch; }
 .alert-warning { border-left-color: var(--accent); }
 .list-group { list-style: none; }
 .list-group-item { border-bottom: 1px solid var(--edge); }

@@ -1,5 +1,6 @@
-/* bank-page.js — shared by bank-ui.js (Problems) and bank-propose-ui.js (Propose): two DOM helpers, and what drawing a
-   PDF's pages with PDF.js needs.  Imported with the page's ?v=, as the other modules. */
+/* bank-page.js — shared by bank-ui.js (Problems), bank-propose-ui.js (Propose) and events.js (Events): two DOM helpers,
+   what a PDF made in the page shows, and what drawing a PDF's pages with PDF.js needs.  Imported with the page's ?v=,
+   as the other modules. */
 
 export const $ = id => document.getElementById(id);
 export const el = (tag, attrs = {}, ...children) => {
@@ -14,6 +15,27 @@ export const el = (tag, attrs = {}, ...children) => {
   for (const c of children) if (c != null) e.append(c);
   return e;
 };
+
+/* ---- a PDF made in the page (Problems, Events) */
+/* Open PDF and Download always; the PDF itself in the page only where the browser has a PDF viewer. */
+export function pdfLinks(url, filename) {
+  return el('div', { class: 'bank-out-actions' },
+    el('a', { class: 'btn btn-sm btn-outline-primary', href: url, target: '_blank', rel: 'noopener', text: 'Open PDF' }),
+    el('a', { class: 'btn btn-sm btn-outline-primary', href: url, download: filename, text: 'Download PDF' }));
+}
+
+/* After an engine or compile failure: start again from a fresh download of the engine (not for a cancel, nor when
+   the page itself is out of date, nor when the texts did not download). */
+export function resetButton(err, onclick) {
+  if (err && (err.name === 'AbortError' || err.name === 'StaleError' || err.noReset)) return null;
+  return el('button', { type: 'button', class: 'btn btn-link btn-sm bank-reset-engine', onclick }, 'Reset the LaTeX engine');
+}
+
+/* The keyboard focus is nowhere: what was focused went away (a PDF replaced, a card cleared, Cancel hidden). */
+export const lost = () => !document.activeElement || document.activeElement === document.body;
+
+export const failureBox = (message, reset) =>
+  el('div', { class: 'alert alert-danger small mb-0', role: 'alert' }, el('strong', { text: 'Could not build this PDF. ' }), message, reset);
 
 /* ---- drawing a PDF's pages with PDF.js */
 export const SHEET_PT = 426.79;    // the sheets' measure (preamble.tex: A4, 3 cm side margins): wider screens use it as it is
