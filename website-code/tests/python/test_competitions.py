@@ -4,6 +4,7 @@ Run:  python3 -m unittest discover -s tests/python -v
 """
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -276,8 +277,10 @@ class Papers(unittest.TestCase):
         with tempfile.TemporaryDirectory() as out:
             for c in C.build(out):                                       # the build's cache: compiled once
                 data = self.data(out, c)
-                self.assertEqual(sorted(data["files"]), ["logo.pdf"], c["slug"])
-                self.assertTrue(os.path.isfile(os.path.join(out, "logo.pdf")))
+                self.assertIn("logo.pdf", data["files"], c["slug"])
+                for name, info in data["files"].items():             # the seal, and the drawings of the problems
+                    self.assertTrue(name == "logo.pdf" or re.fullmatch(r"fig\d{4}-\d+\.pdf", name), f"{c['slug']}: {name}")
+                    self.assertTrue(os.path.isfile(os.path.join(out, info["url"].split("static/competitions/", 1)[1])), name)
                 self.assertNotIn("Solution.", text_of(c["pdfs"]["paper"]), c["slug"])
                 with_one = [p for p in c["problems"] if p["has_solution"]]
                 if with_one:                                             # shown or not, the solutions compile
