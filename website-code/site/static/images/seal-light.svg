@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-86 -86 172 172">
-<!-- The club's seal on a light ground: the header's seal in the light theme (css/site.css). A copy, line for line, of the club's vector drawing of December 2026 (association-documents/logo/logo.pdf, the one for documents), without its white square; its letters, Montserrat SemiBold, are outlines. seal-dark.svg is the same drawing with a white sigma and white letters; seal-small.svg keeps the ring, the hexagon and the sigma, for the icons. The site's other pictures of the seal are made from these three files by website-code/tools/seal_images.mjs. -->
+<!-- The club's seal on a light ground: the header's seal in the light theme (css/site.css). A copy of the club's vector drawing (association-documents/logo/logo.pdf, December 2026), its letters (Montserrat SemiBold) as outlines.
+     Change seal-dark.svg with it; website-code/tools/seal_images.mjs makes the link preview's picture from this file. -->
 <title>Math Olympiad Club at ETHZ</title>
 <g fill="none" stroke="#b88e42" stroke-linecap="round" stroke-linejoin="round">
 <path stroke-width="1.793" d="M85.04 0C85.04 -46.967 46.967 -85.04 0 -85.04C-46.967 -85.04 -85.04 -46.967 -85.04 0C-85.04 46.967 -46.967 85.04 0 85.04C46.967 85.04 85.04 46.967 85.04 0Z"/>

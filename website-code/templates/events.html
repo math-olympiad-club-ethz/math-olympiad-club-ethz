@@ -1,21 +1,26 @@
 {% extends "base.html" %}
 
 {% block content %}
-<!-- The club's own competitions, the latest first: a folder each in problem-bank/competitions/ (bank/competitions.py), with
-     the paper and an event.yml, whose title and line are shown here. The page links the paper, a PDF that the build
-     compiles (static/competitions/), and the paper with its solutions once the event.yml says solutions: yes. -->
+<!-- The club's own competitions, the latest first: a folder each in problem-bank/competitions/ (bank/competitions.py),
+     whose own file gives the title and the line shown here. "Paper" and "Solutions" make the PDF when asked, in the
+     browser, with the engine of the Problems page (static/js/events.js), from the document the build wrote
+     (static/competitions/<folder>.json). "Solutions" is there once a solution is shown, by the bank's rule: its
+     problem says review: human (a preview build shows them all). -->
 <section class="sec">
     <h1 class="node lit">Events</h1>
     {%- if competitions %}
-    <div class="events">
+    <div class="events"{% if engine %} data-engine="{{ engine }}"{% endif %}>
         {%- for c in competitions %}
-        <article class="item event">
+        <article class="item event" data-paper="{{ url_for('static', filename='competitions/' ~ c.data) }}">
             <h2>{{ c.title|e }}</h2>
             <p class="when">{{ c.day }}</p>
             <p>{{ c.line|e }}</p>
-            <p class="event-files"><a href="{{ url_for('static', filename='competitions/' ~ c.paper) }}" type="application/pdf">Paper</a>{% if c.solutions %}<a href="{{ url_for('static', filename='competitions/' ~ c.solutions) }}" type="application/pdf">Solutions</a>{% endif %}</p>
+            <p class="event-files"><button type="button" class="event-make" data-variant="paper">Paper</button>{% if c.solutions %}<button type="button" class="event-make" data-variant="solutions">Solutions</button>{% endif %}</p>
+            <p class="event-status small text-muted" aria-live="off"></p>
+            <div class="event-out" hidden></div>
         </article>
         {%- endfor %}
+        <div id="event-announce" class="visually-hidden" role="status" aria-live="polite"></div>
     </div>
     {%- else %}
     <div class="prose">
@@ -24,11 +29,11 @@
     {%- endif %}
 </section>
 
-<!-- The competitions we prepare for, one at a time (static/js/carousel.js; without it the row still slides by hand), each
-     with its own logo, taken from the competition's own documents on 5 December 2026 (static/images/logos/): the IMC's
-     from its 2026 poster, rebuilt as lines from the poster's own (sharp at any zoom); the ICMC's from its paper of round
-     one 2026 and the SMMC's from its 2025 paper, pictures at three times their size, their white taken away, and a copy
-     with white letters for the dark theme (site.css shows the one of the theme). Their dates: the competitions' sites. -->
+<!-- The competitions we prepare for, one at a time (static/js/carousel.js; without it the row still slides by hand).
+     The logos (static/images/logos/) come from the competitions' own documents, taken on 5 December 2026: the IMC's
+     from its 2026 poster, rebuilt as lines; the ICMC's from its paper of round one 2026 and the SMMC's from its 2025
+     paper, pictures at three times their size, their white taken away, with a copy in white letters for the dark
+     theme (site.css shows the one of the theme). Their dates: the competitions' sites. -->
 <section class="sec ruled" aria-labelledby="competitions">
     <h2 class="sec-title" id="competitions">Competitions</h2>
     <div class="carousel" aria-roledescription="carousel" aria-labelledby="competitions">
@@ -53,4 +58,7 @@
     </div>
 </section>
 <script type="module" src="{{ url_for('static', filename='js/carousel.js') }}{{ v }}"></script>
+{%- if competitions %}
+<script type="module" src="{{ url_for('static', filename='js/events.js') }}{{ v }}"></script>
+{%- endif %}
 {% endblock %}

@@ -1,13 +1,7 @@
-// The site's pictures of the club's seal that cannot be an .svg: what a browser tab, a phone's home screen and a link
-// preview show.  They are made from the seal's drawings, site/static/images/seal-small.svg and seal-light.svg, the only
-// files to change when the seal changes (the header shows seal-light.svg and seal-dark.svg as they are).
-//
-//     node tools/seal_images.mjs        (from website-code/, after `npm ci`: Chromium draws them, through Playwright)
-//
-//   favicon.png, favicon_dark.png    64 px, see-through: the small seal for a light and for a dark tab bar
-//   apple-touch-icon.png             180 px, the small seal on the pages' paper (a phone puts black under a see-through icon)
-//   club_logo_preview_600.png        600 px, the whole seal on the pages' paper: the picture of a link to the site
-//
+// seal_images.mjs: the pictures of the club's seal that cannot be an .svg (a browser tab, a phone's home screen, a link
+// preview), drawn by Chromium through Playwright from site/static/images/seal-small.svg and seal-light.svg.
+//     node tools/seal_images.mjs        (from website-code/, after `npm ci`)
+// The apple-touch-icon has the pages' paper under it: a phone puts black under a see-through icon.
 // After a run, raise the ?v= of the icons in templates/base.html: browsers keep an icon for a long time.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

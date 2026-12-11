@@ -1,13 +1,11 @@
 {% extends "base.html" %}
 
 {% block content %}
-<!-- Miscellaneous: every riddle of problem-bank/miscellaneous/ (bank/riddles.py), month by month, in the calendar's order,
-     with no numbers: the calendar skipped the weekends, the riddle of the day never stops. A hidden page: no link in the
-     header leads here, only the title of the Miscellaneous block on the home page, which does not look like a link. The
-     months are folded: a month's name opens it under the row of months, and closes it again (static/js/riddle.js). A
-     month's riddles come only when it is opened: the build writes each month to static/riddles/months/MM.html
-     (templates/riddle-list.html), and the page fetches it then. On a computer each answer has the room on the right of
-     its riddle. -->
+<!-- Every riddle of problem-bank/miscellaneous/ (bank/riddles.py), month by month, in the calendar's order, with no
+     numbers (the calendar skipped the weekends, the riddle of the day never stops). A hidden page: no link in the header
+     leads here, only the title of the Miscellaneous block on the home page. A month's name opens it and closes it
+     (static/js/riddle.js); its riddles come only then: the build writes each month to static/riddles/months/MM.html
+     (templates/riddle-list.html), and the page fetches it. -->
 <section class="sec">
     <h1 class="node lit">Miscellaneous</h1>
     <div class="prose">

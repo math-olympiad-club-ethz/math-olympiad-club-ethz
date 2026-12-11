@@ -1,5 +1,5 @@
-// The browser (bank-compile.js::makeMain) and CI (bank/stitch.py::make_main) must generate byte-identical documents,
-// with the problems in the order given (the PDF order is decided by the page).
+// The browser (bank-compile.js::makeMain) and CI (bank/stitch.py::make_main) must write byte-identical documents,
+// with the problems in the order given.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -34,8 +34,7 @@ test('JS makeMain == Python make_main on the built bodies (problems / solutions 
   }
 });
 
-// Shared results (problem-bank/appendix/): the same appendix, in the same order, on both sides.  Synthetic data, so this
-// runs without a build.
+// Synthetic data: runs without a build.
 test('JS makeMain == Python make_main with shared results (order, closure, cycles, missing names, problems-only PDFs)', () => {
   const body = (i, cites, solution = `Sol ${i} \\appendixref{x}`) => ({ id: String(i).padStart(4, '0'), title: `T${i} & co`, origin: '', status: '',
     methods: [], statement: `S${i}`, solution, cites, figures: {} });
@@ -62,8 +61,7 @@ test('JS makeMain == Python make_main with shared results (order, closure, cycle
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-// The line under a heading: the origin, a link when the source can be read online, the note of a proposed problem.
-// Synthetic data, so this runs without a build.
+// The line under a heading: the origin, its link, the note of a proposed problem.  Synthetic data too.
 test('JS originLine / texUrl == Python origin_line / tex_url (links with every character TeX would read, notes)', () => {
   const urls = ['https://www.imc-math.org.uk/?year=2014&item=problems', 'https://klasirane.com/api/OLI/3-%D0%9D%D0%B0/2025/9-12%20кл/sol',
     'https://isl.stanford.edu/~cover/papers/paper73.pdf', 'https://en.wikipedia.org/wiki/Fermat_point_(geometry)#History',
@@ -96,8 +94,8 @@ test('JS originLine / texUrl == Python origin_line / tex_url (links with every c
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-// The Problems page's previews: one statement's document in the browser (makePreview), the same from the build's twin
-// (make_preview); the build typesets every statement in advance from the same head and page (make_previews).
+// The Problems page's previews: the build typesets every statement in advance (make_previews) from the head and the
+// page that the browser's makePreview writes.
 test('JS makePreview == Python make_preview (the sheets\' measure and narrower ones)', (t) => {
   if (!existsSync(BODIES)) { t.skip('site/static/bank/bodies.json not built'); return; }
   const bodies = JSON.parse(readFileSync(BODIES, 'utf8')).problems;

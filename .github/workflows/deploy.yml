@@ -6,12 +6,12 @@ on:
   pull_request:
   workflow_dispatch:
 
-# The build job runs pull-request code: it only reads.  Only the deploy job may publish (see its permissions).
+# The build job runs pull-request code, so it only reads; only the deploy job may publish (its own permissions).
 permissions:
   contents: read
 
-# Deploys (push to main, and the run started by number-new-problems.yml) share one queue, so a newer pending deploy
-# always builds a newer main.  Pull requests get their own group: they can never cancel a pending deploy.
+# Deploys (a push to main, a run started by number-new-problems.yml) share one queue, so a newer pending deploy
+# always builds a newer main.  Each pull request has its own group: it can never cancel a pending deploy.
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'pages' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -49,10 +49,9 @@ jobs:
       - name: Node dependencies
         run: npm ci
 
-      # TeX Live: validates every problem (pdflatex), externalises TikZ figures, and provides the packages
-      # missing from the WebAssembly TeX Live (stmaryrd, bbm, algorithmicx, algorithms) for the bundle.
-      # Ubuntu's own packages with apt-get: no third-party action (the cached-apt action installed nothing and still
-      # reported success, 2026-09-23).  The first check fails loudly if pdflatex is missing.
+      # TeX Live compiles every problem, externalises the TikZ figures and gives the engine bundle the packages that
+      # the WebAssembly TeX Live lacks (stmaryrd, bbm, algorithmicx, algorithms).  Plain apt-get on purpose: a caching
+      # action once installed nothing and still reported success.  The last line fails if pdflatex is missing.
       - name: TeX Live
         run: |
           sudo apt-get update -q
@@ -60,8 +59,8 @@ jobs:
             texlive-fonts-extra texlive-science texlive-pictures texlive-bibtex-extra
           pdflatex --version | head -1
 
-      # The texlyre-busytex release assets (~520 MB) are downloaded once and cached; tools/busytex_bundle.py checks
-      # them against tools/busytex-assets.sha256 on every build, cached or not.
+      # The texlyre-busytex release assets (~520 MB).  tools/busytex_bundle.py checks them against
+      # tools/busytex-assets.sha256 on every build, cached or not.
       - name: Cache the in-browser TeX engine assets
         uses: actions/cache@v6
         with:
@@ -75,8 +74,7 @@ jobs:
           key: figures-${{ hashFiles('problem-bank/problems/**', 'problem-bank/appendix/**', 'problem-bank/preamble.tex') }}
           restore-keys: figures-
 
-      # Successful pdflatex proofs, keyed by a hash of everything that goes in (bank/validate.py::compile_problem,
-      # compile_item): an unchanged problem or shared result is not compiled again.
+      # An unchanged problem or shared result is not compiled again (bank/validate.py::compile_problem, compile_item).
       - name: Cache the pdflatex proofs
         uses: actions/cache@v6
         with:
@@ -90,19 +88,16 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ hashFiles('website-code/package-lock.json') }}
 
-      # main only (a push, or the run started by number-new-problems.yml): a problem file or shared result that fails
-      # the build's checks is deleted from this throwaway checkout, with the problems that cite a broken result, so one
-      # broken file no longer stops the whole site (bank/leave_out.py; it stops the deploy as before when the cause is
-      # a shared file).  The steps below stay strict on what is left, and the job "left-out" turns the run red after
-      # the deploy, naming the files to fix.  Pull requests skip this step: they stay strict.
+      # On main, a problem or shared result that fails the build's checks is deleted from this checkout, with whatever
+      # cites a broken result, so that one broken file does not stop the site (bank/leave_out.py, which says when it
+      # stops the deploy all the same).  The job "left-out" then turns the run red.  Pull requests stay strict.
       - name: Leave out broken problems (main only)
         id: leave_out
         if: github.event_name != 'pull_request'
         run: python3 -m bank.leave_out --delete
 
-      # Preview build: validates + compiles EVERY problem (reviewed or not, and proposed new-*.tex files under
-      # their provisional number) and trims the engine bundle against all of them, so the deployed bundle is
-      # always a superset of what the public site needs and a proposal is tested in the browser engine too.
+      # --preview takes EVERY problem (reviewed or not, and new-*.tex) and trims the engine bundle against all of them:
+      # the deployed bundle covers whatever the public site needs, and a proposal is tested in the browser engine too.
       - name: Build (validate + compile every problem, site data for all problems, engine bundle, HTML)
         run: python3 build.py --preview
 
@@ -120,8 +115,7 @@ jobs:
       - name: Public build (numbered problems, the unreviewed marked proposed; keeps the bundle built above)
         run: python3 build.py --no-compile --no-bundle
 
-      # What gets deployed: every problem with a final number (without review: human: marked proposed), their figures,
-      # the public pages.
+      # The public build is the one deployed: nothing of the preview build may be left in it.
       - name: Check the public build
         run: python3 tests/python/check_public_build.py
 
@@ -147,8 +141,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
-  # A deploy that left files out (bank/leave_out.py) still ends red: GitHub mails whoever pushed, and the build job's
-  # summary says what is wrong with each file.
+  # A deploy that left files out (bank/leave_out.py) still ends red, so that GitHub mails whoever pushed.
   left-out:
     if: github.event_name != 'pull_request' && needs.build.outputs.left_out != '' && needs.build.outputs.left_out != '0'
     needs: [build, deploy]

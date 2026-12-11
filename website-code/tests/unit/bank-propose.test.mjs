@@ -18,7 +18,7 @@ const cat = S.buildCatalogue({
 const draft = (o = {}) => ({ ...P.emptyDraft(), statement: 'Prove it.', area: ['primes'], ...o });
 const fields = errors => errors.map(e => e.field);
 
-test('the file: header in the layout of _template.tex, blank fields blank, no solution = no block', () => {
+test('the file: header in the layout of templates/problem.tex, blank fields blank, no solution = no block', () => {
   assert.equal(P.problemFile(draft()), [
     '% title:          Untitled problem', '% area:           primes', '% methods:', '% difficulty:', '% difficulty-ai:', '% status:',
     '% review:         none', '% --- history: all optional, leave EMPTY if unknown ---', '% origin:', '% origin-date:', '% origin-number:',
@@ -175,7 +175,7 @@ test('"Where is it from?" in one line: a competition, its year, its number; one\
   assert.equal(read('Problems from the Book, p. 12'), '|||false', 'a book stays as written');
   assert.equal(read('Kalva archive'), '|||false');
   assert.equal(read('  '), '|||false');
-  // the headings: a bare number reads as one (Antoine, 2026-11-23)
+  // the headings: a bare number reads as "Problem N"
   assert.equal(P.originLabel(c, 'imc', '2012', '3'), 'IMC 2012, Problem 3');
   assert.equal(P.originLabel(c, 'imc', '2012', ' 12 '), 'IMC 2012, Problem 12');
   assert.equal(P.originLabel(c, 'putnam', '1989', 'A3'), 'Putnam 1989, A3');

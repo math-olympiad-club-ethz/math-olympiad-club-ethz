@@ -1,4 +1,4 @@
-// Unit tests of the search logic (node --test).  No dependencies.
+// Unit tests of the search logic (node --test).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';

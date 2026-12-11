@@ -1,10 +1,7 @@
-/* tips.js: the bubbles of the Problems page. One bubble for the whole page, moved to whatever asks for it: an element
-   with data-tip="its text" (a tag, a review mark).
-   - With a mouse it shows while the pointer is on the element or on the bubble.
-   - A click or a tap keeps it open until the next click or tap, or Escape.  A tap is read from the pointer events, because
-     iOS sends no click for a tap on something without a handler of its own.  A tag that acts when pressed (it filters)
-     gives no bubble then.
-   It stays inside the window: under its element if it fits there, else above it. */
+/* tips.js: the one bubble of the Problems page, moved to whatever element has data-tip="its text".  A mouse shows it
+   while over the element or the bubble; a click or a tap keeps it until the next one, or Escape.  A tap is read from
+   the pointer events: iOS sends no click for a tap on something without a handler of its own.  A tag that filters
+   when pressed gives no bubble. */
 (function () {
   'use strict';
   var SEL = '[data-tip]:not([data-tip=""])';

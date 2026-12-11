@@ -1,30 +1,21 @@
-"""Stitch problem bodies for the in-browser (BusyTeX / pdfTeX-in-WebAssembly) compile.
-
-CI side.  From problems/NNNN-title.tex (and the shared results appendix/<name>.tex), build_bodies and build_appendix
-return what build.py writes to bodies.json, and write the figures:
-
-    site/static/bank/bodies.json          {"build", "problems": {"NNNN": {statement, solution|null, cites, figures, title,
-                                           origin, link?, note?, ...}}, "appendix": {name: {title, text, cites, figures}}}
-    site/static/bank/figures/figNNNN-k.pdf externalised TikZ / tikz-cd / pgfplots pictures (figa-<name>-k.pdf: results)
-
-Per body it (1) strips the header comments, (2) namespaces every \\label / \\ref / \\eqref / \\cref /
-\\Cref / \\pageref / \\autoref / \\nameref / \\hyperref[..] key as pNNNN:key (duplicate labels exist across
-problems), (3) externalises every tikzpicture / tikzcd block: compiled standalone with the LOCAL
-pdflatex (author-mode preamble + preview, tightpage), cached by content hash, and replaced by
-\\includegraphics{figNNNN-k.pdf}; (4) pre-resolves citations from references.bib and the problem's own
-bibentries block (bank/bib.py): \\cite{a,b} becomes [1, 2] and a problemreferences list is appended
-(statement citations after the statement, the rest after the solution); \\printbibliography / \\nocite are dropped;
-(5) records the shared results the solution cites (bank/appendix.py, "cites").  build_appendix does the same for the
-shared results of problem-bank/appendix/ (bodies.json "appendix"); make_main appends the cited ones to a solutions PDF.
-
-The same module generates the stitched main.tex (make_main) that the browser compiles against the
-precompiled format club.fmt (the format already contains \\documentclass + the STITCHED preamble):
+"""Stitch problem bodies for the in-browser compile (BusyTeX: pdfTeX in WebAssembly).
 
     python3 -m bank.stitch main --ids 1-20 --variant problems|solutions [--bodies site/static/bank/bodies.json]
     python3 -m bank.stitch main --ids 7,3,12 --variant problems           # the problems in exactly this order
     python3 -m bank.stitch preview --id 7 [--width 200]                       # one statement's preview (makePreview)
 
-build_previews typesets every statement in advance for the Problems page's previews (make_previews).
+build_bodies and build_appendix (CI side) turn the problems and the shared results into what build.py writes:
+
+    site/static/bank/bodies.json          {"build", "problems": {"NNNN": {statement, solution|null, cites, figures, title,
+                                           origin, link?, note?, ...}}, "appendix": {name: {title, text, cites, figures}}}
+    site/static/bank/figures/figNNNN-k.pdf externalised TikZ / tikz-cd / pgfplots pictures (figa-<name>-k.pdf: results)
+
+Per body: labels namespaced as pNNNN:key (problems share label names), TikZ pictures compiled on their own by the
+local pdflatex, citations resolved from references.bib and the problem's own bibentries block (bank/bib.py).
+
+make_main writes the stitched main.tex that the browser compiles against club.fmt; build_previews typesets every
+statement in advance.  make_main, make_preview, origin_line and tex_escape must write the same bytes as their twins in
+site/static/js/bank-compile.js: tests/unit/makemain-parity.test.mjs compares them through this command line.
 """
 import argparse
 import hashlib
@@ -46,9 +37,7 @@ from bank.bib import CITE_RE, DROP_RE, bib_block, format_entry, parse_bib, parse
 CLUB_NAME = "Math Olympiad Club at ETHZ"
 DOCUMENTCLASS = r"\documentclass[11pt]{article}"
 
-# ----------------------------------------------------------------------------------------------
-# 1. bodies
-# ----------------------------------------------------------------------------------------------
+# ---- 1. bodies ----------------------------------------------------------------------------------
 
 ENV_RE = {
     "problem": re.compile(r"\\begin\{problem\}(.*?)\\end\{problem\}", re.S),
@@ -57,8 +46,7 @@ ENV_RE = {
 
 
 def split_body(body):
-    """(statement, solution|None) = inner text of the problem / solution environments.  The markers are looked for
-    outside % comments: a commented-out \\end{problem} does not cut the statement short."""
+    """(statement, solution or None): the text inside the two environments; markers in % comments do not count."""
     masked = P.mask_comments(body)
     m = ENV_RE["problem"].search(masked)
     statement = body[m.start(1):m.end(1)].strip("\n") if m else body.strip("\n")
@@ -79,8 +67,7 @@ TARGET_CMDS = ("label", "hypertarget")          # the rest of REF_CMDS refer to 
 
 
 def namespace_labels(tex, prefix):
-    """Prefix every label key with `prefix`:.  Keys of the shared results (appendix:<name>...) are global: a solution
-    refers to them by their full name, so they are left as written."""
+    """Prefix every label key with `prefix`:, except the global keys of the shared results (appendix:<name>...)."""
     def keys(s):
         return ",".join(k if not k.strip() or k.strip().startswith(prefix + ":") or k.strip().startswith(A.LABEL_PREFIX)
                         else f"{prefix}:{k.strip()}" for k in s.split(","))
@@ -92,7 +79,7 @@ def namespace_labels(tex, prefix):
 
 def label_refs(tex):
     """(targets, refs) of `tex`: targets = {key: offset} of \\label / \\hypertarget, refs = [(key, offset)] of every
-    reference (\\ref, \\eqref, \\cref, ranges, \\hyperref[...], ...).  The validator uses it (bank/problems.py)."""
+    reference.  The validator uses it (bank/problems.py)."""
     targets, refs = {}, []
 
     def split(s):
@@ -135,8 +122,7 @@ PREVIEW_DOC = r"""%(documentclass)s
 
 
 def find_figures(tex):
-    """Yield (start, end) spans of top-level tikzpicture / tikzcd environments (no nesting assumed).  A commented-out
-    figure is not one: the markers are looked for outside % comments."""
+    """[(start, end)] of the top-level tikzpicture / tikzcd environments, outside % comments (no nesting assumed)."""
     masked = P.mask_comments(tex)
     spans = []
     for env in FIG_ENVS:
@@ -206,9 +192,8 @@ def _definition_end(tex, i):
 
 
 def figure_context(tex, upto):
-    """The definitions written before position `upto` (styles, macros, colours, libraries), outside comments and outside
-    earlier figures: anywhere in a line, each taken whole with all its arguments (over several lines if needed).
-    Returns (context, libraries); the libraries go into the figure document's preamble."""
+    """(context, libraries): the definitions written before position `upto` (CONTEXT_CMDS), outside comments and earlier
+    figures, each taken whole with its arguments.  The libraries go into the figure document's preamble."""
     masked = P.mask_comments(tex[:upto])
     for s, e in find_figures(masked):        # an earlier figure keeps its own definitions
         masked = masked[:s] + re.sub(r"[^\n]", " ", masked[s:e]) + masked[e:]
@@ -226,8 +211,8 @@ def figure_context(tex, upto):
 
 def tex_env():
     """Environment of every pdflatex run on problem text (proofs, figures, bundle): the bank folder on the search paths,
-    no file read or written outside the working folder (openin_any / openout_any = p: no absolute or ../ paths), no
-    shell escape, and the clock fixed (SOURCE_DATE_EPOCH + FORCE_SOURCE_DATE) so the same input gives the same bytes."""
+    no file read or written outside the working folder (openin_any / openout_any = p), no shell escape, and the clock
+    fixed, so that the same input gives the same bytes."""
     env = dict(os.environ)
     env["TEXINPUTS"] = paths.BANK_DIR + ":" + env.get("TEXINPUTS", "")
     env["BIBINPUTS"] = paths.BANK_DIR + ":" + env.get("BIBINPUTS", "")
@@ -256,8 +241,7 @@ def _local_pdflatex(doc, workdir, jobname):
 
 
 def externalise_figures(tex, pid, fig_dir, cache_dir, counter):
-    """Replace every tikz block by \\includegraphics{fig<pid>-k.pdf} (figNNNN-k.pdf, or figa-<name>-k.pdf for a shared
-    result); returns (tex, {name: info})."""
+    """Replace every tikz block by \\includegraphics{fig<pid>-k.pdf}.  Returns (tex, {file name: {sha256, url}})."""
     figures = {}
     spans = find_figures(tex)
     if not spans:
@@ -293,10 +277,9 @@ def externalise_figures(tex, pid, fig_dir, cache_dir, counter):
 
 
 # ---- citations ----------------------------------------------------------------------------------
-# The BibTeX parser and the entry formatter live in bank/bib.py (shared with the validator).
 def resolve_citations(statement, solution, bib):
-    """Replace \\cite{...} by [n] numbers; append problemreferences lists.  Numbers are shared between
-    statement and solution (statement keys first)."""
+    """Replace \\cite{...} by [n] and append the problemreferences lists; statement and solution share the numbers
+    (statement keys first).  Returns (statement, solution, number of keys)."""
     numbers = {}
 
     def sub(m):
@@ -334,8 +317,7 @@ def resolve_citations(statement, solution, bib):
 
 # ---- problem sources ----------------------------------------------------------------------------
 def bank_sources(problems, tags):
-    """Parsed problems (bank.problems) -> the source dicts build_bodies() needs.  Problems without an ID
-    (new-*.tex not numbered yet, see bank/number.py) are skipped."""
+    """Parsed problems (bank.problems) -> the dicts build_bodies needs.  Those without an ID (new-*.tex) are skipped."""
     out = []
     for p in problems:
         if p["id"] is None:
@@ -344,7 +326,7 @@ def bank_sources(problems, tags):
         if P.BLOCK_RE.search(P.mask_comments(statement)):     # second barrier after the validator: never leak a solution
             raise ValueError(f"{p['file']}: a \\begin/\\end{{solution|bibentries|problem}} inside the problem block")
         methods = [tags["methods"][m]["name"] for m in p["methods"] if m in tags["methods"]]
-        src = S.source(p, tags)                 # the origin as a heading prints it, and where it can be read
+        src = S.source(p, tags)
         out.append({"id": f"{p['id']:04d}", "title": p["title"], "origin": src["label"], "link": src["url"],
                     "status": p["status"], "methods": methods, "statement": statement, "solution": solution,
                     "cites": A.cited_names(solution) if solution is not None else [],
@@ -352,28 +334,34 @@ def bank_sources(problems, tags):
     return out
 
 
+def _externalise(texts, pid, out_dir, file):
+    """externalise_figures on each of `texts` (None stays None), the figures numbered on from one text to the next.
+    Returns (texts, figures)."""
+    fig_dir, cache_dir = os.path.join(out_dir, "figures"), os.path.join(paths.CACHE_DIR, "figures")
+    out, figures, counter = [], {}, [0]
+    try:
+        for tex in texts:
+            if tex is not None:
+                tex, figs = externalise_figures(tex, pid, fig_dir, cache_dir, counter)
+                figures.update(figs)
+            out.append(tex)
+    except RuntimeError as err:          # name the file: the message only shows the figure's own log
+        raise RuntimeError(f"{file}: a TikZ figure does not compile on its own "
+                           f"(definitions it needs must come before it in the same block):\n{err}") from None
+    return out, figures
+
+
 def build_bodies(source, out_dir):
     bib = parse_bib(paths.BIB_FILE)
-    fig_dir = os.path.join(out_dir, "figures")
-    cache_dir = os.path.join(paths.CACHE_DIR, "figures")
     bodies, stats = {}, {"figures": 0, "citations": 0}
     for p in source:
         pid, prefix = p["id"], "p" + p["id"]
         statement = namespace_labels(p["statement"], prefix)
         solution = namespace_labels(p["solution"], prefix) if p["solution"] is not None else None
-        counter = [0]
-        try:
-            statement, figs = externalise_figures(statement, pid, fig_dir, cache_dir, counter)
-            if solution is not None:
-                solution, figs2 = externalise_figures(solution, pid, fig_dir, cache_dir, counter)
-                figs.update(figs2)
-        except RuntimeError as err:          # name the file: the message alone only shows the standalone figure's log
-            raise RuntimeError(f"{p.get('source', pid)}: a TikZ figure does not compile on its own "
-                               f"(definitions it needs must come before it in the same block):\n{err}") from None
+        (statement, solution), figs = _externalise([statement, solution], pid, out_dir, p.get("source", pid))
         own = parse_bib_text(p.get("bibtex") or "")        # the problem's own bibentries block wins for this problem
         statement, solution, ncite = resolve_citations(statement, solution, {**bib, **own} if own else bib)
         bodies[pid] = {"id": pid, "title": p["title"], "origin": p["origin"], "status": p["status"],
-                       # link: where the origin can be read; note: what follows it ("proposed, not reviewed yet")
                        **{k: p[k] for k in ("link", "note") if p.get(k)},
                        "methods": list(p.get("methods") or []),
                        "statement": statement, "solution": solution, "cites": list(p.get("cites") or []), "figures": figs}
@@ -383,23 +371,15 @@ def build_bodies(source, out_dir):
 
 
 def build_appendix(items, names, out_dir):
-    """The shared results `names` (see bank/appendix.py) as the browser needs them: {name: {title, text, cites, figures}},
-    sorted by name.  Like a problem body: its own labels namespaced as a-<name>:key (the global ones, appendix:<name>:key,
-    stay as written), TikZ externalised to figures/figa-<name>-k.pdf, citations pre-resolved with a
-    reference list at the end of the result."""
+    """The shared results `names` (bank/appendix.py) as the browser needs them: {name: {title, text, cites, figures}},
+    sorted by name.  Treated like a problem body; their own labels become a-<name>:key."""
     bib = parse_bib(paths.BIB_FILE)
-    fig_dir = os.path.join(out_dir, "figures")
-    cache_dir = os.path.join(paths.CACHE_DIR, "figures")
     by_name = {it["name"]: it for it in items}
     out, stats = {}, {"results": 0, "figures": 0, "citations": 0}
     for name in sorted(names):
         it = by_name[name]
         text = namespace_labels(it["text"], A.LOCAL_PREFIX + name)
-        try:
-            text, figs = externalise_figures(text, "a-" + name, fig_dir, cache_dir, [0])
-        except RuntimeError as err:
-            raise RuntimeError(f"{it['file']}: a TikZ figure does not compile on its own "
-                               f"(definitions it needs must come before it in the same block):\n{err}") from None
+        (text,), figs = _externalise([text], "a-" + name, out_dir, it["file"])
         own = parse_bib_text(it.get("bibtex") or "")
         text, _, ncite = resolve_citations(text, None, {**bib, **own} if own else bib)
         out[name] = {"title": it["title"], "text": text, "cites": list(it["cites"]), "figures": figs}
@@ -409,18 +389,15 @@ def build_appendix(items, names, out_dir):
     return out, stats
 
 
-# ----------------------------------------------------------------------------------------------
-# 2. stitched main.tex
-# ----------------------------------------------------------------------------------------------
+# ---- 2. stitched main.tex -----------------------------------------------------------------------
 def tex_escape(s):
     """Escape TeX specials in plain-text titles; an already-escaped one is left alone (mirrored in bank-compile.js)."""
     return re.sub(r"(?<!\\)([&%$#_])", r"\\\1", s)
 
 
 def origin_line(b):
-    """The line under a problem's heading, as TeX: its origin, a link when it can be read online (bank/sources.py),
-    then its note, if any (a proposed problem: bank/data.py::PROPOSED_NOTE).  "" when there is neither.  Mirrored in
-    bank-compile.js::originLine."""
+    """The line under a problem's heading, as TeX: its origin, linked when it can be read online (bank/sources.py), then
+    its note, if any (bank/data.py::PROPOSED_NOTE); "" with neither.  Mirrored in bank-compile.js::originLine."""
     line = tex_escape(b.get("origin") or "")
     if line and b.get("link"):
         line = r"\href{%s}{%s}" % (S.tex_url(b["link"]), line)
@@ -431,10 +408,9 @@ def origin_line(b):
 
 
 def make_main(bodies, ids, variant="problems", show_methods=False, appendix=None):
-    """The document the browser compiles, problems in the order of `ids` (the page decides the order).
-    It starts at \\begin{document}: \\documentclass and the stitched preamble live in club.fmt.
-    appendix: the shared results ({name: entry}, bodies.json "appendix"); a solutions PDF whose solutions cite some
-    ends with them (bank/appendix.py::appendix_order).  A PDF that cites none is the same as without `appendix`."""
+    """The document the browser compiles, problems in the order of `ids`; mirrored in bank-compile.js::makeMain.  It
+    starts at \\begin{document}: \\documentclass and the stitched preamble live in club.fmt.  appendix: bodies.json's
+    "appendix"; a solutions PDF ends with the shared results its solutions cite (bank/appendix.py::appendix_order)."""
     assert variant in ("problems", "solutions")
     sel = [bodies[f"{i:04d}"] for i in ids if f"{i:04d}" in bodies]
     out = [r"\begin{document}"]
@@ -471,11 +447,9 @@ def make_main(bodies, ids, variant="problems", show_methods=False, appendix=None
 
 
 # ---- the statements typeset in advance: the previews of the Problems page ---------------------------------------------
-# The page shows a statement under its title, typeset at the measure its panel holds (bank-ui.js::showStatement).  The
-# build typesets every statement at PREVIEW_MEASURES, 10 % apart: one PDF per measure, a statement per page, its fonts
-# once.  The page draws the page of the measure nearest its own, a little bigger or smaller to fill the panel (5 % at
-# most), and needs neither the LaTeX engine nor the problem texts for it.  Each page is the one the browser's
-# makePreview would typeset alone (bank-compile.js; make_preview is its twin, the parity test compares them).
+# The build typesets every statement at PREVIEW_MEASURES, 10 % apart: one PDF per measure, a statement per page.  The
+# page draws the measure nearest its panel's, scaled by 5 % at most (bank-ui.js::showStatement), without the LaTeX
+# engine.  Each page is the one bank-compile.js::makePreview would typeset alone (make_preview is its twin).
 PREVIEW_MARGIN_PT = 2                    # bank-compile.js::PREVIEW_MARGIN_PT
 PREVIEW_LEAST_PT, SHEET_PT = 150, 426.79   # bank-ui.js::previewMeasure: the least, and the sheets' measure (A4, 3 cm margins)
 PREVIEW_MEASURES = [round(PREVIEW_LEAST_PT * (SHEET_PT / PREVIEW_LEAST_PT) ** (k / 11), 2) for k in range(12)]
@@ -485,8 +459,7 @@ PREVIEW_TALL = r"\textheight=7000pt\vsize=\textheight\csname @colht\endcsname=\t
 
 
 def preview_head(width=None):
-    """The lines before the first statement (bank-compile.js::previewHead).  width: the measure in pt, two decimals, or
-    None for the sheets' own."""
+    """The lines before the first statement (bank-compile.js::previewHead).  width: in pt; None: the sheets' own."""
     m = f"{PREVIEW_MARGIN_PT}pt"
     out = [r"\begin{document}", r"\pagestyle{empty}\raggedbottom"]
     if width:
@@ -513,9 +486,9 @@ def make_preview(bodies, pid, width=None):
 
 
 def make_previews(bodies, ids, width=None):
-    """Every statement of `ids`, in this order, each on a page of its own typeset as make_preview typesets it alone: the
-    counters start afresh on each (as under a \\bankproblem heading), and each page writes '<ID> <page>' to
-    <jobname>.pages when it is shipped out.  For plain pdflatex (the documentclass and the stitched preamble included)."""
+    """One document for plain pdflatex: every statement of `ids` on a page of its own, typeset as make_preview typesets
+    it alone.  The counters start afresh on each page (as under a \\bankproblem heading), and each page writes
+    '<ID> <page>' to <jobname>.pages when it is shipped out."""
     out = [DOCUMENTCLASS, r"\def\BankStitched{}", r"\input{preamble}", r"\newwrite\bankpages",
            r"\immediate\openout\bankpages=\jobname.pages"] + preview_head(width)
     for pid in ids:
@@ -525,8 +498,7 @@ def make_previews(bodies, ids, width=None):
 
 
 def _compile_previews(doc, fig_dir):
-    """pdflatex on a make_previews document, run again while LaTeX asks (cross-references).  Returns (pdf, pages): pages
-    = [(ID, page)] in the order shipped."""
+    """pdflatex on a make_previews document, run again while LaTeX asks to.  Returns (pdf, [(ID, page)] as shipped)."""
     env = tex_env()
     env["TEXINPUTS"] = fig_dir + ":" + env["TEXINPUTS"]           # the drawings, \includegraphics{figNNNN-k.pdf}
     with tempfile.TemporaryDirectory() as d:
@@ -551,12 +523,10 @@ def _compile_previews(doc, fig_dir):
 
 
 def build_previews(bodies, out_dir, jobs=4):
-    """The previews of every statement in `bodies`, one PDF per measure of PREVIEW_MEASURES, written to
-    <out_dir>/previews/ under names that change with their content (GitHub Pages caches files for 10 minutes); cached by
-    content in .cache/previews/.  Returns ({"ids": [...], "measures": [{"pt", "url"}]}, messages): page k of each PDF is
-    the statement of ids[k-1].  A measure that cannot be made is left out, with a message: the page draws the
-    statements of a missing measure from the nearest other one, scaled (bank-compile.js::pickPreview); when no measure
-    was made at all (None then, in place of the dict), it typesets them in the browser."""
+    """Write one PDF per measure of PREVIEW_MEASURES to <out_dir>/previews/, under names that change with their content
+    (GitHub Pages caches files for 10 minutes).  Returns ({"ids": [...], "measures": [{"pt", "url"}]}, messages): page k
+    of each PDF is the statement of ids[k-1].  A measure that cannot be made is left out, with a message (the page
+    draws the nearest other one, scaled: bank-compile.js::pickPreview); with none at all, None replaces the dict."""
     from concurrent.futures import ThreadPoolExecutor
     ids = sorted(int(k) for k in bodies)
     fig_dir = os.path.join(out_dir, "figures")

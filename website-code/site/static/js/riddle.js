@@ -1,8 +1,6 @@
-// riddle.js: the riddle of the day, in the Miscellaneous block of the home page; and on riddles.html, its months.
+// riddle.js: the riddle of the day in the home page's Miscellaneous block, and the months of riddles.html.
 // The build mixes the riddles once and for all and writes each to static/riddles/<place>.json (bank/riddles.py); the
-// page takes the one whose place is the number of the day modulo how many there are. So every visitor has the same
-// riddle on a given day, it changes at midnight in Zurich, and none comes back before all have been shown. Only that
-// one riddle is fetched, a few hundred bytes. (The whole list: riddles.html, written by the build.)
+// page fetches only the one whose place is the day's number in Zurich modulo their count: the same for every visitor.
 
 // The number of the day it is in Zurich: the days from 1 January 1970 to the date on a calendar there.
 export function dayOf(date, timeZone = 'Europe/Zurich') {
@@ -23,12 +21,12 @@ async function show(box) {
     if (!got.ok) return;
     riddle = await got.json();
   } catch (e) { return; }                      // no network: the block keeps its link to all the riddles
-  // what the build wrote: text with <sup> and <sub> alone, a figure of plain shapes (bank/riddles.py checks both)
+  // innerHTML of what the build wrote: text with <sup> and <sub> alone, a figure of plain shapes (bank/riddles.py checks both)
   const text = box.querySelector('.riddle-text'), figure = box.querySelector('.riddle-fig'), answer = box.querySelector('.riddle-answer');
   text.innerHTML = riddle.text;
   if (riddle.figure) {
     figure.innerHTML = riddle.figure;
-    if (riddle.alt) { figure.setAttribute('role', 'img'); figure.setAttribute('aria-label', riddle.alt); }      // what it shows, in words
+    if (riddle.alt) { figure.setAttribute('role', 'img'); figure.setAttribute('aria-label', riddle.alt); }
     figure.hidden = false;
   }
   answer.querySelector('.riddle-said').innerHTML = riddle.answer;
@@ -37,10 +35,9 @@ async function show(box) {
   box.dataset.riddle = riddle.id;
 }
 
-// riddles.html: the months folded, one open at a time under their row. A month's name opens it, and again closes it; the
-// address keeps it (#october), without a new step in the history and without the page jumping down to it. A month's
-// riddles are fetched the first time it opens (the build writes each month to static/riddles/months/MM.html), so the page
-// arrives light however many there are. A link to a month or to one riddle (#r2019-03-d1) opens that month.
+// riddles.html: the months folded, one open at a time.  The address keeps the open month (#october) through
+// replaceState: no new step in the history, no jump down to it.  A month's riddles are fetched the first time it opens
+// (static/riddles/months/MM.html, written by the build).  A link to one riddle (#r2019-03-d1) opens its month.
 function months(nav) {
   const all = [...document.querySelectorAll('.riddle-month')], links = [...nav.querySelectorAll('a[href^="#"]')];
   const load = async month => {

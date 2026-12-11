@@ -1,6 +1,5 @@
-// carousel.js: the competitions on the Events page, one at a time. The arrows go to the next one or the one before,
-// from the last back to the first; a finger or a trackpad slides the row (site.css stops it on each), and so do the
-// keyboard's arrows once the row has the focus. Nothing moves by itself.
+// carousel.js: the competitions on the Events page, one at a time.  Only the arrows are here (they wrap round); sliding
+// by finger, trackpad or keyboard is the browser's own scrolling, stopped on each by site.css.  Nothing moves by itself.
 const box = document.querySelector('.carousel');
 if (box) {
   const track = box.querySelector('.carousel-track'), count = track.children.length;

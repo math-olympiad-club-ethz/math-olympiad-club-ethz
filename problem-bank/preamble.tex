@@ -1,23 +1,15 @@
-% preamble.tex — shared LaTeX preamble of the Math Olympiad Club at ETHZ problem bank.
-%
-% Used in two modes:
-%   * AUTHOR / CI mode (default): a single problem file is wrapped by problems/_preview.tex
-%     (or by build.py) and compiled with pdflatex + biber.  TikZ and biblatex are loaded so
-%     inline figures and \cite work exactly as written.
-%   * STITCHED mode (\BankStitched defined before \input{preamble}): the website assembles
-%     many problems into one document and compiles it in the browser.  TikZ figures have been
-%     externalised to PDF by CI and citations pre-resolved to plain text, so tikz/pgfplots and
-%     biblatex are NOT loaded (they are the slow part of a compile).  This preamble is also
-%     what the precompiled format file contains.
-%
-% Problem files contain NO preamble.  They use only the environments/macros defined here.
+% Shared LaTeX preamble of the Math Olympiad Club at ETHZ problem bank.  Problem files carry no preamble of their own.
+% Two modes:
+%   * author mode (default: local preview, CI): one problem, compiled with pdflatex and biber; TikZ and biblatex loaded.
+%   * stitched mode (\BankStitched defined before \input{preamble}): the website compiles many problems as one
+%     document in the browser.  The build has turned the TikZ figures into PDFs and the citations into plain text, so
+%     TikZ, pgfplots and biblatex are not loaded (the slow part).  The precompiled format file holds this preamble.
 
 % ===== Page layout =====
 \usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=3cm]{geometry}
 \usepackage{microtype}
 
-% A paragraph may be set a little looser rather than let a line run into the margin (long formulas sized with
-% \left ... \right cannot be broken inside).
+% A looser paragraph rather than a line in the margin (a formula inside \left ... \right cannot be broken).
 \setlength{\emergencystretch}{3em}
 
 % ===== Float spacing =====
@@ -58,8 +50,7 @@
 \DeclareUnicodeCharacter{03A4}{\ensuremath{\mathrm{T}}}\DeclareUnicodeCharacter{03A5}{\ensuremath{\Upsilon}}
 \DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}\DeclareUnicodeCharacter{03A7}{\ensuremath{\mathrm{X}}}
 \DeclareUnicodeCharacter{03A8}{\ensuremath{\Psi}}\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
-% A character the current font does not have is an error (pdfTeX >= 1.40.22), not a silent gap in the PDF:
-% e.g. $\mathscr{f}$ (rsfs has no lowercase letters).
+% A character missing from the font is an error (pdfTeX >= 1.40.22), not a silent gap in the PDF: e.g. \mathscr{f}.
 \tracinglostchars=3
 
 % ===== Mathematics =====
@@ -75,8 +66,7 @@
 % ===== Graphics =====
 \usepackage{graphicx}
 \ifdefined\BankStitched
-    % Stitched mode has no TikZ (figures arrive as PDFs): TikZ/pgfplots settings written outside a
-    % picture do nothing here, so a problem that uses them still compiles in the browser.
+    % Figures arrive as PDFs: TikZ settings written outside a picture do nothing, so that the problem still compiles.
     \providecommand{\usetikzlibrary}[1]{}
     \providecommand{\tikzset}[1]{}
     \providecommand{\pgfplotsset}[1]{}
@@ -100,7 +90,7 @@
     \usepackage[backend=biber]{biblatex}
     \addbibresource{references.bib}
 \fi
-% Pre-resolved reference list emitted by build.py after a problem's solution.
+% The reference list that the build writes after a solution.
 \newenvironment{problemreferences}
 {\par\medskip\noindent{\small\textbf{References}}\par\nopagebreak
     \begin{list}{}{\setlength{\leftmargin}{2em}\setlength{\itemsep}{0pt}\small}}
@@ -123,9 +113,8 @@
 }
 
 % ===== Deterministic PDF output (same input => byte-identical PDF) =====
-% Measured with pdfTeX 1.40.29 (BusyTeX): \pdftrailerid{} (empty) still derives the /ID from the
-% start time, so two compiles seconds apart differ in the trailer.  A non-empty argument fixes the
-% /ID to the MD5 of that text.  The browser worker additionally sets SOURCE_DATE_EPOCH=0.
+% \pdftrailerid needs a non-empty argument: an empty one still derives the /ID from the start time.  The browser
+% worker also sets SOURCE_DATE_EPOCH=0.
 \ifdefined\pdfinfoomitdate
     \pdfinfoomitdate=1
     \pdftrailerid{Math Olympiad Club at ETHZ problem bank}
@@ -133,18 +122,16 @@
 \fi
 
 % ===== Problem-bank environments =====
-% Every problem file is:  header comments, \begin{problem}...\end{problem}, optional
-% \begin{solution}...\end{solution}.  The wrapper (preview or stitched) prints the heading.
+% A problem file: header comments, \begin{problem}...\end{problem}, then \begin{solution}...\end{solution} if it has
+% one.  The wrapper prints the heading.
 \newenvironment{problem}{\par\noindent\ignorespaces}{\par}
 \newenvironment{solution}{\par\medskip\noindent\textbf{Solution.}\enspace\ignorespaces}{\par}
-% Heading printed by the wrappers:  \bankproblem{<number in this PDF>}{<title>}{<origin, may be empty>}{<ID>}
-% gives "Problem 3. Title" and, if known, the origin in grey below: the whole line is grey, the link to the source too
-% (the wrappers write the origin as an \href), so it stays quieter than the links of the text.  The ID (order of arrival
-% in the repository) means nothing to readers: the website's PDFs (stitched mode) never print it; local previews and the
-% CI proofs (author mode) show it as "Problem 3 (#0042). Title" so maintainers can find the file.
+% The heading: \bankproblem{<number in this PDF>}{<title>}{<origin, may be empty>}{<ID>} prints "Problem 3. Title" and
+% the origin under it, all grey, its link too (the wrappers write the origin as an \href).  The ID is printed in
+% author mode only, "Problem 3 (#0042). Title": the website never shows it.
 \ifdefined\BankStitched\newcommand{\bankidtag}[1]{}\else\newcommand{\bankidtag}[1]{ (\##1)}\fi
-% What a problem or a shared result starts afresh: its equations, theorems, footnotes... number from 1 (under its heading,
-% and on its own page of the website's previews, website-code/bank/stitch.py::make_previews).
+% Each problem and each shared result numbers its equations, theorems, footnotes... from 1 (also on its page of the
+% website's previews, website-code/bank/stitch.py::make_previews).
 \newcommand{\bankresetcounters}{%
     \setcounter{equation}{0}\setcounter{theorem}{0}\setcounter{lemma}{0}\setcounter{definition}{0}%
     \setcounter{figure}{0}\setcounter{table}{0}\setcounter{footnote}{0}%
@@ -155,13 +142,11 @@
     \noindent{\Large\bfseries Problem #1\bankidtag{#4}.\ #2}\par\nopagebreak
     \ifx\relax#3\relax\else\noindent{\small\hypersetup{urlcolor=gray}\textcolor{gray}{#3}}\par\nopagebreak\fi
     \addvspace{0.5\baselineskip}}
-% Optional line under the heading when the user asked to show the methods (spoilers, off by default).
+% The line under the heading when the reader asked for the methods.
 \newcommand{\bankmethods}[1]{\noindent{\small\textcolor{gray}{Methods: #1}}\par\nopagebreak\addvspace{0.3\baselineskip}}
-% The solutions PDF's word for an incomplete solution: after a partial one, or alone when there is none yet (the site's
-% "Incomplete solution").
+% After a partial solution, or alone when there is none (the site's "Incomplete solution").
 \newcommand{\banknosolution}{\par\medskip\noindent\textit{No complete solution yet.}\par}
-% Printed by the website instead of the solution of a proposed problem (review: none): the solution is published
-% once it has been reviewed (website-code/bank/data.py::mask_solutions).
+% In place of the solution of a problem not reviewed yet (website-code/bank/data.py::mask_solutions).
 \newcommand{\bankunderreview}{\noindent\textit{This solution is not published yet: it is waiting for its review.}}
 
 % ===== Theorem environments =====
@@ -177,21 +162,18 @@
 \newtheorem*{remark}{Remark}
 
 % ===== Shared results: the appendix (problem-bank/appendix/<name>.tex) =====
-% A result is written once, as one block in its own file:
-%   \begin{appendixitem}{<Title>} statement and proof \end{appendixitem}
-% A solution cites it with \appendixref{<name>}, which prints its number in this PDF (e.g. A.2) as a link.  Every PDF
-% with such a solution ends with an Appendix holding each cited result once (and the results they cite), numbered
-% A.1, A.2, ... in order of first citation.  The website's PDFs (stitched mode) get the results from the build
-% (bank/stitch.py::make_main); author mode (local preview, CI proofs) reads them from problem-bank/appendix/ at
-% \bankappendixall, at the end of the document.
+% A result is one block in its own file:  \begin{appendixitem}{<Title>} statement and proof \end{appendixitem}
+% A solution cites it with \appendixref{<name>}, which prints its number in this PDF (A.2) as a link.  The PDF ends
+% with an Appendix: each cited result once, and those it cites, in order of first citation.  Stitched mode gets them
+% from the build (bank/stitch.py::make_main); author mode reads them from problem-bank/appendix/ at \bankappendixall.
 \newcounter{bankappendixitem}
 \renewcommand{\thebankappendixitem}{A.\arabic{bankappendixitem}}
 \crefname{bankappendixitem}{Appendix}{Appendices}\Crefname{bankappendixitem}{Appendix}{Appendices}
 \newcommand{\bankappendixitemautorefname}{Appendix}
 \newcommand{\bankappendix}{\clearpage\setcounter{bankappendixitem}{0}%
     \noindent{\Large\bfseries Appendix}\par\nopagebreak\addvspace{0.5\baselineskip}}
-% \bankappendixitem{<name>}: the next appendixitem is the result <name> (its heading gets the label appendix:<name>).
-% Like the problem IDs, the name is printed in author mode only: "A.1 (spectral-mapping-theorem). Title".
+% \bankappendixitem{<name>}: the next appendixitem is the result <name> (label appendix:<name>).  The name is printed
+% in author mode only: "A.1 (spectral-mapping-theorem). Title".
 \newcommand{\bankappendixname}{}
 \newcommand{\bankappendixitem}[1]{\renewcommand{\bankappendixname}{#1}}
 \ifdefined\BankStitched\newcommand{\bankappendixtag}[1]{}\else\newcommand{\bankappendixtag}[1]{ (#1)}\fi
@@ -208,13 +190,11 @@
     \newcommand{\bankappendixneed}[1]{}
     \newcommand{\bankappendixall}{}
 \else
-    % Author mode: \appendixref queues the name; \bankappendixall prints the Appendix and \input's every queued result
-    % once (a result read there may queue more: they are printed after it).
+    % \appendixref queues the name; \bankappendixall prints every queued result once (one read there may queue more).
     \ExplSyntaxOn
     \seq_new:N \g__bank_appendix_seq
     \int_new:N \g__bank_appendix_int
-    % Only a result name (lowercase kebab-case) is queued: nothing else is ever \input (e.g. ../x in a file not yet
-    % validated, opened in the local preview).
+    % Only a lowercase kebab-case name is queued, so nothing else is ever \input (e.g. ../x in a file not validated).
     \cs_new_protected:Npn \bankappendixneed #1
     {
         \str_set:Nx \l_tmpa_str {#1}
@@ -275,9 +255,6 @@
 
 % ===== Comment environment =====
 \usepackage{comment}
-% Optional BibTeX entries used only by this problem, at the end of a problem file:
-%   \begin{bibentries}
-%   @article{key, author = {...}, title = {...}, journal = {...}, year = {...}}
-%   \end{bibentries}
-% LaTeX skips the block; the build reads it next to references.bib (\begin/\end on their own lines).
+% A problem's own BibTeX entries, at the end of its file, between \begin{bibentries} and \end{bibentries} on lines of
+% their own: LaTeX skips the block, the build reads it next to references.bib.
 \excludecomment{bibentries}

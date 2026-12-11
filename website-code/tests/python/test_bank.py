@@ -110,7 +110,7 @@ class Visibility(unittest.TestCase):
         self.assertEqual([p["id"] for p in visible_problems([good, other])], [1, 2])
         self.assertEqual([p["id"] for p in visible_problems([good, other], preview=True)], [1, 2])
         idx = build_index([other, good], preview=True)
-        self.assertEqual([r["id"] for r in idx["problems"]], [1, 2])      # sorted by ID
+        self.assertEqual([r["id"] for r in idx["problems"]], [1, 2])
         self.assertEqual(idx["problems"][1]["difficulty"], "unrated")
         self.assertTrue(idx["preview"])
         self.assertEqual([r["proposed"] for r in idx["problems"]], [False, False])    # preview: review badges instead
@@ -125,7 +125,7 @@ class Visibility(unittest.TestCase):
         pub = build_index([masked])["problems"][0]
         self.assertEqual((pub["proposed"], pub["solutionMasked"], pub["hasSolution"], pub["partial"]),
                          (True, True, False, False))
-        pre = build_index([masked], preview=True)["problems"][0]                # the preview shows everything
+        pre = build_index([masked], preview=True)["problems"][0]
         self.assertEqual((pre["solutionMasked"], pre["hasSolution"]), (False, True))
         self.assertFalse(build_index([good])["problems"][0]["solutionMasked"])
         source = [{"id": "0001", "solution": "S", "cites": ["alpha"]}, {"id": "0002", "solution": "T", "cites": ["beta"]},
@@ -178,8 +178,8 @@ class Stitch(unittest.TestCase):
 
 
 class Sources(unittest.TestCase):
-    """Where a problem comes from, as the site says it (bank/sources.py): the name of its source and one link, read from
-    the header.  The notes here are made up in the forms the bank's notes have: the bank's own may change any day."""
+    """bank/sources.py: the name of a problem's source and one link, read from its header.  The notes here are made up
+    in the forms of the bank's notes, which may change any day."""
     LEAD = "Earliest known appearance (to the best of our knowledge): "
 
     def problem(self, origin, references, date="", number=""):
@@ -197,7 +197,7 @@ class Sources(unittest.TestCase):
 
     def test_a_publication_is_named_by_its_note(self):
         cite = lambda refs, origin="paper": S.source(self.problem(origin, refs, "1976-05", "Theorem 2, p. 598"), TAGS)
-        # the citation stops at the first remark: a parenthesis that explains, here; what belongs to it stays, "(2)", "(1976)"
+        # the citation stops at the first remark, here a parenthesis that explains; "(2)" and "(1976)" belong to it
         got = cite("L. E. Baum, M. M. Sweet, Continued Fractions of Algebraic Power Series in Characteristic 2, Ann. of Math. (2) "
                    "103 (1976), no. 3, 593-610, remark following Theorem 2, p. 598 (the root f of f^3 + x^{-1} f + 1 = 0 has f_n = 1 "
                    "iff the blocks are even; this is the identity), doi:10.2307/1970953 - https://api.crossref.org/works/10.2307/1970953; "
@@ -284,7 +284,7 @@ class Sources(unittest.TestCase):
         b = {"origin": "A. Ivić & Ž. Mijajlović, On Kurepa's problems", "link": "https://arxiv.org/pdf/math/0312202?a=1&b_c=2"}
         self.assertEqual(origin_line(b), r"\href{https://arxiv.org/pdf/math/0312202?a=1\&b\_c=2}{A. Ivić \& Ž. Mijajlović, On Kurepa's problems}")
         self.assertEqual(origin_line(dict(b, note=PROPOSED_NOTE)), origin_line(b) + "; proposed, not reviewed yet")   # the note is not the link
-        self.assertEqual(origin_line({"origin": "", "link": "https://x.org"}), "")                # nothing to link
+        self.assertEqual(origin_line({"origin": "", "link": "https://x.org"}), "")
         bodies = {"0001": {"id": "0001", "title": "T", "origin": "IMC 2012, Day 2, Problem 2", "link": "https://www.imc-math.org.uk/q.pdf",
                            "note": PROPOSED_NOTE, "status": "", "methods": [], "statement": "S", "solution": None, "figures": {}}}
         self.assertIn(r"\bankproblem{1}{T}{\href{https://www.imc-math.org.uk/q.pdf}{IMC 2012, Day 2, Problem 2}; proposed, not reviewed yet}{0001}",
@@ -303,7 +303,7 @@ class Sources(unittest.TestCase):
             os.makedirs(os.path.join(d, "figures"))
             body = build_bodies([dict(src, note=PROPOSED_NOTE)], d)[0]["0001"]
             self.assertEqual((body["origin"], body["link"], body["note"]), (src["origin"], src["link"], PROPOSED_NOTE))
-            self.assertNotIn("note", build_bodies([src], d)[0]["0001"])                        # only what there is
+            self.assertNotIn("note", build_bodies([src], d)[0]["0001"])
         main, _ = proof_sources(good, TAGS)                # the proofs of CI print the heading the site's PDFs print
         self.assertIn(r"{\href{https://kskedlaya.org/putnam-archive/1989.pdf}{Putnam 1989, A3}}", main)
 
@@ -582,7 +582,7 @@ class UnsafeTeX(unittest.TestCase):
                 r"\setcounter{bankappendixitem}{5}", r"\addtocounter{ bankappendixitem }{1}", r"\label{appendix:x}",
                 # a reference to a label that is not set in the file prints ??
                 r"See \ref{nowhere}.",
-                # mathematics in \( \) and \[ \] only (Antoine, 2026-10-17)
+                # mathematics in \( \) and \[ \] only
                 r"Let $x$ be real.", r"$$x = 1$$", r"A line\\$x$"]
     ACCEPTED = [r"\newcommand{\R}{\mathbb{R}}", r"\renewcommand{\phi}{\varphi}", r"\DeclareRobustCommand{\x}{y}",
                 r"\( a \times b \leq \left( c \right) \deg f \det A \)", r"\begin{align*} x \end{align*}", r"\begin{enumerate}[label=(\alph*)]\item x\end{enumerate}",
@@ -673,7 +673,7 @@ class HeaderAndDates(unittest.TestCase):
 
     def test_bom_capitals_titles_and_encoding(self):
         p = probe("\\begin{problem}\nS.\n\\end{problem}\n", header="\ufeff" + HEADER)
-        self.assertEqual(messages(p), [])                                   # a BOM no longer hides the header
+        self.assertEqual(messages(p), [])                                   # a BOM does not hide the header
         self.assertEqual(p["title"], "Probe")
         p = probe("\\begin{problem}\nS.\n\\end{problem}\n", header=HEADER + "% Review:         human\n")
         self.assertEqual([(l, m.split(":")[0]) for l, m in p["errors"]], [(3, "write the header field in lowercase")])
@@ -823,8 +823,9 @@ class ProblemsFolder(unittest.TestCase):
                       "_preview.tex", "_template.tex", "_last-id.txt", "0001-good-problem.pdf", "0001-good-problem.synctex.gz", ".DS_Store"):
                 open(os.path.join(d, f), "w").close()
             os.mkdir(os.path.join(d, "sub"))
+            # problems/ holds problems and the numbering counter; a wrapper or a template lives in problem-bank/
             self.assertEqual(sorted(os.path.basename(path) for path, _, _ in P.stray_files(d)),
-                             [".latexmkrc", "0081-x.TEX", "_other.tex", "new-foo", "new-foo.tex.txt", "sub"])
+                             [".latexmkrc", "0081-x.TEX", "_other.tex", "_preview.tex", "_template.tex", "new-foo", "new-foo.tex.txt", "sub"])
         self.assertEqual(P.stray_files(paths.PROBLEMS_DIR), [])
 
     def test_last_id_checks(self):
@@ -930,7 +931,7 @@ class SharedResults(unittest.TestCase):
     def test_citations_in_text_order_without_comments(self):
         tex = ("See \\appendixref{b-result} % \\appendixref{hidden}\n and \\eqref{appendix:a-result:eq} then "
                "\\appendixref {a-result}, \\appendixref{b-result}, \\ref{appendix:c-result} \\appendixref{Bad Name} \\appendixref x")
-        # only \appendixref cites (a reference to a label of a result needs its \appendixref next to it: check_text)
+        # only \appendixref cites (a \ref to a result's label needs its \appendixref next to it: check_text)
         self.assertEqual(A.cited_names(tex), ["b-result", "a-result"])
         self.assertEqual([t for _, t in A.malformed_refs(tex)], ["\\appendixref{Bad Name}", "\\appendixref"])
         self.assertEqual(A.ref_name("appendix:x-y:eq:1"), "x-y")
@@ -942,7 +943,7 @@ class SharedResults(unittest.TestCase):
             "alpha.tex": RESULT % ("Alpha Result", "\\begin{theorem}\\label{thm} A, by \\appendixref{beta} and \\cite{mckay1959cauchy}."
                                    "\\end{theorem}\n\\begin{equation}\\label{appendix:alpha:eq} x\\end{equation}"),
             "beta.tex": RESULT % ("Beta", "B. \\begin{tikzpicture}\\draw (0,0) -- (1,1);\\end{tikzpicture}"),
-            "_template.tex": "whatever", "alpha.pdf": "%PDF"})
+            "alpha.pdf": "%PDF"})
         self.assertEqual({f: messages(it) for f, it in items.items()}, {"alpha.tex": [], "beta.tex": []})
         self.assertEqual((cycles, stray), ([], []))
         a = items["alpha.tex"]
@@ -959,7 +960,7 @@ class SharedResults(unittest.TestCase):
             "blocks.tex": "\\begin{problem}\nx\n\\end{problem}\n",
             "two.tex": RESULT % ("T", "x") + RESULT % ("U", "y"),
             "title.tex": RESULT % ("√2 and a very long title with far too many words", "x"),
-            "notes.txt": "x"})
+            "notes.txt": "x", "_template.tex": "x"})
         m = {f: " | ".join(messages(it)) for f, it in items.items()}
         self.assertIn("file name must be the result's name", m["Bad_Name.tex"])
         self.assertIn("the title must be plain text in braces right after the block marker", m["no-title.tex"])
@@ -972,7 +973,7 @@ class SharedResults(unittest.TestCase):
         self.assertIn("one block", m["two.tex"])
         self.assertIn("cannot be printed", m["title.tex"])
         self.assertIn("title has 11 words", m["title.tex"])
-        self.assertEqual([p.endswith("notes.txt") for p, _, _ in stray], [True])
+        self.assertEqual(sorted(os.path.basename(p) for p, _, _ in stray), ["_template.tex", "notes.txt"])   # the template is in problem-bank/templates/
 
     def test_cycles_are_reported(self):
         _, cycles, _ = item_probe({"a.tex": RESULT % ("A", "x\n\\appendixref{d} \\appendixref{b}"), "b.tex": RESULT % ("B", "\\appendixref{c}"),
@@ -1116,7 +1117,7 @@ class PublicBuildCheck(unittest.TestCase):
             write(site, "static/busytex/busytex.wasm.gz", "12345")
             write(site, "static/busytex/manifest.json", {"version": "e1", "files": {"busytex.wasm.gz": {"bytes": 5}}})
             self.assertEqual(check_site(site, [good, other]), [])
-            # the statements typeset by the build: exactly the published ones, the files named and no other
+            # the statement previews
             previews = lambda ids: {"ids": ids, "measures": [{"pt": 150, "url": "static/bank/previews/statements-150pt-a.pdf"}]}
             page(previews=previews([1, 2]))
             os.makedirs(os.path.join(bank, "previews"))
@@ -1231,7 +1232,7 @@ class LeaveOut(unittest.TestCase):
         env = {k: v for k, v in os.environ.items() if k != "GITHUB_ACTIONS"}
         with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(leave_out, "plan") as plan:
             self.assertEqual(leave_out.main(["--delete"]), 2)
-            plan.assert_not_called()                                 # nothing checked, nothing deleted
+            plan.assert_not_called()
 
     def test_workflow_command_escaping(self):
         from bank.leave_out import _data, _prop

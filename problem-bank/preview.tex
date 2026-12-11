@@ -1,11 +1,8 @@
-% _preview.tex — wrapper to compile ONE problem file, or one shared result, locally (VS Code "build on save" or latexmk).
-% The file to preview is passed in \bankfile (path without extension), e.g.
-%   cd problem-bank && TEXINPUTS=.: latexmk -pdf -usepretex='\def\bankfile{problems/0003-roots-on-the-unit-circle}' -jobname=0003-roots-on-the-unit-circle -outdir=problems problems/_preview.tex
-%   cd problem-bank && TEXINPUTS=.: latexmk -pdf -usepretex='\def\bankfile{appendix/spectral-mapping-theorem}' -jobname=spectral-mapping-theorem -outdir=appendix problems/_preview.tex
-% In VS Code, .vscode/bank-preview.sh does this for the .tex file saved last, on every save (with an absolute path and
-% the options -norc -bibtex-).  website-code/build.py does not use this file.
-% A problem is followed by the shared results its solution cites (\appendixref, read from appendix/); a file of
-% problem-bank/appendix/ is shown as that result (followed by the results it cites).
+% preview.tex — puts the shared preamble around ONE problem, or one shared result, to compile it alone (a problem is
+% followed by the shared results its solution cites).  It is given \bankfile, the file's path without .tex, by
+% .vscode/bank-preview.sh (VS Code, on every save).  By hand:
+%   cd problem-bank && TEXINPUTS=.: latexmk -pdf -usepretex='\def\bankfile{problems/0003-roots-on-the-unit-circle}' -jobname=0003-roots-on-the-unit-circle -outdir=problems preview.tex
+% The website's build does not use this file.
 \documentclass[11pt]{article}
 \input{preamble}
 \begin{document}

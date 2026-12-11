@@ -1,13 +1,10 @@
 """Validate every problem file and every shared result; optionally compile each one standalone.
 
-    python3 -m bank.validate                 # checks on problem-bank/problems/ and problem-bank/appendix/
-    python3 -m bank.validate --compile       # + the build's pdflatex proofs: each problem with and without its solution,
-                                             # each shared result (compile_failures, cached in .cache/proofs/)
+    python3 -m bank.validate                 # the build's check of problem-bank/problems/ and appendix/ (check_bank)
+    python3 -m bank.validate --compile       # + the build's pdflatex proofs (compile_failures, kept in .cache/proofs/)
     python3 -m bank.validate ../problem-bank/problems/0042-*.tex   # only some files (new-*.tex too)
     python3 -m bank.validate ../problem-bank/appendix/spectral-mapping-theorem.tex  # a shared result (compiled on its own)
-The shared results of problem-bank/appendix/ are checked with the problems (bank/appendix.py); a problem's proof
-compile prints the results its solution cites, as the website does.  Given problem files, the results they cite are
-checked too.
+Given problem files, the shared results they cite are checked too; a proof compile prints them, as the website does.
 Exit status 1 if anything is wrong.  Messages are file:line: message.
 """
 import argparse
@@ -35,7 +32,7 @@ WRAPPER = r"""\documentclass[11pt]{article}
 \input{%(body)s}
 %(appendix)s\end{document}
 """
-# One shared result on its own: its heading, its text, and the results it cites (read from problem-bank/appendix/).
+# One shared result on its own, with the results it cites (read from problem-bank/appendix/).
 ITEM_WRAPPER = r"""\documentclass[11pt]{article}
 \input{preamble}
 \begin{document}
@@ -46,9 +43,8 @@ PROOF_CACHE_VERSION = "2"     # bump when the way proofs are compiled changes (i
 
 
 def proof_sources(p, tags, with_solution=True):
-    """(main.tex, body.tex) of the standalone proof.  body.tex keeps the file's line numbers, so pdflatex's
-    file:line errors point into the problem file.  The statement-only variant is exactly the statement the
-    website compiles (stitch.split_body), not the body minus a regex."""
+    """(main.tex, body.tex) of the standalone proof.  body.tex keeps the file's line numbers, so that pdflatex's errors
+    point into the problem file; without the solution, it is exactly the statement the website compiles."""
     body = p["body"]
     if not with_solution:
         statement, _ = split_body(body)
@@ -64,7 +60,7 @@ def proof_sources(p, tags, with_solution=True):
 
 
 def problem_cites(p):
-    """The shared results the solution of problem `p` cites (bank/appendix.py), in order of first citation."""
+    """The shared results the solution of `p` cites, in order of first citation."""
     _, solution = split_body(p["body"])
     return A.cited_names(solution) if solution is not None else []
 
@@ -96,9 +92,8 @@ def _tex_inputs_digest():
 
 
 def compile_problem(p, tags, items, with_solution=True, cache_dir=None):
-    """Compile one problem standalone with pdflatex.  Returns (ok, error_excerpt).
-    items: the shared results (bank/appendix.py::load_items); the ones the solution cites are part of the cache key.
-    cache_dir: remember successful compiles there (by a hash of everything that goes in) and skip them next time."""
+    """Compile one problem standalone with pdflatex.  Returns (ok, error_excerpt).  items: the shared results (the ones
+    the solution cites are part of the cache key); cache_dir: successes are remembered there and skipped next time."""
     main, body = proof_sources(p, tags, with_solution)
     extra = _appendix_digest(problem_cites(p), items) if with_solution else ""
     return _compile(main, {"body.tex": body}, extra, cache_dir)
@@ -173,6 +168,15 @@ def appendix_errors(items, bib_keys, whole_folder=True):
 PROOF_CACHE = os.path.join(paths.CACHE_DIR, "proofs")   # successful standalone compiles (build.py, bank/leave_out.py)
 
 
+def problem_errors(probs, tags, bib_keys, cat):
+    """Validate the problems `probs` (problems.py::validate).  [(path, line, message)], in file order."""
+    out = []
+    for p in probs:
+        P.validate(p, tags, bib_keys, cat)
+        out += [(p["path"], line, msg) for line, msg in sorted(p["errors"])]
+    return out
+
+
 def check_bank(tags, problems_dir=None):
     """What build.py checks before it compiles: every file of problems/ and every shared result, against tags.yml and
     references.bib, plus the folder checks.  Returns (probs, items, [(path, line, message)]), errors in file order."""
@@ -180,11 +184,7 @@ def check_bank(tags, problems_dir=None):
     probs = P.load_problems(problems_dir)
     items = A.load_items()
     bib_keys = set(parse_bib(paths.BIB_FILE))
-    cat = A.catalogue(items)
-    errors = []
-    for p in probs:
-        P.validate(p, tags, bib_keys, cat)
-        errors += [(p["path"], line, msg) for line, msg in sorted(p["errors"])]
+    errors = problem_errors(probs, tags, bib_keys, A.catalogue(items))
     errors += folder_errors(problems_dir, probs) + appendix_errors(items, bib_keys)
     return probs, items, errors
 
@@ -192,8 +192,7 @@ def check_bank(tags, problems_dir=None):
 def compile_failures(probs, items, tags, jobs, cache_dir=PROOF_CACHE, compile_items=None):
     """The build's standalone compiles: every problem with and without its solution, every shared result on its own.
     Returns ([(problem or result, with_solution, error_excerpt)] of the failures, number of compiles); with_solution
-    is None for a shared result.  Successes are remembered in cache_dir, so a second run compiles only what changed.
-    items: the results a solution may cite; compile_items: the ones to compile (default: all of items)."""
+    is None for a shared result.  items: what a solution may cite; compile_items: what to compile (default: items)."""
     jobs_list = ([(p, True) for p in probs] + [(p, False) for p in probs if p["has_solution"]]
                  + [(it, None) for it in (items if compile_items is None else compile_items)])
     failed = []
@@ -248,10 +247,7 @@ def main(argv=None):
         wanted = A.closure([n for p in probs for n in problem_cites(p)], {k: v["cites"] for k, v in by_name.items()})
         items += [by_name[n] for n in wanted if n not in {it["name"] for it in items}]
         bib_keys = set(parse_bib(paths.BIB_FILE))
-        cat = A.catalogue(merged_items(items))
-        for p in probs:
-            P.validate(p, tags, bib_keys, cat)
-            errors += [(p["path"], line, msg) for line, msg in sorted(p["errors"])]
+        errors += problem_errors(probs, tags, bib_keys, A.catalogue(merged_items(items)))
         errors += P.check_ids(probs) + appendix_errors(items, bib_keys, whole_folder=False)
     else:
         probs, items, errors = check_bank(tags)          # exactly what the build checks (and CI before a deploy)

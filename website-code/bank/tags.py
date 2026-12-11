@@ -1,4 +1,4 @@
-"""Load and validate tags.yml — the ONLY list of allowed tags."""
+"""Load and validate tags.yml, the only list of allowed tags (load_tags)."""
 import itertools
 import re
 
@@ -28,8 +28,8 @@ def _check_tag(t, where, errors):
         return False
     if not isinstance(t.get("name"), str) or not t["name"].strip():
         errors.append(f"{where}: tag {slug!r} needs a display name")
-    elif unprintable(t["name"], forbidden=set("\\{}~^")):         # names are printed in the PDFs (the methods of a problem)
-        errors.append(f"{where}: tag {slug!r}: the name contains characters the PDFs cannot print: {' '.join(unprintable(t['name'], forbidden=set(chr(92) + '{}~^')))}")
+    elif bad := unprintable(t["name"], forbidden=set("\\{}~^")):   # names are printed in the PDFs (the methods of a problem)
+        errors.append(f"{where}: tag {slug!r}: the name contains characters the PDFs cannot print: {' '.join(bad)}")
     if "description" in t and t["description"] is not None and not isinstance(t["description"], str):
         errors.append(f"{where}: tag {slug!r}: description must be a string")
     if "aliases" in t and t["aliases"] is not None:
@@ -39,11 +39,8 @@ def _check_tag(t, where, errors):
 
 
 def load_tags(path):
-    """Return a dict with, per type, an ordered mapping slug -> tag dict.
-
-    Area tags get extra keys: 'parent' (slug or None), 'depth', 'children' (slugs).  Methods get 'group'.  Origins have 'kind'.
-    Raises TagError listing every problem found.
-    """
+    """{type: {slug: tag dict}}, in the file's order.  Area tags gain 'parent' (slug or None), 'depth' and 'children'
+    (slugs), methods 'group'; origins have 'kind'.  Raises TagError listing every problem found."""
     with open(path, encoding="utf-8") as f:
         raw = yaml.safe_load(f) or {}
     errors = []
@@ -69,7 +66,7 @@ def load_tags(path):
                 errors.append(f"area: duplicate slug {slug!r}")
                 continue
             node = dict(n)
-            node.pop("children", None)          # raw nested list; replaced by the slug list below
+            node.pop("children", None)          # the raw nested list: replaced by the slugs below
             node.update(parent=parent, depth=depth, children=[])
             area[slug] = node
             if parent:
@@ -126,4 +123,4 @@ def load_tags(path):
 
     if errors:
         raise TagError("\n".join(errors))
-    return {"area": area, "methods": methods, "difficulty": difficulty, "origin": origin}
+    return types

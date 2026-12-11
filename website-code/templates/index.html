@@ -14,13 +14,10 @@
         </div>
         <a class="chat" href="{{ club_chat }}" target="_blank" rel="noopener noreferrer"><svg class="chat-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>Join our WhatsApp group chat</span></a>
     </div>
-    <!-- the club's seal, with our sponsor in the place of its sigma: the logo in front, whole, and each line of the seal goes on
-         until it nearly touches the logo, then stops (the hole of static/images/seal-hole.svg, which site.css lays over all the
-         lines: the logo's own shape, a little larger). The seal is drawn line by line on arrival, then set in motion (site.css). What moves
-         is a picture of its own, turned as it is by the browser, never drawn again: the two small circles go round the hexagon,
-         and the triangle and the square turn on themselves, each around its centre: (-147.22, 15) and (131.94, 36) in the units
-         of the seal, which is 644 across. "Exclusive sponsor" is written inside the circle, along its bottom, as on a seal (its
-         caption below says it to a screen reader). -->
+    <!-- The club's seal in lines, our sponsor's logo in the place of its sigma; site.css (.seal) masks the lines around the
+         logo, draws them and sets them in motion. What turns is an svg of its own, around its centre: the two small
+         circles round (0, 0), the triangle round (-147.22, 15), the square round (131.94, 36), in the seal's units (644
+         across). The figcaption says "Exclusive sponsor" to a screen reader. -->
     <figure class="seal">
         <div class="seal-art">
             <div class="seal-lines">
@@ -44,8 +41,7 @@
 
 <section class="sec ruled about" aria-label="About the club">
     <p class="sessions"><strong>Weekly sessions</strong> <span>Wednesdays, 18:00–20:00</span> <span>HG F 26.5</span> <span class="when">16 Sep – 16 Dec 2026</span></p>
-    <!-- what we are: its first sentence, the rest one click away (as the riddle's answer): the page shows the
-         essentials and keeps the rest folded -->
+    <!-- the home page shows the essentials and keeps the rest one click away (.fold) -->
     <div class="prose">
         <p>We are a group of passionate mathematicians dedicated to solving challenging problems and exploring the beauty of mathematics.</p>
         <details class="more fold">
@@ -59,9 +55,8 @@
 {%- if riddle_count %}
 
 <section class="sec ruled lone">
-    <!-- Miscellaneous: the riddle of the day, to be done in one's head. One of the riddles of problem-bank/miscellaneous/ (bank/riddles.py),
-         the same for every visitor on a given day: static/js/riddle.js works out which from the date and fetches that one alone.
-         Its title is the only way to riddles.html, which lists them all: a link that does not look like one, for the curious. -->
+    <!-- The riddle of the day, one of problem-bank/miscellaneous/ (bank/riddles.py): static/js/riddle.js works out which
+         from the date and fetches that one alone. Its title is the only way to the hidden riddles.html (see there). -->
     <div class="item riddle" id="riddle" data-count="{{ riddle_count }}" data-from="{{ url_for('static', filename='riddles/') }}">
         <h2><a href="{{ url_for('riddles') }}">Miscellaneous</a></h2>
         <p class="when"><span class="nb">If done in your head,</span> <span class="nb">a riddle a day</span> <span class="nb">keeps the doctor away.</span></p>
@@ -77,13 +72,12 @@
 
 <section class="sec ruled">
     <h2 class="sec-title">Executive Committee</h2>
-    <!-- First the posts that one person holds, in large, so that who leads the club is seen at once. Then the two teams,
-         one click away: a figure where there is room for it (site.css); a narrow screen and a screen reader get the list under it, which says
-         the same: change both. A team is a circle through its members: the six Training Coordinators are the corners of a
-         regular hexagon, the four Problem Finders those of a square, and the two share the side from Antoine to Spas, who
-         are in both. The three Reviewers, Antoine, Spas and Ana, are three corners in a row of the hexagon: their triangle
-         is shaded inside it (a circle of their own cannot be: through Antoine and Spas and Ana there is only the hexagon's). first circle, centre (300, 200), radius 150, a corner every 60 degrees from 0; second circle, centre
-         (477.45, 302.45), radius 75 x sqrt 2, a corner every 90 degrees from 15. -->
+    <!-- First the posts that one person holds, always in sight. Then the teams, one click away: a figure where there is
+         room (site.css); a narrow screen and a screen reader get the list under it, which says the same: change both.
+         In the figure a team is a circle through its members: the Training Coordinators a regular hexagon (centre
+         (300, 200), radius 150, a corner every 60 degrees from 0), the Problem Finders a square (centre (477.45, 302.45),
+         radius 75 x sqrt 2, a corner every 90 degrees from 15) that shares the hexagon's side from Antoine to Spas. The
+         Reviewers are three corners in a row of the hexagon: their triangle is shaded. -->
     <dl class="officers">
         <div><dt>Co-founder &amp; President</dt><dd>Antoine du Fresne</dd></div>
         <div><dt>Treasurer</dt><dd>Spas Dimitrov</dd></div>
@@ -92,8 +86,8 @@
     </dl>
     <details class="teams fold">
         <summary><span class="when-closed">Show the teams</span><span class="when-open">Hide the teams</span></summary>
-        {#- on(): somebody on a circle whose centre is the origin. The angle (anticlockwise, from the right), the radius, the name,
-            then where the name is written from the dot: the side its text grows from, x, y. -#}
+        {#- on(): somebody on a circle centred on the origin: the angle (anticlockwise, from the right), the radius, the name,
+            then where the name is written from the dot (the side its text grows from, x, y). -#}
         {%- macro on(angle, radius, name, anchor='start', x=12, y=5) %}
                 <g transform="rotate({{ -angle }}) translate({{ radius }})"><circle class="team-dot" r="3.2"/><g transform="rotate({{ angle }})" text-anchor="{{ anchor }}"><text class="team-name" x="{{ x }}" y="{{ y }}">{{ name|e }}</text></g></g>
         {%- endmacro %}

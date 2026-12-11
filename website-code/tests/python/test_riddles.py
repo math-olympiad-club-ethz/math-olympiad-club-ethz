@@ -55,12 +55,6 @@ First paragraph.
 FIGURE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><rect x="10" y="10" width="80" height="60" stroke="currentColor" fill="none"/><polygon class="shade" points="10,10 90,10 90,70"/><text x="5" y="8" font-size="12" fill="currentColor" stroke="none">A</text></svg>'
 
 
-def month(folder, number, text, year=2020):
-    os.makedirs(os.path.join(folder, f"calendar-{year}"), exist_ok=True)
-    with open(os.path.join(folder, f"calendar-{year}", f"{number:02d}.yml"), "w", encoding="utf-8") as f:
-        f.write(text)
-
-
 def riddle(folder, name, text):
     os.makedirs(os.path.join(folder, "riddles"), exist_ok=True)
     with open(os.path.join(folder, "riddles", name), "w", encoding="utf-8") as f:
@@ -88,7 +82,7 @@ class Reading(unittest.TestCase):
         self.assertEqual(riddles[0]["en"], "How much is two and two?")           # one paragraph, whatever the file's lines
         self.assertEqual(riddles[0]["fr"], "Combien font deux et deux ?")
         self.assertEqual((riddles[0]["answer"], riddles[0]["why"]), ("4", "Because 2 + 2 = 4."))
-        # what YAML would read as false, as a number of minutes and as 7.5 stays the text that was written
+        # what YAML would read as false, as minutes and as 7.5 stays the text that was written
         self.assertEqual((riddles[1]["answer"], riddles[1]["why"]), ("No", "9:57 is not 597, and 7.50 keeps its zero"))
         self.assertEqual([(r["date"], r["review"]) for r in riddles[:2]], [("2020-01-01", "ai"), ("2020-01-02", "human")])
         self.assertEqual(texts, {(2020, 1): {"date": "2020-01", "review": "ai"}})
@@ -138,15 +132,17 @@ class Reading(unittest.TestCase):
                                ("2020-01-13.yml", plain("2020-01-14")),
                                ("2020-01-14.yml", plain("2020-01-14", review="nobody")),
                                ("2020-01-32.yml", plain("2020-01-32")),
+                               ("2020-13-01.yml", plain("2020-13-01")), ("2020-00-02.yml", plain("2020-00-02")),
                                ("2020-02-d1.yml", plain("2020-03, week 9"))):
                 riddle(d, name, text)
             month_text(d, "2020-01.txt", TEXT.replace("date: 2020-01", "date: 2020-02").replace("review: ai", "review: ok"))
             wrong = R.errors(*R.load(d))
         for part in ("4 January 2020: a Saturday", "7 January 2020: no statement", "8 January 2020: no answer", "9 January 2020: in en, ^ and _",
                      "13 January 2020: its header says date: '2020-01-14'", "14 January 2020: review: ai or human", "32 January 2020: no such day",
+                     "1 13 2020: no such day", "2 0 2020: no such day",
                      "challenge 1 of February 2020: its header says date", "the text of January 2020: its header says date", "the text of January 2020: review"):
             self.assertTrue(any(part in w for w in wrong), f"{part!r} not in {wrong}")
-        self.assertEqual(len(wrong), 10)
+        self.assertEqual(len(wrong), 12)
 
 
 class Figures(unittest.TestCase):

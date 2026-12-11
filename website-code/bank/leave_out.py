@@ -3,21 +3,15 @@
     python3 -m bank.leave_out            # list what a deploy would leave out today (changes nothing)
     python3 -m bank.leave_out --delete   # GitHub Actions only: delete those files from the CI checkout
 
-build.py stops at the first broken problem file and the deploy needs the build, so one wrong edit on main used to stop
-every deploy until someone fixed it (raised by Spas, 2026-09-28).  On main, CI runs this first.  It applies the build's
-own checks to every problem file and shared result of problem-bank/:
-  1. validation against tags.yml and references.bib, and the folder checks (bank/validate.py::check_bank);
-  2. the standalone pdflatex compiles (bank/validate.py::compile_failures, with the build's proof cache, so the build
-     then compiles nothing twice);
-  3. the TikZ figures, externalised as the build does for the site (bank/stitch.py, with the build's figure cache).
-A file that fails is left out, and so is every shared result or problem that cites a left-out result.  With --delete
-the files are removed from the throwaway checkout: the strict build, the tests and the deploy then run on the rest of
-the bank, and the job "left-out" of deploy.yml turns the run red, naming the files to fix.  Pull requests do not run
-this: they stay strict.
+CI runs this before the build, with the build's own checks and caches: validation and the folder checks
+(validate.check_bank), the standalone pdflatex compiles (validate.compile_failures), the site's TikZ figures
+(bank/stitch.py).  A file that fails is left out, with every shared result or problem that cites a left-out result.
+With --delete the files are removed from the throwaway checkout: the strict build, the tests and the deploy then run on
+the rest, and the job "left-out" of deploy.yml turns the run red, naming the files to fix.  Pull requests do not run
+this.
 
-Nothing is left out (exit 1, nothing deploys, as before) when the cause is not one problem file: tags.yml or
-references.bib does not load, _last-id.txt is wrong, or more than MAX_LEFT_OUT problem files break at once (a broken
-preamble.tex, references.bib or a tag renamed in tags.yml is then the likely cause).  A failure that only the full
+Nothing is left out (exit 1, nothing deploys) when the cause is not one problem file: tags.yml or references.bib does
+not load, _last-id.txt is wrong, or more than MAX_LEFT_OUT problem files break at once.  A failure that only the full
 build sees (the engine bundle compiles all problems together) still stops the deploy.
 
 In GitHub Actions it also writes the step summary, error annotations on the files, and the step outputs
@@ -46,11 +40,9 @@ def repo_path(path):
 
 
 def spread(bad_problems, bad_results, problem_cites_of, result_cites_of):
-    """What to leave out, from what failed.  bad_problems: paths of the problem files that failed; bad_results: names of
-    the shared results that failed; problem_cites_of: {problem path: names its solution cites}; result_cites_of:
-    {result name: names it cites}.  A result is left out if it failed or cites a left-out result (so, through others,
-    any failed one); a problem if it failed or cites a left-out result.
-    Returns (problem paths, result names, {problem path or result name: why it is left out})."""
+    """What to leave out: the failed problems (paths) and shared results (names), and every result or problem that cites
+    a left-out result.  problem_cites_of: {problem path: names its solution cites}; result_cites_of: {result name: names
+    it cites}.  Returns (problem paths, result names, {path or name: why, for those left out without failing})."""
     results, why = set(bad_results), {}
     grew = True
     while grew:
@@ -82,8 +74,8 @@ def _cites(p):
 
 
 def plan(jobs=None, problems_dir=None, compile=True):
-    """({path: [(line or None, message)]} of the files to leave out, fatal), where fatal is None, or the reason why
-    leaving files out cannot help (then nothing may deploy).  compile=False skips steps 2 and 3 (for the tests)."""
+    """({path: [(line or None, message)]} of the files to leave out, fatal): fatal is None, or the reason why leaving
+    files out cannot help (then nothing may deploy).  compile=False (the tests) skips the compiles and the figures."""
     problems_dir = problems_dir or paths.PROBLEMS_DIR
     try:
         tags = load_tags(paths.TAGS_FILE)
@@ -143,7 +135,7 @@ def plan(jobs=None, problems_dir=None, compile=True):
                     except RuntimeError as e:
                         note(it["path"], None, str(e))
 
-    lp, lr_paths, why = left_out()
+    _, _, why = left_out()
     by_name = {it["name"]: it["path"] for it in items if it["name"]}
     for key, reason in sorted(why.items()):
         note(key if key in prob_paths else by_name[key], None, reason)

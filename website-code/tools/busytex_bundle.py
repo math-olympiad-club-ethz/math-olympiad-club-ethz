@@ -1,25 +1,24 @@
 #!/usr/bin/env python3
-"""Build site/static/busytex/ — the static, pre-compressed BusyTeX bundle the problem-bank page compiles with.
+"""Build site/static/busytex/: the pre-compressed BusyTeX bundle the site's pages compile their PDFs with.
 
     python3 tools/busytex_bundle.py --assets <dir with busytex.js/.wasm + texlive-*.js/.data>
         [--bodies site/static/bank/bodies.json]
 
-Output (all git-ignored build products):
-    busytex.js.gz, busytex.wasm.gz      the texlyre-busytex engine (combined binary — no pdftex-only build exists),
-                                         with the ICU data only XeTeX and LuaTeX read blanked (blank_unused_icu)
-    club.fmt.gz                          pdfTeX format = \\documentclass[11pt]{article} + STITCHED preamble.tex,
+Output (git-ignored build products):
+    busytex.js.gz, busytex.wasm.gz      the texlyre-busytex engine (one binary for pdfTeX, XeTeX and LuaTeX: no
+                                         pdfTeX-only build exists), its ICU data blanked (blank_unused_icu)
+    club.fmt.gz                          pdfTeX format = \\documentclass[11pt]{article} + the stitched preamble.tex,
                                          built by the WASM engine itself (tools/busytex_bundle_node.cjs)
-    club-texlive.data.gz, club-texlive.json   trimmed TeX Live tree (files opened while building the format and
-                                         compiling every problem, + completion policy) in the Emscripten
-                                         file_packager metadata shape {files:[{filename,start,end}]}, incl. ls-R,
-                                         texmf.cnf and a trimmed pdftex.map
+    club-texlive.data.gz, club-texlive.json   the TeX Live files that the format and every problem need (the recorder
+                                         and the completion policy of busytex_bundle_node.cjs), in the Emscripten
+                                         file_packager shape {files:[{filename,start,end}]}
     manifest.json                        sizes + sha256 of everything (cache busting), env, paths
     LICENSE-texlyre-busytex.txt, NOTICE.txt
-The assets are checked against tools/busytex-assets.sha256 first.  Dates are fixed (SOURCE_DATE_EPOCH=0,
-FORCE_SOURCE_DATE=1), so the same sources give the same bundle and the same engine version.
+The assets are checked against tools/busytex-assets.sha256 first.  Dates are fixed, so the same sources give the same
+bundle and the same engine version.
 
-Requires: node (>=18), a local TeX Live (pdflatex, kpsewhich; supplies stmaryrd / bbm / algorithmicx /
-algorithms which are absent from the WASM TeX Live packages, and generates the bbm PK bitmaps).
+Requires node (>=18) and a local TeX Live (pdflatex, kpsewhich): it supplies stmaryrd, bbm, algorithmicx and
+algorithms, which the WASM TeX Live packages lack, and generates the bbm PK bitmaps.
 """
 import argparse
 import glob
@@ -41,16 +40,15 @@ from bank import paths  # noqa: E402
 from bank import stitch  # noqa: E402
 
 DATA_PACKAGES = ["texlive-basic.js", "texlive-recommended.js", "texlive-extra.js"]
-# Packages used by preamble.tex that the WASM TeX Live (scheme-basic + latexrecommended + latexextra +
-# fontsrecommended) does not contain.  Whole directories are offered; the recorder decides what is kept.
+# Packages of preamble.tex that the WASM TeX Live (scheme-basic + latexrecommended + latexextra + fontsrecommended)
+# lacks.  Whole directories are offered; the recorder decides what is kept.
 LOCAL_DIRS = ["tex/latex/stmaryrd", "fonts/tfm/public/stmaryrd", "fonts/type1/public/stmaryrd",
               "tex/latex/bbm-macros", "fonts/tfm/public/bbm",
               "tex/latex/algorithmicx", "tex/latex/algorithms"]
 LOCAL_SKIP_EXT = (".pfm", ".afm", ".txt", ".md", ".pdf", ".dvi", ".mf", ".map")
 ASSET_HASHES = os.path.join(ROOT, "tools", "busytex-assets.sha256")
-OUT_DIR = paths.BUSYTEX_DIR          # site/static/busytex/: the bundle
-# The working folder, not deployed: the recorder documents, the selected TeX Live files, club.fmt, and the build log
-# of the Node half (report.json, files.json, pdf/).
+OUT_DIR = paths.BUSYTEX_DIR          # site/static/busytex/
+# The working folder, not deployed: the recorder documents, the selected TeX Live files, club.fmt, the Node half's log.
 STAGING_DIR = os.path.join(paths.CACHE_DIR, "busytex-staging")
 NODE_TIMEOUT = 1200                  # seconds for the WASM format build + recorder compiles (about 40 s locally)
 
@@ -157,10 +155,9 @@ def verify_assets(assets_dir):
 
 
 def blank_unused_icu(wasm):
-    """The engine is one binary for pdfTeX, XeTeX and LuaTeX. About 22 MB of its data segment (9 MB compressed, a third of
-    the whole download) is ICU's: locales, converters, collation, which only XeTeX and LuaTeX read, and this site runs only
-    pdfTeX. It is overwritten with zeros, same length, so nothing else in the wasm moves. The PDFs stay identical, byte for
-    byte (checked over the whole bank). Each ICU item starts with a DataHeader: headerSize, 0xda 0x27, ..., a 4-letter format."""
+    """Overwrite the wasm's ICU data (about 22 MB, 9 MB compressed: a third of the download) with zeros, same length, so
+    that nothing else moves: only XeTeX and LuaTeX read it.  The PDFs stay identical, byte for byte (checked over the
+    whole bank).  Each ICU item starts with a DataHeader: headerSize, 0xda 0x27, ..., a 4-letter format."""
     formats = (b"ResB", b"cnvt", b"UCol", b"Brk ", b"Dict", b"Nrm2", b"CvAl", b"Cfu ", b"Emoj", b"Layo", b"unam")
     items = []
     for m in re.finditer(rb"\xda\x27", wasm):
@@ -175,8 +172,8 @@ def blank_unused_icu(wasm):
     return wasm[:items[0]] + bytes(items[-1] - items[0]) + wasm[items[-1]:]
 
 
-def gz(data, level=9):
-    return gzip.compress(data, compresslevel=level, mtime=0)
+def gz(data):
+    return gzip.compress(data, compresslevel=9, mtime=0)
 
 
 def local_texmf():
@@ -197,8 +194,8 @@ def local_files(texmf):
 
 
 def harvest_pk(docs, staging, log):
-    """bbm has no Type 1 fonts: compile the documents locally with a scratch TEXMFVAR so mktexpk generates
-    exactly the PK bitmaps pdfTeX will need, then ship them (fonts/pk/ljfour/public/bbm/bbmNN.DPIpk)."""
+    """bbm has no Type 1 fonts: compile the documents locally with a scratch TEXMFVAR, so that mktexpk generates exactly
+    the PK bitmaps pdfTeX will need, and return them to ship ({fonts/pk/ljfour/public/bbm/bbmNN.DPIpk: path})."""
     var = os.path.join(staging, "texmfvar")
     os.makedirs(var, exist_ok=True)
     env = dict(stitch.tex_env(), TEXMFVAR=var)      # fixed dates: the PK files carry METAFONT's "output" time
@@ -214,10 +211,7 @@ def harvest_pk(docs, staging, log):
             if r.returncode != 0:
                 bad = [l for l in r.stdout.split("\n") if l.startswith("!") or l.startswith("l.")]
                 log("    " + "\n    ".join(bad[-6:]))
-    pk = {}
-    for p in glob.glob(os.path.join(var, "fonts", "pk", "**", "*pk"), recursive=True):
-        rel = os.path.relpath(p, var)          # fonts/pk/ljfour/public/bbm/bbm10.657pk
-        pk[rel] = p
+    pk = {os.path.relpath(p, var): p for p in glob.glob(os.path.join(var, "fonts", "pk", "**", "*pk"), recursive=True)}
     log(f"  harvested {len(pk)} PK files: {', '.join(sorted(os.path.basename(x) for x in pk))}")
     return pk
 
@@ -272,6 +266,15 @@ def main(argv=None):
                  for m in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex)}
         docs.append((f"all_{variant}", tex, files))
     docs.append(("census", CENSUS_DOC, {}))
+    # the documents the Events page compiles (bank/competitions.py writes them before this runs), so that the bundle
+    # holds what the page of the competitions' papers reads (fancyhdr)
+    for path in sorted(glob.glob(os.path.join(paths.COMPETITIONS_DATA_DIR, "*.json"))):
+        with open(path, encoding="utf-8") as f:
+            comp = json.load(f)
+        files = {n: os.path.join(paths.SITE_DIR, info["url"]) for n, info in comp["files"].items()}
+        for variant in ("paper", "solutions"):
+            if comp.get(variant):
+                docs.append((f"competition_{os.path.splitext(os.path.basename(path))[0]}_{variant}", comp[variant], files))
     log(f"{len(ids)} problems; documents: {', '.join(d[0] for d in docs)}")
 
     log("harvesting bbm PK bitmaps with the local pdflatex …")
@@ -305,10 +308,9 @@ def main(argv=None):
 
     # ---- assemble the data package -----------------------------------------------------------------
     tree = os.path.join(STAGING_DIR, "texmf-dist")
-    rel_paths = sorted(os.path.relpath(os.path.join(dp, f), tree) for dp, _, fs in os.walk(tree) for f in fs)
+    rel_paths = sorted([os.path.relpath(os.path.join(dp, f), tree) for dp, _, fs in os.walk(tree) for f in fs] + ["ls-R"])
     with open(os.path.join(tree, "ls-R"), "w") as f:
-        f.write(ls_r(rel_paths + ["ls-R"]))
-    rel_paths = sorted(rel_paths + ["ls-R"])
+        f.write(ls_r(rel_paths))
     blob, index, pos = bytearray(), [], 0
     for rel in rel_paths:
         with open(os.path.join(tree, rel), "rb") as f:
@@ -345,8 +347,8 @@ def main(argv=None):
         emit("busytex.wasm", blank_unused_icu(f.read()))
     with open(os.path.join(STAGING_DIR, "club.fmt"), "rb") as f:
         fmt = f.read()
-    # pdfTeX gzips its format, which then compresses badly a second time and is inflated again at each LaTeX pass: unpacked,
-    # the download is smaller and each pass faster
+    # pdfTeX gzips its format, which then compresses badly a second time and is inflated again at each LaTeX pass:
+    # unpacked, the download is smaller and each pass faster
     emit("club.fmt", gzip.decompress(fmt) if fmt[:2] == b"\x1f\x8b" else fmt)
     emit("club-texlive.data", blob)
     emit("club-texlive.json", json.dumps(meta, separators=(",", ":")).encode(), compress=False)
@@ -358,6 +360,9 @@ def main(argv=None):
     manifest["version"] = sha256("".join(v["sha256"] for k, v in sorted(manifest["files"].items())).encode())[:16]
     with open(paths.PREAMBLE_FILE, "rb") as f:          # build.py rebuilds the bundle when preamble.tex changed
         manifest["preamble_sha256"] = sha256(f.read())
+    if os.path.exists(paths.PAPER_FILE):        # the page of the competitions' papers: what it loads must be in the tree
+        with open(paths.PAPER_FILE, "rb") as f:
+            manifest["paper_sha256"] = sha256(f.read())
     with open(os.path.join(OUT_DIR, "manifest.json"), "w") as f:
         json.dump(manifest, f, indent=1)
     # the release assets carry no licence file: the copy kept beside this tool is the one that ships

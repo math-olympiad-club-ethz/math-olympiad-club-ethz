@@ -6,16 +6,18 @@ One LaTeX file per problem in `problems/`, the list of allowed tags in `tags.yml
 problems/NNNN-short-title.tex   ← one problem (header in % comments, \begin{problem}, optional \begin{solution})
 problems/new-short-title.tex    ← a proposed problem, not numbered yet (numbered automatically after the merge)
 problems/_last-id.txt           ← highest number ever given (kept by the numbering Action; numbers are never reused)
-problems/_template.tex          ← copy this to add a problem
-problems/_preview.tex           ← wrapper used by VS Code to compile a single problem (or a shared result)
 appendix/<name>.tex             ← a shared result (theorem + proof), cited from solutions with \appendixref{<name>}
-appendix/_template.tex          ← copy this to add a shared result
+competitions/<date>-<name>/     ← one of the club's own competitions: its own file <name>.tex and its problems, NNNN-<title>.tex (see below)
 miscellaneous/calendrier-mathematique/riddles/  ← the riddles of the website's Miscellaneous corner, one file per riddle (see below)
 miscellaneous/calendrier-mathematique/texts/    ← the calendar's texts that open each month, one file per month
 miscellaneous/calendrier-mathematique/missing.txt  ← what we do not have of the calendars
-competitions/<date>-<name>/     ← one of the club's own competitions: its paper <name>.tex and event.yml (see below)
-tags.yml                        ← the ONLY list of allowed tags (areas as a tree, methods, difficulty, origins)
 preamble.tex                    ← shared preamble (author/CI mode with TikZ + biblatex; stitched browser mode)
+preview.tex                     ← puts the preamble around one problem or shared result, to compile it alone (VS Code, on save)
+paper.tex                       ← puts the preamble and the page of a paper around a competition (VS Code, and the website)
+templates/problem.tex           ← copy this to add a problem
+templates/shared-result.tex     ← copy this to add a shared result
+templates/competition.tex       ← copy this to add a competition (its problems are copied from templates/problem.tex)
+tags.yml                        ← the ONLY list of allowed tags (areas as a tree, methods, difficulty, origins)
 references.bib                  ← shared bibliography for \cite
 work-in-progress/               ← problems still in construction (the magic problems); git-ignored, local only
 writing-style.md                ← how statements and solutions are written here (from the fully solved problems)
@@ -31,9 +33,9 @@ inspiration/                    ← personal reference material, git-ignored
 
 **By hand:**
 
-1. Copy `problems/_template.tex` to `problems/new-short-title.tex`, `short-title` = your title in kebab-case (lowercase ASCII, hyphens). Don't pick a number: after the merge, the GitHub Action `number-new-problems.yml` renames the file to the next free `NNNN-short-title.tex` (the number never changes afterwards). Renaming the title later = renaming the file.
-2. Fill the header (`_template.tex` explains every field): at least one `area` slug from `tags.yml`; everything else is optional and may stay empty (a blank `title` means "Untitled problem", file `new-untitled-problem.tex`). `title` and `origin-number` are printed in the PDF headings, so they are plain text: letters (accents and Greek are fine), digits, punctuation; math symbols in words (not √ or ≤). Write the statement inside `\begin{problem}…\end{problem}` and, if you have one, the solution inside `\begin{solution}…\end{solution}` (after the problem block, not inside it; nothing outside the blocks but `%` comments). TikZ (inside `tikzpicture` / `tikzcd` environments, not inline `\tikz`) and `\cite` work as usual. Define macros with `\newcommand` inside the block. A PDF from the website holds many problems in one document, and CI compiles every file, so the validator rejects what could reach beyond the problem: `\def`, `\let`, `\global`, `\catcode`, `\csname`, `\makeatletter`, `\input`, `\includegraphics`, `\newtheorem`, `\today`, … (it names the command and the line).
-3. Preview: save the file in VS Code (LaTeX Workshop runs `.vscode/bank-preview.sh`, which builds it through `_preview.tex`; open the PDF next to the file once from the Explorer, it refreshes on every save; only the preview of the file saved last is kept), or run `cd website-code && python3 -m bank.validate --compile ../problem-bank/problems/new-*.tex`.
+1. Copy `templates/problem.tex` to `problems/new-short-title.tex`, `short-title` = your title in kebab-case (lowercase ASCII, hyphens). Don't pick a number: after the merge, the GitHub Action `number-new-problems.yml` renames the file to the next free `NNNN-short-title.tex` (the number never changes afterwards). Renaming the title later = renaming the file.
+2. Fill the header (`templates/problem.tex` explains every field): at least one `area` slug from `tags.yml`; everything else is optional and may stay empty (a blank `title` means "Untitled problem", file `new-untitled-problem.tex`). `title` and `origin-number` are printed in the PDF headings, so they are plain text: letters (accents and Greek are fine), digits, punctuation; math symbols in words (not √ or ≤). Write the statement inside `\begin{problem}…\end{problem}` and, if you have one, the solution inside `\begin{solution}…\end{solution}` (after the problem block, not inside it; nothing outside the blocks but `%` comments). TikZ (inside `tikzpicture` / `tikzcd` environments, not inline `\tikz`) and `\cite` work as usual. Define macros with `\newcommand` inside the block. A PDF from the website holds many problems in one document, and CI compiles every file, so the validator rejects what could reach beyond the problem: `\def`, `\let`, `\global`, `\catcode`, `\csname`, `\makeatletter`, `\input`, `\includegraphics`, `\newtheorem`, `\today`, … (it names the command and the line).
+3. Preview: save the file in VS Code (LaTeX Workshop runs `.vscode/bank-preview.sh`, which builds it through `preview.tex`; open the PDF next to the file once from the Explorer, it refreshes on every save; only the preview of the file saved last is kept), or run `cd website-code && python3 -m bank.validate --compile ../problem-bank/problems/new-*.tex`.
 4. Open a pull request. CI validates the file, compiles it (also in the website's engine, under its future number) and prints exactly what is wrong (`file:line: message`).
 
 **Bibliography:** `\cite{key}` needs `key` in `references.bib` or in an optional block at the end of the file, used by that problem only (LaTeX skips it; the website turns citations into a numbered reference list; no `\bibliography` / `\addbibresource` lines):
@@ -106,12 +108,24 @@ The texts that open the months are in `texts/`, one file per month (`2020-01.txt
 
 ## The club's own competitions
 
-A competition that the club sets itself has a folder in `competitions/`, named after its day and its name: `competitions/2026-12-09-combinatorics-cup/`. It holds two files:
+A competition that the club sets itself is a folder, `competitions/<date>-<name>/` (`competitions/2026-12-09-combinatorics-cup/`), with two kinds of files, none of which has a preamble. To add one, copy `templates/competition.tex` for its own file and `templates/problem.tex` for each problem:
 
-- `combinatorics-cup.tex`, the paper: a LaTeX document of its own (its margins, its masthead with the club's seal, its numbered problems) on the shared `preamble.tex`, so that it is set in the same letters as the bank's problem sets. It prints each solution after its problem when `\withsolutions` is defined, and writes its date itself (never `\today`). The seal of its masthead, `logo.pdf`, is the one of `../association-documents/logo/`. British spelling and `\( \)` for formulas, as in the bank.
-- `event.yml`: `title:` and `line:`, what the website's Events page says of it, and `solutions: yes` once its solutions may be shown.
+- **Its problems, one file each**: `0001-<title>.tex`, `0002-<title>.tex`, ..., numbered in the paper's order and written exactly like a problem of the bank: the same header (`title`, `area`, `methods`, `difficulty`, `review`, `origin`, ...), the same `problem` and `solution` blocks, the same validator. So each one is worked on alone, as a bank problem is: its review, its methods, where it comes from.
+- **Its own file**, `<name>.tex` (`combinatorics-cup.tex`), named after its title:
 
-The website's build compiles the paper as it was given and with its solutions. The Events page links the paper; the paper with its solutions is put on the site and linked only when `event.yml` says `solutions: yes` (until then it is compiled all the same, to know that it compiles). To make the PDFs by hand: `python3 -m bank.competitions` in `website-code/`, which says where they are; or `pdflatex combinatorics-cup.tex` in the folder (set `solutions` to `true` in the file for the solutions). The problems of a paper are not bank problems: one enters the bank like any other problem, through `problems/`.
+```latex
+% title:          Combinatorics Cup
+% line:           What the website's Events page says of the competition, in a sentence.
+\begin{instructions}
+    The lines under the paper's title: what to give, how it is marked.
+\end{instructions}
+```
+
+These problems are **not** problems of the bank: they are not in `problems/` and not on the website's Problems page, and none of their fields is shown on the website. The fields are for the repository. One enters the bank like any other problem, as a file of `problems/`.
+
+- The page of a paper is `paper.tex`, put around a competition as `preview.tex` is around a problem: the shared `preamble.tex`, the margins, the masthead with the club's seal (`../association-documents/logo/logo.pdf`), the title and the day, the numbers of the problems. Change the look of the papers there, once for all of them.
+- In VS Code, saving the competition's own file shows the whole paper, with the solutions, next to it; saving one of its problems shows that problem, as for a bank problem. In a terminal: `python3 -m bank.competitions` in `website-code/` checks everything, compiles the paper and the paper with all its solutions, and says where the PDFs are.
+- On the website nothing is compiled in advance: on the Events page, a click on "Paper" makes the paper in the visitor's browser, with the engine that makes the PDFs of the Problems page, and "Solutions" makes the paper with its solutions. A solution is shown by the bank's rule: once its problem says `review: human`. Until then it is not on the website at all, and the paper with the solutions says of it "This solution is not published yet: it is waiting for its review."; "Solutions" appears with the first reviewed problem.
 
 ## Rules
 

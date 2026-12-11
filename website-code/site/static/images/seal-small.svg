@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-67 -67 134 134">
-<!-- The club's seal for small sizes: the ring, the hexagon and the sigma alone (no letters, no inner lines), from the club's vector drawing of December 2026. No page shows this file: the tab icons and the phone icon are pictures of it, made by website-code/tools/seal_images.mjs (the dark tab icon with a white sigma). -->
+<!-- The club's seal for small sizes: the ring, the hexagon and the sigma alone. No page shows this file: website-code/tools/seal_images.mjs makes the tab icons and the phone icon from it
+     (the dark tab icon by turning the sigma's navy fill white: keep that fill as it is written). -->
 <title>Math Olympiad Club at ETHZ</title>
 <g fill="none" stroke="#b88e42" stroke-linecap="round" stroke-linejoin="round">
 <path stroke-width="4.483" d="M64.63 0C64.63 -35.695 35.695 -64.63 0 -64.63C-35.695 -64.63 -64.63 -35.695 -64.63 0C-64.63 35.695 -35.695 64.63 0 64.63C35.695 64.63 64.63 35.695 64.63 0Z"/>

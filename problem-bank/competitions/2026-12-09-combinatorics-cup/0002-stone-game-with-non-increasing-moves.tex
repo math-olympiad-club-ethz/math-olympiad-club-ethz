@@ -1,0 +1,57 @@
+% title:          Stone game with non-increasing moves
+% area:           games
+% methods:        induction
+% difficulty:     medium
+% difficulty-ai:  medium
+% status:
+% review:         human
+% --- history: all optional, leave EMPTY if unknown ---
+% origin:         original
+% origin-date:    2026-12
+% origin-number:
+% also-in:        course, paper
+% references:     Earliest known appearance (to the best of our knowledge): composed with Astra for the club's Combinatorics Cup (9 December 2026); an AI search found similarities with earlier sources: M. J. Whinihan, Fibonacci Nim, Fibonacci Quart. 1 (1963), no. 4, 9-13, section Generalized Fibonacci Nim - https://www.fq.math.ca/Scanned/1-4/whinihan.pdf (the rule q_m = r_(m-1), at most what the opponent took, with the same first move, anything but the whole pile: the winning move takes the lowest binary 1 of the pile, the proof said to parallel that of Fibonacci Nim); With a full proof: A. J. Schwenk, Take-Away Games, Fibonacci Quart. 8 (1970), no. 3, 225-234, Example II-2 - https://www.mathstat.dal.ca/FQ/Scanned/8-3/schwenk-a.pdf; The same question for 44 chips ('What is an optimal move for the first player if n = 44?'): T. S. Ferguson, Game Theory, Part I, Impartial Combinatorial Games (UCLA, Math 167 notes), Exercise 1.5.7(a), Dynamic subtraction - https://www.cs.cmu.edu/afs/cs/academic/class/15859-f01/www/notes/comb.pdf; Asking for the smallest winning first move (from 100 stones, 4 and 36 win) seems to be the Cup's own
+% history:        ai
+\begin{problem}
+    A pile contains \( 100 \) stones. Alice and Bob take turns removing stones, with Alice moving first. On her first turn, Alice may remove any positive number of stones, but not the whole pile. On every later turn, a player must remove at least one stone and at most as many stones as the other player removed on the preceding turn. The player who takes the last stone wins. Determine the smallest number of stones Alice can remove on her first turn and still guarantee a win.
+\end{problem}
+\begin{solution}
+    The answer is \( 4 \).
+
+    For a positive integer \( n \), let \( p(n) = 2^{v_2(n)} \), where \( v_2(n) \) is the largest integer \( a \ge 0 \) such that \( 2^a \) divides \( n \).
+    Write \( (n, m) \) for the position with \( n \ge 1 \) stones remaining and a limit of \( m \ge 1 \) stones on the next move.
+    We claim that the position \( (n, m) \) is winning for the player about to move exactly when \( m \ge p(n) \).
+    We prove this by strong induction on \( n \).
+
+    \emph{Base case.} Let \( n = 1 \). Then \( p(1) = 2^0 = 1 \le m \) for every limit \( m \), and the player about to move takes the last stone and wins, as claimed.
+
+    \emph{Induction step.} Let \( n \ge 2 \), and suppose that the claim holds for every position with fewer than \( n \) stones.
+
+    If \( m \ge p(n) \), remove \( p(n) \) stones. If this empties the pile, the player wins immediately.
+    Otherwise, the opponent faces the position \( (n', m') \) with
+    \[
+        n' = n - p(n), \qquad m' = p(n).
+    \]
+    Write \( n = p(n) k \) with \( k \) odd. Then \( n' = p(n)(k-1) \) and \( k-1 \) is even, so \( n' \) is divisible by \( 2p(n) \), and therefore
+    \[
+        p(n') > p(n) = m'.
+    \]
+    Since \( n' < n \) and \( m' < p(n') \), the position \( (n', m') \) is losing for the opponent by the induction hypothesis.
+
+    If \( m < p(n) \), consider any legal removal of \( r \) stones, so that \( 1 \le r \le m < p(n) \le n \). Then \( n - r \neq 0 \), so the game is not finished, and the opponent faces the position \( (n', m') \) with
+    \[
+        n' = n - r, \qquad m' = r.
+    \]
+    Since \( p(r) \le r < p(n) \) and both \( p(r) \) and \( p(n) \) are powers of \( 2 \), the number \( n \) is divisible by \( 2p(r) \), whereas \( r \) is divisible by \( p(r) \) but not by \( 2p(r) \). Hence
+    \[
+        p(n') = p(r) \le r = m'.
+    \]
+    Since \( n' < n \) and \( m' \ge p(n') \), the position \( (n', m') \) is winning for the opponent by the induction hypothesis. So every legal move leaves a winning position for the opponent. This proves the claim.
+
+    We now apply the claim to Alice's first move. If Alice removes \( r \) stones, then Bob is about to move in the position \( (100 - r, r) \), and Alice can guarantee a win exactly when this position is losing for Bob.
+    \begin{itemize}
+        \item If \( r \in \{1, 2, 3\} \), then \( 100 \) is divisible by \( 4 \), hence by \( 2p(r) \), so \( p(100 - r) = p(r) \le r \). The limit \( r \) is at least \( p(100 - r) \), so by the claim the position \( (100 - r, r) \) is winning for Bob.
+        \item If \( r = 4 \), the position is \( (96, 4) \), and \( p(96) = 32 \). The limit \( 4 \) is smaller than \( p(96) \), so by the claim the position \( (96, 4) \) is losing for Bob.
+    \end{itemize}
+    Hence the smallest winning first removal is \( 4 \).
+\end{solution}

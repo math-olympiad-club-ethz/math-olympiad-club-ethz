@@ -1,9 +1,8 @@
-// End-to-end test of what the sticky header and row of filters, the bubbles and a phone ask of the site, in headless Chromium (mobile
-// emulation for the phone): no download the visitor did not ask for, nothing hidden under what is stuck, no stray bubble,
-// no page wider than a phone, a theme fade that swallows no click, and the home page: its seal that moves and folds into the
-// header's on the way out, its committee as a figure, its riddle of the day.  (The trackpad pinch: pinch.mjs.)
+// End-to-end test, in headless Chromium (mobile emulation for the phone), of what the sticky header and row of
+// filters, the bubbles and a phone ask of the site; then the home page (seal, committee, riddle of the day), the
+// riddles page and the Events page.  The trackpad pinch: pinch.mjs.
 // Needs a built site (python3 build.py --preview) and the engine bundle in site/static/busytex/.
-//   node tests/e2e/phone-and-chrome.mjs            exit 0 = pass
+//   node tests/e2e/phone-and-chrome.mjs
 import { chromium, devices } from 'playwright';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -16,8 +15,8 @@ if (!existsSync(join(SITE, 'static', 'busytex', 'manifest.json')) || !existsSync
   console.log('The site or its engine bundle is missing. Build it once with:  python3 build.py --preview');
   process.exit(2);
 }
-// The problems of this build, in ID order, from the index the page carries (on main, bank/leave_out.py may have left
-// broken ones out: no fixed numbers)
+// The problems of this build, from the index the page carries: never fixed numbers (on main, bank/leave_out.py may
+// have left broken ones out)
 const IDS = pageData(join(SITE, 'problems.html'), 'bank-data').index.problems.map(p => p.id);
 const failures = [];
 const check = (cond, msg) => { if (!cond) { failures.push(msg); console.log('  ✗ ' + msg); } else console.log('  ✓ ' + msg); };
@@ -34,7 +33,6 @@ const watch = (page) => {
 const engineFiles = /\/static\/busytex\/(busytex|club)/;
 const phone = () => browser.newContext({ ...devices['iPhone 14'] });      // touch, a coarse pointer, 390 px wide
 const ROWS = '#bank-results > li:not([hidden])';
-// the whole bank listed: a click on All problems, the first line of the tree (unless a list is there already)
 const showAll = async (p) => { await p.waitForSelector('html[data-ready]'); if (!(await p.locator(ROWS).count())) await p.locator('#bank-tree-topics .tt-name[data-slug=""]').click(); await p.waitForSelector(ROWS); };
 const longTag = 'arithmetic-functions';
 const innerHeightOf = p => p.viewportSize().height;
@@ -51,8 +49,8 @@ try {
     await p.locator('#bank-results > li:not([hidden]) .bank-check').first().check();
     await p.waitForTimeout(800);
     check(asked.length === 0, `on a phone, a tick starts no download of the engine (${asked.length} requests)`);
-    // the Propose page: sending needs the engine (the PDF), so the sheet follows the text on a phone too; only where the
-    // visitor saves data does it wait for "Show it typeset"
+    // the Propose page needs the engine to send (the PDF), so its sheet follows the text on a phone too: only a
+    // visitor who saves data waits for "Show it typeset"
     const saving = watch(await c.newPage());
     await saving.addInitScript(() => Object.defineProperty(Navigator.prototype, 'connection', { get: () => ({ saveData: true, effectiveType: '4g' }) }));
     saving.on('request', r => { if (engineFiles.test(r.url())) asked.push(r.url()); });
@@ -65,7 +63,7 @@ try {
       `on a phone that saves data, typing starts no download (${asked.length} requests): the sheet offers "Show it typeset"`);
     await saving.close();
 
-    // Create does download it; then, on the next visit, a tick starts the stored engine at once: no download, no wait at Create
+    // Create downloads the engine; on the next visit a tick starts the stored one
     await p.goto(`${base}/problems.html?sel=${IDS[0]}`);
     await p.waitForFunction(() => document.documentElement.hasAttribute('data-ready'));
     await p.click('#bank-create');
@@ -137,7 +135,7 @@ try {
     check(order.top >= 0 && order.top < order.h, `PDF order pressed in the stuck row brings its panel into view (top ${Math.round(order.top)})`);
     await p.click('#bank-order-btn');
 
-    // while a PDF is on its way (the texts are held back), in a narrower window: the status stays readable under the row
+    // the texts are held back, so that a PDF is on its way for a while
     await c.route(/bodies\.json/, async r => { await new Promise(res => setTimeout(res, 2500)); await r.continue(); });
     await p.setViewportSize({ width: 1000, height: 800 });
     await p.evaluate(() => window.scrollTo(0, 2000));
@@ -337,7 +335,6 @@ try {
     check(word.text === 'Exclusive sponsor' && word.inside && word.said === 'Exclusive sponsor', '"Exclusive sponsor" is written inside the circle, under the hexagon, as on a seal (and a screen reader is told it)');
     check(word.mark === 'page', 'on the home page the header\'s seal is marked as the page you are on, as a word of the header is on its own page');
 
-    // the committee: wide, the figure; the list out of sight says the same
     const team = () => p.evaluate(() => {
       const box = e => e.getBoundingClientRect(), mid = r => [r.left + r.width / 2, r.top + r.height / 2];
       const fig = document.querySelector('.team-fig'), posts = {};
@@ -356,8 +353,6 @@ try {
       const sorted = o => JSON.stringify(Object.keys(o).sort().map(k => [k, o[k]]));
       return { same: sorted(posts) === sorted(list), posts: sorted(posts), list: sorted(list), fig: box(fig).width, listWidth: box(document.querySelector('.team')).width, wide: document.documentElement.scrollWidth - innerWidth };
     });
-    // the page shows the essentials: one sentence of what we are and the four posts; the rest of the text and the teams
-    // are each one click away
     const folded = await p.evaluate(() => ({ more: document.querySelector('details.more').open, teams: document.querySelector('details.teams').open,
       shown: document.querySelector('.about .prose > p').textContent, hidden: !document.querySelector('details.more > p').checkVisibility() && !document.querySelector('.team-fig').checkVisibility() }));
     check(!folded.more && !folded.teams && folded.hidden && folded.shown.startsWith('We are a group'), 'the home page shows the essentials: one sentence of what we are, the four posts; the rest of the text and the teams wait behind a click');
@@ -368,7 +363,6 @@ try {
     await p.setViewportSize({ width: 390, height: 800 });
     const narrow = await team();
     check(narrow.fig === 0 && narrow.listWidth > 200 && narrow.wide <= 0, `on a phone the list is shown (${Math.round(narrow.listWidth)} px wide), not the figure`);
-    // the posts that one person holds, in large above the teams, on every screen: who leads is seen at once
     const lead = async () => p.evaluate(() => [...document.querySelectorAll('.officers > div')].filter(d => d.checkVisibility()).map(d => d.querySelector('dt').textContent + ': ' + d.querySelector('dd').textContent));
     const leadNarrow = await lead();
     await p.setViewportSize({ width: 1280, height: 800 });
@@ -383,8 +377,8 @@ try {
     check(s.undrawn === 0 && s.turned.every(t => t === 'none'), 'for a visitor who asked for less motion the seal is whole at once, and still');
     await still.c.close();
 
-    // The way home: leaving the home page by a link, its seal folds into the header's; the header's seal unfolds it again.
-    // What the page arrived at says of its transition: none, skipped, or the pictures the browser moved.
+    // The way home: on leaving by a link, the home page's seal folds into the header's, which unfolds it again.
+    // __moved: what the page arrived at says of its transition (none, skipped, or the pictures the browser moved).
     const way = async options => {
       const c = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...options });
       await c.addInitScript(() => addEventListener('pagereveal', e => {
@@ -444,7 +438,6 @@ try {
         return { id: box.dataset.riddle || '', count: +box.dataset.count, title: box.querySelector('h2').textContent, text: box.querySelector('.riddle-text').textContent.trim(),
           // there, its line to click in sight, and what it says not drawn (a closed <details> keeps its content out of sight)
           closed: !answer.open && !answer.hidden && answer.querySelector('summary').checkVisibility() && !answer.querySelector('.riddle-said').checkVisibility(),
-          // the way to all the riddles: the block's title, a link that does not look like one
           door: box.querySelector('h2 a')?.getAttribute('href'), plain: box.querySelector('h2 a') && getComputedStyle(box.querySelector('h2 a')).textDecorationLine === 'none' && !box.querySelector('a:not(h2 a)'),
           inHeader: document.querySelectorAll('#site-nav a[href="riddles.html"]').length };
       });
@@ -466,7 +459,6 @@ try {
     await here.p.waitForURL(/riddles\.html/, { timeout: 3000 }).catch(() => {});
     await here.p.waitForTimeout(300);
     const shown = () => here.p.evaluate(() => [...document.querySelectorAll('.riddle-month')].filter(m => m.checkVisibility()).map(m => m.id));
-    // it arrives light: every month folded and no riddle fetched yet; each month's riddles come when it is opened
     const first = await here.p.evaluate(() => ({ loaded: document.querySelectorAll('.riddles > li').length, months: [...document.querySelectorAll('.riddle-month')].map(m => m.id),
       wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
     const folded = await shown();
@@ -490,7 +482,7 @@ try {
     for (const v of [here, far, west]) await v.c.close();
   }
 
-  console.log('10. the Events page: our own competitions with their paper, then the competitions we prepare for, one at a time');
+  console.log('10. the Events page: our own competitions, their paper made at a click, then the competitions we prepare for, one at a time');
   {
     const c = await browser.newContext({ ...devices['iPhone 14'], reducedMotion: 'reduce' });
     const p = watch(await c.newPage());
@@ -503,21 +495,32 @@ try {
       wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
     check(m.slides === 3 && m.links.join() === 'IMC,ICMC,SMMC' && seen.join() === '0,1,2,0,2' && m.wide <= 0,
       `three competitions, one at a time: the arrows go on and back round, and the page stays as wide as a phone (places ${seen.join(', ')})`);
-    // each competition links its paper, a PDF that is there; its solutions only once they are shown (event.yml), and until
-    // then the PDF with the solutions is not on the site at all
-    const own = await p.evaluate(async () => {
-      const events = [];
-      for (const e of document.querySelectorAll('.event')) {
-        const links = [...e.querySelectorAll('.event-files a')], got = [];
-        for (const a of links) { const r = await fetch(a.href); got.push(`${a.textContent} ${r.status} ${r.headers.get('content-type')}`); }
-        const hidden = links.length === 1 ? (await fetch(links[0].href.replace(/\.pdf$/, '-solutions.pdf'))).status : null;
-        events.push({ name: e.querySelector('h2').textContent, got, hidden });
-      }
-      return { events, first: document.querySelector('.events').compareDocumentPosition(document.querySelector('.carousel')) & Node.DOCUMENT_POSITION_FOLLOWING };
-    });
-    const cup = own.events.find(e => e.name === 'Combinatorics Cup');
-    check(cup && own.first && own.events.every(e => e.got[0] === 'Paper 200 application/pdf' && (e.got.length === 1 ? e.hidden === 404 : e.got.length === 2 && e.got[1] === 'Solutions 200 application/pdf')),
-      `the club's own competitions come first, each with its paper, a PDF that is there, and its solutions only once they are shown (${own.events.map(e => `${e.name}: ${e.got.join('; ')}${e.hidden ? `; its solutions answer ${e.hidden}` : ''}`).join(' | ')})`);
+    // "Paper" and "Solutions" are made here, with the engine of the Problems page; a preview build shows every solution
+    const own = await p.evaluate(() => ({ names: [...document.querySelectorAll('.event h2')].map(h => h.textContent),
+      buttons: [...document.querySelectorAll('.event')].map(e => [...e.querySelectorAll('.event-make')].map(b => b.textContent).join('+')),
+      links: document.querySelectorAll('.event-files a').length,
+      first: !!(document.querySelector('.events').compareDocumentPosition(document.querySelector('.carousel')) & Node.DOCUMENT_POSITION_FOLLOWING) }));
+    check(own.names.includes('Combinatorics Cup') && own.first && own.links === 0 && own.buttons.every(b => b === 'Paper' || b === 'Paper+Solutions'),
+      `the club's own competitions come first, each with its paper to make, and its solutions when some are shown (${own.names.map((n, i) => `${n}: ${own.buttons[i]}`).join(' | ')})`);
+    const make = async variant => {
+      await p.click(`.event .event-make[data-variant="${variant}"]`);
+      await p.waitForSelector(`.event-out[data-variant="${variant}"] a[download]`, { timeout: 180000 });
+      return p.evaluate(async () => {
+        const out = document.querySelector('.event-out'), a = out.querySelector('a[download]');
+        const bytes = new Uint8Array(await (await fetch(a.href)).arrayBuffer());
+        return { name: a.download, head: String.fromCharCode(...bytes.slice(0, 5)), bytes: bytes.length, open: out.querySelector('a[target="_blank"]').textContent,
+          status: document.querySelector('.event-status').textContent, pressed: document.querySelector('.event-make[aria-pressed="true"]').textContent,
+          wide: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+    };
+    const paper = await make('paper');
+    check(paper.head === '%PDF-' && paper.bytes > 20000 && paper.name === '2026-12-09-combinatorics-cup.pdf' && paper.open === 'Open PDF' && paper.status === '' && paper.pressed === 'Paper' && paper.wide <= 0,
+      `a click on "Paper" makes the paper in the browser and shows it under the competition, with Open PDF and Download PDF (${paper.name}, ${paper.bytes} bytes)`);
+    if (own.buttons[own.names.indexOf('Combinatorics Cup')] === 'Paper+Solutions') {
+      const solutions = await make('solutions');
+      check(solutions.head === '%PDF-' && solutions.bytes > paper.bytes && solutions.name === '2026-12-09-combinatorics-cup-solutions.pdf' && solutions.pressed === 'Solutions',
+        `and a click on "Solutions" the paper with its solutions, in its place (${solutions.name}, ${solutions.bytes} bytes)`);
+    }
     await c.close();
   }
 

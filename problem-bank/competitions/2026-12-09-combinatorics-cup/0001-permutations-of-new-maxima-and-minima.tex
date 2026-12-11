@@ -1,0 +1,24 @@
+% title:          Permutations of new maxima and minima
+% area:           permutations, enumeration
+% methods:        bijection
+% difficulty:     easy
+% difficulty-ai:  easy
+% status:
+% review:         human
+% --- history: all optional, leave EMPTY if unknown ---
+% origin:         original
+% origin-date:    2026-12
+% origin-number:
+% also-in:        amc, paper
+% references:     Earliest known appearance (to the best of our knowledge): composed with Astra for the club's Combinatorics Cup (9 December 2026); an AI search found similarities with earlier sources: R. Simion, F. W. Schmidt, Restricted Permutations, European J. Combin. 6 (1985), no. 4, 383-406 - https://doi.org/10.1016/S0195-6698(85)80052-4 (the permutations avoiding both 132 and 312, counted there as 2^(n-1), are exactly ours: a term lying between two earlier terms makes a 132 or a 312; the paper itself not opened, its count is credited in the table of pairs of https://en.wikipedia.org/wiki/Enumerations_of_specific_permutation_classes); The same problem with n = 10 and the answer 512, the condition in its equivalent form 'a_i + 1 or a_i - 1 appears before a_i': AMC 12B 2012, Problem 18 = AMC 10B 2012, Problem 22 (February 2012) - https://live.poshenloh.com/past-contests/amc12/2012B/problem/18; The form 'every initial segment is an interval of integers': OEIS A000079, comment by D. Callan (2008) - https://oeis.org/A000079
+% history:        ai
+\begin{problem}
+    Determine the number of permutations \( (a_1, a_2, \dots, a_{10}) \) of \( \{1, 2, \dots, 10\} \) in which every term \( a_k \) with \( k \ge 2 \) is either larger than all of \( a_1, \dots, a_{k-1} \) or smaller than all of them.
+\end{problem}
+\begin{solution}
+    The answer is \( 512 \).
+
+    The condition says that each \( a_k \) (\( k \ge 2 \)) is the largest or the smallest of \( a_1, \dots, a_k \). Build the permutation from the back: \( a_{10} \) must be the largest or the smallest of all ten numbers (\( 2 \) choices).
+    Once \( a_{10} \) is removed, \( a_9 \) must be the largest or the smallest of the remaining nine (\( 2 \) choices), and so on down to \( a_2 \).
+    Finally \( a_1 \) is the single number left. Every sequence of choices gives a valid permutation, and different choices give different permutations. Hence there are \( 2^9 = 512 \) such permutations.
+\end{solution}

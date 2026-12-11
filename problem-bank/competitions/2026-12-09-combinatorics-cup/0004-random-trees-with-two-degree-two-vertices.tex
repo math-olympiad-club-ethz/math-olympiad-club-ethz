@@ -1,0 +1,74 @@
+% title:          Random trees with two degree-two vertices
+% area:           trees, discrete-probability
+% methods:        bijection
+% difficulty:     medium
+% difficulty-ai:  medium
+% status:
+% review:         human
+% --- history: all optional, leave EMPTY if unknown ---
+% origin:         original
+% origin-date:    2026-12
+% origin-number:
+% also-in:        paper
+% references:     Earliest known appearance (to the best of our knowledge): composed with Astra for the club's Combinatorics Cup (9 December 2026); an AI search found similarities with earlier sources: A. Deák, Limits of random trees II, arXiv:1401.3796 (2014), Remark 3 - https://arxiv.org/abs/1401.3796 (in a uniform labelled tree with a given degree sequence, i and j are adjacent with probability (d_i + d_j - 2)/(n - 2), called an easy result of its Lemma 2: 2/(n - 2) = 1/3 here, for every degree sequence; the problem itself and its bijection found nowhere); The count of such trees: A. Meir, J. W. Moon, On nodes of degree two in random trees, Mathematika 15 (1968), 188-192 - https://doi.org/10.1112/S0025579300002552 (says nothing of adjacency in its abstract)
+% history:        ai
+\begin{problem}
+    A tree is chosen uniformly at random from all labelled trees on the vertices \( \{1, \ldots, 8\} \) having exactly two vertices of degree \( 2 \). Determine the probability that those two vertices are adjacent.
+\end{problem}
+\begin{solution}
+    The answer is \( \frac{1}{3} \).
+
+    Let \( v < w \) be the two degree-\( 2 \) vertices of the tree. Remove \( v \) and join its two neighbours by an edge. This leaves a tree \( T' \) on the other \( 7 \) labels, with \( 6 \) edges, whose only vertex of degree \( 2 \) is \( w \). The figure shows an example.
+    \begin{center}
+        \begin{tikzpicture}[scale=0.8, dot/.style={circle, fill, inner sep=1.5pt}, hollow/.style={circle, draw, fill=white, inner sep=1.7pt}]
+            % a tree on 8 vertices: v and w are its two vertices of degree 2
+            \draw (-0.9,0.7) -- (0,0) -- (-0.9,-0.7);
+            \draw (0,0) -- (1.2,0) -- (2.4,0) -- (3.6,0) -- (4.8,0);
+            \draw (2.4,0) -- (2.4,1);
+            \foreach \p in {(-0.9,0.7), (-0.9,-0.7), (0,0), (2.4,0), (2.4,1), (4.8,0)} {
+                \node[dot] at \p {};
+            }
+            \node[hollow, label={below:\( v \)}] at (1.2,0) {};
+            \node[dot, label={below:\( w \)}] at (3.6,0) {};
+            \draw[->] (5.6,0) -- node[above] {\small remove \( v \)} (8,0);
+            % the tree on 7 vertices that is left
+            \begin{scope}[xshift=9.7cm]
+                \draw (-0.9,0.7) -- (0,0) -- (-0.9,-0.7);
+                \draw (0,0) -- (2.4,0) -- (3.6,0) -- (4.8,0);
+                \draw (2.4,0) -- (2.4,1);
+                \foreach \p in {(-0.9,0.7), (-0.9,-0.7), (0,0), (2.4,0), (2.4,1), (4.8,0)} {
+                    \node[dot] at \p {};
+                }
+                \node[dot, label={below:\( w \)}] at (3.6,0) {};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+
+    Conversely, fix a label \( v \) and a tree \( T' \) on the other \( 7 \) labels whose only vertex of degree \( 2 \) is some \( w > v \).
+    The trees that lead to this pair \( (v, T') \) are exactly those obtained by placing \( v \) in the middle of one of the \( 6 \) edges of \( T' \): the new vertex \( v \) has degree \( 2 \), and no other degree changes.
+    So there are exactly \( 6 \) such trees, and \( v \) and \( w \) are adjacent in exactly \( 2 \) of them: those where \( v \) is placed on one of the \( 2 \) edges at \( w \).
+    The figure shows these \( 6 \) trees for the example above.
+    \begin{center}
+        \begin{tikzpicture}[scale=0.6, dot/.style={circle, fill, inner sep=1.2pt}, hollow/.style={circle, draw, fill=white, inner sep=1.4pt}]
+            % v in the middle of each of the 6 edges of T'; in the last two trees it is next to w
+            \foreach \vx/\vy/\dx/\dy/\side/\adjacent in {-0.45/0.35/0/0/above right/0, -0.45/-0.35/7.4/0/below right/0, 1.2/0/14.8/0/above/0, 2.4/0.5/0/-3.2/right/0, 3/0/7.4/-3.2/above/1, 4.2/0/14.8/-3.2/above/1} {
+                \begin{scope}[shift={(\dx,\dy)}]
+                    \draw (-0.9,0.7) -- (0,0) -- (-0.9,-0.7);
+                    \draw (0,0) -- (2.4,0) -- (3.6,0) -- (4.8,0);
+                    \draw (2.4,0) -- (2.4,1);
+                    \ifnum\adjacent=1
+                        \draw[very thick] (\vx,\vy) -- (3.6,0);
+                        \node at (3.3,-1.3) {\small adjacent};
+                    \fi
+                    \foreach \p in {(-0.9,0.7), (-0.9,-0.7), (0,0), (2.4,0), (2.4,1), (4.8,0)} {
+                        \node[dot] at \p {};
+                    }
+                    \node[dot, label={below:\( w \)}] at (3.6,0) {};
+                    \node[hollow, label={\side:\( v \)}] at (\vx,\vy) {};
+                \end{scope}
+            }
+        \end{tikzpicture}
+    \end{center}
+
+    Thus the trees of the statement fall into groups of \( 6 \), one for each pair \( (v, T') \), and in each group the two degree-\( 2 \) vertices are adjacent in exactly \( 2 \) trees. The probability is therefore \( \frac{2}{6} = \frac{1}{3} \).
+\end{solution}

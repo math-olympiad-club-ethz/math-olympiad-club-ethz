@@ -1,26 +1,13 @@
 #!/usr/bin/env node
-// Node half of tools/busytex_bundle.py: everything that needs the WebAssembly pdfTeX itself.
-//
+// Node half of tools/busytex_bundle.py, which runs it: everything that needs the WebAssembly pdfTeX itself.
 //   node tools/busytex_bundle_node.cjs <job.json>
 //
-// job.json (written by busytex_bundle.py):
-//   { "assetsDir": ".../busytex",                 busytex.js/.wasm + texlive-{basic,recommended,extra}.{js,data}
-//     "dataPackages": ["texlive-basic.js", ...],
-//     "localTexmf": "/usr/local/texlive/2025/texmf-dist",
-//     "localFiles": ["tex/latex/stmaryrd/stmaryrd.sty", ...],   files absent from the WASM TeX Live, taken locally
-//     "extraFiles": {"fonts/pk/ljfour/public/bbm/bbm10.657pk": "/abs/path"},   e.g. harvested PK bitmaps
-//     "preamble": "/abs/preamble.tex",
-//     "ini": "club.ini text",
-//     "docs": [{"name": "all_problems", "tex": "/abs/main.tex", "files": {"fig0041-1.pdf": "/abs/..."}}],
-//     "out": "/abs/staging" }
-//
-// It (1) mounts the LZ4 data packages exactly like busytex_pipeline.js, (2) injects the local files into a
-// second texmf tree with an ls-R, (3) builds club.fmt with `pdftex -ini &pdflatex club.ini -recorder`,
-// (4) compiles every doc against club.fmt with -recorder (again while LaTeX asks, at most 3 passes), (5) unions all recorded
-// INPUT files, applies the completion policy (all .tfm of the used font families, .pfb of the used shapes at
-// every size, .fd / mt-*.cfg / lstlang*.sty siblings), and (6) writes the selected files, club.fmt, a trimmed
-// pdftex.map, texmf.cnf and files.json / report.json into <out>.  Paths of both trees are merged into one
-// texmf-dist/ tree (the browser bundle has a single tree at /texlive/texmf-dist).
+// job.json: assetsDir (busytex.js/.wasm + the texlive-*.{js,data} packages), dataPackages (["texlive-basic.js", ...]),
+//   localTexmf + localFiles (paths under it: files absent from the WASM TeX Live), extraFiles ({path in the tree:
+//   absolute path}, e.g. harvested PK bitmaps), localPdftexMap and preamble (paths), ini (the text of club.ini),
+//   docs ([{name, tex: path, files: {name: path}}]), out (the staging directory).
+// It builds club.fmt, compiles every doc against it with -recorder, and writes into <out> the files those runs read and
+// their completion, club.fmt, a trimmed pdftex.map, files.json and report.json.  The steps are numbered below.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -39,6 +26,7 @@ const ENV = {
   FORCE_SOURCE_DATE: '1',          // \time/\day/\year dumped into club.fmt too: same sources => same engine version
 };
 
+// (1) the engine, its LZ4 data packages mounted as busytex_pipeline.js does
 async function createEngine(assetsDir, dataPackages) {
   const factory = require(path.join(assetsDir, 'busytex.js'));
   const holder = { preRun: [], calledRun: false, locateFile: f => path.join(assetsDir, f) };
@@ -95,7 +83,7 @@ function recordedInputs(M, flsPath) {
 function compileDoc(M, name, tex, files, fmt, report) {
   M.clearProject();
   M.writeFile(PROJECT + '/main.tex', tex);
-  for (const [n, p] of Object.entries(files || {})) M.writeFile(PROJECT + '/' + n, fs.readFileSync(p));
+  for (const [n, p] of Object.entries(files)) M.writeFile(PROJECT + '/' + n, fs.readFileSync(p));
   M.FS.chdir(PROJECT);
   const args = ['pdflatex', '-interaction=nonstopmode', '-halt-on-error', '-recorder', '--fmt', fmt, 'main.tex'];
   const passes = []; let log = ''; let exit = 0; const inputs = new Set();
@@ -108,10 +96,11 @@ function compileDoc(M, name, tex, files, fmt, report) {
   }
   const pages = Number((log.match(/Output written on main\.pdf \((\d+) pages?/) || [])[1] || 0);
   const errors = log.split('\n').filter(l => l.startsWith('!'));
-  report.docs.push({ name, exit, passes, pages, errors: errors.slice(0, 10), pdfBytes: (M.readBytes(PROJECT + '/main.pdf') || []).length });
+  const pdf = M.readBytes(PROJECT + '/main.pdf');
+  report.docs.push({ name, exit, passes, pages, errors: errors.slice(0, 10), pdfBytes: (pdf || []).length });
   console.log(`  ${name}: exit ${exit}, ${passes.length} pass(es) ${passes.join('+')} ms, ${pages} pages, ${errors.length} errors`);
   if (exit !== 0) console.log(errors.join('\n'));
-  return { inputs, pdf: M.readBytes(PROJECT + '/main.pdf'), log };
+  return { inputs, pdf, log };
 }
 
 (async () => {
@@ -120,7 +109,7 @@ function compileDoc(M, name, tex, files, fmt, report) {
   const M = await createEngine(job.assetsDir, job.dataPackages);
   console.log(`engine + ${job.dataPackages.length} data packages ready in ${Date.now() - t0} ms`);
 
-  // (2) local files → second tree
+  // (2) local files → second tree, with an ls-R
   const provenance = {};
   for (const rel of job.localFiles || []) { M.writeFile(LOCAL_TREE + '/' + rel, fs.readFileSync(path.join(job.localTexmf, rel))); provenance[LOCAL_TREE + '/' + rel] = 'local:' + path.join(job.localTexmf, rel); }
   for (const [rel, abs] of Object.entries(job.extraFiles || {})) { M.writeFile(LOCAL_TREE + '/' + rel, fs.readFileSync(abs)); provenance[LOCAL_TREE + '/' + rel] = 'extra:' + abs; }
@@ -144,17 +133,17 @@ function compileDoc(M, name, tex, files, fmt, report) {
   console.log(`club.fmt: ${fmt.length} bytes in ${rf.ms} ms`);
   M.writeFile('/club.fmt', fmt);
 
-  // (4) recorder compiles
+  // (4) recorder compiles (compileDoc: at most 3 passes)
   fs.mkdirSync(path.join(job.out, 'pdf'), { recursive: true });
   for (const d of job.docs) {
-    const files = { ...(d.files || {}) };
-    const r = compileDoc(M, d.name, fs.readFileSync(d.tex, 'utf8'), { ...files, 'pdftex.map': job.localPdftexMap }, '/club.fmt', report);
+    const r = compileDoc(M, d.name, fs.readFileSync(d.tex, 'utf8'), { ...d.files, 'pdftex.map': job.localPdftexMap }, '/club.fmt', report);
     for (const p of r.inputs) inputs.add(p);
     if (r.pdf) fs.writeFileSync(path.join(job.out, 'pdf', d.name + '.pdf'), r.pdf);
     fs.writeFileSync(path.join(job.out, 'pdf', d.name + '.log'), r.log);
   }
 
-  // (5) selection + completion policy
+  // (5) selection: every recorded INPUT file, plus the completion policy (all .tfm of the used font families, .pfb of
+  //     the used shapes at every size, .fd / mt-*.cfg / lstlang*.sty siblings)
   const isTree = p => p.startsWith('/texlive/texmf-dist/') || p.startsWith(LOCAL_TREE + '/');
   const selected = new Set([...inputs].filter(p => isTree(p) && !p.endsWith('.fmt') && !/texmf-var\/fonts\/map\//.test(p)));
   const base = p => path.posix.basename(p);
@@ -176,7 +165,7 @@ function compileDoc(M, name, tex, files, fmt, report) {
   selected.add('/texlive/texmf-dist/web2c/texmf.cnf');
   selected.delete('/texlive/texmf-dist/texmf-var/fonts/map/pdftex/updmap/pdftex.map');
 
-  // (6) export.  Both trees → texmf-dist/...
+  // (6) export.  Both trees → one texmf-dist/ (the browser bundle has a single tree)
   const outTree = path.join(job.out, 'texmf-dist');
   const filesOut = [];
   for (const p of [...selected].sort()) {

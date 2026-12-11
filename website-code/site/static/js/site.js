@@ -1,18 +1,9 @@
-/* site.js — loaded by every page in <head>, before anything is painted (templates/base.html).
-   - Light/dark theme: the saved choice, else the system setting.  A choice is saved only when the visitor clicks the
-     button, so "follow the system" stays the default.  Storage may be blocked: then the choice lasts for the page.
-     A page restored by Back/Forward, and the other open tabs, follow a choice made elsewhere.
-   - The web fonts: their style sheet (fonts.css) put to use once the page has been painted.
-   - The footer year (the build writes it too; this keeps it right in a new year).
-   - The way home: between the home page and another, its big seal folds into the header's small one, or comes out of it.
-   - A pinch keeps the header on screen: on a trackpad it magnifies only the page, and on a touch screen the header follows it.
-   - A page whose script fails to load (a network error, a partial deploy, a browser too old) shows its
-     [data-load-error] message instead of staying empty.  The page's module sets <html data-ready> when it has started;
-     errors after that are not a failed load.
-   A file, not an inline script: the pages' Content-Security-Policy allows no inline script. */
+/* site.js: loaded by every page in <head>, before anything is painted (templates/base.html).  The theme, the web
+   fonts, the seal's way home, the pinch that keeps the header on screen, the footer year, and the message of a page
+   whose script failed to load.  A file, not an inline script: the pages' Content-Security-Policy allows none. */
 (function () {
   var root = document.documentElement;
-  // 'color-mode' holds a clicked choice.
+  // 'color-mode' holds a clicked choice only, so that "follow the system" stays the default
   function savedChoice() {
     try { return localStorage.getItem('color-mode'); } catch (e) { return null; /* site data blocked */ }
   }
@@ -22,15 +13,14 @@
     root.setAttribute('data-theme', choice === 'dark' || choice === 'light' ? choice : (dark ? 'dark' : 'light'));
   }
   apply(savedChoice());
-  // Problems: a link that will show a list (a topic or All problems, a=; or words, q=: bank-ui.js::loadFromUrl) keeps the
-  // room for it, so that the footer does not jump when the list arrives (site.css)
+  // Problems: an address that will show a list (a=, q=: bank-ui.js::loadFromUrl) keeps room for it (site.css), so that
+  // the footer does not jump when the list arrives
   if (/[?&](?:q|a)=[^&]/.test(location.search)) root.setAttribute('data-list', '');
-  // The web fonts' style sheet, put to use once the page has been painted: Safari paints nothing until the web fonts it
-  // has been told about have arrived (1.4 s on a slow phone line, measured); the others swap them in anyway.  The
-  // fallbacks take the same room (site.css), so the swap moves nothing.  On the next pages of a visit the fonts are in the
-  // cache: put to use at once.  base.html fetches the style sheet early, and uses it as it is without scripts.
+  // fonts.css (base.html fetches it early) is put to use only once the page has been painted: Safari paints nothing
+  // until the web fonts it has been told about have arrived (1.4 s on a slow phone line, measured).  The fallbacks take
+  // the same room (site.css), so the swap moves nothing.  Later in a visit ('moc-fonts'): at once.
   var me = (document.currentScript && document.currentScript.src) || '';
-  var staticBase = me.replace(/js\/site\.js(\?.*)?$/, '');            // .../static/, for the files below
+  var staticBase = me.replace(/js\/site\.js(\?.*)?$/, '');            // .../static/
   if (me) {
     var addFonts = function () {
       var link = document.createElement('link');
@@ -45,7 +35,7 @@
     try { known = !!sessionStorage.getItem('moc-fonts'); } catch (e) { /* storage blocked */ }
     if (known) addFonts(); else requestAnimationFrame(function () { setTimeout(addFonts, 0); });
   }
-  // Firefox gives a local fallback face (local() with size-adjust, site.css) only once it is asked for: asked for now, so
+  // Firefox gives a local fallback face (local() with size-adjust, site.css) only once it is asked for: asked now, so
   // that the text before the swap already takes its final room (the header's words moved by 30 px without it)
   try {
     var ask = function (f) { document.fonts.load(f).catch(function () { /* not on this system: the next one in the list is */ }); };
@@ -53,13 +43,13 @@
     ['"MOC Georgia"', '"MOC Times"', '"MOC Noto"'].forEach(function (f) { ask('400 18px ' + f); ask('700 18px ' + f); });
   } catch (e) { /* old browser */ }
   window.addEventListener('pageshow', function (e) { if (e.persisted) apply(savedChoice()); });
-  try {     // with no choice saved, the page follows the system at once
+  try {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (!savedChoice()) apply(null); });
   } catch (e) { /* old browser */ }
   window.addEventListener('storage', function (e) { if (e.key === 'color-mode' && e.newValue) apply(e.newValue); });
 
-  // the other theme's seal (a background in site.css, so not fetched yet) starts downloading as soon as the button is
-  // pointed at, pressed or focused: it would otherwise arrive during the fade
+  // the other theme's seal (a background in site.css, so not fetched yet) is fetched as soon as the button is pointed
+  // at, pressed or focused: it would otherwise arrive during the fade
   var warmed = false;
   function warmOtherTheme(e) {
     if (warmed || !staticBase || !e.target.closest || !e.target.closest('#theme-toggle')) return;
@@ -68,9 +58,7 @@
   }
   ['pointerover', 'pointerdown', 'focusin'].forEach(function (ev) { document.addEventListener(ev, warmOtherTheme, true); });
 
-  // the button's label ("Dark" / "Light") follows the theme through CSS (site.css)
-  // The browser cross-fades a picture of the page in the old colours into the page in the new ones, all of it together
-  // (site.css). Where it cannot, or where the visitor asks for less motion, the colours simply change.
+  // the theme button: its label, and the cross-fade of the whole page (a view transition), are in site.css
   var fading = null;
   document.addEventListener('click', function (e) {
     // during the fade the page is a picture and a click lands on <html>: it ends the fade and reaches what is under it
@@ -100,11 +88,9 @@
     fade.finished.then(done, done);
   });
 
-  // The way home, with no word for it: leaving the home page by a link, its big seal folds into the small one of the
-  // header, and a click on the small one unfolds it again (site.css: the classes below name what the browser moves).
-  // It runs only where it shows what it means: between the home page and another, by a link (not Back, Forward or a
-  // reload), the big seal on screen when it leaves. Any other change of page skips the browser's transition: at once,
-  // as always. A browser that does not say where it goes (no Navigation API) is told by the link last clicked.
+  // The way home: between the home page and another, the big seal folds into the header's small one or comes out of it
+  // (a cross-document view transition; the vt-* classes tell site.css what moves).  Only by a link (not Back, Forward
+  // or a reload) and with the big seal on screen.  Without the Navigation API, the link last clicked says where to.
   var homePath = staticBase ? new URL(staticBase + '../', location.href).pathname : '/';
   function isHome(url) {
     var p;
@@ -145,9 +131,8 @@
     t.finished.then(settle, settle);
   });
 
-  // A pinch on a touch screen is the browser's own: it moves the "visual viewport" inside the page, and a fixed element
-  // stays behind in the page's own view. The header is moved to the top of what is on screen by hand, and scaled back to
-  // its normal size (origin in site.css). This runs apart from the browser's pinch, so the header trails it a little.
+  // A pinch on a touch screen is the browser's own: it moves the visual viewport, and a fixed element stays behind.  The
+  // header is moved by hand to the top of what is on screen and scaled back (origin in site.css); it trails a little.
   var vv = window.visualViewport, head = null;
   function followPinch() {
     if (!vv) return;
@@ -158,8 +143,7 @@
     var typing = s < 1.001 && vv.height < 260;
     head.style.transform = typing || (s < 1.001 && x < 0.5 && y < 0.5) ? '' : 'translate(' + x + 'px,' + y + 'px) scale(' + 1 / s + ')';
   }
-  // and the page is told the new size once the fingers are gone, for what it draws pixel by pixel itself (as after a pinch
-  // on a trackpad: see tellZoom below)
+  // once the fingers are gone the page is told the new size ('pagezoom'), as after a pinch on a trackpad: see tellZoom
   var scaleTold = 1, scaleTimer = 0;
   function followScale() {
     clearTimeout(scaleTimer);
@@ -177,26 +161,19 @@
     window.addEventListener('pageshow', followPinch);
   }
 
-  // A pinch on a trackpad is ours, so that the header cannot trail it: it magnifies .page, and the header, outside .page,
-  // does not move at all. It arrives as wheel events with ctrlKey (Chrome, Edge, Firefox) or as gesture events (Safari). A
-  // mouse wheel with Ctrl keeps the browser's zoom, and gesture events on a touch screen stay the browser's.
-  // During the gesture one thing changes, once a frame: a transform of .page, which the compositor applies by itself. No
-  // layout and no scrolling: those are what make a zoom stutter. When the gesture ends, settlePinch hands the result to the
-  // real scroll.
-  // A transform alone stretches a picture of the page, and a stretched picture is soft. Chrome and Firefox draw the page
-  // again at its new size once the gesture is over; Safari keeps the picture for as long as the transform lasts. So in
-  // Safari a magnified page is also laid out bigger (`base`, the CSS zoom of .page): at the whole number at or above the
-  // zoom shown (`zoom`), which the transform brings down to it. Every letter is then drawn with at least the pixels the
-  // screen shows, at every zoom up to the largest: never stretched, so always sharp.
-  //   - A whole number: only then is the layout the same, only bigger (measured in Safari's engine on the Problems page:
-  //     what is on screen stays within 0.1 px; laid out at 1.3 itself, boxes move by up to 3 px as the page sharpens).
-  //   - The next one up, not more: the picture has at most twice the screen's pixels each way (1.01x is laid out at 2),
-  //     so zooming back out never has much more to draw than the screen shows.
-  //   - While the fingers move, the layout changes only on the way out, as the zoom passes a whole number (one frame
-  //     each): that keeps the bound above.  On the way in, the picture is stretched until the fingers rest or leave.
-  //   - Safari only: the others draw a transformed page again by themselves, and Chrome's layout at a zoom is not quite
-  //     the same layout (it gives a line that mixes two fonts a whole number of pixels).
-  // Everywhere else base stays 1, and the transform does it all.
+  // A pinch on a trackpad is ours, so that the header cannot trail it: it magnifies .page, and the header is outside
+  // it.  It arrives as wheel events with ctrlKey (Chrome, Edge, Firefox) or as gesture events (Safari); a mouse wheel
+  // with Ctrl keeps the browser's zoom.  During the gesture only a transform of .page changes, once a frame (layout and
+  // scrolling make a zoom stutter); settlePinch then hands the result to the real scroll.
+  // A transform stretches a picture of the page.  Chrome and Firefox draw it again, sharp, after the gesture; Safari
+  // does not, so there the page is also laid out bigger (`base`, the CSS zoom of .page), at the whole number at or
+  // above the zoom shown (`zoom`), and the transform brings it down to it:
+  //   - a whole number: only then is the layout the same, only bigger (measured on the Problems page: within 0.1 px;
+  //     laid out at 1.3 itself, boxes move by up to 3 px);
+  //   - the next one up, not more: at most twice the screen's pixels each way to draw;
+  //   - while the fingers move, the layout changes only on the way out (that keeps the bound); on the way in, once
+  //     they rest or leave;
+  //   - not in Chrome: its layout at a zoom is not quite the same (a line mixing two fonts gets whole pixels).
   var MAX_ZOOM = 5, ZOOM_SPEED = 0.01;
   var REST = 200;       // ms without a change: the fingers rest
   var zoom = 1, base = 1, page = null, room = null;
@@ -206,16 +183,14 @@
   var pinch = null;     // during a gesture: the page's size, the real scroll, and the scroll that the transform shows
   var wanted = null, settling = 0, resting = 0, sharpening = 0, told = 1;
   function clamp(v, lo, hi) { return Math.min(Math.max(v, lo), Math.max(lo, hi)); }
-  // What sticks (the Problems page's row of filters, its list and the list's head) stops sticking while the page is
-  // magnified (site.css .is-zoomed): each is held where it was on screen when the pinch began, so that nothing jumps on a
-  // scrolled page; let go back at 1x.
+  // What sticks (STUCK) stops sticking while the page is magnified (site.css .is-zoomed): each is held where it was on
+  // screen when the pinch began, so that nothing jumps on a scrolled page, and let go back at 1x.
   var STUCK = '.bank-tools, .bank-actions, .bank-status, .bank-right, .bank-results-head, .pp-sheet-col', held = [];
   function holdStuck() {
     var els = document.querySelectorAll(STUCK), was = [], i;
     for (i = 0; i < els.length; i++) was.push(els[i].getBoundingClientRect().top);
-    // the list's box: every row is drawn while magnified (site.css), so rows that were never drawn take their real height;
-    // its first row on screen, drawn, is held at its place in the box (the first row in the box can be above the screen,
-    // never drawn, and the browser's own scroll anchoring holds that one)
+    // the list's box: while magnified every row is drawn (site.css) and takes its real height, so its first row on
+    // screen is held at its place in the box (the box's own first row may be above the screen, never drawn)
     var box = document.getElementById('bank-tree-panel'), first = null, at = 0;
     if (box && box.scrollTop) {
       var rows = box.querySelectorAll('#bank-results > li:not([hidden])'), top = box.getBoundingClientRect().top, from = Math.max(top, 0);
@@ -234,8 +209,8 @@
   }
   function laidFor(z) { return z <= 1 ? 1 : Math.ceil(z - 1e-9); }      // the whole number at or above a zoom
 
-  // The zoom is laid out in Safari, if the CSS zoom property is there and a zoomed box measures what it shows (as under a
-  // transform, which the pages' scripts count on). Asked once, of a box nobody sees.
+  // The zoom is laid out only in Safari, and only if the CSS zoom property is there and a zoomed box measures what it
+  // shows (as under a transform, which the pages' scripts count on).  Asked once, of a box nobody sees.
   function probeZoom() {
     layout = false;
     try {
@@ -252,9 +227,8 @@
       layout = Math.abs(wide - 20) < 0.5 && own === 10 && (unit || Math.abs(moved - 10) < 0.5);
     } catch (e) { layout = false; }
   }
-  // The page laid out b times bigger: 1, or the whole number at or above the zoom while it is magnified (site.css takes
-  // it out of the flow then, so that the room to scroll in is the room of what is shown). `width`: the page's own width,
-  // before any zoom.
+  // The page laid out b times bigger (site.css takes it out of the flow then, .is-laid, so that the room to scroll in is
+  // the room of what is shown).  `width`: the page's own width, before any zoom.
   function setBase(b, width) {
     if (!layout || b === base) return;
     base = b;
@@ -287,7 +261,7 @@
     if (layout && laidFor(zoom) < base) setBase(laidFor(zoom), pinch.w);     // on the way out, past a whole number
     showPinch();
   }
-  function showPinch() {     // the layout, base times bigger, brought to the size asked for and to the place the gesture has reached
+  function showPinch() {     // the layout, base times bigger, brought down to the zoom and to the place the gesture has reached
     var per = unit ? base : 1;
     page.style.transform = 'translate(' + (pinch.sx - pinch.x) / per + 'px,' + (pinch.sy - pinch.y) / per + 'px) scale(' + zoom / base + ')';
   }
@@ -297,8 +271,7 @@
     clearTimeout(resting);
     resting = setTimeout(restPinch, REST);
   }
-  // Tells the page when the gesture has ended, for what it draws pixel by pixel itself (a statement on a canvas: bank-ui.js
-  // draws it again for this size)
+  // Tells the page ('pagezoom') once the gesture has ended, for what it draws pixel by pixel (bank-ui.js: a canvas)
   function tellZoom() {
     if (told === zoom) return;
     told = zoom;
@@ -341,9 +314,8 @@
     clearTimeout(settling);
     settling = setTimeout(settlePinch, 150);   // these events have no end: their silence is it
   }, { passive: false });
-  if (!navigator.maxTouchPoints && safari) {     // Safari on a Mac: the only browser that sends these events
-    // A pinch on a Mac happens at the pointer, which does not move during it. Its place comes from there rather than from the
-    // gesture event, whose coordinates cannot be relied on.
+  if (!navigator.maxTouchPoints && safari) {     // Safari on a Mac (on a touch screen the pinch stays the browser's)
+    // The pinch's place is the pointer's, which does not move during it: the gesture event's coordinates cannot be relied on.
     var gestureFrom = 1, pointerX = null, pointerY = null;
     window.addEventListener('mousemove', function (e) { pointerX = e.clientX; pointerY = e.clientY; }, { passive: true });
     window.addEventListener('gesturestart', function (e) { e.preventDefault(); if (pinch) settlePinch(); beginPinch(); gestureFrom = zoom; }, { passive: false });
@@ -364,11 +336,14 @@
   });
 
   document.addEventListener('DOMContentLoaded', function () {
+    // the build writes the year too: this keeps it right in a new year
     var y = document.getElementById('current-year');
     if (y) y.textContent = String(new Date().getFullYear());
     followPinch();
   });
 
+  // A page whose script fails to load shows its [data-load-error] message instead of staying empty.  The page's module
+  // sets <html data-ready> once it has started: errors after that are not a failed load.
   window.addEventListener('error', function (e) {
     var t = e.target;
     var src = t && t.tagName === 'SCRIPT' ? t.src : e.filename;

@@ -1,8 +1,7 @@
-/* bank-tex.js — what CI does to a problem body before the browser compiles it (bank/bib.py, bank/stitch.py),
-   redone in the browser for the live preview of the "Propose a problem" page.  Pure functions, no DOM.
-   parseBibEntries / formatEntry / resolveCitations mirror the Python side byte for byte (tests compare them).
-   Figures are NOT externalised here (that needs TikZ, which the browser format does not load): each tikzpicture /
-   tikzcd block becomes a placeholder box instead. */
+/* bank-tex.js — what CI does to a problem body before the browser compiles it (bank/bib.py, bank/stitch.py), redone
+   for the live preview of the Propose page.  Pure functions, no DOM.  parseBibEntries / formatEntry / resolveCitations
+   mirror the Python side byte for byte (tests compare them).  Figures are NOT externalised (no TikZ in the browser
+   format): each tikzpicture / tikzcd block becomes a placeholder box. */
 
 /* Also \cite*{k} and the spaces TeX allows ("\cite [p.~3] {k}").  The optional [pre][post] notes are bounded (300
    characters): many unclosed "\cite[" would otherwise make the scan quadratic.  Same regex as bank/bib.py::CITE_RE. */
@@ -17,7 +16,7 @@ export function maskComments(tex) {
 }
 
 /* Python's whitespace (str.split / str.strip / re \s): JS \s has U+FEFF and lacks U+001C-U+001F and U+0085.  Used
-   wherever the Python side calls strip() or split(), so that the page and CI read keys and fields the same way. */
+   wherever the Python side calls strip() or split(), so the page and CI read keys and fields alike. */
 const PY_WS = '\\t-\\r\\x1c-\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000';
 const WS_RUN = new RegExp(`[${PY_WS}]+`, 'u');
 const EDGES = new RegExp(`^[${PY_WS}]+|[${PY_WS}]+$`, 'gu');
@@ -172,11 +171,11 @@ export function resolveCitations(statement, solution, bib) {
   };
   statement = statement.replace(DROP_RE, '').replace(CITE_RE, sub);
   const nStatement = numbers.size;
-  if (solution !== null && solution !== undefined) solution = solution.replace(DROP_RE, '').replace(CITE_RE, sub);
+  if (solution != null) solution = solution.replace(DROP_RE, '').replace(CITE_RE, sub);
   const reflist = keys => '\n\\begin{problemreferences}\n' + keys.map(k => `\\refitem{${numbers.get(k)}} ${formatEntry(Object.hasOwn(bib, k) ? bib[k] : { title: k })}`).join('\n') + '\n\\end{problemreferences}';
   const ordered = [...numbers.keys()];
   if (nStatement) statement = pyRstrip(statement) + reflist(ordered.slice(0, nStatement)) + '\n';
-  if (solution !== null && solution !== undefined && numbers.size > nStatement) solution = pyRstrip(solution) + reflist(ordered.slice(nStatement)) + '\n';
+  if (solution != null && numbers.size > nStatement) solution = pyRstrip(solution) + reflist(ordered.slice(nStatement)) + '\n';
   return { statement, solution, count: numbers.size };
 }
 
@@ -203,11 +202,11 @@ export function findFigures(tex) {
   return out;
 }
 
-/* Works in text and in math mode; the drawing itself is compiled by CI (TikZ is not in the browser format). */
+/* Works in text and in math mode. */
 export const FIGURE_PLACEHOLDER = '\\fbox{\\parbox{0.6\\linewidth}{\\centering\\small\\textit{TikZ drawing: not drawn in this preview. The website compiles it when the problem is added.}}}';
 
-/* Replace every figure by the placeholder, keeping the number of lines (so error line numbers still match).  The
-   padding comes first, so no empty line (= \par, fatal inside \[ … \]) appears where the figure ended. */
+/* Every figure replaced by the placeholder, the number of lines kept (error line numbers still match).  The padding
+   comes first, so no empty line (= \par, fatal inside \[ … \]) appears where the figure ended. */
 export function placeholderFigures(tex) {
   let out = '', pos = 0, n = 0;
   for (const [s, e] of findFigures(tex)) {
@@ -251,6 +250,8 @@ export function labelRefs(tex) {
 const APPENDIXREF_RE = /\\appendixref(?![A-Za-z@])(?:[ \t\n]*\{([^{}]*)\})?/g;
 const APPENDIX_NAME_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const APPENDIX_LABEL_PREFIX = 'appendix:';
+const appendixRefs = tex => [...maskComments(tex).matchAll(APPENDIXREF_RE)];
+const named = m => m[1] !== undefined && APPENDIX_NAME_RE.test(m[1]);
 
 /* 'appendix:<name>' or 'appendix:<name>:<label>' -> <name>, else null.  Mirrors bank/appendix.py::ref_name. */
 export function refName(key) {
@@ -262,8 +263,7 @@ export function refName(key) {
 /* [[offset, name]] of every \appendixref{name} (comments masked), in text order: only \appendixref decides which
    results a PDF prints (author mode cannot follow references to labels).  Mirrors bank/appendix.py::citations. */
 export function appendixCitations(tex) {
-  const masked = maskComments(String(tex || ''));
-  return [...masked.matchAll(APPENDIXREF_RE)].filter(m => m[1] !== undefined && APPENDIX_NAME_RE.test(m[1])).map(m => [m.index, m[1]]);
+  return appendixRefs(tex).filter(named).map(m => [m.index, m[1]]);
 }
 
 /* The shared results cited in `tex` with \appendixref, in order of first citation.  Mirrors bank/appendix.py::cited_names. */
@@ -276,6 +276,5 @@ export function citedNames(tex) {
 /* [[offset, text]] of \appendixref calls without a {name} or with something that is not a name.  Mirrors
    bank/appendix.py::malformed_refs. */
 export function malformedAppendixRefs(tex) {
-  const masked = maskComments(String(tex || ''));
-  return [...masked.matchAll(APPENDIXREF_RE)].filter(m => m[1] === undefined || !APPENDIX_NAME_RE.test(m[1])).map(m => [m.index, m[0]]);
+  return appendixRefs(tex).filter(m => !named(m)).map(m => [m.index, m[0]]);
 }

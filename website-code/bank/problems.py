@@ -1,15 +1,18 @@
 """Parse and validate problem files.
 
     problems/NNNN-title.tex   a numbered problem (NNNN = its ID, never changes)
-    problems/new-title.tex    a proposed problem, not numbered yet: after it is merged into main, a GitHub
-                              Action renames it to the next free NNNN-title.tex (bank/number.py)
+    problems/new-title.tex    a proposed problem: once merged into main, a GitHub Action renames it to the next
+                              free NNNN-title.tex (bank/number.py)
+
+A file has no preamble: a header of "% key: value" lines (HEADER_KEYS), then \\begin{problem}...\\end{problem},
+optionally a solution block, optionally a bibentries block (bank/bib.py).
 """
 import datetime
 import os
 import re
 import unicodedata
 
-from .bib import CITE_RE, bib_block, parse_bib_entries
+from .bib import BIB_BLOCK_RE, CITE_RE, bib_block, parse_bib_entries
 
 HEADER_KEYS = ["title", "area", "methods", "difficulty", "difficulty-ai", "status",
                "review", "origin", "origin-date", "origin-number", "also-in", "references",
@@ -24,15 +27,15 @@ ENUMS = {
 }
 FILENAME_RE = re.compile(r"^(\d{4})-([a-z0-9]+(?:-[a-z0-9]+)*)\.tex$")
 NEW_FILENAME_RE = re.compile(r"^new-([a-z0-9]+(?:-[a-z0-9]+)*)\.tex$")
-UNTITLED = "Untitled problem"          # the title of a problem whose title field is blank
+UNTITLED = "Untitled problem"          # when the title field is blank
 HEADER_LINE_RE = re.compile(r"^%\s*([a-z][a-z-]*)\s*:(.*)$")
 HEADER_ANY_CASE_RE = re.compile(r"^%\s*([A-Za-z][A-Za-z-]*)\s*:")
 MAX_ID = 9999                          # IDs have four digits (FILENAME_RE)
 TITLE_FORBIDDEN = set('\\&%#{}~^_$')
 MAX_TITLE_WORDS = 6
-# Characters the club preamble can print in a title, an origin number, a tag name or the citation of a source (measured
-# with pdflatex, T1 + utf8 + lmodern, Greek declared in preamble.tex; the Romanian Ș ș Ț ț are drawn with a comma
-# below).  Mirrored in site/static/js/bank-propose.js::unprintable.
+# What the club preamble can print in a title, an origin number, a tag name or a source's citation (measured with
+# pdflatex: T1 + utf8 + lmodern, Greek declared in preamble.tex, Ș ș Ț ț drawn with a comma below).
+# Mirrored in site/static/js/bank-propose.js::unprintable.
 _NOT_IN_T1 = set("\u0126\u0127\u0138\u013f\u0140\u0149\u0166\u0167\u017f")
 _PRINTABLE_EXTRA = set("\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u00b7\u2022\u20ac\u201e\u201a\u00ab\u00bb\u2020\u2021\u2030"
                        "\u0218\u0219\u021a\u021b"
@@ -42,17 +45,16 @@ _PRINTABLE_EXTRA = set("\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u00b7\u2022\u
 
 
 def unprintable(text, forbidden=TITLE_FORBIDDEN):
-    """Characters of `text` that must not appear in a PDF heading: TeX specials (`forbidden`) and characters the
-    preamble's fonts cannot print (math symbols such as √ ≤ ∑).  Sorted, without repeats."""
+    """The characters of `text` a PDF heading cannot hold, sorted: TeX specials (`forbidden`) and what the preamble's
+    fonts cannot print (math symbols such as √)."""
     def ok(c):
         o = ord(c)
         return c not in forbidden and (0x20 <= o <= 0x7e or (0xa0 <= o <= 0x17f and c not in _NOT_IN_T1) or c in _PRINTABLE_EXTRA)
     return sorted({c for c in text if not ok(c)})
 
 
-
-# Lowercase letters that NFKD does not reduce to ASCII: spelled out, so that they do not vanish from file names.
-# Same table as site/static/js/bank-propose.js::TRANSLIT (applied after NFKD and lowercasing: Æ, ẞ, Σ, ά, µ too).
+# Lowercase letters that NFKD does not reduce to ASCII, spelled out so that they stay in file names (applied after
+# NFKD and lowercasing: Æ, ẞ, Σ, ά, µ too).  Same table as site/static/js/bank-propose.js::TRANSLIT.
 TRANSLIT = {"ß": "ss", "æ": "ae", "œ": "oe", "ø": "o", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ı": "i", "ħ": "h",
             "ŧ": "t", "ŋ": "ng", "ĸ": "k", "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "ε": "epsilon", "ζ": "zeta",
             "η": "eta", "θ": "theta", "ι": "iota", "κ": "kappa", "λ": "lambda", "μ": "mu", "ν": "nu", "ξ": "xi", "ο": "omicron",
@@ -61,8 +63,8 @@ TRANSLIT = {"ß": "ss", "æ": "ae", "œ": "oe", "ø": "o", "ł": "l", "đ": "d",
 
 
 def kebab(title):
-    """Title -> filename slug: lowercase ASCII, hyphens.  Apostrophes vanish, other symbols
-    become hyphens: "Simon's favourite factoring trick" -> simons-favourite-factoring-trick."""
+    """Title -> file-name slug: lowercase ASCII and hyphens.  Apostrophes vanish, other symbols become hyphens:
+    "Simon's favourite factoring trick" -> simons-favourite-factoring-trick.  Mirrored in bank-propose.js::kebab."""
     s = unicodedata.normalize("NFKD", title)
     s = "".join(c for c in s if not unicodedata.combining(c))
     s = s.replace("'", "").replace("\u2019", "").lower()
@@ -78,10 +80,9 @@ BLOCK_RE = re.compile(r"\\(begin|end)\s*\{\s*(problem|solution|bibentries)\s*\}"
 
 
 def mask_comments(tex):
-    """`tex` with every % comment replaced by spaces: same length and newlines, so offsets found in it point into `tex`.
-    Block markers, figures and definitions are looked for in what LaTeX reads, not in comments.
-    Mirrored in site/static/js/bank-tex.js."""
-    if "%" not in tex:               # most texts have no comment: nothing to look for
+    """`tex` with every % comment replaced by spaces: same length and newlines, so an offset found in it points into
+    `tex`.  Block markers, figures and definitions are looked for in it.  Mirrored in site/static/js/bank-tex.js."""
+    if "%" not in tex:
         return tex
     return _COMMENT_RE.sub(lambda m: m.group(1) + " " * (len(m.group(0)) - len(m.group(1))), tex)
 
@@ -91,8 +92,8 @@ def _split_list(v):
 
 
 def read_tex(path, errors):
-    """The text of a .tex file of the bank (a problem or a shared result) as LaTeX and the website read it: UTF-8 (a
-    file that is not gets an error in `errors`, its bad bytes replaced), without a byte order mark, with \\n newlines."""
+    """The text of a .tex file of the bank as LaTeX and the website read it: UTF-8 (a file that is not gets an error in
+    `errors`, its bad bytes replaced), without a byte order mark, with \\n newlines."""
     with open(path, "rb") as f:
         raw = f.read()
     try:
@@ -102,12 +103,11 @@ def read_tex(path, errors):
         errors.append((raw[:err.start].count(b"\n") + 1, f"the file is not UTF-8 (byte 0x{raw[err.start]:02x}): save it as UTF-8"))
     if text.startswith("\ufeff"):             # a byte order mark would hide the first header line
         text = text[1:]
-    return text.replace("\r\n", "\n").replace("\r", "\n")      # universal newlines, as text-mode reading did
+    return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
 def parse_problem_file(path):
-    """Return a dict describing the file.  Never raises on bad content: problems are
-    collected in p['errors'] as (line, message) tuples; more checks in validate()."""
+    """The file as a dict.  Never raises on bad content: p['errors'] gets (line, message); validate() adds more."""
     p = {"path": path, "file": os.path.basename(path), "errors": [], "header": {}, "header_lines": {}}
     m = FILENAME_RE.match(p["file"])
     n = None if m else NEW_FILENAME_RE.match(p["file"])
@@ -119,7 +119,6 @@ def parse_problem_file(path):
                                "kebab-case title), or new-roots-on-the-unit-circle.tex for a proposed problem not numbered yet"))
     text = read_tex(path, p["errors"])
     lines = text.split("\n")
-    body_start = 0
     for i, line in enumerate(lines):
         s = line.strip()
         if s.startswith("%"):
@@ -133,7 +132,7 @@ def parse_problem_file(path):
                 else:
                     p["header"][key] = val
                     p["header_lines"][key] = i + 1
-            else:                               # "% Review: human" would otherwise be a plain comment, silently
+            else:                               # "% Review: human" would otherwise be a comment, silently
                 cm = HEADER_ANY_CASE_RE.match(s)
                 if cm and cm.group(1).lower() in HEADER_KEYS:
                     p["errors"].append((i + 1, f"write the header field in lowercase: '% {cm.group(1).lower()}:' "
@@ -163,7 +162,7 @@ def parse_problem_file(path):
     p["n_problem_blocks"] = begins.count("problem")
     p["n_solution_blocks"] = begins.count("solution")
     p["n_bib_blocks"] = begins.count("bibentries")
-    # a solution written INSIDE the problem block would print in every problems-only PDF: it must start after \end{problem}
+    # a solution inside the problem block would print in every problems-only PDF
     end_p = next((b for b in p["blocks"] if b[:2] == ("end", "problem")), None)
     beg_s = next((b for b in p["blocks"] if b[:2] == ("begin", "solution")), None)
     p["solution_inside_problem"] = bool(beg_s and (not end_p or beg_s[2] < end_p[2]))
@@ -176,15 +175,15 @@ def parse_problem_file(path):
 
 def without_bibentries(body):
     """The body with every bibentries block blanked out (its newlines kept, so line numbers still match)."""
-    return re.sub(r"\\begin\{bibentries\}.*?\\end\{bibentries\}", lambda m: "\n" * m.group(0).count("\n"), body, flags=re.S)
+    return BIB_BLOCK_RE.sub(lambda m: "\n" * m.group(0).count("\n"), body)
 
 
 DATE_RE = re.compile(r"([0-9]{4})(?:-([0-9]{2})(?:-([0-9]{2}))?)?")
 
 
 def _valid_date(s):
-    """YYYY, YYYY-MM or YYYY-MM-DD: ASCII digits and a real calendar date, year 0001 or later.
-    One explicit grammar, so the answer does not depend on the Python version.  Mirrored in bank-propose.js::validDate."""
+    """YYYY, YYYY-MM or YYYY-MM-DD: ASCII digits and a real calendar date, year 0001 or later.  An explicit grammar, so
+    that the answer does not depend on the Python version.  Mirrored in bank-propose.js::validDate."""
     m = DATE_RE.fullmatch(s)
     if not m:
         return False
@@ -204,10 +203,10 @@ FORBIDDEN_TEX = [
     (r"\\maketitle(?![A-Za-z@])", "\\maketitle"),
 ]
 
-# TeX that reaches beyond the problem's own text.  A PDF from the website is ONE document holding many problems, so a
-# problem must not change the ones after it (global definitions, hooks, category codes, leaving its own group early,
-# printing a heading), and CI compiles every problem on its runner, so it must not read or write other files.
-# Checked on the whole body, comments and bibentries included, like FORBIDDEN_TEX.  Same list in bank-propose.js.
+# TeX that reaches beyond the problem's own text.  A PDF of the website is ONE document of many problems: none may
+# change the next ones (global definitions, hooks, category codes, leaving its group, a heading).  CI compiles each on
+# its runner: none may read or write files.  Checked on the whole body, comments and bibentries included, as
+# FORBIDDEN_TEX is.  Same list in bank-propose.js.
 UNSAFE_TEX = [
     (r"\\(?:global|globaldefs|gdef|xdef|edef|def|let|futurelet|chardef|mathchardef|countdef|dimendef|skipdef|muskipdef|"
      r"toksdef|aftergroup|begingroup|csname|scantokens|catcode|makeatletter|makeatother|ExplSyntaxOn|everypar|everymath|"
@@ -231,8 +230,8 @@ UNSAFE_TEX = [
     (r"\\(?:[Bb]ank[A-Za-z]*|refitem|appendixitem)(?![A-Za-z@])|\{[ \t\n]*(?:problemreferences|bankappendixitem)[ \t\n]*\}",
      "it belongs to the website's PDF layout (headings, reference lists, the appendix)"),
 ]
-# Mathematics is written \( ... \) and \[ ... \], never $ ... $ or $$ ... $$ (Antoine, 2026-10-17): an unescaped $ (\$ is a
-# dollar sign; \\$ is a line break, then a $) outside comments, verbatim text and BibTeX.  Same rule in bank-propose.js.
+# Mathematics is written \( ... \) and \[ ... \], never with $: an unescaped $ (\$ is a dollar sign; \\$ a line break,
+# then a $) outside comments, verbatim text and BibTeX is an error.  Same rule in bank-propose.js.
 DOLLAR_RE = re.compile(r"(?<!\\)(?:\\\\)*\$")
 _VERBATIM_RE = re.compile(r"\\begin\{(lstlisting|verbatim|minted|comment|bibentries)\}.*?\\end\{\1\}|\\verb\*?([^A-Za-z\s*]).*?\2", re.S)
 DOLLAR_MESSAGE = "write mathematics as \\( ... \\) and \\[ ... \\], not $ ... $ or $$ ... $$"
@@ -249,15 +248,14 @@ def dollar_at(masked):
 SUPPORTED_CITES = {"cite", "citep", "citet", "parencite", "textcite", "autocite", "Cite", "Parencite", "Textcite",
                    "Autocite", "supercite", "footcite", "nocite"}
 CITE_COMMAND_RE = re.compile(r"\\([A-Za-z]*[Cc]ite[A-Za-z]*)(?![A-Za-z@])")
-# The order of the blocks: the problem, then optionally the solution, then optionally the bibentries (none nested).
+# The orders the blocks may come in (none nested).
 _BLOCK_ORDERS = [[(k, n) for n in names for k in ("begin", "end")]
                  for names in (["problem"], ["problem", "solution"], ["problem", "bibentries"], ["problem", "solution", "bibentries"])]
 
 
 def expected_file_name(p):
-    """The file name the title asks for: NNNN-<kebab title>.tex, or new-<kebab title>.tex if not numbered yet."""
+    """The file name the title asks for: NNNN-<kebab title>.tex, or new-<kebab title>.tex."""
     return f"{'new' if p['id'] is None else format(p['id'], '04d')}-{kebab(p['title'])}.tex"
-
 
 
 def _block_order_error(blocks):
@@ -265,16 +263,29 @@ def _block_order_error(blocks):
     seq = [(k, n) for k, n, _, _ in blocks]
     if seq in _BLOCK_ORDERS:
         return None
-    k = max(len(os.path.commonprefix([seq, order])) for order in _BLOCK_ORDERS)
+
+    def agree(order):                            # the length of the start seq and order share
+        return next((i for i, (a, b) in enumerate(zip(seq, order)) if a != b), min(len(seq), len(order)))
+    k = max(map(agree, _BLOCK_ORDERS))
     return blocks[k][2] if k < len(blocks) else -1
 
 
+def outside_blocks(masked, blocks):
+    """The offsets of the words of `masked` outside its blocks (`blocks`: the markers, begin and end in turn).  Shared
+    with bank/appendix.py."""
+    rest = list(masked)
+    for i in range(0, len(blocks), 2):
+        for j in range(blocks[i][2], blocks[i + 1][3]):
+            if rest[j] != "\n":
+                rest[j] = " "
+    return [m.start() for m in re.finditer(r"\S+", "".join(rest))]
+
+
 def tex_errors(text, masked, at, files, blocks, own, bibtex, bib_keys):
-    """[(line, message)]: the rules every file of the bank follows, a problem (validate) or a shared result
-    (bank/appendix.py::validate_item).  text: the file's body; masked: the same with its comments blanked
-    (mask_comments); at(pos): the line of an offset of text; files: "problem files" or "result files", for the messages;
-    blocks: the names of the blocks the file holds; own: the keys of its bibentries block, bibtex: that block's text;
-    bib_keys: the keys of references.bib (None: citations are not checked)."""
+    """[(line, message)]: the TeX rules of every file of the bank (a problem, a shared result, a competition's file).
+    text: its body; masked: the same after mask_comments; at(pos): the line of an offset of text; files: how the
+    messages name it ("problem files"); blocks: the names of its blocks; own: the keys of its bibentries block;
+    bibtex: that block's text; bib_keys: the keys of references.bib (None: citations are not checked)."""
     e = []
     for rx, label in FORBIDDEN_TEX:
         mm = re.search(rx, text)
@@ -322,11 +333,11 @@ def tex_errors(text, masked, at, files, blocks, own, bibtex, bib_keys):
 
 
 def validate(p, tags, bib_keys=None, appendix=None):
-    """Append validation errors to p['errors'] (list of (line, message)).  Returns them.
-    bib_keys: the keys of references.bib; when given, every \\cite key must exist there or in the
-    problem's own bibentries block.  appendix: bank/appendix.py::catalogue() of the shared results
-    (problem-bank/appendix/), {name: global labels}; when given, every result and label of a result the solution
-    refers to must exist."""
+    """Append the validation errors to p['errors'], [(line, message)], and return them.  bib_keys: the keys of
+    references.bib (given: \\cite keys are checked); appendix: bank/appendix.py::catalogue() (given: the shared results
+    and labels the solution refers to are checked).  Same rules in bank-propose.js::validateDraft: change both."""
+    from . import appendix as A                  # imported here: both import this module
+    from .stitch import label_refs
     e = p["errors"]
     hl = p["header_lines"]
 
@@ -347,7 +358,7 @@ def validate(p, tags, bib_keys=None, appendix=None):
     elif p["slug"] is not None and kebab(p["title"]) != p["slug"]:
         e.append((line("title"), f"file name does not match the title; expected file name: {expected_file_name(p)}"))
     if not p["area"]:
-        e.append((line("area") if "area" in hl else 1, "at least one '% area:' tag is required"))
+        e.append((line("area"), "at least one '% area:' tag is required"))
     for a in p["area"]:
         if a not in tags["area"]:
             e.append((line("area"), f"unknown area tag '{a}' (add it to tags.yml or fix the spelling)"))
@@ -370,10 +381,10 @@ def validate(p, tags, bib_keys=None, appendix=None):
     for o in p["also_in"]:
         if o not in tags["origin"]:
             e.append((line("also-in"), f"unknown origin '{o}' in also-in"))
-    # The whole body, bibentries included: BibTeX fields are printed verbatim into the website's reference list.
+    # the whole body, bibentries included: BibTeX fields are printed verbatim in the website's reference list
     text = p["body"]
 
-    def at(pos):                                 # line of an offset in `text` (same newlines as the body)
+    def at(pos):                                 # the line of an offset of `text`
         return p["body_line"] + text[:pos].count("\n")
 
     blocks = p["blocks"]
@@ -396,18 +407,11 @@ def validate(p, tags, bib_keys=None, appendix=None):
                       "then optionally \\begin{bibentries}...\\end{bibentries}, each closed before the next one starts"))
     masked = mask_comments(text)
     if structure_ok:
-        # Only the inside of the blocks reaches the website: anything else (a macro, a hint) would be lost there.
-        rest = list(masked)
-        for i in range(0, len(blocks), 2):
-            for j in range(blocks[i][2], blocks[i + 1][3]):
-                if rest[j] != "\n":
-                    rest[j] = " "
-        rest = "".join(rest)
-        for ln in sorted({at(m.start()) for m in re.finditer(r"\S+", rest)}):
+        # text outside the blocks (a macro, a hint) would be lost on the website
+        for ln in sorted({at(pos) for pos in outside_blocks(masked, blocks)}):
             e.append((ln, "text outside the problem, solution and bibentries blocks does not reach the website: "
                           "move it into a block, or make it a % comment"))
-        # The problems-only PDF and Preview hold the statement alone: a reference into the solution would print ??.
-        from .stitch import label_refs
+        # the problems-only PDF and Preview hold the statement alone: no reference from it into the solution
         statement = masked[blocks[0][3]:blocks[1][2]]
         solution = masked[blocks[2][3]:blocks[3][2]] if p["has_solution"] else ""
         st_targets, st_refs = label_refs(statement)
@@ -421,11 +425,7 @@ def validate(p, tags, bib_keys=None, appendix=None):
     if p["status"] == "partial" and not p["has_solution"]:
         e.append((line("status"), "status: partial only makes sense when there is a (partial) solution block"))
 
-    # Shared results (problem-bank/appendix/, bank/appendix.py): only the solution cites them, since a problems-only PDF
-    # has no appendix; \appendix and appendixitem blocks do not belong in a problem file; every \ref points to a label
-    # of this file or to a label appendix:<name>:<key> of a result the solution cites.  Checked block by block, as the
-    # website and the propose page read the blocks.  Same rules in bank-propose.js::validateDraft.
-    from . import appendix as A
+    # Shared results (rules: top of bank/appendix.py), block by block, as the website and the Propose page read them.
     mm = A.APPENDIX_CMD_RE.search(masked)
     if mm:
         e.append((at(mm.start()), "\\appendix is not used in problem files: write the result in "
@@ -435,11 +435,7 @@ def validate(p, tags, bib_keys=None, appendix=None):
         e.append((at(mm.start()), "an appendixitem block belongs in problem-bank/appendix/<name>.tex, not in a problem file"))
     if structure_ok:
         spans = [(blocks[i][1], blocks[i][3], blocks[i + 1][2]) for i in range(0, len(blocks), 2)]
-        from .stitch import label_refs
-        labels = set()
-        for kind, s, t in spans:
-            if kind in ("problem", "solution"):
-                labels |= set(label_refs(masked[s:t])[0])
+        labels = set(st_targets) | set(so_targets)
         for kind, s, t in spans:
             for pos, msg in A.check_text(text[s:t], appendix, allow_cites=kind == "solution", labels=labels):
                 e.append((at(s + pos), msg))
@@ -450,7 +446,7 @@ def validate(p, tags, bib_keys=None, appendix=None):
 
 
 def check_ids(problems):
-    """Cross-file checks: duplicate IDs.  Returns list of (path, line, message)."""
+    """[(path, line, message)] for IDs used by two files."""
     out, seen = [], {}
     for p in problems:
         if p["id"] is None:
@@ -463,8 +459,8 @@ def check_ids(problems):
 
 
 def origin_label(p, tags):
-    """Human-readable origin for PDF headings: 'Putnam 1989, A3', 'IMO 1959, Problem 1' for a bare number (empty if
-    unknown).  Mirrored by bank-propose.js::originLabel."""
+    """The origin as a PDF heading prints it: 'Putnam 1989, A3'; 'IMO 1959, Problem 1' for a bare number; '' if
+    unknown.  Mirrored in bank-propose.js::originLabel."""
     if not p["origin"]:
         return ""
     name = tags["origin"][p["origin"]]["name"] if p["origin"] in tags["origin"] else p["origin"]
@@ -483,24 +479,23 @@ def load_problems(problems_dir):
     return [parse_problem_file(os.path.join(problems_dir, f)) for f in files]
 
 
-# What may sit in problems/ besides the problem files: the helpers, and local leftovers that .gitignore keeps out of the
-# repository (preview PDFs of _preview.tex, LaTeX aux files, Finder metadata, LaTeX Workshop save errors).
-HELPER_FILES = {"_preview.tex", "_template.tex", "_last-id.txt", ".DS_Store"}
+# What may sit in problems/ besides the problem files: the numbering counter (bank/number.py), and git-ignored local
+# leftovers (preview PDFs, LaTeX aux files, LaTeX Workshop save errors).
+HELPER_FILES = {"_last-id.txt", ".DS_Store"}
 LOCAL_LEFTOVERS = (".pdf", ".synctex.gz", ".synctex(busy)", ".aux", ".log", ".out", ".fls", ".fdb_latexmk", ".bbl", ".bcf",
                    ".blg", ".run.xml", ".toc", ".xdv", ".dvi", "-SAVE-ERROR")
 
 
 def stray_files(problems_dir):
-    """(path, line, message) for every entry of problems/ that is neither a problem file nor a helper.  load_problems
-    reads only *.tex, so a file whose extension was forgotten or mistyped (new-foo, 0081-x.TEX) would otherwise be
-    skipped silently."""
+    """(path, line, message) for every entry of problems/ that is neither a problem file nor a helper: load_problems
+    reads only *.tex, so a file with a forgotten or mistyped extension (0081-x.TEX) would be skipped silently."""
     return strays(problems_dir, HELPER_FILES, "not a problem file: problems are named NNNN-title.tex or new-title.tex, "
                                              "and nothing else belongs in this folder")
 
 
 def strays(folder, helpers, message):
-    """(path, 1, message) for every entry of `folder` that is not a .tex file to read (a problem or a shared result: its
-    parser checks its name), a helper or a local leftover.  Shared by problems/ and appendix/."""
+    """(path, 1, message) for every entry of `folder` that is neither a .tex file to read (its parser checks its name),
+    a helper nor a local leftover.  Shared by problems/ and appendix/."""
     out = []
     for f in sorted(os.listdir(folder)):
         path = os.path.join(folder, f)

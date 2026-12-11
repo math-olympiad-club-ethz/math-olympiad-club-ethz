@@ -1,5 +1,5 @@
-{#- The riddles of one month of riddles.html: the build writes them to static/riddles/months/MM.html, and the page
-    fetches that file when the month is opened (static/js/riddle.js). -#}
+{#- One month's riddles for riddles.html: the build writes them to static/riddles/months/MM.html, fetched when the
+    month is opened (static/js/riddle.js). -#}
 {%- for r in riddles %}
 <li id="r{{ r.id }}">
     <p class="riddle-text">{{ r.text }}</p>

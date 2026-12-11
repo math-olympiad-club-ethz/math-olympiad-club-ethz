@@ -3,15 +3,13 @@ build.
 
     python3 tests/python/check_public_build.py [--site site]
 
-Exit 1 with one line per problem if the site holds more (or less) than the rule "every problem with a final number,
-the ones without review: human marked proposed" allows (bank/data.py): the index problems.html carries inline (its
-bank-data, read as the page reads it: page_data), bodies.json and figures/ must hold exactly those problems and the
-shared results that the solutions of the reviewed ones cite (bank/appendix.py), the proposed ones marked as such in the
-index and in their PDF origin line and without their solution (bank/data.py::mask_solutions), the index must be the
-public one, both pages must carry the tag catalogue, the statements typeset in advance (static/bank/previews/,
-bank/stitch.py::build_previews) must be those of the published problems, and the engine bundle must be complete.
-The Events page must link the paper of each of the club's own competitions (bank/competitions.py), which must be there,
-and the paper with its solutions only when its event.yml shows them: otherwise that PDF must not be on the site at all.
+Exit 1, with one line per fault, unless the site holds exactly what bank/data.py allows:
+  - the index that problems.html carries inline, bodies.json, figures/ and previews/ hold every problem with a final
+    number and the shared results that the reviewed ones cite, nothing else, and the index is the public one;
+  - a problem without review: human is marked proposed (index, PDF origin line) and has no solution (mask_solutions);
+  - both pages carry the tag catalogue, and the engine bundle is complete;
+  - the Events page offers the paper of each of the club's competitions (bank/competitions.py), and its solutions only
+    once a problem of the paper is reviewed: the text of a solution that is not shown is nowhere in the site's data.
 """
 import argparse
 import json
@@ -27,12 +25,13 @@ from bank import paths  # noqa: E402
 from bank import problems as P  # noqa: E402
 from bank.data import MASKED_SOLUTION, PROPOSED_NOTE, is_proposed, visible_problems  # noqa: E402
 from bank.validate import problem_cites  # noqa: E402
+from bank.stitch import split_body  # noqa: E402
 
 
 def page_data(path, script_id):
-    """The data a built page carries inline (build.py::render_pages), read as the page reads it: the text of its
-    <script type="application/json" id="script_id">, parsed as JSON (the build writes every "<" in it as \\u003c, so
-    nothing in it ends the script).  OSError when the page is missing; ValueError when the script is, or is not JSON."""
+    """The JSON a built page carries in its <script type="application/json" id="script_id"> (build.py::render_pages,
+    which escapes every "<" in it, so nothing in it ends the script).  OSError when the page is missing; ValueError
+    when the script is, or is not JSON."""
     with open(path, encoding="utf-8") as f:
         html = f.read()
     m = re.search(r'<script\b[^>]*\bid="%s"[^>]*>(.*?)</script>' % re.escape(script_id), html, re.S)
@@ -93,7 +92,6 @@ def check(site_dir, problems, items=()):
         shown = [r.get("id") for r in index.get("problems", []) if r.get("id") in proposed_ids and r.get("hasSolution")]
         if shown:
             errors.append(f"problems.html: proposed problems listed with a solution (masked on the public site): {shown}")
-    # the tag catalogue, which both pages carry
     for page, carried in (("problems.html", data), ("propose.html", inline("propose.html", "propose-data"))):
         if carried is not None and not (isinstance(carried.get("tags"), dict) and carried["tags"].get("area")):
             errors.append(f"{page} carries no tag catalogue")
@@ -130,7 +128,6 @@ def check(site_dir, problems, items=()):
             errors.append(f"static/bank/figures/ holds figures of no published problem or shared result: {sorted(present - used)}")
         if used - present:
             errors.append(f"static/bank/figures/ misses {sorted(used - present)}")
-    # the statements typeset by the build: those of the published problems, the files the page names and no other
     previews = data.get("previews")
     pv_dir = os.path.join(bank, "previews")
     present = set(os.listdir(pv_dir)) if os.path.isdir(pv_dir) else set()
@@ -166,8 +163,8 @@ def check(site_dir, problems, items=()):
 
 
 def competition_errors(site_dir, competitions):
-    """The club's own competitions: the Events page links each one's paper, a PDF that is there; the paper with its
-    solutions is linked and there when the competition shows them (event.yml), and neither linked nor there otherwise."""
+    """[message] for each competition whose paper, files (static/competitions/<folder>.json and what it names) or
+    solutions on the site are not what the last rule of the module docstring asks."""
     try:
         with open(os.path.join(site_dir, "events.html"), encoding="utf-8") as f:
             page = f.read()
@@ -175,15 +172,30 @@ def competition_errors(site_dir, competitions):
         return []                       # check() says that the page is missing
     errors = []
     for c in competitions:
-        for name, shown in ((c["slug"] + ".pdf", True), (c["slug"] + "-solutions.pdf", c["show_solutions"])):
-            linked = f'href="static/competitions/{name}"' in page
-            there = os.path.isfile(os.path.join(site_dir, "static", "competitions", name))
-            if shown and not linked:
-                errors.append(f"events.html does not link static/competitions/{name}")
-            if shown and not there:
-                errors.append(f"static/competitions/{name} is missing")
-            if not shown and (linked or there):
-                errors.append(f"static/competitions/{name} is {'linked' if linked else 'on the site'}, but these solutions are not shown yet")
+        name = c["slug"] + ".json"
+        shown = C.shown_solutions(c)
+        block = page.partition(f'data-paper="static/competitions/{name}"')[2].partition("</article>")[0]
+        if not block:
+            errors.append(f"events.html does not offer the paper of {c['slug']}")
+        elif ('data-variant="solutions"' in block) != bool(shown):
+            errors.append(f"events.html {'does not offer' if shown else 'offers'} the solutions of {c['slug']}, of which {len(shown)} are shown")
+        try:
+            with open(os.path.join(site_dir, "static", "competitions", name), encoding="utf-8") as f:
+                text = f.read()
+            data = json.loads(text)
+        except (OSError, ValueError) as err:
+            errors.append(f"static/competitions/{name}: {err}")
+            continue
+        if not isinstance(data.get("paper"), str) or (data.get("solutions") is not None) != bool(shown):
+            errors.append(f"static/competitions/{name}: a paper, and solutions exactly when one is shown ({len(shown)} here)")
+        for n, info in (data.get("files") or {}).items():
+            if not os.path.isfile(os.path.join(site_dir, info.get("url", ""))):
+                errors.append(f"static/competitions/{name} names {n}, which is not on the site")
+        for p in c["problems"]:
+            _, solution = split_body(p["body"])
+            piece = " ".join((solution or "").split())[:60]
+            if p not in shown and len(piece) >= 30 and piece in " ".join(json.dumps(data, ensure_ascii=False).replace("\\", "\\").split()):
+                errors.append(f"static/competitions/{name} holds the solution of {p['file']}, which is not reviewed")
     return errors
 
 

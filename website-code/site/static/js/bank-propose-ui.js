@@ -1,18 +1,13 @@
-/* bank-propose-ui.js — the "Propose a problem" page (propose.html): a desk and a sheet.  On the left the problem is
-   written: a title, the statement, and four lines that open in place (what it is about, a solution, where it is from, why you like it);
-   the rest waits under More details.  On the right the same problem is typeset by the in-browser pdfTeX (the Problems
-   page's) and drawn with PDF.js, like the statements there.
-   Sending (Antoine's choice, 2026-11-23, after trying the others): the share menu, with the PDF, the .tex file and the
-   note in it (a click on Mail, the club's address copied to paste in To: the one way a page can put files into an
-   email), and one line, "Problem: <title>"; without a share menu (Firefox) the files are saved and the mail app opens
-   with that line.  No server, nothing stored but a draft on this device.
-   Logic lives in bank-propose.js (pure, unit-tested); this file is only the DOM. */
-// Loaded as bank-propose-ui.js?v=<build>: the other modules are imported with the same ?v= (see bank-propose.js).
+/* bank-propose-ui.js — the Propose page (propose.html), the DOM only: the logic is in bank-propose.js.  The problem
+   written on the left is typeset on the right by the in-browser pdfTeX and drawn with PDF.js.  Sending: the share menu
+   with the PDF, the .tex file and the note (the one way a page can put files into an email); without one (Firefox)
+   the files are saved and the mail app opens.  No server, nothing stored but a draft on this device. */
+// The other modules are imported with this file's ?v=<build> (see bank-propose.js).
 const V = new URL(import.meta.url).search;
 const [S, C, P, { parseBibEntries, parseBibText }, F, D] = await Promise.all(
   ['bank-search', 'bank-compile', 'bank-propose', 'bank-tex', 'tree-fold', 'bank-page'].map(m => import(`./${m}.js${V}`)));
 
-const { $, el, SHEET_PT, pxPerPt, COARSE, PIXELS, magnified, freeCanvases } = D;      // shared with the Problems page (bank-page.js)
+const { $, el, SHEET_PT, pxPerPt, COARSE, PIXELS, magnified, freeCanvases } = D;
 
 const data = JSON.parse($('propose-data').textContent);
 const cat = S.buildCatalogue(data.tags);
@@ -23,26 +18,25 @@ const state = {
   bib: null,              // references.bib, parsed ({key: fields}); null until loaded (then \cite keys are checked)
   submitted: false,       // after the first Send, missing required fields are shown too
   // shownTex: the document whose result (drawing or error) is on the sheet; shownOk: true = it typeset, false = LaTeX
-  // error, null = no verdict (engine failure, timeout); pdf, width: the last drawing that typeset, and its measure (null
-  // = the bank's own); a4: the document sent by email, typeset ({tex, pdf, ok, log, lines}): the sheet's own when the
-  // sheet has the bank's measure, otherwise made when sending.  running: one typesetting at a time, the newest text
-  // after it (never a queue of old ones)
+  // error, null = no verdict (engine failure, timeout); pdf, width: the last drawing that typeset, and its measure
+  // (null = the bank's own); a4: the document sent by email, typeset ({tex, pdf, ok, log, lines}).  running: one
+  // typesetting at a time, the newest text after it (never a queue of old ones)
   preview: { shownTex: null, shownOk: null, shownStatus: ['', 'muted', ''], pdf: null, width: null, a4: null, drawn: null, timer: null, running: false, again: false },
   sendAnyway: null,       // the file the sender chose to send although its LaTeX does not typeset
 };
 
 /* ------------------------------------------------------------------ the trees: topics ("What is it about?") and methods */
 
-/* As on the Problems page: a round button folds or unfolds one level (a fold closes what is open inside it, the deepest
-   first: tree-fold.js), a name is chosen with a click and let go with another; several may be chosen.  At the end of each
-   open branch, "New topic here" (or "New method here") names one the tree does not have: it hangs there, marked new and
-   chosen, for the reviewer to add to tags.yml where it was put.
-   nodes: the first level, [{key, name, slug (null: a group of methods, only folded), topic (its colour)}]; kids(key): the
-   nodes under one; find(name): the slug of a tag of this tree with that name (named anew, it is chosen instead); path(slug):
-   the keys to unfold for it to be seen. */
+/* A tree in which several tags may be chosen (its folding: tree-fold.js).  "New topic here" (or method), at the end of
+   each open branch, names one the tree lacks, for the reviewer to add to tags.yml.
+   nodes: the first level, [{key, name, slug (null: a group of methods, only folded), topic (its colour)}]; kids(key):
+   the nodes under one; find(name): the slug of a tag of this tree with that name (named anew, it is chosen instead);
+   path(slug): the keys to unfold for it to be seen. */
 function choiceTree(root, { nodes, kids, find, path, word, onChange }) {
   const chosen = [], added = [], open = new Set();        // added: [{name, under: the key it hangs under, or null}]
   const label = (name, isOpen) => `${isOpen ? 'Fold' : 'Unfold'} ${name}`;
+  const underKey = under => (under === null ? '' : under);
+  const focusAddLine = under => { const b = root.querySelector(`.tt-add[data-under="${underKey(under)}"] .tt-add-btn`); if (b) b.focus(); };
   function item(n) {
     const sub = kids(n.key), isOpen = sub.length > 0 && open.has(n.key);
     const li = el('li', { class: sub.length || !n.slug ? '' : 'tt-leaf', 'data-topic': n.topic || null });
@@ -60,12 +54,11 @@ function choiceTree(root, { nodes, kids, find, path, word, onChange }) {
     return el('li', { class: 'tt-leaf tt-new' }, el('div', { class: 'tt-row' }, el('span', { class: 'tt-dot', 'aria-hidden': 'true' }),
       el('span', { class: 'tt-name' }, a.name, el('span', { class: 'tt-new-mark', text: ' (new)' })),
       el('button', { type: 'button', class: 'tt-new-x', 'aria-label': `Remove the new ${word} ${a.name}`, onclick: () => {
-        added.splice(added.indexOf(a), 1); render(); onChange();
-        const line = root.querySelector(`.tt-add[data-under="${a.under === null ? '' : a.under}"] .tt-add-btn`); if (line) line.focus();
+        added.splice(added.indexOf(a), 1); render(); onChange(); focusAddLine(a.under);
       } }, '×')));
   }
   function addLine(under) {
-    const li = el('li', { class: 'tt-leaf tt-add', 'data-under': under === null ? '' : under });
+    const li = el('li', { class: 'tt-leaf tt-add', 'data-under': underKey(under) });
     const btn = el('button', { type: 'button', class: 'tt-add-btn' }, `New ${word} here`);
     btn.addEventListener('click', () => askName(li, under));
     li.append(el('div', { class: 'tt-row' }, el('span', { class: 'tt-dot', 'aria-hidden': 'true' }), btn));
@@ -73,7 +66,7 @@ function choiceTree(root, { nodes, kids, find, path, word, onChange }) {
   }
   const branch = under => el('ul', {}, ...kids(under).map(item), ...added.filter(a => a.under === under).map(newItem), addLine(under));
   function render() { root.replaceChildren(...nodes.map(item), ...added.filter(a => a.under === null).map(newItem), addLine(null)); }
-  /* "New topic here": the line becomes a field for its name (Enter or Add; Escape, or leaving it empty, gives the line back) */
+  /* "New topic here": the line becomes a field for the name (Escape, or leaving it empty, gives the line back) */
   function askName(li, under) {
     const row = li.querySelector('.tt-row'), was = [...row.childNodes];
     const input = el('input', { type: 'text', class: 'form-control form-control-sm tt-add-input', maxlength: String(P.MAX_NEW_TAG), autocomplete: 'off', 'aria-label': `The new ${word}'s name` });
@@ -86,15 +79,14 @@ function choiceTree(root, { nodes, kids, find, path, word, onChange }) {
       const known = find(name);
       if (known) { if (!chosen.includes(known)) chosen.push(known); for (const k of path(known)) open.add(k); }
       else if (!added.some(a => a.name.toLowerCase() === key)) added.push({ name, under });
-      render(); onChange();
-      const line = root.querySelector(`.tt-add[data-under="${under === null ? '' : under}"] .tt-add-btn`); if (line) line.focus();
+      render(); onChange(); focusAddLine(under);
     };
     ok.addEventListener('click', take);
     input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); take(); } else if (e.key === 'Escape') { e.preventDefault(); back(); } });
     input.addEventListener('blur', () => setTimeout(() => { if (input.isConnected && !input.value.trim() && document.activeElement !== ok) back(false); }, 0));
     input.focus();
   }
-  /* + and −, or a group's name: one level unfolds; a fold closes every branch inside it, the deepest first */
+  /* + and −, or a group's name; a fold closes every branch inside it */
   function fold(key, li) {
     const opening = !open.has(key);
     const tg = li.querySelector(':scope > .tt-row > .tt-tg'), group = li.querySelector(':scope > .tt-row > .tt-group');
@@ -136,19 +128,19 @@ function choiceTree(root, { nodes, kids, find, path, word, onChange }) {
   };
 }
 
-/* The trees of this page: the topics of tags.yml as on the Problems page (each first-level topic in its colour), and the
-   methods in their groups. */
+/* A tree's find: bySlug, a slug -> its name; otherwise a name -> its slug. */
+const finder = tags => (name, bySlug) => {
+  if (bySlug) return tags.has(name) ? tags.get(name).name : null;
+  const key = name.toLowerCase(), t = [...tags.values()].find(a => a.name.toLowerCase() === key || a.slug === key);
+  return t ? t.slug : null;
+};
 function topicsTree() {
   const area = cat.byType.area;
   const asNode = t => ({ key: t.slug, name: t.name, slug: t.slug, topic: t.parent ? null : t.slug });
   return choiceTree($('pp-tree'), {
     nodes: [...area.values()].filter(t => !t.parent).map(asNode),
     kids: key => (key && area.has(key) ? (area.get(key).children || []).map(s => area.get(s)).filter(Boolean).map(asNode) : []),
-    find: (name, bySlug) => {                             // bySlug: a slug -> its name; otherwise a name -> its slug
-      if (bySlug) return area.has(name) ? area.get(name).name : null;
-      const key = name.toLowerCase(), t = [...area.values()].find(a => a.name.toLowerCase() === key || a.slug === key);
-      return t ? t.slug : null;
-    },
+    find: finder(area),
     path: slug => (area.has(slug) ? cat.ancestors.get(slug) || [] : []),
     word: 'topic', onChange: () => onDraftChange(),
   });
@@ -158,17 +150,13 @@ function methodsTree() {
   return choiceTree($('pp-methods'), {
     nodes: groups.map(g => ({ key: `g:${g}`, name: g, slug: null })),
     kids: key => (key && key.startsWith('g:') ? [...methods.values()].filter(t => t.group === key.slice(2)).map(t => ({ key: t.slug, name: t.name, slug: t.slug })) : []),
-    find: (name, bySlug) => {
-      if (bySlug) return methods.has(name) ? methods.get(name).name : null;
-      const key = name.toLowerCase(), t = [...methods.values()].find(m => m.name.toLowerCase() === key || m.slug === key);
-      return t ? t.slug : null;
-    },
+    find: finder(methods),
     path: slug => (methods.has(slug) ? [`g:${methods.get(slug).group}`] : []),
     word: 'method', onChange: () => onDraftChange(),
   });
 }
 
-/* Difficulty: four words, one chosen or none (not rated). */
+/* Difficulty: one chosen, or none (not rated). */
 function difficultyChoices() {
   const box = $('pp-difficulty');
   for (const t of cat.byType.difficulty.values()) box.append(el('button', { type: 'button', class: 'pp-choice', 'data-value': t.slug, 'aria-pressed': 'false' }, t.name));
@@ -187,7 +175,7 @@ function difficultyChoices() {
 
 /* ------------------------------------------------------------------ the statement and the solution grow */
 
-/* From 5 lines, each box grows with its text up to most of the window (then it scrolls): the whole problem in sight. */
+/* Each box grows with its text, from its rows up to 70% of the window's height (then it scrolls). */
 function autosize(ta) {
   if (ta.hidden || !ta.offsetParent) return;
   const before = ta.style.getPropertyValue('height');
@@ -219,11 +207,10 @@ function togglePart(name) {
   }
 }
 
-/* The solution's line says whether there is one; the line under "Where is it from?" says how it is read.  The other lines
-   are their words alone: a draft brought back opens the ones that hold something (setDraft). */
 /* Words written only when they change: Safari drops a click on a line whose words were just written again (leaving a
    field writes them), and a screen reader would say them again. */
 const say = (e, text) => { if (e.textContent !== text) e.textContent = text; };
+/* The solution's line says whether there is one; the line under "Where is it from?" says how it is read. */
 function renderSummaries(d) {
   say($('pp-add-solution').querySelector('.pp-add-label'), d.solution.trim() ? 'Solution' : 'Add a solution');
   const from = String(d.from || '').trim(), r = P.parseOrigin(from, cat);
@@ -235,9 +222,8 @@ function renderSummaries(d) {
 
 /* ------------------------------------------------------------------ "Where is it from?": the competitions the bank knows */
 
-/* While the line names no competition yet, a list under it offers those of tags.yml (and one's own problem, folklore), the
-   ones the bank has most problems from first, each with the form its problems have there (build.py origin_forms).  A
-   competition picked writes its name; the line below then says what follows ("as in IMC 2012, Day 1, Problem 2"). */
+/* While the line names no competition yet, a list under it offers those of tags.yml (and one's own problem, folklore),
+   those with most problems in the bank first, each with the form its problems have there (build.py origin_forms). */
 const FORMS = data.originForms || {};
 const OWN_KINDS = new Set(['original', 'folklore']), FROM_KINDS = new Set(['university', 'high-school', 'original', 'folklore']);
 const usualForm = t => { const f = FORMS[t.slug] || {}; return P.originLabel(cat, t.slug, f.date || '2012', f.number || 'Problem 3'); };
@@ -309,8 +295,7 @@ let topics = null, methods = null, difficulty = null;
 const TEXT_FIELDS = { title: 'pp-title', statement: 'pp-statement', solution: 'pp-solution', references: 'pp-references', bibtex: 'pp-bibtex', from: 'pp-from',
   note: 'pp-note' };       // note: why the proposer likes it, sent beside the file (not in it)
 
-/* What the form holds.  "Where is it from?" read as a competition gives the origin, its date and its number; new topics
-   and methods keep where they were put (newAreaUnder: name -> the topic it hangs under; newMethodsUnder: name -> group). */
+/* What the form holds (the draft of bank-propose.js); "Where is it from?" read as a competition gives the origin. */
 function readDraft() {
   const d = P.emptyDraft();
   for (const [k, id] of Object.entries(TEXT_FIELDS)) d[k] = $(id).value;
@@ -327,9 +312,9 @@ function readDraft() {
   return d;
 }
 
-/* The draft as the file holds it: math typed in $ … $ written the bank's way, \( … \) (bankDelimiters); "Where is it
-   from?" not read as a competition goes to the references, as written; with no topic of the tree chosen, the topic a new
-   one hangs under is the closest one (the file needs one of the tree). */
+/* The draft as the file holds it: $ … $ written the bank's way (bankDelimiters); "Where is it from?" not read as a
+   competition goes to the references; with no topic chosen, the topic a new one hangs under stands in (the file needs
+   one of the tree). */
 function fileDraft(d) {
   const out = { ...d, statement: P.bankDelimiters(d.statement), solution: P.bankDelimiters(d.solution) }, from = String(d.from || '').trim();
   if (from && !P.parseOrigin(from, cat).known) out.references = [d.references, from].filter(s => String(s || '').trim()).join('\n');
@@ -411,7 +396,7 @@ function showErrors(errors) {
 
 function onDraftChange({ save = true } = {}) {
   const d = readDraft();
-  $('pp-clear').hidden = !hasContent(d);                 // only when there is something to clear
+  $('pp-clear').hidden = !hasContent(d);
   renderSummaries(d);
   const own = parseBibEntries(d.bibtex).map(([k]) => k).filter(Boolean);
   $('pp-bib-keys').textContent = own.length ? `Entries: ${own.join(', ')}. Cite them with \\cite{${own[0]}}.` : '';
@@ -423,11 +408,11 @@ function onDraftChange({ save = true } = {}) {
 }
 
 /* The draft kept on this device: one slot (localStorage), written 400 ms after the last edit and at once when the tab
-   is hidden or closed.  When another tab writes it, this tab says so (its own text stays in the form). */
+   is hidden or closed.  When another tab writes it, this tab says so. */
 let saveTimer = null, pendingDraft = null, savedJson = null;
 function setSaved(text, kind = '') {
   const s = $('pp-saved');
-  if (s.textContent !== text) s.textContent = text;     // role=status: the same words are not read out again
+  say(s, text);                                         // role=status: the same words are not read out again
   s.dataset.kind = kind;
 }
 function saveNow() {
@@ -448,8 +433,7 @@ function saveSoon(d) {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(saveNow, 400);
 }
-/* Something is written or chosen: in a field of the file, or in a line the page keeps beside it (TEXT_FIELDS: "Where is it
-   from?" not read as a competition, the note). */
+/* Something is written or chosen, in a field of the file or in a line the page keeps beside it (from, note). */
 const hasContent = d => [...Object.keys(P.emptyDraft()), ...Object.keys(TEXT_FIELDS)].some(k => (Array.isArray(d[k]) ? d[k].length : String(d[k] || '').trim()));
 
 function restoreDraft() {
@@ -461,8 +445,7 @@ function restoreDraft() {
   return true;                    // the form is filled, and checked once (setDraft)
 }
 
-/* "Start again" asks first, in a box of the page's own (the browser's would look like no other part of the site):
-   Cancel has the focus; Escape, or a click beside the box, is Cancel too. */
+/* "Start again" asks first, in a box of the page's own (#pp-confirm), never the browser's. */
 function askStartOver() { if (hasContent(readDraft())) $('pp-confirm').showModal(); }
 function startOver() {
   clearTimeout(saveTimer);                              // or the pending autosave would write the old draft back
@@ -483,17 +466,20 @@ function startOver() {
 
 /* ------------------------------------------------------------------ the sheet: the problem typeset */
 
-/* Until the page knows whether the engine is stored, or as long as nobody has written: a restored draft alone does not
-   start a 16 MB download.  autoTypeset: false where the visitor saves data (Save-Data, a slow line) and has no engine yet:
-   the sheet waits for "Show it typeset", then follows the text like everywhere else. */
+/* previewHeld: until the page knows whether the engine is stored, or as long as nobody has written (a restored draft
+   alone does not start a 16 MB download).  autoTypeset: false where the visitor saves data (Save-Data, a slow line)
+   and has no engine yet: the sheet then waits for "Show it typeset". */
 let previewHeld = true, autoTypeset = null;
 
+// A status line's colour: muted, danger or success; any other kind stays in plain ink.
+const tone = kind => ({ muted: ' text-muted', danger: ' text-danger-emphasis', success: ' text-success-emphasis' })[kind] || '';
 function setPreviewStatus(text, kind = 'muted', st = '') {
   const s = $('pp-preview-status');
   s.dataset.state = st;
-  if (s.textContent === text && s.className === `pp-status small text-${kind}`) return;    // aria-live: not read out again
+  const cls = 'pp-status small' + tone(kind);
+  if (s.textContent === text && s.className === cls) return;    // aria-live: not read out again
   s.textContent = text;
-  s.className = `pp-status small text-${kind}`;
+  s.className = cls;
 }
 function showPreviewStatus(text, kind, st) {
   state.preview.shownStatus = [text, kind, st];
@@ -503,12 +489,12 @@ function showPreviewStatus(text, kind, st) {
 const LEFT_PT = 85.04, TOP_PT = 56.69, BOTTOM_PT = 56.69;     // preamble.tex: the text block starts 3 cm from the left, 2 cm from the top and bottom
 const EDGE_PT = 4;                            // kept round the text, so that no glyph is cut
 
-/* The measure the sheet is typeset at: its own width at the page's text size (pt), as the statements on the Problems page,
-   or the bank's own (null) when the sheet is that wide.  The PDF sent by email always has the bank's (makeA4). */
 function sheetRoom() {
   const box = $('pp-sheet'), cs = getComputedStyle(box);
   return box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
 }
+/* The measure the sheet is typeset at: its own width at the page's text size (pt), or null (the bank's own) when the
+   sheet is that wide.  The PDF sent by email always has the bank's (makeA4). */
 function sheetMeasure() {
   const room = sheetRoom();
   if (!(room > 0)) return null;
@@ -534,9 +520,8 @@ function schedulePreview() {
   state.preview.timer = setTimeout(() => runPreview(), 900);
 }
 
-/* What changes above the field being typed in must not push it away: on one column (a phone, a narrow window) the sheet is
-   above More details.  Measured around the change itself, so that a scroll made in the meantime is never undone; on two
-   columns the sheet is beside the fields and moves none of them. */
+/* What changes above the field being typed in must not push it away: on one column (a phone) the sheet is above More
+   details.  Measured around the change itself, so that a scroll made in the meantime is never undone. */
 function keepInPlace(change) {
   const inUse = document.activeElement;
   const below = inUse && inUse !== document.body && getComputedStyle($('pp-form')).gridTemplateColumns.trim().split(/\s+/).length === 1
@@ -546,7 +531,7 @@ function keepInPlace(change) {
   if (below) window.scrollBy(0, below.getBoundingClientRect().top - top);
 }
 
-function clearFieldErrors() { for (const box of ['statement', 'solution', 'bibtex']) { const e = $(`pp-${box}-error`); e.hidden = true; e.replaceChildren(); } }
+function clearFieldErrors(keep = null) { for (const box of ['statement', 'solution', 'bibtex']) if (box !== keep) { const e = $(`pp-${box}-error`); e.hidden = true; e.replaceChildren(); } }
 
 function clearPreview() {
   const pv = state.preview;
@@ -561,11 +546,11 @@ function clearPreview() {
   showPreviewStatus('', 'muted', '');
 }
 
-/* A LaTeX error, under the box it is in (the statement, the solution, the bibliography). */
+/* A LaTeX error, shown under the box it is in.  Returns that box in words. */
 function showLatexError(log, doc) {
   const x = P.explainLog(log, doc.lines, doc.d);
   const box = x && x.box ? x.box : 'statement';
-  for (const other of ['statement', 'solution', 'bibtex']) if (other !== box) { const e = $(`pp-${other}-error`); e.hidden = true; e.replaceChildren(); }
+  clearFieldErrors(box);
   const where = !x ? '' : box === 'bibtex' ? 'In the reference list made from it: ' : x.line ? `Line ${x.line}: ` : '';
   let what = !x ? 'it does not typeset.' : x.unclosed ? 'something opened here is never closed (a $, \\[, { or \\begin{…}).' : x.message;
   if (!where) what = what.charAt(0).toUpperCase() + what.slice(1);
@@ -585,7 +570,7 @@ function showLatexError(log, doc) {
 async function runPreview() {
   const pv = state.preview;
   clearTimeout(pv.timer);
-  if (!C.engineSupported()) { setPreviewStatus('This browser cannot typeset LaTeX. You can still send your problem: we typeset it.', 'warning'); return; }
+  if (!C.engineSupported()) { setPreviewStatus('This browser cannot typeset LaTeX. You can still send your problem: we typeset it.', 'plain'); return; }
   if (pv.running) { pv.again = true; return; }          // typeset when the running one ends
   const cur = currentPreview();
   if (!cur) { clearPreview(); return; }
@@ -629,11 +614,10 @@ async function runPreview() {
 }
 
 /* ---- drawing it: PDF.js, like the statements on the Problems page (bank-ui.js) */
-const loadPdfjs = () => D.loadPdfjs(data.pdfjs);    // PDF.js, fetched once (bank-page.js)
+const loadPdfjs = () => D.loadPdfjs(data.pdfjs);
 
-/* The pages of the PDF, each cut to its text (the bank's sheet without its margins and its page number), as wide as the
-   sheet allows and never wider than the page's text size; sharp at the zoom shown.  A newer drawing ends an older one:
-   resolves null then. */
+/* The pages of the PDF, each cut to its text (no margins, no page number), as wide as the sheet allows and never wider
+   than the page's text size; sharp at the zoom shown.  A newer drawing ends an older one: resolves null then. */
 let drawing = 0;
 async function drawPages(pdf, measure) {
   const mine = ++drawing;
@@ -698,8 +682,8 @@ async function showPages(pdf, width) {
   pv.pdf = pdf; pv.width = width; pv.drawn = { mag: shown.mag, room: sheetRoom() };
 }
 
-/* The sheet changed width (a window resized, a phone turned): drawn again at its size, or typeset again when its measure
-   changes.  A pinch ended (site.js 'pagezoom'): drawn again, sharp at that zoom. */
+/* The sheet changed width: drawn again at its size, or typeset again when its measure changes.  A pinch ended (site.js
+   'pagezoom'): drawn again, sharp at that zoom. */
 let resizeTimer = 0;
 function onSheetResize() {
   const pv = state.preview;
@@ -733,7 +717,7 @@ async function makeA4() {
 function setSubmitStatus(text, kind = 'muted', tag = '') {
   const s = $('pp-submit-status');
   s.textContent = text;
-  s.className = `small text-${kind}`;
+  s.className = 'small' + tone(kind);
   s.dataset.kind = tag;
 }
 
@@ -751,7 +735,7 @@ function checkBeforeSending() {
   return d;
 }
 
-/* After a send (the share menu, or the files saved and the mail app opened): the saved draft is marked, so that a reload does not present it as unsent work. */
+/* After a send the saved draft is marked, so that a reload does not present it as unsent work. */
 function markSent(d) {
   pendingDraft = { ...d, sent: true };
   saveNow();
@@ -780,11 +764,9 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
-/* Send (Antoine's choice, 2026-11-23): the share menu, the one way a page can put files into an email.  The PDF, the
-   .tex file and the note (when written) go in it; a click on Mail opens the email with them attached and one line,
-   "Problem: <title>"; the club's address is copied first, to paste in To (a share cannot address it).  Where there is no
-   share menu (Firefox), the files are saved and the mail app opens with that line, address included; the proposer drags
-   them in. */
+/* Send: the share menu takes the PDF, the .tex file and the note (when written); the club's address is copied first,
+   to paste in To (a share cannot address it).  Without a share menu (Firefox) the files are saved and the mail app
+   opens, address included; the proposer drags them in. */
 const mailto = msg => `mailto:${ADDRESS}?subject=${encodeURIComponent(msg.subject)}&body=${encodeURIComponent(msg.body)}`;
 const listed = names => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]);
 /* Chrome shares no .tex file: its canShare says yes, then share() refuses it, the tap spent (measured in Chrome 153, on
@@ -930,11 +912,11 @@ function wire() {
   });
   // The engine (about 16 MB) is fetched on intent only: writing a statement where that is cheap, or "Show it typeset".
   let prefetched = false;
-  const prefetch = () => { if (prefetched || autoTypeset === false) return; prefetched = true; C.prefetchEngine(); };
-  $('pp-statement').addEventListener('input', prefetch);
-  for (const ev of ['pointerenter', 'focus']) $('pp-typeset').addEventListener(ev, () => { if (!prefetched) { prefetched = true; C.prefetchEngine(); } });
+  const prefetch = () => { if (!prefetched) { prefetched = true; C.prefetchEngine(); } };
+  $('pp-statement').addEventListener('input', () => { if (autoTypeset !== false) prefetch(); });
+  for (const ev of ['pointerenter', 'focus']) $('pp-typeset').addEventListener(ev, prefetch);
   if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(resizeTimer); resizeTimer = setTimeout(onSheetResize, 200); }).observe($('pp-sheet'));
-  if (!C.engineSupported()) setPreviewStatus('This browser cannot typeset LaTeX. You can still send your problem: we typeset it.', 'warning');
+  if (!C.engineSupported()) setPreviewStatus('This browser cannot typeset LaTeX. You can still send your problem: we typeset it.', 'plain');
 }
 
 async function loadBib() {
@@ -948,9 +930,8 @@ async function loadBib() {
 wire();
 if (!restoreDraft()) onDraftChange({ save: false });
 loadBib();
-// With the engine stored, typesetting is free: the sheet shows at once. Without it, the sheet waits for the first edit,
-// on a phone too: sending needs the engine anyway (the PDF).  Only where the visitor saves data (Save-Data, a 2G or 3G
-// connection) does it wait for "Show it typeset".
+// With the engine stored the sheet shows at once; without it, it waits for the first edit (on a phone too: sending
+// needs the engine anyway), or for "Show it typeset" where the visitor saves data (see previewHeld).
 const savingData = () => {
   try { const c = navigator.connection; return !!(c && (c.saveData || /^(slow-2g|2g|3g)$/.test(c.effectiveType || '') || (c.downlink > 0 && c.downlink < 1.5))); }
   catch (e) { return false; }

@@ -1,17 +1,13 @@
-/* bank-compile.js — compiles a selection of problems to PDF in the browser (pdfTeX in WebAssembly,
-   see compile-worker.js).  ES module used by bank-ui.js and by the Propose page (bank-propose-ui.js, bank-propose.js);
-   makeMain() mirrors bank/stitch.py::make_main
-   byte for byte (the Python side is what CI tests; tests compare the two).
-
-   Paths are relative to the page (site/problems.html): static/js/compile-worker.js, static/busytex/,
-   static/bank/bodies.json, static/bank/figures/.  No PDF is stored anywhere except the browser's caches. */
+/* bank-compile.js: compiles problems to PDF in the browser (pdfTeX in WebAssembly, compile-worker.js).  ES module used
+   by bank-ui.js, bank-propose-ui.js, bank-propose.js and events.js.  makeMain() mirrors bank/stitch.py::make_main byte
+   for byte (parity tests).  Paths are relative to the page.  PDFs are kept nowhere but in the browser's caches. */
 
 const CLUB_NAME = 'Math Olympiad Club at ETHZ';
 
-// absolute URL for the engine: the worker resolves relative paths against its own location (static/js/), not the page's
+// engine: an absolute URL, since the worker resolves relative paths against its own location (static/js/)
 const PATHS = { worker: 'static/js/compile-worker.js', bodies: 'static/bank/bodies.json', figures: 'static/bank/', preamble: 'static/bank/preamble.tex',
   get engine() { return new URL('static/busytex/', typeof document !== 'undefined' ? document.baseURI : 'http://localhost/').href; } };
-const COMPILE_TIMEOUT_MS = 240000;                     // a PDF: 60 s + 2 s per problem or shared result, at most this
+const COMPILE_TIMEOUT_MS = 240000;
 const PREVIEW_TIMEOUT_MS = 60000;
 const selectionTimeout = n => Math.min(COMPILE_TIMEOUT_MS, 60000 + 2000 * n);
 
@@ -27,16 +23,14 @@ const UNSUPPORTED = 'This browser cannot run the LaTeX engine.';
 function abortError() { const e = new Error('Cancelled.'); e.name = 'AbortError'; return e; }
 function staleError() { const e = new Error('The problem bank was updated. Reload the page.'); e.name = 'StaleError'; return e; }
 
-/* Feature test: everything the worker needs.  Old browsers get a clear message and can still download .tex.
-   (SubtleCrypto is not needed: without it, on a plain-http page, there is only no PDF cache.) */
+/* What the worker needs.  Not SubtleCrypto: without it (plain http) there is only no PDF cache. */
 export function engineSupported() {
   return typeof Worker === 'function' && typeof WebAssembly === 'object' && typeof DecompressionStream === 'function';
 }
 const hasSubtle = () => { try { return typeof crypto !== 'undefined' && !!crypto.subtle; } catch (e) { return false; } };
 const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
 
-/* The page's build, from its bank-data (build.py): {build, engine}.  When given, problem texts or a LaTeX engine
-   from another deploy are refused with "reload the page" instead of being mixed with this page's list. */
+/* The page's {build, engine} (build.py): texts or an engine from another deploy are then refused ("reload the page"). */
 export function expectBuild({ build = null, engine = null } = {}) { state.expect = { build, engine }; }
 
 function engineText(d) {
@@ -45,11 +39,11 @@ function engineText(d) {
   return 'Loading the LaTeX engine…';
 }
 
-/* One worker, one job in it at a time: jobs wait here (a job still waiting can be dropped), and a job's timeout
-   starts when pdfTeX starts on it, so a slow or stuck job never eats another one's time or kills it. */
+/* One worker, one job at a time; the rest wait in state.queue.  A job's timeout starts when pdfTeX starts on it
+   ('started'), so that a stuck job never eats another one's time. */
 function ensureWorker() {
   if (state.worker) return state.worker;
-  // same ?v=<asset version> as this module (set by the page), so a deploy never pairs a new page with an old worker
+  // same ?v= as this module, so a deploy never pairs a new page with an old worker
   let v = '';
   try { v = new URL(import.meta.url).search; } catch (e) { /* not a URL (tests) */ }
   const w = new Worker(PATHS.worker + v);
@@ -79,7 +73,7 @@ function ensureWorker() {
       else if (data.id == null) state._rejectReady && state._rejectReady(new Error(data.message));
     }
   };
-  w.onerror = e => {                         // the worker died or could not be parsed: fail the job and what waits on it
+  w.onerror = e => {
     console.error('LaTeX engine worker:', e && e.message);
     const err = new Error('The LaTeX engine stopped unexpectedly. Try again.');
     const job = state.running;
@@ -90,9 +84,8 @@ function ensureWorker() {
   return w;
 }
 
-/* Stop the worker (the only way to end a running pdfTeX); the next job starts a fresh one (the engine files come
-   from the browser cache, so that takes seconds, not a new download).  An engine load in progress is either sent
-   again to the fresh worker (keepInit) or failed with `reason`.  Jobs are left to the caller. */
+/* Stop the worker: the only way to end a running pdfTeX.  An engine load in progress is sent again to a fresh worker
+   (keepInit) or fails with `reason`.  Jobs are left to the caller. */
 function stopWorker({ keepInit = false, reason = null } = {}) {
   const w = state.worker;
   try { if (w) w.terminate(); } catch (e) { /* ignore */ }
@@ -102,7 +95,6 @@ function stopWorker({ keepInit = false, reason = null } = {}) {
   state._rejectReady && state._rejectReady(reason || new Error('The LaTeX engine was stopped. Try again.'));
 }
 
-/* Load (or reuse from the Cache API) the engine; idempotent.  Rejects with a readable message. */
 function initEngine() {
   if (state.ready) return state.ready;
   if (!engineSupported()) return Promise.reject(new Error(UNSUPPORTED));
@@ -116,8 +108,7 @@ function initEngine() {
   return ready;
 }
 
-/* Whether the engine (some 16 MB: build.py engine_download_mb) may be fetched ahead, before anyone has asked for a PDF: not on data saver, on a slow
-   connection or on a touch screen, where a tick must not start a download that size. Create PDF, and the Propose page's sheet, start it. */
+/* May the engine (some 16 MB: build.py engine_download_mb) be fetched before anyone asks for a PDF? */
 function mayPrefetchEngine() {
   try {
     const c = navigator.connection;
@@ -127,7 +118,7 @@ function mayPrefetchEngine() {
   return true;
 }
 
-/* Whether the whole engine is already stored in this browser, from an earlier visit. */
+/* Is the whole engine already stored in this browser?  (The cache and the files of compile-worker.js.) */
 export async function engineStored() {
   try {
     if (!self.caches) return false;
@@ -137,25 +128,22 @@ export async function engineStored() {
   } catch (e) { return false; }
 }
 
-/* Prefetch on first interaction (see mayPrefetchEngine), or, where it may not, an engine already stored here: that costs no
-   download.  Never throws. */
+/* Start the engine ahead where mayPrefetchEngine allows; elsewhere only if it is already stored.  Never throws. */
 export function prefetchEngine() {
   if (!engineSupported()) return;
-  const start = () => initEngine().catch(() => { /* reported when the user actually clicks Create */ });
+  const start = () => initEngine().catch(() => { /* reported at the first Create */ });
   if (mayPrefetchEngine()) start();
   else engineStored().then(stored => { if (stored) start(); });
 }
 
-/* The problem texts too (bodies.json, about 160 KB compressed), so the first Create waits for neither.  Same rules:
-   skipped on data-saver connections, never throws (a failed download is retried and reported by the Create). */
+/* The problem texts too (bodies.json, about 160 KB compressed), except on data saver.  Never throws. */
 export function prefetchBodies() {
   try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) { /* ignore */ }
-  loadBodies().catch(() => { /* reported when the user actually clicks Create */ });
+  loadBodies().catch(() => { /* retried and reported at the first Create */ });
 }
 
-/* Queue a compile.  Options: timeoutMs (counted from the moment pdfTeX starts on it), signal (AbortSignal: a waiting
-   job is dropped, a running one stops the worker, except a preview, see cancelJob; rejects with name 'AbortError'), order + names (the problem IDs in
-   the document and their titles, to name the problem a stuck compile is in), label (what else to name), kind. */
+/* Queue a compile.  timeoutMs counts from the start of pdfTeX; signal: see cancelJob; order + names: the document's
+   markers (withMarkers) and their titles, to say where a stuck compile is; label: the name when there is no marker. */
 function compileRaw(mainTex, files, { timeoutMs = COMPILE_TIMEOUT_MS, signal = null, order = null, names = null, label = '', kind = 'tex' } = {}) {
   return new Promise((resolve, reject) => {
     if (signal && signal.aborted) { reject(abortError()); return; }
@@ -166,8 +154,8 @@ function compileRaw(mainTex, files, { timeoutMs = COMPILE_TIMEOUT_MS, signal = n
   });
 }
 
-/* The engine keeps 200 to 300 MB while it is alive, and a phone closes tabs that keep too much: after 2 minutes without a job
-   (30 s when the page is hidden) it is stopped. The next job starts it again from the browser's cache, in about a second. */
+/* The engine keeps 200 to 300 MB while alive, and a phone closes tabs that keep too much: it is stopped after 2 minutes
+   without a job (30 s when the page is hidden).  The next job restarts it from the browser's cache in about a second. */
 let idleStop = 0;
 function armIdleStop() {
   clearTimeout(idleStop);
@@ -197,9 +185,8 @@ function finish(job, err, value) {
   pump();
 }
 
-/* A running PDF can only be stopped with its worker.  A running preview is one short statement: its caller is told at
-   once, but the engine finishes it (its result is dropped, its timeout still guards it), so that closing a preview or
-   opening the next one does not cost an engine start. */
+/* A waiting job is dropped; a running PDF is stopped with its worker.  A running preview is short: its caller is told
+   at once (AbortError), but the engine finishes it, so that closing a preview does not cost an engine start. */
 function cancelJob(job) {
   if (job.done) return;
   if (state.running === job) {
@@ -213,8 +200,7 @@ function cancelJob(job) {
   finish(job, abortError());
 }
 
-/* pdfTeX runs synchronously inside the worker: a document that never ends (e.g. \def\x{\x}\x) keeps it busy
-   forever, so after the timeout the worker itself is stopped.  Only this job fails; waiting jobs go on. */
+/* pdfTeX is synchronous: a document that never ends (\def\x{\x}\x) is stopped only with the worker.  Waiting jobs go on. */
 function timedOut(job) {
   if (state.running !== job) return;
   const title = (job.pid && job.names && job.names[job.pid]) || job.label;
@@ -225,7 +211,6 @@ function timedOut(job) {
   finish(job, err);
 }
 
-/* Resolve like `p`, or reject with an AbortError as soon as `signal` aborts. */
 function untilAborted(p, signal) {
   if (!signal) return p;
   return new Promise((resolve, reject) => {
@@ -235,7 +220,6 @@ function untilAborted(p, signal) {
   });
 }
 
-/* A result from an engine other than the one this page was built with (a deploy in between): reload. */
 function checkEngine(r) {
   if (state.expect.engine && r.version && r.version !== state.expect.engine) throw staleError();
 }
@@ -265,21 +249,20 @@ export async function loadBodies() {
   return state.bodiesPromise;
 }
 
-/* Escape TeX specials in plain text; already-escaped ones are left alone.  Same result as bank/stitch.py::tex_escape
-   (which uses a lookbehind; no lookbehind here: Safari before 16.4 cannot parse one, and the whole page would fail). */
+/* Escape TeX specials in plain text; already-escaped ones are left alone.  Mirrors bank/stitch.py::tex_escape, but
+   with no lookbehind: Safari before 16.4 cannot parse one, and the whole page would fail. */
 export const texEscape = s => String(s).replace(/\\?[&%$#_]/g, m => (m.length === 2 ? m : '\\' + m));
 const pad4 = i => String(i).padStart(4, '0');
 
-/* A link as \href takes it inside the argument of a heading: characters TeX would read (spaces, ~ ^ { } \ $, quotes,
-   parentheses, letters outside ASCII) as %XX, then \% \# \& \_.  Mirrors bank/sources.py::tex_url. */
+/* A link as \href takes it inside a heading's argument: characters TeX would read (spaces, ~ ^ { } \ $, quotes,
+   parentheses, non-ASCII) become %XX, then \% \# \& \_.  Mirrors bank/sources.py::tex_url. */
 const URL_KEEP = /^[A-Za-z0-9\-._:/?#[\]@!*+,;=%&]$/;
 const utf8 = new TextEncoder();
 export const texUrl = url => [...String(url)].map(c => (URL_KEEP.test(c) ? c : [...utf8.encode(c)].map(b => '%' + b.toString(16).toUpperCase().padStart(2, '0')).join('')))
   .join('').replace(/[%#&_]/g, m => '\\' + m);
 
-/* The line under a problem's heading, as TeX: its origin, a link when it can be read online (the build reads both from
-   the problem's header: bank/sources.py), then its note, if any ("proposed, not reviewed yet").  '' when there is
-   neither.  Mirrors bank/stitch.py::origin_line. */
+/* The line under a problem's heading, as TeX: its origin (a link when it has one), then its note ("proposed, not
+   reviewed yet").  '' when there is neither.  Mirrors bank/stitch.py::origin_line. */
 export function originLine(b) {
   let line = texEscape(b.origin || '');
   if (line && b.link) line = `\\href{${texUrl(b.link)}}{${line}}`;
@@ -311,8 +294,8 @@ export function makeMain(bodies, ids, variant, { showMethods = false, appendix =
   const out = ['\\begin{document}', '\\thispagestyle{empty}', '\\vspace*{\\stretch{1}}', '\\begin{center}',
     `{\\Huge\\bfseries ${CLUB_NAME}}\\\\[2ex]`,
     `{\\LARGE ${variant === 'problems' ? 'Problems' : 'Problems and solutions'}}\\\\[4ex]`,
-    `{\\large ${sel.length} problem${sel.length === 1 ? '' : 's'}}\\\\[1ex]`];
-  out.push('\\end{center}', '\\vspace*{\\stretch{2}}', '\\newpage');
+    `{\\large ${sel.length} problem${sel.length === 1 ? '' : 's'}}\\\\[1ex]`,
+    '\\end{center}', '\\vspace*{\\stretch{2}}', '\\newpage'];
   sel.forEach((b, k) => {
     out.push(`\\bankproblem{${k + 1}}{${texEscape(b.title)}}{${originLine(b)}}{${b.id}}`);
     if (showMethods && b.methods && b.methods.length) out.push(`\\bankmethods{${texEscape(b.methods.join(', '))}}`);
@@ -336,9 +319,8 @@ export function makeMain(bodies, ids, variant, { showMethods = false, appendix =
   return out.join('\n') + '\n';
 }
 
-/* The downloadable .tex: a standalone document.  The shared preamble is inlined when it could be fetched
-   (build.py publishes it next to the data), otherwise it is \input and must sit next to the file.
-   Externalised figures (figNNNN-k.pdf, figa-<name>-k.pdf) are referenced, not embedded. */
+/* The downloadable .tex, a standalone document: the shared preamble inlined when it could be fetched (build.py
+   publishes it next to the data), else \input.  Figures are referenced by name, not embedded. */
 let preamblePromise = null;
 export function loadPreamble() {
   if (!preamblePromise) {
@@ -352,15 +334,14 @@ export function standaloneTex(mainTex, preambleText = null) {
   return '\\documentclass[11pt]{article}\n\\def\\BankStitched{}\n' + pre + mainTex;
 }
 
-/* The drawings (externalised TikZ, figNNNN-k.pdf, figa-<name>-k.pdf) of these problems and shared results (entries of
-   bodies.json).  Fetched by content (?v=<sha256>): an edited drawing keeps its file name, and the browser's HTTP cache
-   must not hand back the old one.  `verified` is false when a file's bytes do not match bodies.json (a deploy still
-   arriving): such a PDF is shown but not cached. */
-async function figureFiles(entries) {
+/* The drawings (externalised TikZ: figNNNN-k.pdf, figa-<name>-k.pdf) of these entries of bodies.json.  Fetched by
+   content (?v=<sha256>): an edited drawing keeps its file name, and the HTTP cache must not hand back the old one.
+   `verified` is false when the bytes do not match bodies.json (a deploy still arriving): the PDF is then not cached. */
+async function figureFiles(entries, base) {
   const files = {}; let verified = true;
   await Promise.all(entries.filter(Boolean).flatMap(b => Object.entries(b.figures || {}).map(async ([name, info]) => {
-    const key = name + ':' + (info.sha256 || '');
-    if (!state.figures.has(key)) state.figures.set(key, fetchFigure(info).catch(e => { state.figures.delete(key); throw e; }));   // a failed fetch is retried next time
+    const key = base + name + ':' + (info.sha256 || '');
+    if (!state.figures.has(key)) state.figures.set(key, fetchFigure(info, base).catch(e => { state.figures.delete(key); throw e; }));   // a failed fetch is retried next time
     const f = await state.figures.get(key);
     if (!f.verified) { verified = false; if (f.checked) state.figures.delete(key); }
     files[name] = f.bytes;
@@ -368,8 +349,8 @@ async function figureFiles(entries) {
   return { files, verified };
 }
 
-async function fetchFigure(info) {
-  const url = PATHS.figures + info.url + (info.sha256 ? '?v=' + info.sha256.slice(0, 16) : '');
+async function fetchFigure(info, base) {
+  const url = base + info.url + (info.sha256 ? '?v=' + info.sha256.slice(0, 16) : '');
   const get = async mode => {
     let r;
     try { r = await fetch(url, mode ? { cache: mode } : {}); } catch (e) { throw new Error('A drawing could not be downloaded (network error).'); }
@@ -384,10 +365,9 @@ async function fetchFigure(info) {
   return { bytes, verified: await matches(bytes), checked: true };
 }
 
-/* The compiled document (not the .tex offered for download) prints "BANK:<id>" on the terminal before each
-   problem and "BANK:a-<name>" before each shared result, so a compile that never ends can say where it is stuck.
-   On the \bankproblem / \bankappendixitem line itself: the log's line numbers stay those of mainTex, and \typeout
-   puts nothing in the PDF. */
+/* The compiled document (not the downloadable .tex) prints "BANK:<id>" before each problem and "BANK:a-<name>" before
+   each shared result, to say where a stuck compile is.  On the heading's own line: the log's line numbers stay those
+   of mainTex. */
 const withMarkers = tex => tex.replace(/^\\bankproblem\{\d+\}.*\{(\d+)\}$/gm, (m, id) => `\\typeout{BANK:${id}}${m}`)
   .replace(/^\\bankappendixitem\{([a-z0-9-]+)\}$/gm, (m, name) => `\\typeout{BANK:a-${name}}${m}`);
 const isResultMarker = pid => String(pid).startsWith('a-');
@@ -395,9 +375,8 @@ const isResultMarker = pid => String(pid).startsWith('a-');
 /* ------------------------------------------------------------------ finished-PDF cache (by selection hash) */
 
 async function pdfCache() { try { return await caches.open('bank-pdfs'); } catch (e) { return null; } }
-/* The engine bundle version (a hash of its five files) is part of the PDF cache key: a new bundle must not
-   serve PDFs made by the old one.  The page knows it (expectBuild), which saves a round trip before each first Create;
-   else it is read from manifest.json (tiny).  A PDF is stored only if the engine that compiled it has this version. */
+/* The engine's version (a hash of its five files) is part of the PDF cache key: a new engine must not serve the old
+   one's PDFs.  From the page (expectBuild), else from manifest.json.  A PDF is stored only if its engine has it. */
 let versionPromise = null;
 function engineVersion() {
   if (state.expect.engine) return Promise.resolve(state.expect.engine);
@@ -407,16 +386,15 @@ function engineVersion() {
   }
   return versionPromise;
 }
-/* The key also covers the figures' contents: an edited drawing keeps its file name (figNNNN-k.pdf, figa-<name>-k.pdf), so mainTex alone
-   would not change.  null without SubtleCrypto (plain-http pages): no PDF cache there. */
+/* The key also covers the figures' contents: an edited drawing keeps its file name, so mainTex alone would not change.
+   null without SubtleCrypto (plain http): no PDF cache there. */
 async function selectionKey(version, variant, mainTex, figures = '') {
   if (!hasSubtle()) return null;
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(version + '|' + variant + '|' + mainTex + '|' + figures));
   return `/bank/pdf/${hex(digest).slice(0, 32)}.pdf`;
 }
 const figureStamp = entries => entries.flatMap(b => Object.entries(b.figures || {}).map(([n, f]) => `${n}:${f.sha256}`)).sort().join(',');
-/* The PDF stored under `key` (null: none, or no cache here), and storing one: the browser keeps the last PDFS_KEPT
-   (problem sets and previewed statements alike), the oldest going first. */
+/* The PDF stored under `key` (null: none, or no cache).  Only the last PDFS_KEPT are kept, sets and previews alike. */
 const PDFS_KEPT = 60;
 async function storedPdf(key) {
   if (!key) return null;
@@ -436,9 +414,25 @@ async function storePdf(key, pdf) {
   } catch (e) { /* quota */ }
 }
 
-/* Compile one variant for a list of IDs, in the order given (the page decides it: bank-search.js::autoOrder or
-   the hand-made order).  Resolves {ids, pdf, mainTex, pages, fromCache}.
-   signal (AbortSignal): cancels; the promise then rejects with name 'AbortError'. */
+/* The PDF of `mainTex` from the PDF cache, else compiled and stored.  `variant` is part of the cache key; `entries`
+   name the drawings it reads (their `figures`, fetched from `base`); `tex`: what pdfTeX gets, if not mainTex; the rest
+   goes to compileRaw.  Resolves {pdf, fromCache, pages}. */
+async function cachedPdf({ variant, mainTex, tex = mainTex, entries, base = PATHS.figures, ...job }) {
+  const version = await engineVersion();
+  const key = await selectionKey(version, variant, mainTex, figureStamp(entries));
+  const stored = await storedPdf(key);
+  if (stored) return { pdf: stored, fromCache: true, pages: null };
+  if (job.signal && job.signal.aborted) throw abortError();
+  const [{ files, verified }] = await Promise.all([figureFiles(entries, base), initEngine()]);
+  const r = await compileRaw(tex, files, job);
+  checkEngine(r);
+  if (r.exit !== 0 || !r.pdf || !r.pdf.length) throw compileError(r, mainTex);
+  if (verified && r.version === version) await storePdf(key, r.pdf);
+  return { pdf: r.pdf, fromCache: false, pages: r.pages };
+}
+
+/* Compile one variant ('problems' | 'solutions') for a list of IDs, in the order given (the page decides it).
+   Resolves {ids, pdf, mainTex, pages, fromCache}; an aborted `signal` rejects with name 'AbortError'. */
 export function compileSelection(ids, variant, { showMethods = false, signal = null } = {}) {
   return untilAborted(selection(ids, variant, { showMethods, signal }), signal);
 }
@@ -456,33 +450,30 @@ async function selection(ids, variant, { showMethods, signal }) {
   const mainTex = makeMain(bodies, sorted, variant, { showMethods, appendix });
   const resultNames = variant === 'solutions' ? appendixOrder(sel, appendix) : [];
   const results = resultNames.map(n => appendix[n]);
-  const version = await engineVersion();
-  const key = await selectionKey(version, variant, mainTex, figureStamp([...sel, ...results]));
-  const stored = await storedPdf(key);
-  if (stored) return { ids: sorted, pdf: stored, mainTex, fromCache: true, pages: null };
-  if (signal && signal.aborted) throw abortError();
-  const [{ files, verified }] = await Promise.all([figureFiles([...sel, ...results]), initEngine()]);     // the drawings arrive while the engine starts
-  // the timeout counts the shared results too (each is a page or two of text)
-  const r = await compileRaw(withMarkers(mainTex), files, { timeoutMs: selectionTimeout(sorted.length + results.length), signal, kind: 'selection',
+  const res = await cachedPdf({ variant, mainTex, tex: withMarkers(mainTex), entries: [...sel, ...results],
+    timeoutMs: selectionTimeout(sorted.length + results.length), signal, kind: 'selection',
     order: [...sel.map(b => b.id), ...resultNames.map(n => `a-${n}`)],
     names: Object.fromEntries([...sel.map(b => [b.id, b.title]), ...resultNames.map(n => [`a-${n}`, appendix[n].title])]) });
-  checkEngine(r);
-  if (r.exit !== 0 || !r.pdf || !r.pdf.length) throw compileError(r, mainTex);
-  if (verified && r.version === version) await storePdf(key, r.pdf);
-  return { ids: sorted, pdf: r.pdf, mainTex, fromCache: false, pages: r.pages };
+  return { ids: sorted, mainTex, ...res };
 }
 
-/* One problem on its own, for a statement opened under its title.  The statement only: a preview never shows a
-   solution, and its row already shows the title and the origin.  Not part of the stitched document, so makeMain (and its
-   Python twin) stay untouched.
-   bank-ui.js draws it into the page, so the page is the text with 2 pt round it, not an A4 sheet.  `width` (pt, two
-   decimals) is the measure when the screen is narrower than the sheets (a phone; \sloppy then, against lines that stick
-   out); otherwise the lines break as in a problem set.  The page is wider than the measure, for a formula that sticks
-   out all the same: bank-ui.js draws only as far as the text goes.  It is as tall as any statement (PREVIEW_TALL: one
-   page, never cut), and ends where its text ends, footnotes included: with \raggedbottom they come right below the
-   text, as long as the page ends on a bare \penalty (\end{document}'s \newpage adds a \vfil that pushes them down).
-   The build typesets every statement so in advance (bank/stitch.py::make_previews, from the same head and page, its
-   twins preview_head and preview_page): see pickPreview. */
+/* A document the build wrote whole (a competition's paper: events.js, bank/competitions.py) and the files it reads,
+   {name: {url, sha256}}, addresses relative to the page.  Cached like a selection.  Resolves {pdf, pages, fromCache}. */
+export function compileDocument(mainTex, files = {}, { signal = null, label = '' } = {}) {
+  return untilAborted(documentPdf(mainTex, files, signal, label), signal);
+}
+
+async function documentPdf(mainTex, infos, signal, label) {
+  if (!engineSupported()) throw new Error(UNSUPPORTED);
+  return cachedPdf({ variant: 'document', mainTex, entries: [{ figures: infos }], base: '', timeoutMs: selectionTimeout(10), signal, kind: 'selection', label });
+}
+
+/* One statement on its own (no title, origin or solution), for a preview.  previewHead and previewPage mirror
+   bank/stitch.py::preview_head and preview_page: the build typesets every statement so in advance (pickPreview).
+   `width` (pt): the measure on a screen narrower than the sheets.  The page is wider than the measure, for a formula
+   that sticks out (bank-ui.js draws only as far as the text goes), and as tall as any statement (PREVIEW_TALL), then
+   cut where its text ends, footnotes included: they come right below the text only if the page ends on a bare
+   \penalty (\end{document}'s \newpage adds a \vfil that pushes them down). */
 export const PREVIEW_MARGIN_PT = 2;
 const PREVIEW_TALL = '\\textheight=7000pt\\vsize=\\textheight\\csname @colht\\endcsname=\\textheight\\csname @colroom\\endcsname=\\textheight';
 function previewHead(width = null) {
@@ -507,10 +498,9 @@ export function makePreview(bodies, id, { width = null } = {}) {
   return [...previewHead(width), ...previewPage(b.statement), '\\end{document}'].join('\n') + '\n';
 }
 
-/* The statement of problem `id` as the build typeset it (the page's data "previews", bank/stitch.py::build_previews:
-   one PDF per measure, 10 % apart, page k the statement of ids[k-1]), at the measure nearest to `measure` (in proportion):
-   {url, page, pt, fill}, fill being how much bigger (or smaller) to draw it to fill that measure.  null when there is
-   none: the page then typesets it itself (compilePreview). */
+/* The statement of `id` as the build typeset it (bank/stitch.py::build_previews: one PDF per measure, page k the
+   statement of ids[k-1]), at the measure nearest to `measure` in proportion; fill: the scale that fills the measure.
+   null when there is none: the page then typesets it itself (compilePreview). */
 export function pickPreview(previews, id, measure) {
   const k = previews && previews.ids ? previews.ids.indexOf(Number(id)) : -1;
   if (k < 0 || !previews.measures.length || !(measure > 0)) return null;
@@ -519,31 +509,19 @@ export function pickPreview(previews, id, measure) {
   return { url: best.url, page: k + 1, pt: best.pt, fill: measure / best.pt };
 }
 
-/* Compile that one-problem document.  Resolves {pdf}.  signal: as for compileSelection; width: as for makePreview.
-   A statement already typeset at this measure (in this visit or an earlier one) comes from the PDF cache: reopening a
-   preview starts no engine and waits for nothing. */
+/* Compile that document.  Resolves {pdf}: from the PDF cache, with no engine started, if already typeset at this width. */
 export function compilePreview(id, { signal = null, width = null } = {}) {
   return untilAborted(preview(Number(id), signal, width), signal);
 }
 
 async function preview(id, signal, width) {
   if (!engineSupported()) throw new Error(UNSUPPORTED);
-  // not stored yet (a first statement: some 16 MB), the engine is fetched with the problem texts, not after them; stored,
-  // it waits (the statement may come from the PDF cache, with no engine to start)
+  // an engine not stored yet is fetched along with the problem texts; a stored one waits (the PDF cache may answer)
   engineStored().then(stored => { if (!stored && !(signal && signal.aborted)) initEngine().catch(() => {}); });
   const bodies = await loadBodies();
   const mainTex = makePreview(bodies, id, { width }), body = bodies[pad4(id)];
-  const version = await engineVersion();
-  const key = await selectionKey(version, 'preview', mainTex, figureStamp([body]));
-  const stored = await storedPdf(key);
-  if (stored) return { pdf: stored };
-  if (signal && signal.aborted) throw abortError();
-  const [{ files, verified }] = await Promise.all([figureFiles([body]), initEngine()]);
-  const r = await compileRaw(mainTex, files, { timeoutMs: PREVIEW_TIMEOUT_MS, signal, kind: 'preview', label: body.title });
-  checkEngine(r);
-  if (r.exit !== 0 || !r.pdf || !r.pdf.length) throw compileError(r, mainTex);
-  if (verified && r.version === version) await storePdf(key, r.pdf);
-  return { pdf: r.pdf };
+  const { pdf } = await cachedPdf({ variant: 'preview', mainTex, entries: [body], timeoutMs: PREVIEW_TIMEOUT_MS, signal, kind: 'preview', label: body.title });
+  return { pdf };
 }
 
 /* Compile any document against the club format (the propose page's live preview).  No PDF cache.
@@ -554,8 +532,8 @@ export async function compileTex(mainTex, { timeoutMs = 60000 } = {}) {
   return compileRaw(mainTex, {}, { timeoutMs, kind: 'tex' });
 }
 
-/* "Reset the LaTeX engine": stop it (jobs in progress end with an AbortError), forget every stored engine file,
-   drawing and PDF, then download and start the engine again.  Resolves like initEngine(). */
+/* "Reset the LaTeX engine": stop it (jobs end with an AbortError), forget every stored engine file, drawing and PDF
+   (the 'bank-' caches), then download and start it again.  Resolves like initEngine(). */
 export async function resetEngine() {
   const jobs = [state.running, ...state.queue].filter(Boolean);
   state.queue = [];

@@ -1,12 +1,11 @@
-"""The colour of each first-level topic of tags.yml, in the light and the dark theme: the trees of the Problems and the
-Propose pages draw a topic and everything under it in it.  The one place they are set: data.py writes them into the
-pages' tags, and the pages paint with them (tree-fold.js::paint).
+"""The colour of each first-level topic of tags.yml (light theme, dark theme), set here only: data.py writes them into
+the pages' tags, and the trees of the Problems and Propose pages paint a topic and everything under it with them
+(tree-fold.js::paint).
 
-COLOURS were checked with the dataviz palette validator in tags.yml's order: two topics next to each other stay apart
-for everyone (OKLab difference 15 or more) and for colour-blind eyes (8 or more), in both themes, and each stands out from
-the page (3:1).  tests/python checks it again.  A first-level topic added to tags.yml needs nothing here: it takes SPARE,
-apart from all twelve wherever it goes, and a topic after that the colour that stands out most from the topics next to
-it.  Never grey.  Write a new topic in COLOURS to keep its colour whatever the topics around it become.
+The rule (the floors of the dataviz palette validator; tests/python checks it): topics next to each other in tags.yml's
+order differ by an OKLab distance of 15 or more (8 for colour-blind eyes) in both themes, and each has a contrast of 3:1
+with the page.  A new first-level topic needs nothing here (topic_colours; never grey); write it in COLOURS to fix its
+colour.
 """
 import math
 
@@ -28,7 +27,7 @@ SPARE = ("#5c38ed", "#684cff")            # an indigo 15 or more from each of th
 BACKGROUNDS = ("#f4f1e8", "#0f0f0d")      # the pages' --bg in each theme (site.css)
 NORMAL_FLOOR, CVD_FLOOR, CONTRAST_FLOOR = 15, 8, 3
 
-# The validator's measures: the OKLab difference x 100, seen as is or through Machado, Oliveira & Fernandes (2009).
+# Colour-blind eyes: the matrices of Machado, Oliveira & Fernandes (2009).
 _MACHADO = {
     "protan": ((0.152286, 1.052583, -0.204868), (0.114503, 0.786281, 0.099216), (-0.003882, -0.048116, 1.051998)),
     "deutan": ((0.367322, 0.860646, -0.227968), (0.280085, 0.672501, 0.047413), (-0.011820, 0.042940, 0.968881)),
@@ -68,15 +67,15 @@ def contrast(a, b):
 
 
 def fit(a, b):
-    """How well two topic colours (light, dark) stand apart: 1 or more passes the validator in both themes."""
+    """How well two topic colours (light, dark) stand apart: 1 or more meets the floors in both themes."""
     return min(min(difference(x, y) / NORMAL_FLOOR, difference(x, y, "protan") / CVD_FLOOR,
                    difference(x, y, "deutan") / CVD_FLOOR) for x, y in zip(a, b))
 
 
 def topic_colours(tags):
-    """{slug: (light, dark)} for every first-level topic: its own, from COLOURS; for a topic added since, the colour no
-    topic has (SPARE first) that stands out most from the topics next to it in tags.yml's order, or when every colour is
-    taken, the one that stands out most from them."""
+    """{slug: (light, dark)} for every first-level topic: its own, from COLOURS; otherwise the colour no topic has yet
+    (SPARE first) that stands out most from the topics next to it in tags.yml's order, or once every colour is taken,
+    the one that stands out most from them."""
     tops = [slug for slug, t in tags["area"].items() if not t["parent"]]
     out = {slug: COLOURS[slug] for slug in tops if slug in COLOURS}
     palette = [SPARE, *COLOURS.values()]

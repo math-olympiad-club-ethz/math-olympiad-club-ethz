@@ -1,27 +1,34 @@
-"""The club's own competitions, the ones it sets itself: a folder each in problem-bank/competitions/, named after its
-day and its name (2026-12-09-combinatorics-cup/), with
+"""The club's own competitions.  Each is a folder problem-bank/competitions/<date>-<name>/
+(2026-12-09-combinatorics-cup/):
 
-    <name>.tex    the paper (combinatorics-cup.tex): a LaTeX document of its own (its margins, its masthead, its numbered
-                  problems) on the bank's shared preamble, problem-bank/preamble.tex, so that the club's papers and its
-                  problem sets are set in the same letters (Antoine, 2026-12-10).  It prints each solution after its
-                  problem when \\withsolutions is defined, and only then.  It writes its date itself, never \\today: the
-                  build's clock is fixed.
-    event.yml     title: and line:, what the Events page says of it; and solutions: yes once its solutions may be shown.
+    <name>.tex              the competition's own file, with no preamble:
+                                % title:   Combinatorics Cup          the paper's title; the file is named after it
+                                % line:    what the Events page says of the competition, in a sentence
+                                \\begin{instructions} ... \\end{instructions}    the lines under the paper's title
+    0001-<title>.tex ...    its problems, numbered in the paper's order, each written and validated exactly like a
+                            problem of the bank (bank/problems.py)
 
-Any other file of the folder (a figure of the paper) goes with the paper.  The seal of a masthead, logo.pdf, is the one
-of association-documents/logo/.
+They are NOT problems of the bank: none is on the Problems page, and none of their header fields is shown.
+problem-bank/paper.tex is the page of a paper, put around a competition as preview.tex is put around a problem
+(.vscode/bank-preview.sh does so too); problem-bank/templates/competition.tex is what one copies to add one.
 
-The build compiles each paper twice, as it was given and with its solutions, and writes the paper to
-site/static/competitions/<folder>.pdf, which the Events page links (templates/events.html).  The paper with its solutions,
-<folder>-solutions.pdf, is written and linked only when event.yml says solutions: yes; until then it is compiled all the
-same, to know that it compiles, and stays off the site.  A compile is kept in .cache/competitions/ under a hash of all
-that goes in, so a paper that has not changed is not compiled again.
+For each competition the build writes site/static/competitions/<folder>.json, from which the Events page compiles a
+paper in the browser when it is asked for (site/static/js/events.js, bank-compile.js::compileDocument):
 
-    python3 -m bank.competitions       checks them, compiles them, and says where the PDFs are
+    {"title", "day", "paper": the document of the paper, statements only,
+     "solutions": the document with the solutions, or null while none is shown,
+     "files": {name: {"url", "sha256"}}: what the documents read (the seal, drawings)}
+
+A document starts where the engine's precompiled preamble ends (document()).  A solution is shown by the bank's rule
+(bank/data.py): once its problem says review: human (a preview build shows all); until then its text is not in the
+.json.  The build also compiles every document with pdflatex, the one with all the solutions too: all must compile.
+
+    python3 -m bank.competitions       checks and compiles them; each paper, and each paper with all its solutions,
+                                       goes to .cache/competitions/
 """
 import datetime
-import filecmp
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -29,53 +36,113 @@ import subprocess
 import sys
 import tempfile
 
-import yaml
-
+from . import appendix as A
 from . import paths
-from .stitch import COMPILE_TIMEOUT, PDFLATEX, tex_env
+from . import problems as P
+from . import stitch
+from .bib import parse_bib
+from .data import is_proposed, mask_solutions
+from .stitch import COMPILE_TIMEOUT, PDFLATEX, tex_env, tex_escape
+from .tags import load_tags
 
 CACHE = os.path.join(paths.CACHE_DIR, "competitions")
-CACHE_VERSION = "2"                      # raise it when the way a paper is compiled changes: it is part of every key
+CACHE_VERSION = "5"                      # raise it when the way a paper is compiled changes: it is part of every key
+PAGE_MARK = "% ---- the page ----"       # in the wrapper: the page stands between this line and \begin{document}
 FOLDER = re.compile(r"(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)")
+HEADER_KEYS = ("title", "line")
+BLOCK_RE = re.compile(r"\\(begin|end)\{(instructions|problem|solution)\}")
+GRAPHICS_RE = re.compile(r"\\includegraphics\s*(?:\[[^\]]*\])?\s*\{([^{}]+)\}")
 SWITCH = "\\withsolutions"
-ABOUT = "event.yml"
-LEFTOVERS = {".aux", ".log", ".out", ".toc", ".fls", ".fdb_latexmk", ".gz"}      # of a compile by hand in the folder
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+SITE_URL = "static/competitions/"        # where the pages find what the build writes (relative to a page)
 
 
-def _about(path, where):
-    """(title, line, whether the solutions are shown) of an event.yml, and what is wrong with it."""
-    try:
-        with open(path, encoding="utf-8") as f:
-            data = yaml.safe_load(f)
-    except OSError:
-        return None, [f"{where}: {ABOUT} is missing (title: and line:, what the Events page says; solutions: yes to show the solutions)"]
-    except (yaml.YAMLError, UnicodeDecodeError) as err:
-        return None, [f"{where}/{ABOUT}: {str(err).splitlines()[0]}"]
-    if not isinstance(data, dict) or not {"title", "line"} <= set(data) <= {"title", "line", "solutions"}:
-        return None, [f"{where}/{ABOUT}: title: and line:, then solutions: yes or no if you wish, and nothing else"]
-    wrong = []
-    if not isinstance(data.get("solutions", False), bool):
-        wrong.append(f"{where}/{ABOUT}: solutions is yes or no")
-    for key in ("title", "line"):
-        text = data[key]
-        if not isinstance(text, str) or not text.strip() or "\n" in text.strip():
-            wrong.append(f"{where}/{ABOUT}: {key} is one line of text")
-        elif "—" in text or "<" in text:
-            wrong.append(f"{where}/{ABOUT}: {key} has an em dash or a tag (the site's text has neither)")
-    return (None if wrong else (data["title"].strip(), data["line"].strip(), data.get("solutions", False))), wrong
-
-
-def load(folder=None):
-    """The competitions, the latest first: {"slug": the folder's name, "name", "date", "day": "9 December 2026", "title",
-    "line", "show_solutions", "folder", "files": the paper and what goes with it}.  Raises ValueError, a line per thing
-    to correct."""
-    folder = folder or paths.COMPETITIONS_DIR
-    out, wrong = [], []
-    for slug in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
-        d = os.path.join(folder, slug)
-        if not os.path.isdir(d):
+def parse(path):
+    """A competition's own file: {"header": its % fields, "header_lines", "body": the rest, "body_line": the line it
+    starts on, "errors": [(line, message)]}."""
+    c = {"path": path, "header": {}, "header_lines": {}, "errors": []}
+    lines = P.read_tex(path, c["errors"]).split("\n")
+    start = 0
+    for i, line in enumerate(lines):
+        s = line.strip()
+        if not s.startswith("%"):
+            break
+        start = i + 1
+        m = P.HEADER_LINE_RE.match(s)
+        if not m:
             continue
+        key, value = m.group(1), m.group(2).strip()
+        if key not in HEADER_KEYS:
+            c["errors"].append((i + 1, f"unknown header field '{key}' (a competition's are: {', '.join(HEADER_KEYS)}; a problem's fields "
+                                       "are in the problem's own file)"))
+        elif key in c["header"]:
+            c["errors"].append((i + 1, f"header field '{key}' given twice"))
+        else:
+            c["header"][key], c["header_lines"][key] = value, i + 1
+    c["body"], c["body_line"] = "\n".join(lines[start:]), start + 1
+    return c
+
+
+def validate(c, name):
+    """What is wrong with a parsed competition's own file, as [(line, message)].  Also sets its "title", its "line" and
+    its "instructions" (the inside of the block)."""
+    e = list(c["errors"])
+    line_of = lambda key: c["header_lines"].get(key, 1)
+    c["title"], c["line"] = (c["header"].get(k, "") for k in HEADER_KEYS)
+    if not c["title"]:
+        e.append((line_of("title"), "the header needs a title, e.g. '% title: Combinatorics Cup'"))
+    elif P.unprintable(c["title"]):
+        e.append((line_of("title"), "the title has characters a PDF heading cannot print: " + " ".join(P.unprintable(c["title"]))))
+    elif P.kebab(c["title"]) != name:
+        e.append((line_of("title"), f"file name does not match the title; expected {P.kebab(c['title'])}.tex in a folder <date>-{P.kebab(c['title'])}"))
+    if not c["line"]:
+        e.append((line_of("line"), "the header needs a line, what the Events page says of the competition"))
+    for key in HEADER_KEYS:
+        if "\u2014" in c[key] or "<" in c[key]:
+            e.append((line_of(key), f"the {key} has an em dash or a tag (the site's text has neither)"))
+    body, masked = c["body"], P.mask_comments(c["body"])
+    at = lambda pos: c["body_line"] + body[:pos].count("\n")
+    e += P.tex_errors(body, masked, at, "a competition's file", ["instructions"], [], "", None)
+    marks = list(BLOCK_RE.finditer(masked))
+    c["instructions"] = ""
+    for m in marks:
+        if m.group(2) != "instructions":
+            e.append((at(m.start()), f"\\{m.group(1)}{{{m.group(2)}}}: a problem of the paper is a file of its own in this folder, "
+                                     "0001-<title>.tex, written like a problem of the bank"))
+            return e
+    if [m.group(1) for m in marks] != ["begin", "end"]:
+        e.append((at(marks[0].start() if marks else 0), "a competition's file holds one \\begin{instructions} ... \\end{instructions}: the lines "
+                                                         "under the paper's title"))
+        return e
+    if masked[:marks[0].start()].strip() or masked[marks[1].end():].strip():
+        rest = masked[marks[1].end():]
+        pos = 0 if masked[:marks[0].start()].strip() else marks[1].end() + len(rest) - len(rest.lstrip())
+        e.append((at(pos), "text outside the instructions: a competition's file holds its header and its instructions, nothing else"))
+    c["instructions"] = body[marks[0].end():marks[1].start()].strip("\n")
+    if not P.mask_comments(c["instructions"]).strip():
+        e.append((at(marks[0].start()), "the instructions are empty: say what to give and how it is marked"))
+    return e
+
+
+def load(folder=None, paper=None):
+    """The competitions, the latest first: each its parsed file (parse, validate) with "slug": its folder's name, "name",
+    "date", "day": "9 December 2026", "folder", "wrapper" (paper: the page put around it, problem-bank/paper.tex), and
+    "problems": its problems as bank/problems.py parses them, in the paper's order.  Raises ValueError, a line per thing
+    to correct (file:line: message)."""
+    folder, paper = folder or paths.COMPETITIONS_DIR, paper or paths.PAPER_FILE
+    out, wrong = [], []
+    entries = sorted(os.listdir(folder)) if os.path.isdir(folder) else []
+    slugs = [s for s in entries if os.path.isdir(os.path.join(folder, s))]
+    for n in entries:
+        if n not in slugs and n != ".DS_Store":
+            wrong.append(f"{os.path.relpath(os.path.join(folder, n), paths.REPO)} does not belong here: competitions/ holds one folder "
+                         "per competition and nothing else")
+    if slugs:
+        tags = load_tags(paths.TAGS_FILE)
+        bib_keys = set(parse_bib(paths.BIB_FILE))
+        results = A.catalogue(A.load_items())
+    for slug in slugs:
+        d = os.path.join(folder, slug)
         where = os.path.relpath(d, paths.REPO)
         m = FOLDER.fullmatch(slug)
         try:
@@ -84,128 +151,221 @@ def load(folder=None):
             wrong.append(f"{where}: a competition's folder is named after its day and its name, like 2026-12-09-combinatorics-cup")
             continue
         name = m.group(2)
+        path = os.path.join(d, name + ".tex")
+        if not os.path.isfile(path):
+            wrong.append(f"{where}: the competition's own file, {name}.tex, is missing (its title, its line, its instructions)")
+            continue
+        c = parse(path)
+        wrong += [f"{where}/{name}.tex:{line}: {message}" for line, message in sorted(validate(c, name))]
+        problems = []
+        for n in sorted(os.listdir(d)):
+            if n == name + ".tex" or n.startswith(".") or n.endswith(P.LOCAL_LEFTOVERS):
+                continue
+            if not P.FILENAME_RE.match(n):
+                wrong.append(f"{where}/{n} does not belong here: a competition is its own file, {name}.tex, and its problems, "
+                             "0001-<title>.tex, 0002-<title>.tex, ...")
+                continue
+            p = P.parse_problem_file(os.path.join(d, n))
+            P.validate(p, tags, bib_keys, results)
+            wrong += [f"{where}/{n}:{line}: {message}" for line, message in sorted(p["errors"])]
+            problems.append(p)
+        numbers = [p["id"] for p in problems]
+        if not problems:
+            wrong.append(f"{where}: the competition has no problem: one file each, 0001-<title>.tex, 0002-<title>.tex, ..., written like "
+                         "a problem of the bank")
+        elif numbers != list(range(1, len(numbers) + 1)):
+            wrong.append(f"{where}: its problems are numbered {', '.join(format(i, '04d') for i in numbers)}: a problem's number is its place "
+                         f"in the paper, 0001 to {len(numbers):04d}")
+        c.update(slug=slug, name=name, date=date, day=f"{date.day} {MONTHS[date.month - 1]} {date.year}", folder=d,
+                 wrapper=paper, problems=problems)
+        out.append(c)
+    if out:
         try:
-            with open(os.path.join(d, name + ".tex"), encoding="utf-8") as f:
-                source = f.read()
-        except OSError:
-            wrong.append(f"{where}: the paper, {name}.tex, is missing")
-            continue
-        except UnicodeDecodeError:
-            wrong.append(f"{where}/{name}.tex is not UTF-8")
-            continue
-        if SWITCH not in source:
-            wrong.append(f"{where}/{name}.tex never asks whether {SWITCH} is defined: the PDF with the solutions would be the paper again")
-        if "\\today" in source:
-            wrong.append(f"{where}/{name}.tex says \\today: the build's clock is fixed, so write the date")
-        about, errs = _about(os.path.join(d, ABOUT), where)
-        wrong += errs
-        if about is None:
-            continue
-        files = sorted(n for n in os.listdir(d) if os.path.isfile(os.path.join(d, n)) and not n.startswith(".")
-                       and n not in (ABOUT, name + ".pdf") and os.path.splitext(n)[1] not in LEFTOVERS)
-        out.append({"slug": slug, "name": name, "date": date, "day": f"{date.day} {MONTHS[date.month - 1]} {date.year}",
-                    "title": about[0], "line": about[1], "show_solutions": about[2], "folder": d, "files": files})
+            page_of(paper)
+        except ValueError as err:
+            wrong.append(str(err))
     if wrong:
         raise ValueError("\n".join(wrong))
     return sorted(out, key=lambda c: c["date"], reverse=True)
 
 
-def _digest(comp, solutions):
-    """What decides a PDF: the paper and its files, the shared preamble, the seal, the TeX installation, and which of
-    the two it is."""
-    h = hashlib.sha256((CACHE_VERSION + ("\0solutions" if solutions else "\0paper")).encode())
-    logo = sorted(os.listdir(paths.LOGO_DIR)) if os.path.isdir(paths.LOGO_DIR) else []
-    for folder, names in ((comp["folder"], comp["files"]), (paths.BANK_DIR, [os.path.basename(paths.PREAMBLE_FILE)]), (paths.LOGO_DIR, logo)):
-        for n in names:
-            path = os.path.join(folder, n)
-            if os.path.isfile(path):
-                with open(path, "rb") as f:
-                    h.update(n.encode("utf-8") + b"\0" + f.read() + b"\0")
+def page_of(wrapper):
+    """The page of the papers: what stands in the wrapper between its PAGE_MARK line and \\begin{document}.  The
+    website's engine reads it after its own, precompiled, copy of the preamble."""
+    where = os.path.relpath(wrapper, paths.REPO)
+    try:
+        with open(wrapper, encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        raise ValueError(f"{where}, the page of the papers, is missing") from None
+    head, mark, rest = text.partition(PAGE_MARK + "\n")
+    page, begin, _ = rest.partition("\\begin{document}")
+    if not mark or not begin or "\\input{preamble}" not in P.mask_comments(head):
+        raise ValueError(f"{where}: \\input{{preamble}}, then the line '{PAGE_MARK}', then the page, then \\begin{{document}}")
+    if SWITCH not in P.mask_comments(page):
+        raise ValueError(f"{where} never asks whether {SWITCH} is defined: the document with the solutions would be the paper again")
+    return page.strip("\n")
+
+
+def shown_solutions(comp, preview=False):
+    """The problems whose solution the site shows (rule: top of this file); in a preview build, all that have one."""
+    return [p for p in comp["problems"] if p["has_solution"] and (preview or not is_proposed(p))]
+
+
+def document(comp, page, bodies, with_solutions, results=None):
+    """The document the engine compiles, from the end of the preamble on: the paper's title and day, the page, the
+    instructions, the problems (`bodies`: bank/stitch.py::build_bodies), each followed by its solution when
+    with_solutions, then the shared results those cite (`results`), as a PDF of the bank ends."""
+    out = ["\\def\\papertitle{%s}\\def\\paperdate{%s}" % (tex_escape(comp["title"]), comp["day"]) + ("\\def" + SWITCH + "{}" if with_solutions else ""),
+           page, "\\begin{document}", "", "\\begin{instructions}", comp["instructions"], "\\end{instructions}"]
+    sel = [bodies[f"{p['id']:04d}"] for p in comp["problems"]]
+    for b in sel:
+        out += ["", "\\begin{problem}", b["statement"], "\\end{problem}"]
+        if with_solutions:
+            if b["solution"] is not None:
+                out += ["\\begin{solution}", b["solution"], "\\end{solution}"]
+            if b["solution"] is None or b.get("status") == "partial":
+                out.append("\\banknosolution")
+    order = A.appendix_order(sel, results) if with_solutions and results else []
+    if order:
+        out += ["", "\\bankappendix"]
+        for name in order:
+            out += ["\\bankappendixitem{%s}" % name, "\\begin{appendixitem}{%s}" % tex_escape(results[name]["title"]), results[name]["text"],
+                    "\\end{appendixitem}"]
+    out += ["", "\\end{document}"]
+    return "\n".join(out) + "\n"
+
+
+def documents(comp, data_dir, shown):
+    """The two documents of a paper, their solutions those of the problems `shown`: {"paper", "solutions" (None when
+    `shown` is empty), "files": {name: its path}}.  The drawings they read are written to <data_dir>/<slug>/figures/,
+    and nothing of a solution that is not shown."""
+    page = page_of(comp["wrapper"])
+    out_dir = os.path.join(data_dir, comp["slug"])
+    source = stitch.bank_sources(comp["problems"], load_tags(paths.TAGS_FILE))
+    mask_solutions(source, {f"{p['id']:04d}" for p in comp["problems"] if p not in shown})
+    bodies, _ = stitch.build_bodies(source, out_dir)
+    items = A.load_items()
+    wanted = A.closure([n for b in bodies.values() for n in b["cites"]], {it["name"]: it["cites"] for it in items if it["name"]})
+    results, _ = stitch.build_appendix(items, wanted, out_dir)
+    files = {}
+    for entry in list(bodies.values()) + list(results.values()):
+        for name, info in entry["figures"].items():
+            files[name] = os.path.join(out_dir, info["url"])
+    for name in dict.fromkeys(GRAPHICS_RE.findall(P.mask_comments(page))):      # the seal of the masthead
+        files[name] = os.path.join(paths.LOGO_DIR, name)
+        if not os.path.isfile(files[name]):
+            raise ValueError(f"{os.path.relpath(comp['wrapper'], paths.REPO)}: \\includegraphics{{{name}}}, but "
+                             f"{os.path.relpath(paths.LOGO_DIR, paths.REPO)} has no such file")
+    return {"paper": document(comp, page, bodies, False),
+            "solutions": document(comp, page, bodies, True, results) if shown else None, "files": files}
+
+
+def _sha256(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def proof(tex, files, cache_dir):
+    """Compile a document as the website's engine will, with the local pdflatex: (the PDF's path in the cache, "") or
+    (None, what pdflatex said).  The engine's start (\\BankStitched, the class, the preamble) is put in front.  Run as
+    a problem's proof is (bank/stitch.py::tex_env: no shell escape, nothing read or written outside its folder)."""
+    h =hashlib.sha256("\0".join([CACHE_VERSION, tex] + [f"{n}:{_sha256(p)}" for n, p in sorted(files.items())]).encode("utf-8"))
+    with open(paths.PREAMBLE_FILE, "rb") as f:
+        h.update(f.read())
     try:
         h.update(subprocess.run(["pdflatex", "--version"], capture_output=True, text=True).stdout.encode())
     except OSError:
         pass
-    return h.hexdigest()
-
-
-def compile_paper(comp, solutions, cache_dir=None):
-    """A paper's PDF, as it was given or with its solutions: (its path in the cache, "") or (None, what pdflatex said).
-    Compiled like a problem (bank/stitch.py::tex_env: the bank's folder on the search path, for preamble.tex; no shell
-    escape, nothing read or written outside the working folder), in a folder of its own that holds the competition's
-    files, with the seal's folder on the search path too."""
-    cache_dir = cache_dir or CACHE
-    pdf = os.path.join(cache_dir, _digest(comp, solutions) + ".pdf")
+    pdf = os.path.join(cache_dir, h.hexdigest() + ".pdf")
     if os.path.isfile(pdf):
         return pdf, ""
-    env = tex_env()
-    env["TEXINPUTS"] = paths.LOGO_DIR + ":" + env["TEXINPUTS"]
-    first = ("\\def" + SWITCH + "{}" if solutions else "") + "\\input{" + comp["name"] + ".tex}"
     with tempfile.TemporaryDirectory() as d:
-        for n in comp["files"]:
-            shutil.copyfile(os.path.join(comp["folder"], n), os.path.join(d, n))
-        for _ in range(3):                      # again while LaTeX asks for another run: references, page numbers, and
-                                                # the first run under the shared preamble (biblatex has no data yet)
+        for name, path in files.items():
+            shutil.copyfile(path, os.path.join(d, name))
+        with open(os.path.join(d, "main.tex"), "w", encoding="utf-8") as f:
+            f.write("\\def\\BankStitched{}\n" + stitch.DOCUMENTCLASS + "\n\\input{preamble}\n" + tex)
+        for _ in range(3):                      # again while LaTeX asks for another run (references, page numbers)
             try:
-                r = subprocess.run(PDFLATEX + ["-file-line-error", "-jobname=paper", first], cwd=d, env=env,
-                                   capture_output=True, text=True, errors="replace", timeout=COMPILE_TIMEOUT)
+                r = subprocess.run(PDFLATEX + ["-file-line-error", "main.tex"], cwd=d, env=tex_env(), capture_output=True,
+                                   text=True, errors="replace", timeout=COMPILE_TIMEOUT)
             except subprocess.TimeoutExpired:
                 return None, f"pdflatex timed out after {COMPILE_TIMEOUT} s"
-            if r.returncode != 0 or not os.path.exists(os.path.join(d, "paper.pdf")):
+            if r.returncode != 0 or not os.path.exists(os.path.join(d, "main.pdf")):
                 err = [l for l in r.stdout.split("\n") if re.match(r"^(\./|!|l\.\d+ |.*:\d+: )", l) or "Emergency stop" in l]
                 return None, "\n".join(err[-12:]) or r.stdout[-1500:]
             if "Rerun to get" not in r.stdout and "undefined references" not in r.stdout:
                 break
         os.makedirs(cache_dir, exist_ok=True)
-        shutil.copyfile(os.path.join(d, "paper.pdf"), pdf + ".part")
+        shutil.copyfile(os.path.join(d, "main.pdf"), pdf + ".part")
         os.replace(pdf + ".part", pdf)
     return pdf, ""
 
 
-def build(out_dir=None, cache_dir=None, folder=None):
-    """Every competition's paper into out_dir (site/static/competitions/), and the paper with its solutions when its
-    event.yml shows them; out_dir then holds nothing else.  Returns the competitions, the latest first, each with
-    "paper" and "solutions", the names of its PDFs ("solutions" is None while they are not shown).  Raises ValueError:
-    what load() found, or a paper that does not compile, as given or with its solutions."""
-    comps = load(folder)
+def build(out_dir=None, cache_dir=None, folder=None, preview=False, paper=None):
+    """Write what the Events page needs into out_dir (site/static/competitions/), emptied first: <slug>.json (the top
+    of this file) and the files its documents read, every document compiled first.  Returns the competitions, each
+    with "data": the name of its .json, "solutions": whether the site shows some, "shown": the problems whose solution
+    it shows, "pdfs": the proofs ("paper", "shown", "all").  ValueError: what load() found, or what does not compile."""
+    comps = load(folder, paper)
     out_dir = out_dir or paths.COMPETITIONS_DATA_DIR
-    made, wrong = {}, []
+    cache_dir = cache_dir or CACHE
+    if os.path.isdir(out_dir):
+        shutil.rmtree(out_dir)
+    os.makedirs(out_dir)
+    wrong = []
     for c in comps:
-        where = os.path.relpath(os.path.join(c["folder"], c["name"] + ".tex"), paths.REPO)
-        pdfs = []
-        for solutions in (False, True):
-            pdf, err = compile_paper(c, solutions, cache_dir)
-            if pdf is None:
-                wrong.append(f"{where} does not compile ({'with its solutions' if solutions else 'the paper'}):\n{err}")
-                break
-            pdfs.append(pdf)
-        else:
-            if filecmp.cmp(pdfs[0], pdfs[1], shallow=False):
-                wrong.append(f"{where}: its PDF with the solutions is the paper again ({SWITCH} changes nothing)")
-            c["paper"], c["solutions"] = c["slug"] + ".pdf", (c["slug"] + "-solutions.pdf" if c["show_solutions"] else None)
-            made[c["paper"]] = pdfs[0]
-            if c["solutions"]:
-                made[c["solutions"]] = pdfs[1]
+        where = os.path.relpath(c["folder"], paths.REPO)
+        c["shown"] = shown_solutions(c, preview)
+        try:
+            docs = documents(c, out_dir, c["shown"])
+            with tempfile.TemporaryDirectory() as scratch:      # every solution, shown or not: it must compile, and stays here
+                with_one = [p for p in c["problems"] if p["has_solution"]]
+                everything = documents(c, scratch, with_one) if with_one else None
+                c["pdfs"] = {}
+                for kind, said, tex, files in (("paper", "the paper", docs["paper"], docs["files"]),
+                                               ("shown", "with the solutions that are shown", docs["solutions"], docs["files"]),
+                                               ("all", "with all its solutions", everything and everything["solutions"], everything and everything["files"])):
+                    if tex is None:
+                        continue
+                    pdf, err = proof(tex, files, cache_dir)
+                    if pdf is None:
+                        wrong.append(f"{where} does not compile ({said}):\n{err}")
+                        break
+                    c["pdfs"][kind] = pdf
+        except (ValueError, RuntimeError) as err:
+            wrong.append(f"{where}: {err}")
+            continue
+        served = {}
+        for name, path in docs["files"].items():
+            if os.path.commonpath([os.path.abspath(path), os.path.abspath(out_dir)]) != os.path.abspath(out_dir):
+                shutil.copyfile(path, os.path.join(out_dir, name))       # the seal: one copy for all the papers
+                path = os.path.join(out_dir, name)
+            served[name] = {"url": SITE_URL + os.path.relpath(path, out_dir).replace(os.sep, "/"), "sha256": _sha256(path)}
+        c["data"], c["solutions"] = c["slug"] + ".json", docs["solutions"] is not None
+        with open(os.path.join(out_dir, c["data"]), "w", encoding="utf-8") as f:
+            json.dump({"title": c["title"], "day": c["day"], "paper": docs["paper"], "solutions": docs["solutions"], "files": served},
+                      f, ensure_ascii=False, separators=(",", ":"))
     if wrong:
         raise ValueError("\n".join(wrong))
-    os.makedirs(out_dir, exist_ok=True)
-    for n in os.listdir(out_dir):
-        if n not in made and os.path.isfile(os.path.join(out_dir, n)):
-            os.remove(os.path.join(out_dir, n))
-    for n, pdf in made.items():
-        shutil.copyfile(pdf, os.path.join(out_dir, n))
     return comps
 
 
 def main():
     try:
-        comps = build()
+        comps = build(out_dir=os.path.join(CACHE, "site"))      # not the site's folder: this only checks and compiles
     except ValueError as err:
         print(err)
         return 1
-    out = os.path.relpath(paths.COMPETITIONS_DATA_DIR, paths.REPO)
     for c in comps:
-        print(f"{c['day']}, {c['title']}: {out}/{c['paper']}" + (f" and {c['solutions']}" if c["solutions"]
-              else " (its solutions compile, and are not shown: solutions: yes in event.yml shows them)"))
+        with_one = [p for p in c["problems"] if p["has_solution"]]
+        print(f"{c['day']}, {c['title']}: {len(c['problems'])} problems; the site shows {len(c['shown'])} of its {len(with_one)} solutions "
+              "(a solution is shown once its problem says review: human)")
+        for kind, said, suffix in (("paper", "the paper", ".pdf"), ("all", "with all its solutions", "-solutions.pdf")):
+            if kind in c["pdfs"]:
+                mine = os.path.join(CACHE, c["slug"] + suffix)
+                shutil.copyfile(c["pdfs"][kind], mine)
+                print(f"  {said}: {os.path.relpath(mine, paths.REPO)}")
     print(f"{len(comps)} competition{'' if len(comps) == 1 else 's'}")
     return 0
 

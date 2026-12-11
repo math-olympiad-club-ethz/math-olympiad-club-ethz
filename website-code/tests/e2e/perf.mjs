@@ -1,14 +1,11 @@
-// The lag test: the site on a mid-range phone, on slow 4G, its files gzipped as GitHub Pages sends them (headless
-// Chromium through the DevTools protocol).  Each page on arrival: first paint, largest paint, layout shift, time the
-// main thread is blocked, bytes downloaded (the Propose page also as a returning visitor with a saved draft); then every
-// main interaction of the Problems and Propose pages, from the click or key to the next frame (Event Timing, the measure
-// behind Google's INP), and the frames of a long scroll of the list.  The header's glass blur is on, as for visitors
-// (a computer set to "reduce transparency" would otherwise measure the page without it).  Each number has a budget; over it, the
-// test fails (measured twice before failing: one slow run of a busy machine is not a regression).
-// A phone's slowness is relative: the machine is timed first, and the CPU slowed down so that it runs like a phone about
-// 4x slower than the computer that set the budgets (a slower CI machine is slowed down less).
-// Needs a built site (python3 build.py --preview).
-//   node tests/e2e/perf.mjs            exit 0 = within every budget
+// The lag test: the site as on a mid-range phone on slow 4G, its files gzipped as GitHub Pages sends them (headless
+// Chromium, DevTools protocol): each page on arrival, every main interaction of the Problems and Propose pages (from
+// the input to the next frame: Event Timing, the measure behind INP), a long scroll.  Each number has a budget, and is
+// measured twice before it fails: one slow run of a busy machine is not a regression.
+// The machine is timed first, and its CPU slowed to run like a phone 4x slower than the computer that set the budgets
+// (a slower machine is slowed less).  The header's glass blur is forced on: a computer set to "reduce transparency"
+// would measure the page without it.
+// Needs a built site (python3 build.py --preview).  Run:  node tests/e2e/perf.mjs
 import { chromium } from 'playwright';
 import { existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
@@ -17,13 +14,12 @@ import { startServer } from '../lib/static-server.mjs';
 const SITE = resolve(new URL('../../site', import.meta.url).pathname);
 if (!existsSync(join(SITE, 'problems.html'))) { console.log('site/problems.html is missing. Run:  npm run build:preview'); process.exit(2); }
 
-// Budgets.  Load: Google's "good" thresholds (first paint 1.8 s, largest paint 2.5 s, blocking 200 ms) on slow 4G, a
-// stricter layout shift (the site's own: nothing jumps), and the bytes of today with about a third to spare.
-// Interactions: 200 ms, the "good" INP.
+// Budgets.  Load: Google's "good" thresholds on slow 4G, a stricter layout shift (nothing jumps), and the bytes of
+// today with about a third to spare.  Interactions: the "good" INP.
 const LOAD = { fcp: 1800, lcp: 2500, cls: 0.02, blocking: 200 };
 const BYTES = { 'index.html': 200e3, 'events.html': 300e3, 'riddles.html': 300e3, 'problems.html': 230e3, 'propose.html': 270e3 };
 const INTERACTION = 200;
-const STATEMENT = 6000;           // a first statement on slow 4G: the drawing code (PDF.js) and, alongside it, one PDF of the build's previews
+const STATEMENT = 6000;           // a first statement on slow 4G: PDF.js and one PDF of the build's previews
 const STATEMENT_READ = 3000;      // the same once the list has been read a moment: the drawing code came meanwhile
 const FRAME = 100;                // the longest frame of a scroll (60 a second would be 17 ms each)
 const REF_BENCH_MS = 32;          // the benchmark below on the computer that set these budgets (Apple M-series, unthrottled)
@@ -112,7 +108,7 @@ try {
     row('downloaded (gzip)', m.bytes / 1000, BYTES[page] / 1000, 'kB');
   }
   {
-    // a first statement on a phone: typeset by the build, so the drawing code and one PDF, never the LaTeX engine
+    // a first statement is typeset by the build: never the LaTeX engine
     const first = async (reading) => {
       const { p, ctx } = await phonePage();
       await p.goto(`${base}/problems.html`, { waitUntil: 'load', timeout: 120000 });

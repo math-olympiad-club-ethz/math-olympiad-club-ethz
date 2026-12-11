@@ -1,29 +1,21 @@
-"""Where a problem comes from, as the website and its PDFs say it: a name and one link.
+"""Where a problem comes from, as the website and its PDFs say it: a name and one link (source()), both read from the
+problem's header, nothing typed per problem.
 
-A problem file says its origin twice.  The header fields `origin`, `origin-date` and `origin-number` say it in tags:
-"IMC 2012, Day 2, Problem 2" (problems.origin_label).  The `references` line is the note of the history pass:
+`origin`, `origin-date` and `origin-number` give the origin label, "IMC 2012, Day 2, Problem 2"
+(problems.origin_label).  The `references` line is the note of the history pass:
 
     Earliest known appearance (to the best of our knowledge): <the source> - <its link>; <another source> - <link>; ...
 
-The note is a research record: it holds answers, working remarks and every page that was opened.  The site does not
-show it.  It shows the source by name, as a link to where it can be read (source()):
-
-  * a competition is named by its origin label;
-  * a paper, a journal, a book or a historical text is named by the note, which starts with it as one would cite it
-    (citation()): the tags of these (PUBLICATIONS) name a kind of source, "Research paper", not a source.  A note that
-    does not start that way leaves the origin label, and the build says so (build.py);
-  * the link is the first one of the note (link()).
-
-Nothing is typed per problem here: change the header and the site follows.  How to write the line so that it reads
-well: problem-bank/README.md ("What the website shows of them").
+The site NEVER shows the note: it holds answers and working remarks.  A competition is named by its origin label.  A
+paper, a journal, a book or a historical text (PUBLICATIONS: tags that name a kind of source, "Research paper", not a
+source) is named by the citation that starts the note (citation()); a note that starts otherwise leaves the origin
+label, and the build says so (build.py).  The link is the first one of the note (link()).  How to write the line:
+problem-bank/README.md, "What the website shows of them".
 
     python3 -m bank.sources            # every problem: its source and its link, as the site says them
     python3 -m bank.sources --check    # ask each link for its page too, and list the ones that do not answer
 
-Links die (a site moves its files): run --check before a history pass, and write the new addresses in the headers it
-names (2026-11-24: the IMC and ICMC had renamed 37 files).  --check hears only a site that says "gone": a site that
-answers an old address with a general page says nothing (the IMC's pages of a single problem, the same day), and only
-a person opening the link sees it.
+--check hears only a site that says "gone": one that answers an old address with a general page says nothing.
 """
 import argparse
 import concurrent.futures
@@ -43,9 +35,8 @@ URL_RE = re.compile(r"https?://[^\s<>\"]+")
 # Pages the site does not link to: copies of books put online without their publisher, and answers written for programs.
 NOT_LINKED = ("vdoc.pub", "dokumen.pub", "pdfcoffee.com", "pdfdrive.com", "libgen.", "sci-hub.", "z-lib.", "zlibrary.",
               "annas-archive.", "google.com/books/feeds")
-# A page for people where the note opened one for programs: a DOI's page, not its record at Crossref; a Putnam paper
-# of Kedlaya's archive as its PDF, not its TeX source (the archive has both for every year); a copy of the Wayback
-# Machine over https, not http.
+# The page for people where the note opened one for programs: a DOI's page, not its Crossref record; a Putnam paper of
+# Kedlaya's archive as PDF, not as TeX (it has both for every year); the Wayback Machine over https.
 FOR_READERS = [
     (re.compile(r"^https?://api\.crossref\.org/works/(10\.[^?#]+)$"), r"https://doi.org/\1"),
     (re.compile(r"^(https://kskedlaya\.org/putnam-archive/\d{4}s?)\.tex$"), r"\1.pdf"),
@@ -76,7 +67,7 @@ def _as_written(url):
 
 
 def _clean_url(url):
-    """The address the site links to for a link of a note: the one written, or its page for people (FOR_READERS)."""
+    """The address the site links to: the one written in the note, or its page for people (FOR_READERS)."""
     url = _as_written(url)
     for old, new in FOR_READERS:
         url = old.sub(new, url)
@@ -98,8 +89,8 @@ def _top_level(text, start=0):
 
 
 def first_item(text):
-    """The part of a note that is about its first source: up to the first semicolon (outside brackets) after which
-    another source starts, with a capital letter.  A semicolon followed by a small letter is within a remark."""
+    """The part of a note about its first source: up to the first semicolon (outside brackets) followed by a capital
+    letter, where another source starts.  A semicolon before a small letter is within a remark."""
     for i, c in _top_level(text):
         if c == ";" and text[i + 1:].lstrip()[:1].isupper():
             return text[:i]
@@ -107,7 +98,7 @@ def first_item(text):
 
 
 def link(references, publication=False):
-    """The link of the source: the first link of the note (for a publication, of its first source only: the next ones
+    """The link of the source: the first one of the note (for a publication, of its first source only: the next ones
     belong to other works).  None when the note says that no source was found, or holds no link the site shows."""
     text = note(references)
     if NONE_FOUND_RE.match(text):
@@ -191,7 +182,7 @@ def citation(references):
 def source(p, tags):
     """{"label", "url", "cited"} of the parsed problem `p`.  label: its origin as the PDF headings and the Problems
     page print it ("" if unknown); url: where it can be read, or None; cited: the label is the note's citation (False
-    for a publication whose note does not start with one that a PDF can print: its label is its origin label)."""
+    for a publication whose note starts with none that a PDF can print: its label is then its origin label)."""
     label = origin_label(p, tags)
     if not label:
         return {"label": "", "url": None, "cited": False}
@@ -215,14 +206,13 @@ def tex_url(url):
     return re.sub(r"[%#&_]", lambda m: "\\" + m.group(0), out)
 
 
-# ---- the command: what the site says of every problem, and whether its links still answer -------------------------
+# ---- the command line ------------------------------------------------------------------------------------------------
 USER_AGENT = "Mozilla/5.0 (compatible; link check)"
 
 
 def answer(url, timeout=25):
-    """How the page at `url` answers a program: its HTTP status after redirections (0: no answer).  Asked with curl,
-    which reads certificates as a browser does (Python refuses the chain of some of these sites)."""
-    status = 0
+    """The HTTP status of the page at `url` after redirections (0: no answer).  Asked with curl, which reads
+    certificates as a browser does (Python refuses the chain of some of these sites)."""
     for how in (["-I"], ["-r", "0-1023"]):           # its headers; some servers refuse that: then its first bytes
         try:
             r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-L", "--max-time", str(timeout), "-A", USER_AGENT, "-w", "%{http_code}", *how, url],

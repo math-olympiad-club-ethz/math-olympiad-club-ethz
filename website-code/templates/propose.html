@@ -21,8 +21,8 @@
   <noscript><div class="alert alert-warning small">The form needs JavaScript. You can send your problem to {{ club_email }} instead.</div></noscript>
   <div class="alert alert-danger small" role="alert" data-load-error hidden>The form could not load. Reload the page.</div>
 
-  <!-- A desk and a sheet: what is written on the left, the same typeset on the right (on a phone, under it).  Everything
-       but the statement waits behind a line of its own, opened when wanted (bank-propose-ui.js). -->
+  <!-- A desk and a sheet: what is written on the left, the same typeset on the right (on a phone, under it). Everything
+       but the statement waits behind a line of its own (bank-propose-ui.js opens it). -->
   <form id="pp-form" class="pp-desk" novalidate>
     <div class="pp-write">
       <div class="pp-topline">
@@ -86,7 +86,7 @@
         <p id="pp-sheet-empty" class="pp-sheet-empty">Your problem appears here.</p>
         <div id="pp-pages" class="pp-pages" hidden></div>
       </div>
-      <!-- on a line of its own, its room kept (site.css .pp-status): a new message never moves the sheet -->
+      <!-- its room is kept (site.css .pp-status) -->
       <p id="pp-preview-status" class="pp-status small text-muted" role="status" aria-live="polite"></p>
       <p id="pp-typeset-line" class="small text-muted" hidden><button id="pp-typeset" type="button" class="btn btn-sm">Show it typeset</button> a one-time download of about {{ engine_mb or 16 }} MB</p>
       <div id="pp-preview-error" class="alert alert-danger small" role="alert" hidden></div>

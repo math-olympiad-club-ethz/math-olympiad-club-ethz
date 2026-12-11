@@ -4,22 +4,22 @@
     @article{key, author = {...}, title = {...}, ...}
     \\end{bibentries}
 
-at the end of a problem file (entries used only by that problem; LaTeX skips the block, see preamble.tex).
-The browser mirror of this module is site/static/js/bank-tex.js (parity-tested).
+at the end of a problem file (entries of that problem alone; LaTeX skips the block, see preamble.tex).
+Mirrored in site/static/js/bank-tex.js (parity-tested).
 """
 import re
 
 BIB_BLOCK_RE = re.compile(r"\\begin\{bibentries\}(.*?)\\end\{bibentries\}", re.S)
-# Also \cite*{k} and the spaces TeX allows ("\cite [p.~3] {k}"); other biblatex commands are rejected by the validator.
-# The optional notes are bounded (many unclosed "\cite[" would take quadratic time).  Same regex in bank-tex.js.
+# Also \cite*{k} and the spaces TeX allows ("\cite [p.~3] {k}"); the validator rejects other biblatex commands.
+# The optional notes are bounded: many unclosed "\cite[" would take quadratic time.  Same regex in bank-tex.js.
 CITE_RE = re.compile(r"\\(?:cite|citep|citet|parencite|textcite|autocite|Cite|Parencite|Textcite|Autocite|supercite|footcite)"
                      r"\*?(?![A-Za-z@])[ \t\n]*(?:\[([^\]]{0,300})\][ \t\n]*)?(?:\[([^\]]{0,300})\][ \t\n]*)?\{([^{}]*)\}")
 DROP_RE = re.compile(r"^[ \t]*\\(printbibliography|nocite\{[^}]*\}|bibliography\{[^}]*\}|bibliographystyle\{[^}]*\}|addbibresource\{[^}]*\})[^\n]*\n?", re.M)
 
 
 def parse_bib_entries(text):
-    """Tiny BibTeX parser: [(key, {"type": t, field: value})] in file order (duplicates kept).
-    Tolerates stray braces between entries; @comment / @preamble / @string are skipped."""
+    """[(key, {"type": t, field: value})] in file order, duplicates kept.  Stray braces between entries are
+    tolerated; @comment, @preamble and @string are skipped."""
     entries = []
     i = 0
     while True:

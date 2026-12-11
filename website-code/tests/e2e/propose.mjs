@@ -1,11 +1,9 @@
-// End-to-end test of the "Propose a problem" page in headless Chromium (Playwright library, no test runner):
-// what is required, the lines that open in place (what it is about: the tree of topics; a solution; where it is from,
-// with the competitions the bank knows; why the proposer likes it), the methods tree, the sheet typeset by the in-browser
-// pdfTeX (PDF content checked with pypdf), LaTeX errors under their box, a stuck compile, sending (the share menu with
-// the PDF, the .tex and the note; without one, the files saved and the mail app opened with one line), the file
-// passing `python3 -m bank.validate --compile`, LaTeX help, and the draft kept on this device (two tabs).
+// End-to-end test of the "Propose a problem" page in headless Chromium (Playwright library, no test runner): the
+// form and its trees, the sheet typeset by the in-browser pdfTeX (the PDF checked with pypdf), LaTeX errors, a stuck
+// compile, sending (the share menu; without one, the files saved and the mail app opened), the file passing
+// `python3 -m bank.validate --compile`, and the draft kept on this device.
 // Needs a built site (python3 build.py --preview) and the engine bundle in site/static/busytex/.
-//   node tests/e2e/propose.mjs            exit 0 = pass
+//   node tests/e2e/propose.mjs
 import { chromium } from 'playwright';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -60,8 +58,8 @@ const waitSheet = async (what) => {
   catch (e) { throw new Error(`the sheet (${what}) never followed the text: "${await page.textContent('#pp-preview-status')}"`); }
   return page.evaluate(() => document.getElementById('pp-preview-status').dataset.state);
 };
-// the share menu as Chrome has it: canShare says yes to everything, share() refuses a .tex file (as Chrome 153 does, the
-// tap spent); what it takes is recorded.  noShareSheet: none again (Firefox)
+// the share menu as Chrome has it: canShare says yes to everything, share() refuses a .tex file (the tap is spent);
+// what it takes is recorded.  noShareSheet: none again (Firefox)
 const shareSheet = () => page.evaluate(() => {
   window.__shared = [];
   Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
@@ -124,7 +122,6 @@ try {
   const tall = await page.evaluate(() => { const t = document.getElementById('pp-statement'), h = t.offsetHeight; t.value += '\n'.repeat(12) + 'More.'; t.dispatchEvent(new Event('input', { bubbles: true })); return [h, t.offsetHeight]; });
   check(tall[1] > tall[0] + 100, `the statement box grows with its text (${tall[0]} → ${tall[1]} px)`);
   await page.fill('#pp-statement', 'Show that \\( n^3+m^3 \\) is special \\cite{solomon1967Hurwitz}, see also \\cite{own2020}.\n\\begin{tikzpicture}\n\\draw (0,0) -- (1,1);\n\\end{tikzpicture}\nThat is all.');
-  // what it is about: the tree
   const tg = slug => `#pp-tree .tt-tg[data-for="${slug}"]`, nm = slug => `#pp-tree .tt-name[data-slug="${slug}"]`;
   check(await page.locator(nm('primes')).count() === 0 && await page.locator(nm('number-theory')).count() === 1, 'the tree opens folded: the main topics only');
   await page.click(tg('number-theory'));
@@ -159,7 +156,6 @@ try {
   await page.click('#pp-tree .tt-new .tt-new-x');
   check(JSON.stringify(await page.evaluate(() => window.propose.readDraft().newArea)) === '[]', 'its × takes it away again');
   await page.click(tg('number-theory'));
-  // where it is from
   await page.click('#pp-add-from');
   await page.fill('#pp-from', 'im');
   const imc = await page.evaluate(() => { const f = JSON.parse(document.getElementById('propose-data').textContent).originForms.imc; return `IMC ${f.date}, ${f.number}`; });
@@ -186,12 +182,10 @@ try {
   await page.fill('#pp-from', 'my own problem');
   check(JSON.stringify(await page.evaluate(() => { const d = window.propose.readDraft(); return [d.origin, d.originNumber]; })) === '["original",""]', `"my own problem" is read as Original (${await page.textContent('#pp-from-read')})`);
   await page.fill('#pp-from', 'Putnam 1989, A3');
-  // why the proposer likes it
   await page.click('#pp-add-note');
   await page.fill('#pp-note', 'A cute identity hides behind it.');
   check((await page.evaluate(() => window.propose.readDraft().note)) === 'A cute identity hides behind it.' && !/cute identity/.test(await page.evaluate(() => window.propose.P.problemFile(window.propose.readDraft()))),
     '"Why do you like it?" keeps a note for the club, not in the file');
-  // More details
   await page.click('#pp-details > summary');
   await page.fill('#pp-bibtex', '@article{own2020,\n  author = {Doe, Jane},\n  title = {An Own Reference},\n  journal = {J. Test},\n  year = {2020},\n}');
   check(/own2020/.test(await page.textContent('#pp-bib-keys')), 'the bibliography box lists its keys');
@@ -240,6 +234,8 @@ try {
   await page.waitForFunction(() => document.getElementById('pp-submit-status').dataset.kind === 'latex', null, { timeout: 60000 });
   check((await page.evaluate(() => window.__mailto.length)) === 0 && /error.*again to send it as it is/.test(await page.textContent('#pp-submit-status')),
     `sending it says its LaTeX has an error, and sends nothing yet (${await page.textContent('#pp-submit-status')})`);
+  check(await page.evaluate(() => { const s = document.getElementById('pp-submit-status'); return getComputedStyle(s).color !== getComputedStyle(document.body).color; }),
+    'an error status is written in the error colour, not in plain ink');
   downloads.length = 0;
   await page.click('#pp-submit');
   await page.waitForFunction(() => window.__mailto.length === 1, null, { timeout: 10000 });
@@ -387,7 +383,7 @@ try {
   await page.reload();
   await page.waitForFunction(() => document.documentElement.hasAttribute('data-ready'));
   check(!(await page.evaluate(() => window.propose.readDraft().statement)), 'and the draft is gone after a reload');
-  // what the page keeps beside the file is a draft too: a "Where is it from?" that names no competition, a note; spaces are not
+  // what the page keeps beside the file is a draft too; spaces alone are not
   const reload = async () => { await page.reload(); await page.waitForFunction(() => document.documentElement.hasAttribute('data-ready')); };
   const stored = () => page.waitForFunction(() => /Saved on this device/.test(document.getElementById('pp-saved').textContent), null, { timeout: 5000 }).catch(() => {});
   for (const [line, text, what] of [['from', 'Kalva archive', 'a "Where is it from?" that names no competition'], ['note', 'A cute identity hides behind it.', 'a note ("Why do you like it?")']]) {

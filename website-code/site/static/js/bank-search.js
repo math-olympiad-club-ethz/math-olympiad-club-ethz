@@ -1,19 +1,14 @@
-/* bank-search.js — the problem bank's search logic.  Pure functions, no DOM, no fetch:
-   the same file is used by the page (as an ES module) and by the unit tests (node:test).
-
-   Data shapes (the page's data, written inline by build.py):
-     the tag catalogue  {area:[{slug,name,description,aliases,parent,children,depth,colour}], methods:[{…,group}],
-                         difficulty:[…], origin:[{…,kind}]}
-                        (colour: a first-level topic's colours, light and dark, bank/colours.py)
-     the index          {preview, count, problems:[{id,title,area:[],methods:[],difficulty,difficultySource,origin,
-                         alsoIn:[],originYear,source,link,hasSolution,partial,review,provisional,proposed,solutionMasked}]}
-                        (source, link: where the problem comes from and where that can be read, bank/sources.py;
-                         solutionMasked: a proposed problem whose solution the public site does not show yet, bank/data.py)
-*/
+/* bank-search.js — the problem bank's search logic.  Pure functions, no DOM, no fetch: used by the page (ES module)
+   and by the unit tests (node:test).  The page's data, written inline by build.py:
+     tag catalogue  {area:[{slug,name,description,aliases,parent,children,depth,colour}], methods:[{…,group}],
+                     difficulty:[…], origin:[{…,kind}]}      (colour: a first-level topic's, bank/colours.py)
+     index          {preview, count, problems:[{id,title,area:[],methods:[],difficulty,difficultySource,origin,
+                     alsoIn:[],originYear,source,link,hasSolution,partial,review,provisional,proposed,solutionMasked}]}
+                    (source, link: bank/sources.py; solutionMasked: its solution is not shown yet, bank/data.py) */
 
 export const TAG_TYPES = ['area', 'methods', 'difficulty', 'origin'];
 export const TYPE_LABEL = { area: 'Topic', methods: 'Methods', difficulty: 'Difficulty', origin: 'Origin' };     // (an area of tags.yml is a topic on the pages)
-/* The kinds of origin (tags.yml), as the pages name them: the Origin filter groups the origins by kind. */
+/* The kinds of origin (tags.yml), as the Origin filter names its groups. */
 export const ORIGIN_KIND = { university: 'University competitions', 'high-school': 'Olympiads (high school)', book: 'Books', journal: 'Journals & papers',
   exam: 'Exams', course: 'Courses', folklore: 'Folklore', original: 'Original', interview: 'Interviews' };
 
@@ -21,9 +16,9 @@ const DEFAULT_FILTERS = Object.freeze({
   area: [], methods: [], difficulty: [], origin: [],   // area: the topic chosen in the tree (one from the page; a link may name several)
   text: '',             // what is typed in the search bar: matches the title
   showMethods: false,   // methods are spoilers: hidden by default in the list and the search
-  methodsInPdf: false,  // and in the PDFs unless asked (only with showMethods): a teacher may search by method and hand out sheets without them
+  methodsInPdf: false,  // and in the PDFs unless asked (only with showMethods): sheets can be handed out without them
   yearFrom: null, yearTo: null,   // origin-date range (years)
-  solved: 'all',        // 'all' | 'full' | 'incomplete' (a partial solution, or none yet), the words of the row markers
+  solved: 'all',        // 'all' | 'full' | 'incomplete' (a partial solution, or none yet)
   showProposed: false,  // proposed problems (no review yet, bank/data.py) are listed only when the visitor asks
 });
 
@@ -79,17 +74,13 @@ export function areaPath(cat, slug) {
 
 /* ------------------------------------------------------------------ matching */
 
-function problemHasTag(problem, type, slug, cat) {
-  if (type === 'area') {
-    const set = cat.desc.get(slug);
-    return set ? problem.area.some(a => set.has(a)) : problem.area.includes(slug);
-  }
-  return problem.methods.includes(slug);
+function inArea(problem, slug, cat) {
+  const set = cat.desc.get(slug);
+  return set ? problem.area.some(a => set.has(a)) : problem.area.includes(slug);
 }
 
-/* Does the text typed in the search bar match this problem?  Every typed word must start a word of the title.
-   Titles are the only text here: the statements are not in the index (they are loaded only when a PDF is built),
-   and the problem's ID is never searched or shown (it means nothing to visitors).  '' matches everything. */
+/* Does the typed text match this problem?  Every typed word must start a word of the title: the statements are not
+   in the index, and the problem's ID is never searched or shown.  '' matches everything. */
 export function matchesText(problem, query) {
   const q = normalize(query);
   if (!q) return true;
@@ -97,20 +88,17 @@ export function matchesText(problem, query) {
   return q.split(' ').filter(Boolean).every(w => title.some(t => t.startsWith(w)));
 }
 
-/* One rule: inside one filter, any of its choices will do; every filter set must hold.  So
-   match = [title text] ∧ [under one of the selected areas] ∧ [uses one of the selected methods]
-         ∧ [difficulty ∈ selected] ∧ [origin ∈ selected (origin or also-in)] ∧ [origin-year range]
-         ∧ [full / incomplete / all] ∧ [not proposed, unless "Show the proposed problems"],
-   a filter with nothing selected letting every problem through. */
 /* A whole solution in the bank; incomplete otherwise (a partial one, or none yet: the site's one word for both). */
 export const isComplete = problem => !!problem.hasSolution && !problem.partial;
 
+/* One rule: inside one filter, any of its choices will do; every filter that is set must hold; an empty filter lets
+   every problem through. */
 export function matches(problem, filters, cat) {
   const f = { ...DEFAULT_FILTERS, ...filters };
   if (problem.proposed && !f.showProposed) return false;
   if (!matchesText(problem, f.text)) return false;
-  if (f.area.length && !f.area.some(slug => problemHasTag(problem, 'area', slug, cat))) return false;
-  if (f.methods.length && !f.methods.some(slug => problemHasTag(problem, 'methods', slug, cat))) return false;
+  if (f.area.length && !f.area.some(slug => inArea(problem, slug, cat))) return false;
+  if (f.methods.length && !f.methods.some(slug => problem.methods.includes(slug))) return false;
   if (f.difficulty.length && !f.difficulty.includes(problem.difficulty)) return false;   // unrated never matches a selection
   if (f.origin.length) {
     const ok = f.origin.includes(problem.origin) || (problem.alsoIn || []).some(o => f.origin.includes(o));
@@ -126,7 +114,7 @@ export function matches(problem, filters, cat) {
   return true;
 }
 
-/* Order of the results list = ID ascending (= order added).  (The PDF order is autoOrder() below.) */
+/* The list's order: ID ascending (= order added).  The PDF order is autoOrder() below. */
 export function sortProblems(list) {
   return [...list].sort((a, b) => a.id - b.id);
 }
@@ -181,8 +169,8 @@ function scoreTag(tag, q, qwords, cat) {
   return 0;
 }
 
-/* Suggestions for the search bar: matching names, slugs, descriptions and aliases; already-selected tags
-   are excluded; `types` limits them to some tag types (e.g. ['area']).  Returns [{tag, score}] best first, at most `limit`. */
+/* Suggestions for the search bar, the selected tags left out; `types` limits them to some tag types (e.g. ['area']).
+   Returns [{tag, score}] best first, at most `limit`. */
 export function suggest(cat, query, filters = DEFAULT_FILTERS, limit = 12, types = null) {
   const q = normalize(query);
   if (!q) return [];
@@ -200,8 +188,8 @@ export function suggest(cat, query, filters = DEFAULT_FILTERS, limit = 12, types
   return out.slice(0, limit);
 }
 
-/* How many problems each tag would give on its own (the numbers next to the tags in the list): an area counts its
-   descendants, an origin counts also-in sources, like matches().  Map 'type:slug' -> n; tags with no problem are absent. */
+/* How many problems each tag would give on its own: an area counts its descendants, an origin counts also-in sources,
+   like matches().  Map 'type:slug' -> n; tags with no problem are absent. */
 export function tagCounts(problems, cat) {
   const counts = new Map();
   const add = (key) => counts.set(key, (counts.get(key) || 0) + 1);
@@ -219,22 +207,14 @@ export function tagCounts(problems, cat) {
 /* ------------------------------------------------------------------ selection helpers */
 
 export function formatRanges(ids) {
-  const s = [...new Set(ids.map(Number).filter(Number.isInteger))].sort((a, b) => a - b);
-  const parts = [];
-  for (let i = 0; i < s.length;) {
-    let j = i;
-    while (j + 1 < s.length && s[j + 1] === s[j] + 1) j++;
-    parts.push(j > i + 1 ? `${s[i]}-${s[j]}` : j === i + 1 ? `${s[i]},${s[j]}` : `${s[i]}`);
-    i = j + 1;
-  }
-  return parts.join(',');
+  return formatIdList(uniqueIds(ids).sort((a, b) => a - b));
 }
 
 /* At most this many IDs come out of a URL list: a crafted link cannot make the page build millions of them. */
 const MAX_URL_IDS = 10000;
 
 export function parseRanges(str) {
-  return [...new Set(parseIdList(str))].sort((a, b) => a - b);
+  return parseIdList(str).sort((a, b) => a - b);
 }
 
 /* An ordered list of IDs, runs of 3+ consecutive increasing IDs written a-b: [7,3,4,5,1] -> "7,3-5,1".
@@ -273,9 +253,9 @@ function uniqueIds(ids) {
 
 /* ------------------------------------------------------------------ PDF order */
 
-/* The automatic order of the ticked problems in the PDFs: increasing difficulty (human, else AI; unrated last),
-   ties by area (order of the top-level areas in tags.yml, from the problem's FIRST area), then by ID.
-   `byId`: Map id -> index row.  The one place that decides the automatic order. */
+/* The automatic order of the ticked problems in the PDFs, decided here only: increasing difficulty (human, else AI;
+   unrated last), ties by area (order of the top-level areas in tags.yml, from the problem's FIRST area), then by ID.
+   `byId`: Map id -> index row. */
 export function autoOrder(ids, byId, cat) {
   const diff = new Map([...cat.byType.difficulty.keys()].map((slug, i) => [slug, i]));
   const roots = [...cat.byType.area.values()].filter(t => !t.parent).map(t => t.slug);
@@ -298,14 +278,13 @@ export function autoOrder(ids, byId, cat) {
 
 function intOrNull(s) { return /^\d+$/.test(s || '') && Number.isSafeInteger(Number(s)) ? Number(s) : null; }
 
-/* filters + selection (+ a hand-made PDF order) → query string (no leading '?').  Defaults are omitted so an empty
-   filter gives ''.  With an order, sel lists the IDs in that order and ord=manual says so; without, sel is sorted
-   and the PDF uses autoOrder(). */
+/* filters + selection (+ a hand-made PDF order) → query string (no leading '?'), defaults left out.  With an order,
+   sel lists the IDs in that order and ord=manual says so; without, sel is sorted and the PDF uses autoOrder(). */
 export function encodeState(filters, selection = [], order = null, all = false) {
   const f = { ...DEFAULT_FILTERS, ...filters };
   const p = new URLSearchParams();
   if (f.area.length) p.set('a', f.area.join(','));
-  else if (all) p.set('a', '*');                      // All problems chosen: the whole bank listed
+  else if (all) p.set('a', '*');                      // All problems chosen
   if (f.methods.length) p.set('m', f.methods.join(','));
   if (f.difficulty.length) p.set('d', f.difficulty.join(','));
   if (f.origin.length) p.set('o', f.origin.join(','));
@@ -340,12 +319,9 @@ export function decodeState(qs, cat = null) {
     return m ? [intOrNull(m[1]), intOrNull(m[2])] : [null, null];
   };
   [f.yearFrom, f.yearTo] = range('y');
-  const s = p.get('s');                 // (a link made before "incomplete": partial and none are that now)
+  const s = p.get('s');                 // older links say partial or none: both read as incomplete
   f.solved = s === 'full' ? 'full' : ['incomplete', 'partial', 'none'].includes(s) ? 'incomplete' : 'all';
   f.showProposed = p.get('pr') === '1';
-  if (p.get('ord') === 'manual') {
-    const order = parseIdList(p.get('sel'));
-    return { filters: f, selection: [...order].sort((a, b) => a - b), order: order.length ? order : null, all };
-  }
-  return { filters: f, selection: parseRanges(p.get('sel')), order: null, all };
+  const order = p.get('ord') === 'manual' ? parseIdList(p.get('sel')) : [];
+  return { filters: f, selection: parseRanges(p.get('sel')), order: order.length ? order : null, all };
 }

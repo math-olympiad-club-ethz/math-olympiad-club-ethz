@@ -1,9 +1,9 @@
 """Shared results: the appendix of the problem bank (problem-bank/appendix/<name>.tex).
 
-A result (a theorem, a lemma, a group of definitions with their proofs) is written once and cited from solutions with
-\\appendixref{<name>}.  Every PDF whose solutions cite results ends with an Appendix that prints each of them once,
-with the results they cite in turn, numbered A.1, A.2, ... in order of first citation (appendix_order); \\appendixref
-prints that number as a link.
+A result (a theorem, a lemma, definitions, with their proofs) is written once and cited from solutions with
+\\appendixref{<name>}.  A PDF whose solutions cite results ends with an Appendix that prints each once, with the
+results they cite in turn, numbered A.1, A.2, ... in order of first citation (appendix_order); \\appendixref prints
+that number as a link.
 
     problem-bank/appendix/<name>.tex     <name> = lowercase kebab-case, the permanent citation key (never rename it)
 
@@ -11,16 +11,13 @@ prints that number as a link.
         \\begin{appendixitem}{<Title>}
         ... statement and proof, with the club's LaTeX (theorem, lemma, proof, equation, TikZ, \\cite) ...
         \\end{appendixitem}
-        \\begin{bibentries}              optional, as in problem files
-        ...
-        \\end{bibentries}
+        \\begin{bibentries} ... \\end{bibentries}       optional, as in problem files
 
 Only \\appendixref decides which results a PDF prints and in which order: author mode (the local preview, the CI
-proofs) can only follow \\appendixref, and the website does the same.  Labels: the labels of a result are its own (the
-website prefixes them with a-<name>:).  A label that another file refers to is written with its full name
-appendix:<name>:<key>, both where it is set and where it is used, and that file also cites the result with
-\\appendixref{<name>}; the heading of the result itself is appendix:<name>.  Only solutions (and results) cite results:
-a problems-only PDF has no appendix.
+proofs) can follow nothing else.  Only solutions (and results) cite results: a problems-only PDF has no appendix.
+Labels: those of a result are its own (the website prefixes them with a-<name>:).  One that another file refers to is
+written in full, appendix:<name>:<key>, where it is set and where it is used, and that file also cites the result with
+\\appendixref{<name>}; the heading of the result itself is appendix:<name>.
 """
 import os
 import re
@@ -33,15 +30,15 @@ NAME_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # \appendixref{<name>}; TeX allows spaces before the argument.  group(1) is None when there is no {...} (malformed).
 # Same regex as site/static/js/bank-tex.js::APPENDIXREF_RE.
 APPENDIXREF_RE = re.compile(r"\\appendixref(?![A-Za-z@])(?:[ \t\n]*\{([^{}]*)\})?")
-LABEL_PREFIX = "appendix:"                   # global labels of the shared results: appendix:<name> and appendix:<name>:<key>
+LABEL_PREFIX = "appendix:"                   # global labels: appendix:<name> and appendix:<name>:<key>
 LOCAL_PREFIX = "a-"                          # the website's prefix for a result's own labels: a-<name>:<key>
-# the \appendix command of LaTeX (not \appendixref): results live in problem-bank/appendix/ now
+# LaTeX's own \appendix (not \appendixref): refused in the bank's files
 APPENDIX_CMD_RE = re.compile(r"\\appendix(?![A-Za-z@])")
 ITEM_MARKER_RE = re.compile(r"\\(begin|end)\s*\{\s*appendixitem\s*\}")
 ITEM_BLOCK_RE = re.compile(r"\\(begin|end)\s*\{\s*(appendixitem|bibentries|problem|solution)\s*\}")
 TITLE_ARG_RE = re.compile(r"[ \t]*\{([^{}\n%]*)\}")
 MAX_TITLE_WORDS = 8
-HELPER_FILES = {"_template.tex", ".DS_Store"}
+HELPER_FILES = {".DS_Store"}
 
 
 def ref_name(key):
@@ -57,17 +54,15 @@ def _one_line(s):
 
 
 def citations(tex):
-    """[(offset, name)] of every \\appendixref{name} in `tex` (comments masked), in text order.  Malformed calls (no
-    argument, or not a result name) are left out; malformed_refs reports them.  Mirrored in
-    bank-tex.js::appendixCitations."""
+    """[(offset, name)] of every \\appendixref{name} in `tex` (comments masked), in text order.  Malformed calls are
+    left out: malformed_refs reports them.  Mirrored in bank-tex.js::appendixCitations."""
     masked = P.mask_comments(tex or "")
     return [(m.start(), m.group(1)) for m in APPENDIXREF_RE.finditer(masked)
             if m.group(1) is not None and NAME_RE.fullmatch(m.group(1))]
 
 
 def cited_names(tex):
-    """The results cited in `tex` with \\appendixref, in order of first citation, without repeats.  Mirrored in
-    bank-tex.js::citedNames."""
+    """The results `tex` cites, in order of first citation, without repeats.  Mirrored in bank-tex.js::citedNames."""
     out = []
     for _, name in citations(tex):
         if name not in out:
@@ -76,7 +71,7 @@ def cited_names(tex):
 
 
 def malformed_refs(tex):
-    """[(offset, text)] of the \\appendixref calls without a {name} argument or with something that is not a name."""
+    """[(offset, text)] of the \\appendixref calls with no {name} argument, or with one that is not a result's name."""
     masked = P.mask_comments(tex or "")
     return [(m.start(), m.group(0)) for m in APPENDIXREF_RE.finditer(masked)
             if m.group(1) is None or not NAME_RE.fullmatch(m.group(1))]
@@ -97,11 +92,10 @@ def catalogue(items):
 
 
 def check_text(tex, cat, allow_cites=True, own=None, labels=None):
-    """Errors [(offset, message)] of the shared-result rules in one block of text (a statement, a solution, a
-    bibentries block, or the inside of a result).  cat: {name: global labels} or None (names not checked).
-    allow_cites False: the block may not cite results at all.  own: the name of the result this text belongs to
-    (None for problem files, which may not set appendix: labels).  labels: the labels a reference in this block may
-    use (default: those set in the block).  Mirrored in bank-propose.js::appendixErrors."""
+    """[(offset, message)]: the shared-result rules in one block of text (a statement, a solution, a bibentries block,
+    the inside of a result).  cat: {name: global labels}, or None (names not checked); allow_cites False: the block
+    may not cite results; own: the result the text belongs to (None for a problem file, which sets no appendix:
+    label); labels: what a reference may use (default: the block's).  Mirrored in bank-propose.js::appendixErrors."""
     from .stitch import find_figures, label_refs
     out = []
     masked = P.mask_comments(tex)
@@ -111,7 +105,7 @@ def check_text(tex, cat, allow_cites=True, own=None, labels=None):
     cited = {n for _, n in cites}
     figures = find_figures(masked)
     in_figure = lambda pos: any(s <= pos < e for s, e in figures)
-    unknown = set()                                   # each unknown name is reported once, like unknown \cite keys
+    unknown = set()                                   # each reported once, like unknown \cite keys
     for pos, name in cites:
         if not allow_cites:
             out.append((pos, "only a solution may cite a result of the appendix (a problems-only PDF has no appendix)"))
@@ -157,7 +151,7 @@ def check_text(tex, cat, allow_cites=True, own=None, labels=None):
 
 # ---- files ------------------------------------------------------------------------------------------------------------
 def parse_item_file(path):
-    """A result file -> dict (never raises on bad content: problems go to it['errors'] as (line, message)).
+    """A result file -> dict.  Never raises on bad content: what is wrong goes to it['errors'] as (line, message).
     it['text'] is the inside of the appendixitem block (after the title argument), it['text_start'] its offset."""
     it = {"path": path, "file": os.path.basename(path), "errors": [], "title": "", "text": "", "text_start": 0,
           "bibtex": "", "bib_entries": [], "cites": []}
@@ -200,8 +194,8 @@ def load_items(appendix_dir=None):
 
 
 def validate_item(it, bib_keys=None, cat=None):
-    """Append validation errors to it['errors'] and return them.  bib_keys: keys of references.bib; cat: catalogue()
-    of all results (unknown names and labels are errors when given)."""
+    """Append the validation errors to it['errors'] and return them.  bib_keys: the keys of references.bib; cat:
+    catalogue() of all results (given: unknown names and labels are errors)."""
     e = it["errors"]
     text = it["body"]
 
@@ -233,19 +227,14 @@ def validate_item(it, bib_keys=None, cat=None):
         if len(it["title"].split()) > MAX_TITLE_WORDS:
             e.append((at(begin[2]), f"title has {len(it['title'].split())} words; keep it to {MAX_TITLE_WORDS} or fewer"))
     # only % comments outside the blocks
-    rest = list(masked)
-    for i in range(0, len(it["blocks"]), 2):
-        for j in range(it["blocks"][i][2], it["blocks"][i + 1][3]):
-            if rest[j] != "\n":
-                rest[j] = " "
-    for ln in sorted({at(m.start()) for m in re.finditer(r"\S+", "".join(rest))}):
+    for ln in sorted({at(pos) for pos in P.outside_blocks(masked, it["blocks"])}):
         e.append((ln, "text outside the appendixitem and bibentries blocks is ignored: move it into the block, or make it a % comment"))
     mm = APPENDIX_CMD_RE.search(masked)
     if mm:
         e.append((at(mm.start()), "\\appendix is not needed: the file is already a result of the appendix"))
     own = [k for k, _ in it["bib_entries"]]
     e.extend(P.tex_errors(text, masked, at, "result files", ("appendixitem", "bibentries"), own, it["bibtex"], bib_keys))
-    # shared-result rules, block by block: the result's text, then its bibentries block (which cites nothing)
+    # block by block: the result's text, then its bibentries block (which cites nothing)
     blocks = [(it["text_start"], it["text"], True)]
     if len(it["blocks"]) == 4:
         s, t = it["blocks"][2][3], it["blocks"][3][2]
@@ -308,9 +297,9 @@ def closure(names, cites_of):
 
 
 def appendix_order(sel, appendix):
-    """The results a stitched PDF prints, in order: first those cited by its printed solutions, in PDF order, then the
-    results those cite, appended as they are met (a queue).  sel = bodies in PDF order; appendix = name -> entry with
-    'cites'.  Names missing from `appendix` are skipped; cycles end.  Mirrored in bank-compile.js::appendixOrder."""
+    """The results a stitched PDF prints, in order: those its printed solutions cite, in PDF order, then the results
+    those cite, as they are met (a queue).  sel: bodies in PDF order; appendix: name -> entry with 'cites'.  Names
+    missing from `appendix` are skipped; cycles end.  Mirrored in bank-compile.js::appendixOrder."""
     order = []
     for b in sel:
         if b.get("solution") is not None:

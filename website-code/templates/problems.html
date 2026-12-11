@@ -32,8 +32,8 @@
   </div>
   <div id="bank-listbox" class="bank-listbox" role="listbox" aria-label="Tags" tabindex="-1" hidden></div>
 
-  <!-- the filters, a word each with its menu under it (bank-ui.js FILTERS), and what is done with the ticks.  The row is
-       there from the start and stays on screen (see .bank-tools in site.css): nothing comes later and pushes the tree down. -->
+  <!-- the filters, a word each (bank-ui.js FILTERS draws the same row), and what is done with the ticks. The row is
+       written here so that nothing comes later and pushes the tree down. -->
   <div id="bank-tools" class="bank-tools">
     <div id="bank-filters" class="bank-filters" role="group" aria-label="Filters"><span class="bank-filter"><button type="button" class="bank-filter-word" aria-expanded="false">Difficulty<span class="chev" aria-hidden="true"></span></button></span><span class="bank-filter"><button type="button" class="bank-filter-word" aria-expanded="false">Origin<span class="chev" aria-hidden="true"></span></button></span><span class="bank-filter"><button type="button" class="bank-filter-word" aria-expanded="false">Solution<span class="chev" aria-hidden="true"></span></button></span><span class="bank-filter"><button type="button" class="bank-filter-word" aria-expanded="false">Years<span class="chev" aria-hidden="true"></span></button></span><span class="bank-filter"><button type="button" class="bank-filter-word" aria-expanded="false">Methods<span class="chev" aria-hidden="true"></span></button></span>{% if bank_proposed %}<span class="bank-filter"><button type="button" class="bank-filter-word" aria-expanded="false">Proposed<span class="chev" aria-hidden="true"></span></button></span>{% endif %}<button type="button" id="bank-reset" class="btn btn-link bank-filters-clear is-idle" tabindex="-1" aria-hidden="true">Clear all</button></div>
     <div id="bank-actions" class="bank-actions">
@@ -61,9 +61,8 @@
   </section>
   <p id="bank-none-published" class="text-muted my-4" hidden>No problem has been published yet.</p>
 
-  <!-- the tree of topics on the left; on the right, tied to the topic chosen, the list of its problems (never the tree
-       again).  The tree starts folded: its root, All problems, is written here (build.py tree_top), so that nothing jumps
-       when bank-ui.js arrives and draws the same row; its + brings the topics. -->
+  <!-- the tree of topics on the left, the list of the topic chosen on the right. The tree starts folded: its root, All
+       problems, is written here (build.py tree_top) so that nothing jumps when bank-ui.js draws the same row. -->
   <section id="bank-tree" class="bank-tree" aria-label="Topics and problems"{% if not bank_topics %} hidden{% endif %}>
     <div class="bank-left">
       <button id="bank-topicline" type="button" class="bank-topicline" aria-expanded="false" aria-controls="bank-tree-topics" hidden></button>
@@ -73,7 +72,7 @@
     </div>
     <div id="bank-right" class="bank-right">
       <div id="bank-tree-panel" class="tt-panel">
-        <!-- the head of the list: what it is, then Select all and the ticks.  Two lines whatever is ticked: a tick never moves the list -->
+        <!-- the head of the list: always two lines (site.css .bank-results-head) -->
         <div id="bank-results-head" class="bank-results-head" hidden>
           <p id="bank-count" class="bank-count" role="status"></p>
           <div class="bank-head-row">

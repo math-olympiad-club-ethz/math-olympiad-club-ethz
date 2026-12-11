@@ -1,14 +1,10 @@
-// End-to-end test of the Problems page in headless Chromium (Playwright library, no test runner): the calm page on arrival
-// (the tree folded, All problems alone; the row of filters; no list); a topic chosen in the tree and its problems listed on
-// the right, the fold rule, the numbers of the tree; the search bar and the tags it suggests; the filters, a word each with
-// its menu and the numbers of its choices, and their one rule; tick problems, Create, and check that both PDFs contain the
-// expected problems in the expected order (automatic, then dragged by hand); the statement of a problem drawn under its
-// title; shareable links and the back button; no problem number anywhere; keyboard focus, ARIA, the tag counts, the
-// layout at 360 px (a phone) and in dark mode, the theme, a statement printed in the dark theme, the PDF links without a
-// built-in PDF viewer (headless Chromium, like Chrome for Android), the Content-Security-Policy, the engine prefetch, the
-// message when the page's script fails to load, and the proposed problems of the public build.
+// End-to-end test of the Problems page in headless Chromium (Playwright library, no test runner).  One long visit, in
+// numbered sections that print what they check: the page on arrival, the tree and its list, the search bar, the
+// filters, Create and both PDFs (their problems, in order), the statement under a title, links and the back button,
+// keyboard and ARIA, a phone's width, the dark theme, the Content-Security-Policy, the proposed problems of the public
+// build.  No problem number may show anywhere.
 // Needs a built site (python3 build.py --preview) and the engine bundle in site/static/busytex/.
-//   node tests/e2e/bank.mjs            exit 0 = pass
+//   node tests/e2e/bank.mjs
 //   E2E_SHOTS=<dir> node tests/e2e/bank.mjs   also saves screenshots (360 px, dark mode) into <dir>
 import { chromium } from 'playwright';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -22,15 +18,13 @@ const DOCS = resolve(new URL('../../site', import.meta.url).pathname);
 const CHECK_PDF = resolve(new URL('./check_pdf.py', import.meta.url).pathname);
 const SHOTS = process.env.E2E_SHOTS || '';
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
-// pre-flight: the test needs a preview build (python3 build.py --preview) and the engine bundle
 if (!existsSync(join(DOCS, 'static', 'busytex', 'manifest.json'))) {
   console.log('The engine bundle site/static/busytex/ is missing. Build it once with:  python3 build.py --preview');
   process.exit(2);
 }
 if (!existsSync(join(DOCS, 'problems.html'))) { console.log('site/problems.html is missing. Run:  npm run build:preview'); process.exit(2); }
-// The problems of this build, in ID order, from the index the page carries.  On main, bank/leave_out.py may have left
-// broken ones out, so the links below take their numbers from here, never fixed ones (range(i, j): the i-th to the j-th
-// problem, j - i + 1 of them).
+// The problems of this build, in ID order, from the index the page carries: the links below take their numbers from
+// here, never fixed ones (on main, bank/leave_out.py may have left broken ones out).  range(i, j): the i-th to the j-th.
 const IDS = pageData(join(DOCS, 'problems.html'), 'bank-data').index.problems.map(p => p.id);
 if (!IDS.length) { console.log('site/problems.html lists no problem: the bank is empty.'); process.exit(2); }
 const range = (i, j) => `${IDS[i]}-${IDS[j]}`;
@@ -43,7 +37,7 @@ const ROWS = '#bank-results > li:not([hidden])';          // the rows on screen 
 const TOPICS = '#bank-tree-topics > li > ul > li';         // the first level of the tree, under All problems
 const NAME = slug => `#bank-tree-topics .tt-name[data-slug="${slug}"]`;     // a topic's name in the tree ("" = All problems)
 const TG = slug => `#bank-tree-topics .tt-tg[data-for="${slug}"]`;          // its round button, which folds or unfolds it
-// The tree starts folded (All problems alone): a test that goes to a topic unfolds it first, as a visitor does
+// the tree starts folded: a test that goes to a topic unfolds it first
 const unfoldTree = async p => { if ((await p.getAttribute(TG(''), 'aria-expanded')) === 'false') await p.click(TG('')); };
 const WORD = key => `.bank-filter-word[data-filter="${key}"]`;              // a filter's word, which opens its menu
 const CROSS = key => `.bank-filter-x[data-filter="${key}"]`;                // the cross of a filter that is set
@@ -87,13 +81,11 @@ const under = (slugs, p = page) => p.evaluate(slugs => {
   const { problems, cat } = window.bank;
   return problems.filter(q => !q.proposed && q.area.some(a => slugs.some(s => a === s || (cat.ancestors.get(a) || []).includes(s)))).map(q => q.id);
 }, slugs);
-// the whole bank listed: All problems chosen in the tree (unless it is already)
 const listAll = async (p = page) => {
   await p.waitForSelector('html[data-ready]');
   if (!(await p.evaluate(() => window.bank.state.all))) await p.click(NAME(''));
   await p.waitForSelector(ROWS);
 };
-// a filter's menu, opened by its word (unless it is open already); Escape closes it
 const openMenu = async (key, p = page) => {
   if (await p.evaluate(k => window.bank.state.menu !== k, key)) await p.click(WORD(key));
   await p.waitForSelector('#bank-menu:not([hidden])');
@@ -145,9 +137,8 @@ try {
   const nProposed = await page.evaluate(() => window.bank.problems.filter(p => p.proposed).length);
   const total = nAll - nProposed;                         // what the page lists by default (a preview build: every problem)
   check(total > 0, `index has ${total} problems`);
-  // the letters of the site's own text beyond plain Latin (tags such as Vojtěch Jarník, φ σ τ) are in the basic font
-  // files: no page of the bank downloads a second one for them (tools/subset_fonts.py, fonts.css).  site.js puts fonts.css
-  // to use only after the first paint: wait for it, or its faces are not declared yet and nothing is asked for
+  // site.js puts fonts.css to use only after the first paint: wait for it, or no font is asked for yet (what the
+  // basic font files hold: tools/subset_fonts.py)
   await page.waitForFunction(() => [...document.styleSheets].some(s => (s.href || '').includes('/fonts.css')));
   const fontFiles = await page.evaluate(async () => {
     const own = [...window.bank.cat.byType.area.values(), ...window.bank.cat.byType.origin.values()].map(t => t.name).join(' ');
@@ -249,7 +240,6 @@ try {
   });
   check(cols.inside && cols.beside && cols.sticky === 'sticky' && cols.scroll === 'auto' && cols.capped && cols.scrolls,
     'the list is on the right of the tree, its head above it; on a computer its column stays in sight, and the list scrolls in a box of its own');
-  // the line the list hangs on: the right edge of the tree's column, in the colour of the topic chosen (site.css .bank-left)
   const lineAll = await page.evaluate(() => {
     const left = document.querySelector('#bank-tree .bank-left'), cs = getComputedStyle(left);
     return { topic: left.getAttribute('data-topic'), line: cs.borderRightColor, width: parseFloat(cs.borderRightWidth),
@@ -280,7 +270,7 @@ try {
     await t.goto(`${base}/problems.html`);
     await t.waitForSelector('html[data-ready]');
     await unfoldTree(t);
-    // each first-level topic in its own colour (bank/colours.py, through the tags the page carries), in both themes; none grey
+    // the colours: bank/colours.py, through the tags the page carries
     for (const theme of ['light', 'dark']) {
       const paint = await t.evaluate(theme => {
         const was = document.documentElement.dataset.theme;
@@ -403,7 +393,6 @@ try {
         `folding the whole tree away with ${deep.name} chosen hands the choice to All problems: the whole bank listed, the address says a=*`);
       await page.click(TG(''));
     } else check(true, 'no topic two levels down has problems (the fold rule not tested)');
-    // + then − at once, and a click into a branch that is folding away (found by a tester, 2026-11-22)
     const quick = await page.evaluate(async r => {
       const tg = document.querySelector(`#bank-tree-topics .tt-tg[data-for="${r}"]`), seen = [];
       tg.click(); await new Promise(f => setTimeout(f, 60)); tg.click();
@@ -544,7 +533,6 @@ try {
       `a sub-topic picked ("${sub.name}"): it is chosen in the tree, and the topics that hold it unfold, so that it can be seen`);
     await page.click(NAME(sub.slug));
   } else check(true, 'no sub-topic under a folded topic (the tree unfolding to a pick not tested)');
-  // a word found in no title but naming a tag (e.g. an origin): Enter takes the tag, not an empty list
   const tagWord = await page.evaluate(() => {
     const { S, problems, cat } = window.bank;
     const counts = S.tagCounts(problems, cat);
@@ -634,7 +622,6 @@ try {
   });
   check(aria.tabindex === '-1' && aria.ariaExpanded === 0 && aria.nested === 0 && aria.combo,
     'the bar is a combobox that controls the list; the list is not a Tab stop, and its options carry no aria-expanded and no control inside');
-  // the option the arrows reach is the one a screen reader is told is selected, and only that one
   const selected = () => page.evaluate(() => ({ on: [...document.querySelectorAll('#bank-listbox [role=option][aria-selected="true"]')].map(o => o.id),
     n: document.querySelectorAll('#bank-listbox [role=option]').length, active: document.getElementById('bank-search').getAttribute('aria-activedescendant') }));
   await page.fill('#bank-search', 'alge');
@@ -703,7 +690,6 @@ try {
   check(w.text === `${diffs[0].name}, ${diffs[1].name}` && (await view()).n === nEasyMedium && nEasyMedium > nEasy,
     `two difficulties: problems that are either ("${w.text}", ${nEasyMedium} problems)`);
   await closeMenu();
-  // the numbers are what each choice would leave given everything else chosen: a topic and an origin too
   await page.click(NAME(withProblems[0]));
   await openMenu('origin');
   const firstOrigin = await page.locator('#bank-menu .bank-option[data-opt]').first().getAttribute('data-opt');
@@ -1030,7 +1016,7 @@ try {
     check(same(texIds(r.tex), autoIds), `${v} PDF lists the problems in the automatic order`);
   }
   check((await page.locator('#bank-out-problems a', { hasText: 'Download .tex' }).count()) === 1, 'Download .tex offered');
-  // methods shown on screen are not printed: "Also in the PDFs" decides (a teacher searches by method, the sheet keeps it quiet)
+  // methods shown on screen are not printed: "Also in the PDFs" decides
   const nWithMethods = await page.evaluate(ids => ids.filter(i => window.bank.byId.get(i).methods.length).length, autoIds);
   const createAgain = async () => {
     await page.evaluate(() => { document.getElementById('bank-announce').textContent = ''; });
@@ -1050,7 +1036,6 @@ try {
   await page.uncheck('#bank-show-methods');
   await closeMenu();
 
-  // a PDF's cross: the solutions alone go back to their offer; the problem set goes with its solutions
   await askSolutions();
   check(await page.locator('#bank-out-problems .bank-out-x').isVisible() && await page.locator('#bank-out-solutions .bank-out-x').isVisible()
     && (await page.textContent('#bank-out-problems .card-header')) === 'Problem set', 'each PDF has a cross after its name');
@@ -1065,8 +1050,7 @@ try {
 
   console.log('5b. the statement of one problem, drawn under its title');
   {
-    // a phone on a first visit: the statement as the build typeset it, with neither the LaTeX engine (some 16 MB) nor the
-    // problem texts, at the size of the page's own text (within 5 %: the nearest of the build's measures, drawn to fill)
+    // a phone on a first visit: neither the LaTeX engine (some 16 MB) nor the problem texts are fetched
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
     const t = await ctx.newPage();
     watch(t);
@@ -1094,7 +1078,6 @@ try {
     await ctx.close();
   }
   {
-    // the build's previews out of reach: the page typesets the statement itself, as before
     const ctx = await browser.newContext();
     const t = await ctx.newPage();
     watch(t);
@@ -1246,7 +1229,6 @@ try {
       check(g.n === 1 && g.text === 'Source: ' + d.plain.source && g.href === null, `a source that is nowhere online is named without a link ("${d.plain.source.slice(0, 60)}")`);
     }
     if (d.unknown) check((await open(d.unknown.id)).n === 0, 'a problem of unknown origin says nothing under its statement');
-    // the same in a PDF, made by the engine: every citation printed (their accents, quotation marks, dashes), each source a link
     const ids = [...new Set([d.event.id, ...d.cited.map(x => x.id), ...(d.plain ? [d.plain.id] : [])])];
     await t.goto(`${base}/problems.html?sel=${ids.join(',')}`);
     await t.waitForSelector('#bank-results-head:not([hidden])');

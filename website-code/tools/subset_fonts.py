@@ -5,22 +5,20 @@
     python3 -m venv /tmp/ft && /tmp/ft/bin/pip install fonttools brotli
     /tmp/ft/bin/python tools/subset_fonts.py package/fonts site/static/fonts
 
-The site's text is set in CMU Serif and its labels in CMU Typewriter Text, the face LaTeX's \\texttt uses (the problem
-PDFs use Latin Modern, the same design). The full files are about 200 KB each. Each weight is cut in two: the basic
-Latin characters every page uses, with the few others the site's own text shows (the ě ă ț of competitions, the φ σ τ of
-a topic), and the rest (Latin Extended-A, accents, Greek), which a browser downloads only for a page that shows one of
-them, such as a proposal typed on the Propose page. fonts.css gives both files the same family with their
-unicode-range, so the ranges below and the ones in fonts.css must stay the same (tests/python checks it). build.py says
-when a tag or a title brings a character outside the basic files: add it to them here, then cut the fonts again. The
-fonts have no glyph for symbols such as ≡ ≠ ✓ or emoji: the browser draws those in a fallback font, so the site avoids
-them.
+The site's text is in CMU Serif and its labels in CMU Typewriter Text, the design of the problem PDFs (Latin Modern).
+The full files are about 200 KB each, so each weight is cut in two files of one family: the basic one every page loads
+(RANGES[""]: basic Latin and the few other letters of the site's own text) and "-ext" (Latin Extended-A, accents,
+Greek), which a browser downloads only for a page that shows one of its characters. RANGES and the unicode-ranges of
+fonts.css must stay the same (tests/python checks it). build.py warns when a tag or a title brings a character outside
+the basic files: add it to RANGES[""] and to fonts.css, then cut the fonts again. The fonts have no glyph for symbols
+such as ≡ ≠ ✓ or emoji (the browser draws those in a fallback font), so the site avoids them.
 
-The SIL Open Font License reserves the name "Computer Modern Unicode" for unmodified fonts, and a subset is a modified
-font: the subsets are renamed "MOC Serif" and "MOC Typewriter". The copyright (name 0) and licence records (13, 14) are kept, and OFL.txt
-ships next to the fonts.
+The SIL Open Font License reserves the name "Computer Modern Unicode" for unmodified fonts, and a subset is modified:
+hence the names "MOC Serif" and "MOC Typewriter". The copyright (name 0) and licence records (13, 14) are kept, and
+OFL.txt ships next to the fonts.
 
-GitHub Pages caches the fonts for 10 minutes and their URLs carry no version: raise VERSION, in the file names, with
-every change.
+GitHub Pages caches the fonts for 10 minutes and their URLs carry no version: with every change raise VERSION, which is
+in the file names (here and in fonts.css).
 """
 import sys
 from pathlib import Path

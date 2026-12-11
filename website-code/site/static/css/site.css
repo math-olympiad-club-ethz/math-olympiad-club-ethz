@@ -1,16 +1,10 @@
-/* site.css: the whole look of the website, no framework. Set like a paper on squared paper: Computer Modern Serif (the
-   design of the problem PDFs) for the text, Computer Modern Typewriter (LaTeX's \texttt) for labels, tags and buttons,
-   one amber accent, a fine line down the left with a dot per section, rules instead of boxes, and the header's words in
-   capsules of glass. The light/dark switch is <html data-theme> (site.js).
-   The scripts build some of the markup with these class names: bank-ui.js, bank-propose-ui.js, tips.js, and site.js
-   (theme-switching, is-zoomed, is-zooming, is-laid, zoom-room). */
+/* site.css: the whole look of the website, no framework. The theme is <html data-theme> (site.js). The scripts of
+   static/js/ build some of the markup with these class names, and set some: search them before renaming a class. */
 
-/* The two web fonts are in fonts.css (put to use by site.js once the page has been painted); until they arrive, and for
-   the few characters they lack, the local fallbacks below, scaled to take the same room. */
-/* The serif's fallbacks, made like the typewriter's below: size-adjust = the mean advance of CMU Serif over English text (.4374 em, bold .5049) / that of
-   the local font (Georgia .4343, bold .5062; Times New Roman and Liberation Serif .3954, bold .4206; Noto Serif, Android's
-   serif, .4699, bold .4993); the overrides are CMU Serif's ascent and descent (regular .935 / .25, bold .937 / .308)
-   divided by size-adjust. */
+/* The two web fonts are in fonts.css; until they arrive, and for the few characters they lack, local fallbacks scaled
+   to take the same room. size-adjust = the web font's mean advance / the local font's (CMU Serif over English text:
+   .4374 em, bold .5049; the typewriter: .525 em); the overrides = the web font's ascent and descent (serif .935 / .25,
+   bold .937 / .308; typewriter .827 / .233) / size-adjust. */
 @font-face { font-family: "MOC Georgia"; src: local("Georgia"); font-weight: 400;
   size-adjust: 100.73%; ascent-override: 92.82%; descent-override: 24.82%; line-gap-override: 0%; }
 @font-face { font-family: "MOC Georgia"; src: local("Georgia Bold"), local("Georgia-Bold"); font-weight: 700;
@@ -23,11 +17,6 @@
   size-adjust: 92.72%; ascent-override: 100.84%; descent-override: 26.96%; line-gap-override: 0%; }
 @font-face { font-family: "MOC Noto"; src: local("Noto Serif Bold"), local("NotoSerif-Bold"); font-weight: 700;
   size-adjust: 100.77%; ascent-override: 92.98%; descent-override: 30.56%; line-gap-override: 0%; }
-/* Until the font has arrived (and for the few characters it lacks), a monospace font of the system, scaled to its
-   width: the text takes the same room before and after the swap, so nothing moves. size-adjust = 0.525 em (the
-   advance of Computer Modern Typewriter) / the advance of the local font; the overrides are CMU's ascent and descent
-   (.827 / .233; the typewriter is never bold) divided by size-adjust. Menlo and DejaVu Sans Mono: 0.602 em; Consolas:
-   0.550 em; Courier New, Liberation Mono, Roboto Mono, Noto Sans Mono, Droid Sans Mono: 0.600 em. */
 @font-face { font-family: "MOC Menlo"; src: local("Menlo"), local("Menlo-Regular"), local("DejaVu Sans Mono"), local("DejaVuSansMono"); font-weight: 400;
   size-adjust: 87.2%; ascent-override: 94.84%; descent-override: 26.72%; line-gap-override: 0%; }
 @font-face { font-family: "MOC Consolas"; src: local("Consolas"); font-weight: 400;
@@ -38,11 +27,11 @@
 /* ===================== tokens ===================== */
 /* Contrast on --bg: ink 14.0:1 (dark 14.7), ink-dim 6.4 (7.1), accent-text 5.0 (14.0), danger 6.0 (8.6), ok 5.6 (10.9).
    --accent is only for large text, dots and lines (4.5:1 in light mode); --ink-faint, --edge, --chip-line and
-   --accent-dim are for lines only, never for text. */
+   --accent-dim are for lines, never for text. */
 :root {
   color-scheme: light;
   --bg: #f4f1e8;
-  --surface: #fbf9f3;                   /* the paper of a bubble */
+  --surface: #fbf9f3;
   --ink: #26221c;
   --ink-dim: #5c5749;
   --ink-faint: #969077;
@@ -54,7 +43,7 @@
   --chip-line: rgba(42, 38, 32, .28);
   --wash: rgba(42, 38, 32, .045);
   --wash-strong: rgba(42, 38, 32, .08);
-  --glass: rgba(244, 241, 232, .35);            /* one glass for the seal and the buttons: clear enough that the line shows through the seal */
+  --glass: rgba(244, 241, 232, .35);            /* clear enough that the line shows through the seal */
   --glass-fx: blur(.8px);                       /* no saturate: it would shift the glass off the colour of the page */
   --glass-rim: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 0 0 1px rgba(42, 38, 32, .08), 0 2px 10px -2px rgba(0, 0, 0, .1);
   --danger: #a3361d;
@@ -76,14 +65,14 @@
   /* the line falls from the middle of the seal; the text starts one --logo and one --gap after the frame's edge */
   --pad: 40px;
   --logo: 40px;                         /* the margin's unit, and the height of the header's capsules */
-  --seal: 56px;                         /* the club's seal in the header, centred on the line */
+  --seal: 56px;                         /* the header's seal, centred on the line */
   --gap: 12px;
   --off: calc(var(--logo) / 2 + var(--gap));
   --dot: 5px;
   --frame: 1120px;
   --head-top: 4px;
   --head-h: calc(var(--head-top) * 2 + var(--seal));   /* what stays stuck at the top */
-  --bar-h: 0px; --status-h: 0px;        /* the Problems page's bar and status under it: their real heights, from bank-ui.js */
+  --bar-h: 0px; --status-h: 0px;        /* the Problems page's bar and its status: their heights, set by bank-ui.js */
   --grid-cell: 2rem;
 }
 [data-theme="dark"] {
@@ -130,16 +119,14 @@ body {
   font-family: var(--serif); font-size: var(--fs); line-height: var(--lh); font-weight: 400;
   font-kerning: normal; font-variant-ligatures: common-ligatures; font-synthesis: none;
 }
-/* the typewriter: whatever is a label rather than a sentence (always at weight 400: a page then never downloads its bold) */
+/* the typewriter: whatever is a label rather than a sentence. Always at weight 400: the site has no bold of it */
 .site-head, .site-foot, .chat, .fold > summary, .riddle-months, .btn, .form-label, .form-check-label, .team dt, .officers dt, .pp-add, .pp-saved, .pp-details > summary, .pp-choice, .tt-add-btn, .pp-help-h,
 .bank-searchbox, .bank-tools, .bank-status, .bank-listbox, .bank-results-head, .bank-empty, .bank-topicline, .bank-chip, .bank-marker, .bank-review, .bank-order-pos, code, pre, .pp-tex {
   font-family: var(--mono); letter-spacing: .012em; font-variant-ligatures: none;
 }
-/* The squared paper: it stays still and the page moves over it, when scrolling and when zooming. A small tile of one
-   square (static/images/grid-*.svg: a file, the Content-Security-Policy refuses data: images), drawn once; two tiled
-   gradients made Firefox drop frames under every animation, scroll and pinch (measured), for the same look. Under the
-   page, which has a layer of its own (.page): Safari then draws less again on a large screen. It reaches below the
-   window, for a phone's toolbar that slides away. */
+/* The squared paper: fixed, under .page (a layer of its own: Safari then draws less again). A tile of one square, as a
+   file (the Content-Security-Policy refuses data: images); two tiled gradients made Firefox drop frames under every
+   animation, scroll and pinch (measured). It reaches below the window, for a phone's toolbar that slides away. */
 body::before {
   content: ""; position: fixed; inset: 0 0 -8rem; z-index: 0; pointer-events: none;
   background-image: url("../images/grid-light.svg");
@@ -160,8 +147,8 @@ a[target="_blank"]:not(.btn, .chat)::after { content: "\2197"; content: "\2197" 
 
 h1, h2, .h5 { font-weight: 700; color: var(--ink); text-wrap: balance; }
 h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 400; letter-spacing: -.015em; --node-lh: var(--lh-h1); }
-h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); --node-lh: var(--lh-h2); }
-.h5 { font-size: var(--fs-h3); line-height: var(--lh-h3); --node-lh: var(--lh-h3); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+.h5 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
 .nb { white-space: nowrap; }
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }     /* for a screen reader only */
 
@@ -177,14 +164,12 @@ code { font-size: .86em; color: var(--accent-text); overflow-wrap: anywhere; }
 .col { margin-left: calc(var(--logo) + var(--gap)); min-width: 0; }
 main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-bottom: calc(var(--u) * 7); }
 @media (max-width: 40rem) { main { padding-top: calc(var(--head-h) + var(--u) * 4); padding-bottom: calc(var(--u) * 5); } }
-/* a pinch on a trackpad magnifies .page and leaves the header alone (site.js). A transform does it; so that it stays
-   sharp, in Safari a magnified page is also laid out bigger, at the whole number at or above the zoom (.is-laid, with a
-   zoom and a width in px set by site.js), and the transform brings that to the size asked for. Laid out bigger, the page leaves the flow: the room to scroll in is
-   then the room of what is shown. The page scrolls both ways, and what sticks stops sticking: position: sticky does not
-   count a parent's transform. */
+/* A pinch on a trackpad magnifies .page by a transform and leaves the header alone (site.js). To stay sharp in Safari,
+   a magnified page is also laid out bigger (.is-laid, with a zoom and a width in px set by site.js) and leaves the
+   flow. What sticks stops sticking: position: sticky does not count a parent's transform. */
 .page { position: relative; z-index: 1; flex: 1 0 auto; display: flex; flex-direction: column; transform-origin: 0 0; }
 .page.is-zooming { will-change: transform; }
-.page.is-laid { position: absolute; top: 0; left: 0; min-height: 100vh; }     /* 100vh is a length of the page, so magnified too: the footer of a short page stays in proportion */
+.page.is-laid { position: absolute; top: 0; left: 0; min-height: 100vh; }     /* 100vh is magnified with the page: a short page's footer stays in proportion */
 .zoom-room { position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none; }   /* its size: see site.js */
 .is-zoomed body { overflow-x: visible; }
 .is-zoomed :is(.bank-tools, .bank-actions, .bank-status, .bank-right, .bank-results-head, .pp-sheet-col) { position: static; }
@@ -203,8 +188,7 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 }
 .node.lit::before { background: var(--accent); }
 
-/* The header is always on screen, outside the page. The bar itself is clear, and each of its words sits in its own capsule
-   of glass, which blurs only what passes under that word; between the capsules, a click reaches the page. */
+/* The header: fixed, outside .page. Between its capsules of glass, a click reaches the page. */
 .site-head { position: fixed; top: 0; left: 0; right: 0; z-index: 30; pointer-events: none; transform-origin: 0 0; }   /* the origin: for a pinch on a touch screen, see site.js */
 .site-head .frame {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 6px;
@@ -216,12 +200,11 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root, [data-theme="dark"] { --glass: var(--bg); } }
 @media (prefers-reduced-transparency: reduce) { :root, [data-theme="dark"] { --glass: var(--bg); --glass-fx: none; } }
-.brand {     /* the seal alone, on a disc of the same glass, on the line; the link's name is in its aria-label */
+.brand {     /* the seal, on the line; the link's name is its aria-label */
   display: inline-flex; align-items: center; justify-content: center; width: var(--seal); height: var(--seal);
   margin-left: calc((var(--logo) - var(--seal)) / 2);
 }
-/* the seal is a CSS background, so a visitor downloads only the current theme's file: the club's drawing in lines (images/seal-light.svg,
-   and seal-dark.svg with a white sigma and white letters), cropped tight and sharp at any zoom; a redrawn seal keeps the names, so give
+/* a CSS background, so a visitor downloads only the current theme's file. A redrawn seal keeps the file names: give
    them a ?v= then, here, in base.html's preloads and in site.js */
 .club-logo { flex: none; width: calc(var(--seal) - 4px); height: calc(var(--seal) - 4px); background: url("../images/seal-light.svg") center / contain no-repeat; }
 [data-theme="dark"] .club-logo { background-image: url("../images/seal-dark.svg"); }
@@ -232,9 +215,9 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
   color: var(--ink); text-decoration-color: transparent;
 }
 .site-nav a[aria-current="page"] { text-decoration-color: var(--accent); }
-.brand[aria-current="page"] { box-shadow: var(--glass-rim), 0 0 0 1.5px var(--accent); }     /* the home page: its seal is marked as Problems is on its page */
+.brand[aria-current="page"] { box-shadow: var(--glass-rim), 0 0 0 1.5px var(--accent); }
 @media (hover: hover) { .site-nav a:hover { text-decoration-color: var(--accent); } }
-.site-nav .nav-cta { box-shadow: var(--glass-rim), inset 0 0 0 1px var(--chip-line); }   /* the way to the bank, from anywhere */
+.site-nav .nav-cta { box-shadow: var(--glass-rim), inset 0 0 0 1px var(--chip-line); }
 /* the capsules are drawn smaller than the 44 px that a finger gets */
 .site-nav a::after { content: ""; position: absolute; inset: calc((var(--logo) - 44px) / 2) 0; }
 .theme::after { content: ""; position: absolute; inset: calc((var(--logo) - 44px) / 2); }
@@ -245,11 +228,11 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 @media (hover: hover) { .theme:hover { color: var(--accent-text); } }
 .theme .disc { position: relative; flex: none; width: 13px; height: 13px; border: 1px solid currentColor; border-radius: 50%; overflow: hidden; }
 .theme .disc::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; right: 0; background: currentColor; }
-/* the button shows its disc alone; its name, for a screen reader, says what a click does: "dark" on the light page */
+/* the button's name, for a screen reader, says what a click does: "Dark" on the light page */
 .theme-label-light, .theme-label-dark { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .theme-label-dark, [data-theme="dark"] .theme-label-light { display: none; }
 [data-theme="dark"] .theme-label-dark { display: inline; }
-/* narrow: one row still, always on screen, with no menu to open: the words share one capsule */
+/* narrow: still one row, with no menu to open: the words share one capsule */
 @media (max-width: 30rem) {
   .site-head .frame { column-gap: 4px; }
   .site-nav ul {
@@ -281,22 +264,19 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 /* ===================== home page ===================== */
 .sec + .sec { margin-top: calc(var(--u) * 6); }
 .prose { max-width: 33em; margin-top: calc(var(--u) * 3); }
-/* No text-wrap: pretty on the site: Safari lays a pinched page out again (site.js) and drops it there, so the lines changed under the fingers. */
+/* No text-wrap: pretty: Safari drops it when it lays a pinched page out again (site.js), so the lines changed under the fingers. */
 .prose p + p { margin-top: var(--u); }
 .prose a { white-space: nowrap; }
 .ruled > .prose { margin-top: 0; }
-/* the weekly sessions in a line (on a phone, in two or three), then what we are, across the page */
 .sessions { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2.5ch; margin-bottom: calc(var(--u) * 2); }
-.sessions strong::after { content: ""; display: inline-block; width: 1px; height: 1em; margin-left: 2.5ch; vertical-align: -.15em; background: var(--accent); }   /* a stroke after the title */
+.sessions strong::after { content: ""; display: inline-block; width: 1px; height: 1em; margin-left: 2.5ch; vertical-align: -.15em; background: var(--accent); }
 .sessions .when { color: var(--ink-dim); }
-@media (max-width: 56rem) { .sessions strong { flex-basis: 100%; } .sessions strong::after { content: none; } }     /* less room: the title on a line of its own */
+@media (max-width: 56rem) { .sessions strong { flex-basis: 100%; } .sessions strong::after { content: none; } }
 .about .prose { max-width: none; }
-.more { margin-top: 4px; }                                  /* the rest of what we are, one click away */
+.more { margin-top: 4px; }                                  /* "More about us" */
 .more > p { margin-top: var(--u); }
-.teams { margin-top: calc(var(--u) * -1); }                 /* the teams, one click away under the four posts */
+.teams { margin-top: calc(var(--u) * -1); }
 .teams[open] > summary { margin-bottom: calc(var(--u) * 2); }
-/* the club's name, our goals and the way to the group chat (a capsule of the header's glass), and the seal on their
-   right (under them when there is no room); what we are comes after, in a section of its own */
 .hero { display: grid; grid-template-columns: minmax(0, 33em) minmax(20rem, 1fr); column-gap: 32px; align-items: center; }
 .goals { margin-top: calc(var(--u) * 3); }
 .chat {
@@ -305,34 +285,28 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 }
 @media (hover: hover) { .chat:hover { color: var(--ink); text-decoration-color: var(--accent); } }
 .chat-logo { flex: none; width: 18px; height: 18px; }
-.chat::after { content: ""; position: absolute; inset: calc((var(--logo) - 44px) / 2) 0; }   /* drawn smaller than the 44 px that a finger gets, as in the header */
-/* The club's seal, its lines alone (redrawn from association-documents/logo/: a regular hexagon and what the seal builds
-   on it), and our sponsor in the place of its sigma: the logo in front, whole, and no line of the seal on it. The lines
-   are all in one box, and that box is seen through a sheet with a hole (images/seal-hole.svg): what comes under the hole
-   is not drawn, whether it stays or moves. The hole is the logo itself, a little larger, so a line goes on until it
-   nearly touches a letter: the round mark as a whole disc, each letter by its outline, all of it 12 px of the logo's
-   1238 larger (the stroke of 24 in that file, which also says where the logo sits in the seal: change the two together
-   with the logo's place below). The logo is drawn in lines too (templates/sponsor-logo.svg), in its own black, white
-   on the dark page. */
+.chat::after { content: ""; position: absolute; inset: calc((var(--logo) - 44px) / 2) 0; }   /* a finger gets 44 px, as in the header */
+/* The home page's seal: the club's seal in lines (templates/index.html) and, in the place of its sigma, our sponsor's
+   logo (templates/sponsor-logo.svg), whole, in front, with no line on it: the lines' box is masked by
+   images/seal-hole.svg, the logo's own shape made 12 px of its 1238 larger (that file's stroke of 24). That file also
+   says where the logo sits in the seal: change it together with .sponsor-logo below. */
 .seal { margin: 0; justify-self: center; width: min(100%, 23rem); }
 .seal-art { position: relative; aspect-ratio: 1; }
 .seal-lines { position: absolute; inset: 0; -webkit-mask: url("../images/seal-hole.svg") center / 100% 100% no-repeat; mask: url("../images/seal-hole.svg") center / 100% 100% no-repeat; }
 .seal-lines svg { position: absolute; display: block; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 1.8; }
 .seal-still { top: 0; left: 0; width: 100%; height: 100%; }
-/* What turns: each in a square around its centre, as far as it reaches when it turns (388, 184 and 156 units of the
-   seal's 644) and no further: a picture that turns takes the room of its corners, and a picture as large as the seal
-   made the page of a phone wider than its screen. */
+/* What turns: each in a square around its centre, just as large as its turn (388, 184 and 156 of the seal's 644
+   units): a picture that turns takes the room of its corners, and one as large as the seal made a phone's page wider
+   than its screen. */
 .seal-orbit { left: 19.876%; top: 19.876%; width: 60.248%; height: 60.248%; }
 .seal-tri { left: 12.854%; top: 38.043%; width: 28.571%; height: 28.571%; }
 .seal-sq { left: 58.376%; top: 43.478%; width: 24.224%; height: 24.224%; }
 .sponsor-logo { position: absolute; left: 27.5%; top: 50%; width: 45%; height: auto; transform: translateY(-50%); fill: #231f20; }
 [data-theme="dark"] .sponsor-logo { fill: #fff; }
-/* "Exclusive sponsor", inside the circle along its bottom as on a seal, in the typewriter of the captions: 25 of the
-   seal's 644 units, 14 px when it is 368 px across. It comes once the lines are drawn. */
+/* "Exclusive sponsor": 25 of the seal's 644 units, 14 px when it is 368 px across; it comes once the lines are drawn */
 .seal-word { fill: var(--ink-dim); stroke: none; font-family: var(--mono); font-size: 25px; letter-spacing: .05em; animation: seal-word .8s ease 2.2s both; }
 @keyframes seal-word { from { opacity: 0; } }
-/* drawn once on arrival, as with a compass and a ruler: the circle, the hexagon, its frame, the lines inside, the small
-   circles, then the triangle and the square (each line is one unit long: pathLength) */
+/* drawn line by line on arrival, in the order of the delays below (each line is one unit long: pathLength) */
 .seal-art [pathLength] { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: seal-draw 1s cubic-bezier(.45, 0, .25, 1) forwards; }
 .seal .seal-ring > * { animation-duration: 1.6s; }
 .seal .seal-hex > * { animation-delay: .35s; animation-duration: 1.3s; }
@@ -343,15 +317,10 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 .seal .seal-orbit > * { animation-delay: 1.5s; }
 .seal .seal-tri > *, .seal .seal-sq > * { animation-delay: 1.75s; }
 @keyframes seal-draw { to { stroke-dashoffset: 0; } }
-/* And it moves, slowly, for as long as the page is open: the hexagon and its lines stay, the two small circles go round it
-   (a turn in two minutes), and the triangle and the square turn on themselves, one against the other. The speeds go
-   together: every 20 s the circles are on two corners of the hexagon with the triangle and the square as the seal has
-   them, and every minute the seal is whole again. They are already under way when the page arrives (the delay below
-   zero): each is drawn while it moves, so nothing is seen to start, and they come to their places in the seal at 2.75 s,
-   as its last line is drawn.
-   One animation for each picture, of its transform alone: the browser's compositor turns the picture, nothing is drawn or
-   computed again (measured in Chrome: with a second animation on the same element, one to set off gently and one to go
-   on, the styles were computed again at every frame). */
+/* Then it moves for as long as the page is open. The speeds go together: every minute the seal is whole again; the
+   delay below zero brings each picture to its place in the seal at 2.75 s, as the last line is drawn. One animation
+   per picture, of its transform alone, so that the compositor turns it: with a second animation on the same element,
+   Chrome computed the styles again at every frame (measured). */
 .seal-orbit, .seal-tri, .seal-sq { animation: seal-turn 120s linear -57.25s infinite; }
 .seal-tri { animation-duration: 60s; animation-direction: reverse; }
 .seal-sq { animation-duration: 80s; }
@@ -361,17 +330,15 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
   .seal-word { animation: none; }
   .seal-orbit, .seal-tri, .seal-sq { animation: none; }
 }
-/* Leaving the home page, its seal folds into the small one of the header; a click on that one unfolds it again (site.js
-   says when: between the home page and another, the seal on screen, by a link). So the way home is seen once, and needs
-   no word. Only the seal moves: the rest of the page changes at once, as before (the page itself is not pictured,
-   .vt-seal). Coming home that way, the seal arrives whole, not drawn again (.seal-whole). Where a browser cannot do it,
-   or a visitor asked for less motion, pages change as they always have. */
+/* Leaving the home page, its seal folds into the header's; a click on that one unfolds it again. site.js says when and
+   sets the classes: .vt-seal (the page itself is not pictured: only the seal moves), .vt-hero on the home page and
+   .vt-brand on the other (the seal that takes part), .seal-whole (coming home, the seal arrives whole, not drawn again). */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 .vt-seal { view-transition-name: none; }
 .vt-hero .seal-lines, .vt-brand .brand { view-transition-name: home-seal; }
 ::view-transition-group(home-seal) { animation-duration: .6s; animation-timing-function: cubic-bezier(.3, .7, .1, 1); }
 ::view-transition-old(home-seal), ::view-transition-new(home-seal) { animation-duration: .6s; animation-timing-function: linear; }
-/* the small seal is a picture of 40 px, blurred once enlarged: folding, it comes only at the end, where it is small;
+/* the small seal is pictured small, so blurred once enlarged: folding, it comes only at the end, where it is small;
    unfolding, it goes at once, and the lines come */
 .vt-brand::view-transition-old(home-seal) { animation-name: vt-seal-late-out; }
 .vt-brand::view-transition-new(home-seal) { animation-name: vt-seal-late-in; }
@@ -381,8 +348,8 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 @keyframes vt-seal-late-in { from, 50% { opacity: 0; } }
 @keyframes vt-seal-soon-out { 35%, to { opacity: 0; } }
 @keyframes vt-seal-soon-in { from { opacity: 0; } 35% { opacity: 1; } }
-/* (not [pathLength] here: set after the page is styled, a class above an attribute with a capital letter restyled nothing
-   in Chrome, and the lines went on drawing) */
+/* not [pathLength] here: a class set after the page is styled, above an attribute with a capital letter, restyled
+   nothing in Chrome, and the lines went on drawing */
 .seal-whole .seal-lines svg * { animation: none; stroke-dashoffset: 0; }
 @media (max-width: 56rem) {
   .hero { grid-template-columns: minmax(0, 33em); }
@@ -398,7 +365,7 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 }
 .sec-title { margin-bottom: calc(var(--u) * 1.5); }
 
-/* an item opens with a short amber tick; alone in a section (the riddle of the day), the tick is on the section's rule */
+/* an item opens with a short amber tick; .lone: alone in its section, the tick is on the section's rule */
 .lone { padding-top: 0; }
 .item { position: relative; padding-top: calc(var(--u) * 2); }
 .item::before, .team > div::before, .officers > div::before { content: ""; position: absolute; top: 0; left: 0; width: 2rem; border-top: 1px solid var(--accent); }
@@ -407,20 +374,19 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 .dash { list-style: none; }
 .dash li { position: relative; padding-left: 1.1em; text-wrap: balance; }
 .dash li + li { margin-top: calc(var(--u) / 2); }
-.dash li::before { content: ""; position: absolute; left: 0; top: .62em; width: .4em; height: .4em; background: var(--accent); }
-/* The committee. First the posts that one person holds, in large: who leads is seen at once, on every screen. */
+.dash li::before, .riddles > li::before { content: ""; position: absolute; left: 0; top: .62em; width: .4em; height: .4em; background: var(--accent); }
+/* The committee: first the posts that one person holds, in large, on every screen. */
 .officers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 2) 32px; margin-bottom: calc(var(--u) * 3); }
 .officers dd { font-size: var(--fs-h3); line-height: var(--lh-h3); color: var(--ink); }
 @media (max-width: 56rem) { .officers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 40rem) { .officers { grid-template-columns: minmax(0, 1fr); } }     /* a phone: one under the other, each name on its line */
-/* Then the teams. Where there is room, a figure as on an olympiad sheet (index.html says how it is built): its sizes are in the
-   units of the drawing, which is shown between 1 and 1.15 times its size: 15.5 to 18 px for a name, 12.5 to 14 for a post. Under 56 rem the
-   names would not fit around the circles: the list alone, set like the author block of a paper. Wide, the list is still
-   there for a screen reader, out of sight. */
+@media (max-width: 40rem) { .officers { grid-template-columns: minmax(0, 1fr); } }
+/* Then the teams. From 56 rem, a figure (index.html says how it is built), the list out of sight for a screen reader;
+   under it the names would not fit around the circles: the list alone. The figure is shown at 1 to 1.15 times its own
+   units: 15.5 to 18 px for a name, 12.5 to 14 for a post. */
 .team-fig { display: none; }
 .team-ring, .team-poly { fill: none; stroke: var(--accent); stroke-width: 1; }
 .team-poly { stroke: var(--accent-dim); }
-.team-shade { fill: var(--accent); fill-opacity: .1; }          /* a team of three corners of the hexagon: its triangle, shaded */
+.team-shade { fill: var(--accent); fill-opacity: .1; }          /* the Reviewers' triangle */
 .team-dot { fill: var(--accent); }
 .team-name { font-size: 15.5px; fill: var(--ink); }
 .team-post { font-family: var(--mono); font-size: 12.5px; letter-spacing: .012em; fill: var(--ink-dim); }
@@ -435,17 +401,16 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 }
 @media (max-width: 40rem) { .team { grid-template-columns: minmax(0, 1fr); } }
 
-/* Miscellaneous: the riddle of the day on the home page (riddle.js fills it in) and, on riddles.html, all of them, month
-   by month, each after the square of a list. A figure is plain shapes in the colour of the text (bank/riddles.py lets nothing else in);
-   what the calendar shaded is .shade, and .shade2 where it used a second colour. The answer waits behind its line. */
+/* Miscellaneous: the riddle of the day on the home page (riddle.js fills it in) and all of them on riddles.html. A
+   figure is plain shapes with no style of its own (bank/riddles.py lets nothing else in): it takes the text's colour,
+   and what the calendar shaded is .shade or .shade2. */
 .riddle-text { max-width: 33em; }
 .riddle .riddle-text { min-height: calc(var(--lh) * 3); }     /* room kept while the day's riddle arrives: what is under it moves less */
 .riddle-fig { margin-top: var(--u); color: var(--ink); }
 .riddle-fig svg { display: block; width: min(100%, 15rem); height: auto; overflow: visible; }
 .riddle-fig .shade { fill: var(--accent-dim); }
 .riddle-fig .shade2 { fill: var(--wash-strong); }
-/* What waits behind a line of its own, opened and closed by a click (a riddle's answer, the rest of what we are, the
-   teams): a + that turns into a −, and the line's words, which say what it opens and then that it closes it. */
+/* .fold: a <details> behind a line of its own: a + that turns into a −, and words for each state (.when-closed, .when-open) */
 .riddle-answer { margin-top: 4px; }
 .fold > summary { display: flex; align-items: baseline; width: max-content; max-width: 100%; padding: 5px 0; cursor: pointer; list-style: none; font-size: var(--fs-sm); line-height: var(--lh-sm); }
 .fold > summary::-webkit-details-marker { display: none; }
@@ -457,9 +422,10 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 .riddle-answer > p { max-width: 33em; padding: 2px 0 4px 2ch; }
 .riddle-why { display: block; color: var(--ink-dim); }
 .riddle sup, .riddle sub, .riddles sup, .riddles sub { font-size: .72em; line-height: 0; }     /* an exponent does not push its line down */
-/* On a computer the answer takes the room on the right of its riddle: the line that shows it level with the riddle's
-   text, and the answer under it (on the home page and on riddles.html). The last row takes what a long answer adds, so
-   the riddle's own rows keep together. */
+.riddles { display: grid; gap: calc(var(--u) * 2); list-style: none; }
+.riddles > li { position: relative; padding-left: 1.1em; }
+/* On a computer the answer is on the right of its riddle. The last row takes what a long answer adds, so the riddle's
+   own rows keep together. */
 @media (min-width: 64.01rem) {
   .riddle, .riddles > li { display: grid; grid-template-columns: minmax(0, 33em) minmax(0, 1fr); column-gap: 32px; align-content: start; }
   .riddle { grid-template-rows: repeat(4, auto) 1fr; }
@@ -468,31 +434,35 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
   .riddle > .riddle-answer { grid-column: 2; grid-row: 3 / -1; align-self: start; margin-top: 0; }
   .riddles > li > .riddle-answer { grid-column: 2; grid-row: 1 / -1; align-self: start; margin-top: 0; }
 }
-/* the way to all the riddles: the block's title, which does not look like a link (the hover shows it to the curious) */
+/* the only way to riddles.html: the block's title, a link that does not look like one (only its hover shows it) */
 .riddle h2 a { color: inherit; text-decoration: none; }
-/* riddles.html: the months in a grid like a year's calendar; a month's name opens its riddles under it, one month at a
-   time, and closes them again (riddle.js, which marks the open one). Without the script, a month's link opens it
-   (:target), and a link to a riddle opens its month. */
+/* riddles.html: a month's name opens its riddles, one month at a time (riddle.js: .months-js on the page, .is-open on
+   the month). Without the script, a month's link opens it (:target), and a link to a riddle opens its month. */
 .riddle-months { display: grid; grid-template-columns: repeat(6, max-content); gap: 6px 3ch; margin-top: calc(var(--u) * 2); font-size: var(--fs-sm); line-height: var(--lh-sm); }
 .riddle-months a { color: var(--ink-dim); text-decoration-color: var(--ink-faint); }
 .riddle-months a[aria-expanded="true"] { color: var(--ink); text-decoration-color: var(--accent); }
 @media (max-width: 40rem) { .riddle-months { grid-template-columns: repeat(4, max-content); column-gap: 2ch; } }
-@media (max-width: 21rem) { .riddle-months { grid-template-columns: repeat(3, max-content); } }      /* the narrowest phones: twelve months in four rows */
+@media (max-width: 21rem) { .riddle-months { grid-template-columns: repeat(3, max-content); } }
 .riddle-month { display: none; }
 .riddle-month:target, .riddle-month:has(:target) { display: block; }
 .months-js .riddle-month:not(.is-open) { display: none; }
 .months-js .riddle-month.is-open { display: block; }
 
 /* ===================== events page ===================== */
-/* The club's own competitions, the latest first: each an item (the home page's: an amber tick, its name, its day in grey, a
-   line), then the link to its paper, a PDF, and to the paper with its solutions once they are shown. */
-.events { max-width: 33em; margin-top: calc(var(--u) * 3); }
+/* The club's own competitions. "Paper" and "Solutions" (.event-make) are buttons that look like the page's links: they
+   make a PDF here (events.js). */
+.events { margin-top: calc(var(--u) * 3); }
+.event > h2, .event > p { max-width: 33em; }
 .event + .event { margin-top: calc(var(--u) * 3); }
 .event-files { display: flex; flex-wrap: wrap; gap: 4px 2.5ch; margin-top: var(--u); }
-/* The competitions we prepare for, one at a time: a row that slides and stops on each (a finger, a trackpad, the
-   keyboard), and two round buttons of the header's glass over the picture (carousel.js). Each competition's own logo, on
-   the squared paper, in a frame of the page's hairline, clear of the buttons; the ICMC's and the SMMC's have a copy with
-   white letters, shown in the dark theme. */
+.event-make { padding: 0; border: 0; background: none; cursor: pointer; text-decoration: underline solid var(--accent) 1px; text-underline-offset: .2em; }
+.event-make:disabled { opacity: .45; cursor: default; }
+.event-make[aria-pressed="true"] { text-decoration-thickness: 2px; }
+.event-status { margin-top: 4px; }
+.event-status:empty { display: none; }
+.event-out { margin-top: var(--u); }
+/* The competitions we prepare for (carousel.js): a row that slides and stops on each, two round buttons over the
+   picture. A logo stays clear of the buttons (.slide-logo's max-width). */
 .carousel { position: relative; --art-h: clamp(11rem, 24vw, 15rem); }
 .carousel-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .carousel-track::-webkit-scrollbar { display: none; }
@@ -514,10 +484,6 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 .carousel-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) { .carousel-btn:hover { color: var(--accent-text); } }
 @media (max-width: 40rem) { .carousel-arrows { padding: 0 8px; } }
-@media (prefers-reduced-motion: reduce) { .carousel-track { scroll-behavior: auto; } }
-.riddles { display: grid; gap: calc(var(--u) * 2); list-style: none; }
-.riddles > li { position: relative; padding-left: 1.1em; }
-.riddles > li::before { content: ""; position: absolute; left: 0; top: .62em; width: .4em; height: .4em; background: var(--accent); }     /* as in .dash */
 
 /* ===================== small layout helpers (also used by the scripts) ===================== */
 .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important;
@@ -569,7 +535,6 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 /* ===================== forms ===================== */
 .form-label { display: block; margin-bottom: 6px; font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink-dim); }
 .form-text { margin-top: 4px; font-size: 15px; line-height: 22px; color: var(--ink-dim); }
-/* a field: a faint wash over one rule, like writing on a form; on focus the rule turns amber and doubles */
 .form-control {
   display: block; width: 100%; min-height: 46px; padding: 8px 12px; font-size: max(16px, var(--fs)); line-height: var(--lh);
   color: var(--ink); background-color: var(--wash); border: 0; border-bottom: 1px solid var(--ink-dim); border-radius: 0;
@@ -599,7 +564,6 @@ input[type="checkbox"]:indeterminate::before { width: 10px; height: 0; border-le
 @media (hover: hover) { input[type="checkbox"]:hover { border-color: var(--accent-text); } }
 .form-check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
 .form-check-label { cursor: pointer; font-size: var(--fs-sm); line-height: var(--lh-sm); }
-/* a switch: a box with a square knob */
 .form-switch input[type="checkbox"] { width: 34px; height: 18px; place-content: center start; padding: 2px; }
 .form-switch input[type="checkbox"]::before {
   width: 12px; height: 12px; border: 0; background: var(--ink-dim); transform: none; opacity: 1;
@@ -612,7 +576,7 @@ input[type="checkbox"]:indeterminate::before { width: 10px; height: 0; border-le
 .card-header { font-weight: 700; color: var(--ink); margin-bottom: 8px; }
 .card-header:focus { outline: none; }
 .card-header:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-/* a PDF's cross, after its name as a filter's: the PDF goes (the problem set takes its solutions with it) */
+/* the cross after a PDF's name, which takes the PDF away */
 .bank-out-head { display: flex; align-items: baseline; gap: 12px; }
 .bank-out-x { position: relative; padding: 0 2px; border: 0; background: none; color: var(--ink-dim); font: 400 var(--fs-sm)/1 var(--mono); cursor: pointer; }
 .bank-out-x::before { content: "×"; }
@@ -622,7 +586,7 @@ input[type="checkbox"]:indeterminate::before { width: 10px; height: 0; border-le
 .alert-danger { border-left-color: var(--danger); }
 .alert-danger strong { color: var(--danger); }
 .alert-warning { border-left-color: var(--accent); }
-.list-group { list-style: none; margin: 0; padding: 0; }
+.list-group { list-style: none; }
 .list-group-item { border-bottom: 1px solid var(--edge); }
 
 /* ===================== Problems page ===================== */
@@ -632,7 +596,6 @@ input[type="checkbox"]:indeterminate::before { width: 10px; height: 0; border-le
 .bank { position: relative; }
 html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link that shows a list: the footer waits below the screen for it (site.js) */
 
-/* search: one rule and a prompt */
 .bank-toolbar { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: var(--u); }
 .bank-searchbox {
   flex: 1 1 18rem; min-width: 0; display: flex; align-items: center; gap: 10px;
@@ -644,10 +607,9 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 @media (max-width: 40rem) { .bank-searchbox { padding: 0 8px; gap: 8px; } }
 .bank-search::placeholder { color: var(--ink-dim); opacity: 1; }
 
-/* The row under the search (bank-ui.js FILTERS): on the left the filters, a word each; on the right what is done with the
-   ticks.  It is there from the first paint, so nothing comes later and pushes the tree down.  On a computer it stays on
-   screen while the page scrolls, solid once it is stuck (the page passes under it).  The status of a PDF being made has
-   its own line under it, kept even when empty, so that a message never moves the tree; it sticks too. */
+/* The row under the search: the filters (bank-ui.js FILTERS) and what is done with the ticks. On a computer it sticks,
+   solid once it is stuck (the page passes under it). The status of a PDF being made has its own line under it, kept
+   even when empty, so that a message never moves the tree; it sticks too. */
 .bank-tools { position: relative; display: flex; align-items: flex-start; gap: 8px 16px; margin-top: 4px; padding: 8px 0; font-size: var(--fs-sm); line-height: var(--lh-sm); }
 @media (min-width: 40.01rem) {
   .bank-tools { position: sticky; top: var(--head-h); z-index: 16; }
@@ -657,7 +619,7 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 .bank-filters { flex: 1 1 auto; min-width: 0; min-height: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .bank-actions { flex: none; display: flex; align-items: center; gap: 10px; margin-left: auto; }
 .bank-actions .is-idle { visibility: hidden; }        /* PDF order comes with the second tick, in a place kept for it */
-/* a filter: a plain word; one that is set is filled, says what it keeps and carries its cross */
+/* a filter: a word; once set (.is-on) it is filled, says what it keeps and carries its cross */
 .bank-filter { flex: none; display: inline-flex; align-items: stretch; border: 1px dashed var(--chip-line); }
 .bank-filter.is-on { border-style: solid; border-color: var(--accent); background: var(--wash); }
 .bank-filter-word {
@@ -667,13 +629,13 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 .bank-filter.is-on .bank-filter-word { color: var(--accent-text); }
 .bank-filter-x { position: relative; padding: 0 9px 0 0; border: 0; background: none; color: var(--accent-text); font-size: var(--fs-sm); line-height: 1; cursor: pointer; }
 .bank-filter-x::after { content: ""; position: absolute; inset: -8px -6px; }       /* room for a finger */
-.bank-filters-clear { margin-left: 4px; padding: 0; font-size: var(--fs-xs); }
-.bank-filters-clear.is-idle { visibility: hidden; }        /* its room kept: setting a first filter never wraps the row (an iPad's would have, pushing the page down) */
+.bank-filters-clear { margin-left: 4px; font-size: var(--fs-xs); }
+.bank-filters-clear.is-idle { visibility: hidden; }        /* its room kept: a first filter never wraps the row (an iPad's would, pushing the page down) */
 @media (hover: hover) { .bank-filter:hover { border-style: solid; border-color: var(--ink-dim); } .bank-filter.is-on:hover { border-color: var(--accent); } }
-/* a small chevron: what carries it opens right there (a filter's menu, a problem's statement, the tree on a phone) */
+/* a chevron: what carries it opens in place */
 .chev { display: inline-block; flex: none; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-2px) rotate(45deg); }
 [aria-expanded="true"] > .chev { transform: translateY(2px) rotate(-135deg); }
-/* the menu of a filter, under its word: every choice with the number of problems it would leave */
+/* a filter's menu, under its word (--at, set by bank-ui.js) */
 .bank-menu {
   position: absolute; z-index: 30; top: calc(100% - 2px); left: var(--at, 0px); width: max-content; min-width: 15rem; max-width: min(26rem, 100%); max-height: min(60vh, 26rem);
   overflow-y: auto; overscroll-behavior: contain; padding: 4px 0; border: 1px solid var(--chip-line); background: var(--bg); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .45);
@@ -688,34 +650,35 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 }
 .bank-status:empty { background: none; border-color: transparent; pointer-events: none; }
 .bank-status.text-danger-emphasis, .bank-status.text-success-emphasis { position: static; }   /* a job's outcome scrolls away with the page: only progress stays */
-/* the row's own buttons are where they are: focusing one must not scroll the page */
+/* focusing one of the row's own buttons must not scroll the page */
 .bank-tools :is(button, input) { scroll-margin-top: calc(-1 * (var(--bar-h) + var(--status-h) + 8px)); }
-@media (max-width: 40rem) {        /* a phone: the filters on one line that slides sideways; Create PDF waits at the bottom of the screen, under the thumb, once something is ticked */
+@media (max-width: 40rem) {        /* a phone: the filters on one line that slides sideways */
   .bank-tools { display: block; }
   .bank-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 2px var(--pad); }
   .bank-filters::-webkit-scrollbar { display: none; }
   .bank-menu { left: 0; right: 0; width: auto; max-width: none; }
+  .bank-filters-clear.is-idle { display: none; }           /* the row slides sideways: no room to keep */
+}
+/* a phone, upright or held sideways: Create PDF in a bar at the bottom of the screen, once something is ticked */
+@media (max-width: 40rem), (max-height: 26rem) and (pointer: coarse) {
   .bank-actions { position: fixed; z-index: 31; left: 0; right: 0; bottom: 0; margin: 0; padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--edge); }
   .bank-actions:not(.has-ticks), .bank-actions .is-idle { display: none; }
   .bank-actions .btn { flex: 1 1 0; min-height: 44px; }
   .bank:has(.bank-actions.has-ticks) { padding-bottom: 72px; }
-  .bank-filters-clear.is-idle { display: none; }           /* the row slides sideways: no room to keep */
+  html:has(.bank-actions.has-ticks) { scroll-padding-bottom: 84px; }      /* an open statement scrolled into sight stops above the bar, not under it */
 }
-/* a phone held sideways: the same bar at the bottom, slimmer, for a short window (a menu stays under it: bank-ui.js renderMenu) */
+/* held sideways: the bar slimmer (a menu stays under it: bank-ui.js renderMenu) */
 @media (max-height: 26rem) and (pointer: coarse) {
-  .bank-actions { position: fixed; z-index: 31; left: 0; right: 0; bottom: 0; margin: 0; padding: 6px var(--pad) calc(6px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--edge); }
-  .bank-actions:not(.has-ticks), .bank-actions .is-idle { display: none; }
-  .bank-actions .btn { flex: 1 1 0; min-height: 40px; }
+  .bank-actions { padding: 6px var(--pad) calc(6px + env(safe-area-inset-bottom)); }
+  .bank-actions .btn { min-height: 40px; }
   .bank:has(.bank-actions.has-ticks) { padding-bottom: 56px; }
 }
-/* an open statement scrolled into sight stops above the bar, not under it */
-@media (max-width: 40rem), (max-height: 26rem) and (pointer: coarse) { html:has(.bank-actions.has-ticks) { scroll-padding-bottom: 84px; } }
 @media (max-height: 26rem) {     /* a phone in landscape, or a page zoomed far: the row scrolls away and leaves its room; the status line stays */
   .bank-tools { position: static; }
   .is-stuck::before { content: none; }
 }
 
-/* tags: a dashed hairline, the type as a muted prefix, the value in ink */
+/* a tag: its type as a muted prefix, its value in ink */
 .bank-chip {
   display: inline-flex; align-items: baseline; gap: .8ch; max-width: 100%; padding: 1px 7px;
   border: 1px dashed var(--chip-line); font-size: var(--fs-xs); line-height: var(--lh-xs); color: var(--ink); white-space: nowrap;
@@ -727,11 +690,11 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 .bank-chip-alsoin { border-style: dotted; }
 .bank-chip-unrated > span:nth-child(2), .bank-ai { color: var(--ink-dim); }
 
-/* the Problems page's tag list floats over the page: opening or closing it never moves what is below (a click there
-   would miss). The Propose page's list of competitions has the same look. */
+/* the Problems page's tag list floats over the page: opening it never moves what is below (a click there would miss).
+   The Propose page's list of competitions shares its look. */
 .bank > .bank-listbox { position: absolute; left: 0; right: 0; }
 .bank-listbox {
-  overscroll-behavior: contain; position: relative; z-index: 20; max-height: 60vh; overflow-y: auto; margin-top: 4px; padding: 4px 0;
+  overscroll-behavior: contain; z-index: 20; max-height: 60vh; overflow-y: auto; margin-top: 4px; padding: 4px 0;
   border: 1px solid var(--chip-line); background: var(--bg); font-size: var(--fs-sm); line-height: var(--lh-sm);
 }
 .bank-list-header { overflow-wrap: anywhere; padding: 10px 12px 4px; font-size: var(--fs-xs); line-height: var(--lh-xs); color: var(--ink-dim); border-top: 1px solid var(--edge); }
@@ -747,7 +710,7 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 .bank-option-type { flex: none; min-width: 10ch; font-size: var(--fs-xs); color: var(--ink-dim); }
 .bank-option-sub { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); color: var(--ink-dim); }
 .bank-option-count { margin-left: auto; padding-left: 1ch; font-size: var(--fs-xs); color: var(--ink-dim); }
-.bank-option-none .bank-option-label { color: var(--ink-dim); }        /* a choice that would leave nothing: dim, still readable */
+.bank-option-none .bank-option-label { color: var(--ink-dim); }        /* a choice that would leave nothing */
 #bank-make-solutions { white-space: normal; }               /* a narrow phone: it wraps rather than leaving the screen */
 
 /* a bubble: the note of a tag (tips.js moves the one bubble of the page) */
@@ -772,11 +735,11 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 .bank-range-input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bank-range-input:focus-visible::-moz-range-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* the rows: a tick box, the title (which opens the statement under it, and closes it), the tags */
+/* a row: a tick box, the title (it opens the statement under it), the tags */
 .bank-row {
-  /* its own box reaches a little to the left (--reach), so that the mark of a tick and the focus rings stay inside it:
-     its paint is contained.  A row off screen is neither laid out nor painted, so a list of a hundred rows costs what
-     its visible rows cost (content-visibility); its separator is drawn under the content, not under the reach. */
+  /* content-visibility: a row off screen is neither laid out nor painted, and a row's paint is contained. So its box
+     reaches a little to the left (--reach), to hold the mark of a tick and the focus rings; its separator is a
+     background, drawn under the content and not under the reach. */
   --reach: 16px;
   position: relative; display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 18px; row-gap: 6px; align-items: start;
   padding: var(--u) 0 var(--u) var(--reach); margin-left: calc(-1 * var(--reach));
@@ -786,7 +749,7 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 @media (max-width: 52rem) { .bank-row { --reach: calc(var(--off) + 2px); } }      /* a phone: it reaches the line of the page */
 .bank-row > .bank-check { grid-column: 1; grid-row: 1; margin-top: calc((var(--lh) - 18px) / 2); }
 .bank-row-main { grid-column: 2; grid-row: 1; min-width: 0; }
-.bank-row-title { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.bank-row-title { padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
 .bank-row-title .chev { margin-left: 12px; color: var(--ink-faint); vertical-align: middle; }
 .bank-row-title[aria-expanded="true"] .chev { color: var(--accent-text); }
 @media (hover: hover) { .bank-row-title:hover .bank-title { text-decoration: underline solid var(--accent) 1px; text-underline-offset: .2em; } }
@@ -808,20 +771,19 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 .bank-review-human { border-style: solid; color: var(--ok); }
 .bank-review-new { color: var(--ok); border-color: var(--ok); }
 .bank-review-proposed { color: var(--accent-text); border-color: var(--accent-dim); }
-/* a problem's statement under its title, drawn into the page by PDF.js (bank-ui.js drawSheet).  The drawing is black on
-   no background: softened, it is the page's ink; turned over, the dark theme's. */
+/* a problem's statement under its title, drawn by PDF.js (bank-ui.js drawSheet), black on no background: softened, it
+   is the page's ink; inverted, the dark theme's (.bank-sheet canvas). */
 .bank-preview-panel { grid-column: 2 / -1; margin-top: 2px; padding: 6px 0 6px 16px; border-left: 1px solid var(--accent-dim); overflow: hidden; }
-@media (max-width: 40rem) { .bank-preview-panel { grid-column: 1 / -1; padding-left: 12px; } }     /* a phone: every pixel of the row */
-/* under the statement, where it comes from: the source by name, in small print, a link when it can be read online
-   (bank-ui.js sourceLine).  It starts where the statement's lines start (the drawing keeps 2 pt on its left) and is never
-   bigger than them: --k is how much smaller than the page's text a phone draws a wide statement (bank-ui.js).  A long
-   citation is several lines: their underline stays faint until the pointer is on it. */
+@media (max-width: 40rem) { .bank-preview-panel { grid-column: 1 / -1; padding-left: 12px; } }
+/* under the statement, its source (bank-ui.js sourceLine). It starts where the statement's lines start (the drawing
+   keeps 2 pt on its left) and is never bigger than them: --k, set by bank-ui.js, is how much smaller than the page's
+   text a phone draws a wide statement. */
 .bank-source { --k: 1; margin: 8px 0 0 3px; max-width: 42em; font-size: min(var(--fs-note), calc(var(--fs) * var(--k))); line-height: 1.5625; color: var(--ink-dim); overflow-wrap: anywhere; }
 .bank-source-range { white-space: nowrap; }
 .bank-source a { text-decoration-color: var(--accent-dim); }
 @media (hover: hover) { .bank-source a:hover { text-decoration-color: var(--accent); } }
-/* the head of the list: what the list is, then Select all (over the boxes of the rows) and the ticks.  Two lines whatever
-   is ticked, so that a tick never moves the list; on a computer it stays while the list scrolls. */
+/* the head of the list: two lines whatever is ticked, so that a tick never moves the list; Select all sits over the
+   boxes of the rows */
 .bank-results-head { padding-top: 7px; border-bottom: 1px solid var(--edge); font-size: var(--fs-sm); line-height: var(--lh-sm); }
 .bank-count { color: var(--ink-dim); overflow-wrap: anywhere; }
 .bank-head-row { display: flex; align-items: center; gap: 14px; min-height: 40px; }
@@ -829,23 +791,21 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 .bank-mine { display: inline-flex; align-items: baseline; gap: 14px; margin-left: auto; white-space: nowrap; }
 #bank-selected-count { color: var(--accent-text); }
 /* "N selected" lists the selection, lit while it does (as a name of the tree) */
-.bank-selected { position: relative; margin: -3px -7px; padding: 3px 7px; border: 0; background: none; font: inherit; cursor: pointer; }
+.bank-selected { position: relative; margin: -3px -7px; padding: 3px 7px; border: 0; background: none; cursor: pointer; }
 .bank-selected[aria-pressed="true"] { background: var(--wash-strong); box-shadow: inset 0 0 0 1px var(--accent); }
 @media (hover: hover) { .bank-selected:hover { text-decoration: underline; text-underline-offset: 3px; } }
-#bank-clear-selection { display: inline; min-height: 0; padding: 0; font-size: var(--fs-sm); }
+#bank-clear-selection { display: inline; }
 @media (max-width: 40rem) { .bank-wide { display: none; } }
 .bank-empty { margin: 12px 0; color: var(--ink-dim); font-size: var(--fs-xs); line-height: 22px; }
-.bank-empty .btn-link { padding: 0; font-size: inherit; }
+.bank-empty .btn-link { font-size: inherit; }
 
 /* The tree of topics on the left; on the right, the list of the topic chosen (bank-ui.js renderTopics, renderResults).
    Nested lists: a row is 36 px high, its node (a +/− button or a dot, in a 22 px slot) centred 18 px down; children
-   24 px to the right, under their parent's node.  Each item draws its own line: ::before comes down its parent's trunk
-   (in the parent's colour) and turns into it (in its own), ::after carries the trunk on to the next item.  On a computer
-   the list hangs on a line of its own, in the colour of the topic chosen, and a link runs from that topic's name to it:
-   the link says whose problems these are. */
+   24 px to the right, under their parent's node. Each item draws its own line: ::before comes down its parent's trunk
+   (in the parent's colour) and turns into it (in its own), ::after carries the trunk on to the next item. */
 .bank-tree { display: grid; grid-template-columns: minmax(0, 5.3fr) minmax(0, 6.7fr); align-items: start; margin-top: 12px; margin-bottom: var(--u); }
 .bank-left, .bank-right { min-width: 0; }
-.tt, .tt ul { list-style: none; margin: 0; padding: 0; }
+.tt, .tt ul { list-style: none; }
 .tt { --c: var(--ink-faint); --w: 2px; --r: 11px; min-width: 0; font-family: var(--mono); font-size: var(--fs-xs); line-height: 20px; }
 .tt li { position: relative; }
 .tt ul ul li { --w: 1.5px; }
@@ -863,26 +823,25 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 .tt-tg[aria-expanded="true"] { background: var(--bg); color: var(--c); }
 .tt-tg::after { content: ""; position: absolute; inset: -9px; }       /* room for a finger */
 .tt-dot { width: 10px; height: 10px; margin: 6px; border-radius: 50%; background: var(--c); }
-.tt-name { padding: 1px 3px 0; border: 0; border-radius: 3px; background: none; color: var(--ink); font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.tt-name { padding: 1px 3px 0; border: 0; border-radius: 3px; background: none; color: var(--ink); text-align: left; overflow-wrap: anywhere; cursor: pointer; }
 .tt-count { margin-left: .9ch; color: var(--ink-dim); }
 .tt-name:is([aria-current="true"], [aria-pressed="true"]) { background: var(--wash-strong); background: color-mix(in srgb, var(--c) 18%, transparent); box-shadow: inset 0 0 0 1px var(--c); }
 @media (hover: hover) { .tt-name:hover { background: var(--wash); background: color-mix(in srgb, var(--c) 13%, transparent); } }
-.tt-none > .tt-row .tt-name { color: var(--ink-dim); }      /* the numbers follow the filters: a topic with nothing left steps back */
-.tt-none > .tt-row > :is(.tt-tg, .tt-dot) { opacity: .45; }  /* (in the dim ink, not faded: still read at 4.5:1, in both themes) */
-.tt-root { --c: var(--ink-dim); }                            /* All problems: its button a control that can be seen (3:1 at least) */
+.tt-none > .tt-row .tt-name { color: var(--ink-dim); }      /* a topic the filters leave empty: its name in the dim ink, not faded (still 4.5:1 in both themes) */
+.tt-none > .tt-row > :is(.tt-tg, .tt-dot) { opacity: .45; }
+.tt-root { --c: var(--ink-dim); }                            /* All problems: its button must be seen (3:1 at least) */
 .tt-panel { min-width: 0; }
 @media (min-width: 52.01rem) {
-  /* the tree's column reaches the bottom of the row, and its right edge is the line the list hangs on, in the colour of
-     the topic chosen (bank-ui.js renderResults); the link from that topic's name runs to it and stops there (the clip) */
+  /* the right edge of the tree's column is the line the list hangs on, in the colour of the topic chosen (bank-ui.js
+     renderResults); a link runs from that topic's name to it and stops there (the clip) */
   .bank-left { align-self: stretch; margin-left: -6px; padding: 0 40px 0 6px; overflow-x: clip; border-right: 1.5px solid transparent; }
   .bank-tree.has-list .bank-left { border-right-color: var(--c, var(--ink-dim));
     min-height: calc(100vh - var(--head-h) - var(--bar-h) - var(--status-h) - 24px + var(--list-travel, 0px)); }      /* room for the list to stick (bank-ui.js) */
   .tt-name[aria-current="true"] { position: relative; }
   .tt-name[aria-current="true"]::after { content: ""; position: absolute; left: calc(100% + 5px); top: 50%; width: 100vw; margin-top: -.75px; border-top: 1.5px solid var(--c); pointer-events: none; transform-origin: 0 50%; }
   .tt-name.is-new[aria-current="true"]::after { animation: tt-link .28s cubic-bezier(.4, 0, .2, 1); }
-  /* the list stays in sight while the page scrolls, in a box of its own: the wheel over it scrolls the list, anywhere else
-     the page.  Its column sticks by itself, as tall as the list and no taller: the tree's height (a branch sliding open)
-     never makes the browser lay the list out again (Safari did, on every frame of the slide). */
+  /* the list scrolls in a box of its own. Its column sticks by itself, no taller than the list: so the tree's height
+     (a branch sliding open) never makes the browser lay the list out again (Safari did, at every frame). */
   .bank-right { position: sticky; top: calc(var(--head-h) + var(--bar-h) + var(--status-h) + 12px); }
   .tt-panel {
     max-height: calc(100vh - var(--head-h) - var(--bar-h) - var(--status-h) - 24px);
@@ -903,9 +862,8 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
   background: none; color: var(--ink); font-size: var(--fs-sm); line-height: var(--lh-sm); text-align: left; cursor: pointer;
 }
 .bank-topicline > span:last-child { display: inline-flex; align-items: center; gap: 1ch; color: var(--accent-text); }
-/* each topic's colour (the first level of tags.yml; everything under it takes it), light and dark: bank/colours.py has
-   them, checked with the dataviz palette validator, a new topic gets one there by itself; the page puts them on the
-   topic's node (tree-fold.js::paint) */
+/* each first-level topic's colour, light and dark; everything under it takes it. The colours are in bank/colours.py
+   only, and tree-fold.js::paint puts them on the topic's node (--c-light, --c-dark) */
 :is(.bank-tree, .pp-tree) [data-topic] { --c: var(--c-light, var(--ink-faint)); }
 [data-theme="dark"] :is(.bank-tree, .pp-tree) [data-topic] { --c: var(--c-dark, var(--ink-faint)); }
 .bank-sheet-scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--chip-line) transparent; }
@@ -952,18 +910,16 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 .bank-preview-pdf { height: 55vh; }
 @media (max-width: 40rem) { .bank-pdf { height: 55vh; } .bank-option-type { display: none; } }
 
-/* the engine's licence notice, where the engine is used: one quiet word */
+/* the link to the engine's licence notice, where the engine is used */
 .legal { margin-top: 8px; font-family: var(--mono); font-size: 12px; line-height: 18px; letter-spacing: .012em; text-align: right; }
 .legal a { display: inline-block; padding: 3px 0; color: var(--ink-dim); text-decoration-color: var(--ink-faint); }
 .legal a[target]::after { content: none; }
 
 /* ===================== Propose a problem ===================== */
-/* A desk and a sheet: what is written on the left, the same typeset on the right, on a sheet of paper lying on the squared
-   one (on a phone the sheet comes under the writing).  The sheet's column stays in sight while the left one scrolls.
-   What the script shows after the first paint keeps its room, so that the form never jumps under the reader: the line
-   "Saved on this device" from the start, the sheet's status a line of its own (two on a phone). */
+/* The desk and the sheet (propose.html). What the script shows after the first paint keeps its room, so that the form
+   never jumps: the line "Saved on this device" (.pp-topline), the sheet's status (.pp-status: one line, two on a phone). */
 .pp-desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 40px; align-items: start; margin-top: calc(var(--u) * 2); }
-@media (min-width: 64.01rem) {         /* two columns from a computer's width: an iPad held upright writes on one, the whole width */
+@media (min-width: 64.01rem) {         /* two columns from a computer's width; an iPad held upright keeps one */
   .pp-desk { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr; grid-template-areas: "write sheet" "details sheet" "send sheet"; }
   .pp-write { grid-area: write; }
   .pp-details { grid-area: details; }
@@ -975,9 +931,8 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 .pp-topline { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: var(--lh-sm); }
 .pp-saved { color: var(--ink-dim); font-size: var(--fs-xs); line-height: var(--lh-xs); }
 .pp-saved[data-kind="unsaved"] { color: var(--danger); }
-.pp-clear { padding: 0; font-size: var(--fs-xs); }
+.pp-clear { font-size: var(--fs-xs); }
 .pp-other-tab { margin: 4px 0 0; color: var(--accent-text); }
-/* the title: the heading of the sheet, written in place */
 .pp-title-input { display: block; width: 100%; margin: 6px 0 calc(var(--u) * 1.5); padding: 2px 0 6px; border: 0; border-bottom: 1.5px solid var(--edge); border-radius: 0;
   background: transparent; color: var(--ink); font: 400 clamp(1.35rem, 1.15rem + .8vw, 1.65rem)/1.3 var(--serif); }
 .pp-title-input::placeholder { color: var(--ink-dim); opacity: 1; }
@@ -1016,9 +971,9 @@ textarea.pp-grow.is-full { overflow-y: auto; }
 .pp-tree { margin: 2px 0 12px; }
 .pp-tree:focus { outline: none; }
 .pp-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.pp-help-btn { padding: 0; font-size: var(--fs-xs); }
-.pp-note { font-family: var(--serif); font-size: var(--fs-note); line-height: var(--lh-note); }
-/* the trees' own lines: "New topic here" (a dashed node), a topic named anew (dashed, marked new, its ×) */
+.pp-help-btn { font-size: var(--fs-xs); }
+.pp-note { font-size: var(--fs-note); line-height: var(--lh-note); }
+/* the Propose trees' own rows: "New topic here" (.tt-add), a topic named anew (.tt-new) */
 .tt-add > .tt-row > .tt-dot { background: none; border: 1.5px dashed var(--c); }
 .tt-add-btn { padding: 1px 3px 0; border: 0; background: none; color: var(--ink-dim); font: inherit; text-align: left; cursor: pointer;
   text-decoration: underline dotted var(--ink-faint) 1px; text-underline-offset: .25em; }
@@ -1028,7 +983,7 @@ textarea.pp-grow.is-full { overflow-y: auto; }
 .tt-new > .tt-row > .tt-dot { background: none; border: 1.5px solid var(--c); }
 .tt-new .tt-name { border: 1px dashed var(--c); box-shadow: none; cursor: default; }
 .tt-new-mark { color: var(--ink-dim); }
-.tt-new-x { padding: 0 6px; border: 0; background: none; color: var(--accent-text); font: inherit; cursor: pointer; }
+.tt-new-x { padding: 0 6px; border: 0; background: none; color: var(--accent-text); cursor: pointer; }
 /* a choice among a few words (difficulty): one or none */
 .pp-choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .pp-choices:focus { outline: none; }
@@ -1039,7 +994,7 @@ textarea.pp-grow.is-full { overflow-y: auto; }
 /* the sheet */
 .pp-sheet { position: relative; min-height: 8rem; padding: 22px; background: var(--surface); border: 1px solid var(--edge); border-radius: 2px;
   box-shadow: 0 1px 1px rgba(42, 38, 32, .04), 0 12px 32px -20px rgba(42, 38, 32, .4); }
-.pp-sheet-empty { margin: 0; color: var(--ink-dim); }
+.pp-sheet-empty { color: var(--ink-dim); }
 .pp-pages { display: grid; gap: 18px; justify-items: start; transition: opacity .2s; }
 .pp-pages canvas { display: block; opacity: .9; }
 .pp-pages.is-stale { opacity: .4; }                              /* a LaTeX error: the last sheet that typeset, greyed */
@@ -1071,19 +1026,19 @@ textarea.pp-grow.is-full { overflow-y: auto; }
 .pp-dialog[open] { display: flex; flex-direction: column; }     /* one scroller inside: .pp-help */
 .pp-dialog { zoom: calc(1 / var(--page-zoom, 1)); }             /* over a page laid out bigger (site.js) it keeps its size, and fits the window */
 .pp-dialog::backdrop { background: var(--backdrop); }
-.pp-confirm { width: min(27rem, calc(100vw - 2rem)); padding: 20px 22px 18px; }     /* a question: small, on the page's own paper */
+.pp-confirm { width: min(27rem, calc(100vw - 2rem)); padding: 20px 22px 18px; }     /* "Start again?" */
 .pp-confirm-text { margin: 0 0 18px; font-size: var(--fs-note); line-height: var(--lh-note); }
 .pp-confirm-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
 html:has(.pp-dialog[open]) { overflow: hidden; }                 /* the page behind stays still */
-.pp-preamble { overflow: auto; margin: 0; padding: 12px; font-size: 12.5px; line-height: 1.5; white-space: pre; background: var(--wash); border: 1px solid var(--edge); }
-/* LaTeX help: one scroller, the whole of it */
+.pp-preamble { overflow: auto; padding: 12px; font-size: 12.5px; line-height: 1.5; white-space: pre; background: var(--wash); border: 1px solid var(--edge); }
+/* LaTeX help */
 .pp-help { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding-right: 4px; }
-.pp-help .pp-rules { margin: 0 0 4px; padding: 0; font-size: var(--fs-note); line-height: var(--lh-note); }
+.pp-help .pp-rules { margin: 0 0 4px; font-size: var(--fs-note); line-height: var(--lh-note); }
 .pp-help-h { margin: 20px 0 6px; color: var(--ink); font-size: var(--fs-sm); line-height: var(--lh-sm); font-weight: 400; }
 .pp-help-p { margin: 0 0 10px; color: var(--ink-dim); font-size: var(--fs-note); line-height: var(--lh-note); }
-.pp-results { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 16px; margin: 0; font-size: var(--fs-note); line-height: var(--lh-note); }
+.pp-results { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 16px; font-size: var(--fs-note); line-height: var(--lh-note); }
 .pp-results dt { font-weight: 400; }
-.pp-results dd { margin: 0; color: var(--ink-dim); }
+.pp-results dd { color: var(--ink-dim); }
 @media (max-width: 40rem) { .pp-results { grid-template-columns: minmax(0, 1fr); } .pp-results dd { margin-bottom: 6px; } }
 #pp-errors ul { padding-left: 2ch; }
 #pp-errors:focus { outline: none; }
@@ -1099,7 +1054,7 @@ a, button, input, label, summary, .bank-option, .bank-chip-clickable { touch-act
   .pp-tex { font-size: 16px; }                                  /* under 16 px, an iPhone zooms the page on focus */
   .bank-row-title { padding-block: 7px; margin-block: -7px; }
   .bank-filter-word { min-height: 42px; }
-  /* what a finger takes is larger than what is drawn: a topic's whole line, Select all, Clear all, a filter's cross, a switch's line */
+  /* larger for a finger: a topic's whole line, Select all, Clear all, a filter's cross, a switch's line */
   .tt-name { position: relative; }
   .tt-name::before { content: ""; position: absolute; inset: -7px 0; }
   #bank-select-all { position: relative; }
@@ -1124,14 +1079,12 @@ a, button, input, label, summary, .bank-option, .bank-chip-clickable { touch-act
 }
 @media (max-width: 18.75rem) { .btn { white-space: normal; text-align: center; } }
 @media (max-width: 17rem) { .site-nav ul { flex-wrap: wrap; } }
-/* without scripts, what needs one goes */
 @media (scripting: none) { .theme { display: none; } }
 /* where the system imposes its colours, the switch and the disc must still say something */
 @media (forced-colors: active) {
   .form-switch input[type="checkbox"]::before, .theme .disc::after { forced-color-adjust: none; background: ButtonText; }
   .form-switch input[type="checkbox"]:checked::before { background: Highlight; }
 }
-/* on paper: light, without what belongs on a screen */
 @media print {
   :root, [data-theme="dark"] {
     color-scheme: light; --bg: #fff; --ink: #26221c; --ink-dim: #5c5749; --ink-faint: #969077; --accent: #8f680d; --accent-text: #86610b;
@@ -1140,24 +1093,23 @@ a, button, input, label, summary, .bank-option, .bank-chip-clickable { touch-act
   body::before, .theme, .bank-toolbar, .bank-tools, .bank-actions, .bank-status, .bank-order, .bank-left, .bank-check, .bank-results-head { display: none; }
   .bank-tree { display: block; }
   .bank-right { position: static; }
-  .tt-panel { position: static; max-height: none; overflow: visible; padding: 0; }
+  .tt-panel { max-height: none; overflow: visible; padding: 0; }
   .site-head { position: absolute; }
   .club-logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   [data-theme="dark"] .sponsor-logo { fill: #231f20; }
   [data-theme="dark"] .club-logo { background-image: url("../images/seal-light.svg"); }
   .item, .team > div, .bank-row, .slide { break-inside: avoid; }
-  .carousel-track { display: block; overflow: visible; }     /* on paper, the competitions one under the other */
+  .carousel-track { display: block; overflow: visible; }
   .slide + .slide { margin-top: calc(var(--u) * 2); }
-  .carousel-arrows, .months-js .riddle-month:not(.is-open) { display: none; }
+  .carousel-arrows { display: none; }
   .bank-row { content-visibility: visible; margin-left: 0; padding-left: 0; background: none; border-bottom: 1px solid var(--edge); }
   [data-theme="dark"] :is(.bank-sheet, .pp-pages) canvas { filter: none; opacity: 1; }   /* the pages as drawn: inverted, they would print white on white */
 }
 
 /* ===================== motion: colour only ===================== */
-/* A theme switch is one cross-fade of the whole page, by the browser (site.js). A fade per element cannot do that: an inherited
+/* A theme switch is one cross-fade of the whole page, by the browser (site.js). Not a fade per element: an inherited
    colour restarts its transition at each level of nesting, so deep text reached its colour three times later than the
-   background. During the switch nothing else fades, so that the page faded to is already in its final colours.
-   Hover feedback is a short fade of the element itself. */
+   background. During the switch nothing else fades, so that the page faded to is already in its final colours. */
 ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
 .theme-switching :is(a, .btn, .theme, .bank-chip) { transition: none !important; }
 @media (prefers-reduced-motion: no-preference) {

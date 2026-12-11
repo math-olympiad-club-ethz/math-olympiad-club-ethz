@@ -1,0 +1,31 @@
+% title:          Halving the residues with uniform sums
+% area:           additive-number-theory, orders-residues
+% methods:        double-counting, construction
+% difficulty:     medium
+% difficulty-ai:  medium
+% status:
+% review:         human
+% --- history: all optional, leave EMPTY if unknown ---
+% origin:         original
+% origin-date:    2026-12
+% origin-number:
+% also-in:
+% references:     Earliest known appearance (to the best of our knowledge): composed with Astra for the club's Combinatorics Cup (9 December 2026); an AI search found no earlier appearance of the problem, only similarities with its construction: C. Monico, M. Elia, Note on an Additive Characterization of Quadratic Residues Modulo p, J. Combin. Inform. System Sci. 31 (2006), 209-215, Theorem 1.2 (every non-zero residue is a residue plus a non-residue in p - 1 - 2d_p ordered ways, d_p = (p+1)/4 for p = 3 mod 4: 506 each way round for p = 2027) - https://www.math.ttu.edu/~cmonico/qnr-charv5.pdf; AoPS blog post 'Sums of one quadratic residue and one quadratic nonresidue mod p' (18 June 2012): the equal counts and the (p-1)/2 zero sums for p = 3 mod 4, with no uniqueness part - https://artofproblemsolving.com/community/c1285h1030195; Background: z = m forces B = -A, so A is a skew Hadamard difference set of Z_p, the quadratic residues being Paley's (p, (p-1)/2, (p-3)/4) example
+% history:        ai
+\begin{problem}
+    Let \( p = 2027 \), which is prime. Determine the number of non-negative integers \( N \) such that the non-zero residues modulo \( p \) can be partitioned into two sets \( A \) and \( B \) of equal size such that, for every non-zero residue \( x \), exactly \( N \) pairs \( (a, b) \in A \times B \) satisfy \( a + b \equiv x \pmod{p} \).
+\end{problem}
+\begin{solution}
+    The answer is \( 1 \): the only possible value is \( N = 506 \).
+
+    Let \( m = \frac{p-1}{2} = 1013 \), so \( |A| = |B| = m \) and there are \( m^2 \) pairs \( (a, b) \in A \times B \). Let \( z \) be the number of these pairs with \( a + b \equiv 0 \). Each of the \( p - 1 = 2m \) non-zero residues is the sum of exactly \( N \) pairs, so
+    \[
+        2mN + z = m^2.
+    \]
+    Hence \( m \) divides \( z \). For each \( a \in A \) there is at most one \( b \) with \( a + b \equiv 0 \), so \( 0 \le z \le m \), and thus \( z = 0 \) or \( z = m \). If \( z = 0 \), then \( 2N = m \), which is impossible since \( m \) is odd. So \( z = m \), and therefore
+    \[
+        N = \frac{m^2 - m}{2m} = \frac{m - 1}{2} = 506.
+    \]
+
+    Conversely, the value \( N = 506 \) is attained. Let \( A \) be the set of non-zero quadratic residues modulo \( p \) and \( B \) the set of quadratic non-residues, so that \( |A| = |B| = m \). For a non-zero residue \( x \), let \( S(x) \) be the set of pairs \( (a, b) \in A \times B \) with \( a + b \equiv x \). If \( q \) is a quadratic residue, then \( qA = A \) and \( qB = B \), so \( (a, b) \mapsto (qa, qb) \) is a bijection from \( S(x) \) onto \( S(qx) \). If \( r \) is a quadratic non-residue, then \( rA = B \) and \( rB = A \), so \( (a, b) \mapsto (rb, ra) \) is a bijection from \( S(x) \) onto \( S(rx) \). Since every non-zero residue is \( cx \) for some non-zero \( c \), which is either a residue or a non-residue, \( |S(x)| \) does not depend on \( x \). By the first part, this common value is \( 506 \).
+\end{solution}

@@ -1,38 +1,36 @@
-/* bank-ui.js — the Problems page: the search bar (an accessible combobox), the filters (a word each, with its menu), the
-   tree of topics and, beside it, the list of the topic chosen; the selection, the PDF order (automatic, or dragged by
-   hand), and Create: the problems PDF, then the solutions PDF on request, compiled in the browser.  One rule for
-   everything that opens: it opens where it is clicked, and a second click closes it.  No framework, no build step.
-   Data comes inline from <script type="application/json" id="bank-data"> written by build.py. */
+/* bank-ui.js — the Problems page: search bar (an accessible combobox), filters, tree of topics and its list,
+   selection, PDF order, Create (PDFs compiled in the browser).  Whatever opens does so where it is clicked, and a
+   second click closes it.  No framework, no build step.  Data: <script id="bank-data">, written by build.py. */
 
-// The page loads this file as bank-ui.js?v=<build>.  The other modules are imported with the same ?v= (a relative
-// import does not inherit the query), so a browser never runs a cached module of the last deploy next to new ones.
+// Imports carry this file's ?v=<build> (a relative import does not inherit it): modules of two deploys never mix.
 const V = new URL(import.meta.url).search;
 const [S, C, F, D] = await Promise.all([import(`./bank-search.js${V}`), import(`./bank-compile.js${V}`), import(`./tree-fold.js${V}`),
   import(`./bank-page.js${V}`)]);
 
-const { $, el, SHEET_PT, pxPerPt, PIXELS, magnified, freeCanvases } = D;      // shared with the Propose page (bank-page.js)
+const { $, el, SHEET_PT, pxPerPt, PIXELS, magnified, freeCanvases } = D;
 
 /* ------------------------------------------------------------------ state */
 const data = JSON.parse($('bank-data').textContent);
 const cat = S.buildCatalogue(data.tags);
 const problems = S.sortProblems(data.index.problems);
 const byId = new Map(problems.map(p => [p.id, p]));
-const reviewed = problems.filter(p => !p.proposed);          // proposed problems (not reviewed yet) wait behind their switch
+const reviewed = problems.filter(p => !p.proposed);
 const shownTotal = () => (state.filters.showProposed ? problems : reviewed).length;
-// problems per tag: the list offers only tags that have some (among the problems the switch lets through)
+// problems per tag: only tags that have some are offered
 const counts = { all: S.tagCounts(problems, cat), reviewed: S.tagCounts(reviewed, cat) };
 const countOf = (type, slug) => (state.filters.showProposed ? counts.all : counts.reviewed).get(type + ':' + slug) || 0;
 const inlinePdf = navigator.pdfViewerEnabled !== false;     // no built-in PDF viewer (Chrome on Android): links, no frame
 const reducedMotion = F.reducedMotion;
 const smooth = () => reducedMotion() ? 'auto' : 'smooth';
+const headHeight = () => document.querySelector('.site-head').offsetHeight;      // what the fixed header covers
 const state = {
   filters: S.emptyFilters(),
   selection: new Set(),
-  order: null,            // null = automatic PDF order (S.autoOrder); otherwise the IDs in the order chosen by hand
+  order: null,            // null = automatic PDF order (S.autoOrder); else the IDs in the order made by hand
   results: [],
-  all: false,             // All problems chosen in the tree, or by a search: the whole bank is listed (a link says a=*)
-  picked: null,           // "N selected" pressed: the selection listed (what was ticked then, a Set), over what the tree has chosen
-  searched: false,        // that list was opened by the search bar: 'words' typed (erased, they take it away) or a 'tag' picked under it (Clear all takes either away)
+  all: false,             // All problems chosen, in the tree or by a search (a link says a=*)
+  picked: null,           // "N selected" pressed: a Set of what was ticked then, listed over the tree's choice
+  searched: false,        // opened by the search bar: 'words' typed (erased, they close it) or a 'tag' picked under it
   list: { open: false, items: [], active: -1 },      // the suggestions under the search bar
   menu: null,             // the filter whose menu is open (a key of FILTERS)
   busy: false,
@@ -41,10 +39,10 @@ const state = {
 function loadFromUrl(first = false) {
   let decoded;
   try { decoded = S.decodeState(location.search, cat); }
-  catch (e) { decoded = { filters: S.emptyFilters(), selection: [], order: null }; }      // a broken link: start empty
+  catch (e) { decoded = { filters: S.emptyFilters(), selection: [], order: null }; }
   const { filters, selection, order, all } = decoded;
   state.filters = filters;
-  // a hand-written link may name years the bank does not have: the filter takes the years the slider can show
+  // a hand-written link may name years the bank lacks: the filter takes those the slider can show
   const [yearLo, yearHi] = yearIndices(filters);
   if (filters.yearFrom != null) filters.yearFrom = yearLo === 0 ? null : YEARS[yearLo];
   if (filters.yearTo != null) filters.yearTo = yearHi === YMAX ? null : YEARS[yearHi];
@@ -55,11 +53,11 @@ function loadFromUrl(first = false) {
   state.order = order ? order.filter(id => byId.has(id)) : null;
   if (state.order && !state.order.length) state.order = null;
   if ([...state.selection].some(id => byId.get(id).proposed)) state.filters.showProposed = true;   // a link to a proposed problem shows it
-  // what the link shows: its topic, All problems (a=*), or what its words find (a search, as when they are typed)
+  // words alone in a link are a search: All problems, as when typed
   state.all = !!all || (!state.filters.area.length && !!S.normalize(state.filters.text));
   state.searched = state.all && !all ? 'words' : false;
   state.picked = null;
-  for (const a of state.filters.area) reveal(a);        // the topic of a link can be seen in the tree
+  for (const a of state.filters.area) reveal(a);
 }
 let urlTimer = null;
 function syncUrl() {
@@ -73,19 +71,18 @@ function syncUrl() {
 /* ------------------------------------------------------------------ tags on a problem */
 function tagBadge(type, slug, { typeLabel = S.TYPE_LABEL[type] } = {}) {
   const tag = S.getTag(cat, type, slug) || { name: slug };
-  const b = el('span', { class: `bank-chip bank-chip-${type}`, 'data-tip': type === 'area' ? S.areaPath(cat, slug) : (tag.description || '') });   // the bubble: tips.js
-  b.append(el('span', { class: 'bank-chip-type', text: typeLabel }), el('span', { text: tag.name }));
-  b.classList.add('bank-chip-clickable');
-  b.setAttribute('role', 'button'); b.tabIndex = -1;      // a mouse shortcut: the keyboard picks tags in the search bar and the filters (fewer Tab stops per row)
+  // tabindex -1: a mouse shortcut, the keyboard picks tags in the search bar and the filters (fewer Tab stops per row)
+  const b = el('span', { class: `bank-chip bank-chip-${type} bank-chip-clickable`, role: 'button', tabindex: '-1',
+    'data-tip': type === 'area' ? S.areaPath(cat, slug) : (tag.description || '') },     // the bubble: tips.js
+    el('span', { class: 'bank-chip-type', text: typeLabel }), el('span', { text: tag.name }));
   const add = (e) => { e.preventDefault(); e.stopPropagation(); pickTag(type, slug); listIntoView(); };
   b.addEventListener('click', add);
   b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') add(e); });
   return b;
 }
 
-/* A tag pressed on a problem, or picked among the suggestions of the search bar.  A topic is chosen as in the tree (one
-   at a time, and the tree unfolds to it); any other tag joins its filter, and, picked in the search bar with nothing
-   listed, lists what it finds (a search shows its results; a filter set in its menu only narrows). */
+/* A tag pressed on a problem, or picked under the search bar.  A topic is chosen as in the tree; any other tag joins
+   its filter and, with nothing listed, lists what it finds (a filter set in its menu only narrows). */
 function pickTag(type, slug) {
   if (!S.getTag(cat, type, slug)) return;
   const f = state.filters;
@@ -96,19 +93,19 @@ function pickTag(type, slug) {
     if (!state.all && !f.area.length) { state.all = true; state.searched = 'tag'; tree.linked = true; tree.phoneOpen = false; }
   }
   update();
-  // a topic far down the tree: brought into sight, lit (on a phone the tree has folded into its line)
+  // a topic far down the tree comes into sight
   const lit = type === 'area' && !$('bank-tree-topics').hidden && $('bank-tree-topics').querySelector('.tt-name[aria-current]');
-  if (lit) { const r = lit.getBoundingClientRect(); if (r.top < document.querySelector('.site-head').offsetHeight || r.bottom > innerHeight - 8) lit.scrollIntoView({ block: 'center', behavior: smooth() }); }
+  if (lit) { const r = lit.getBoundingClientRect(); if (r.top < headHeight() || r.bottom > innerHeight - 8) lit.scrollIntoView({ block: 'center', behavior: smooth() }); }
 }
 
 /* A tag pressed far down a list shrinks it: the top of the list comes back into view. */
 function listIntoView() {
   const panel = $('bank-tree-panel'), r = panel.getBoundingClientRect(), bar = stickyBar();
-  if (r.top < (bar ? bar.getBoundingClientRect().bottom : document.querySelector('.site-head').offsetHeight) || r.top > innerHeight) panel.scrollIntoView({ block: 'start', behavior: smooth() });
+  if (r.top < (bar ? bar.getBoundingClientRect().bottom : headHeight()) || r.top > innerHeight) panel.scrollIntoView({ block: 'start', behavior: smooth() });
 }
 
-/* The difficulty is a human's rating.  Until someone rates a problem, its chip says "none" and carries the AI's
-   estimate in small print; that estimate still drives the difficulty filter and the automatic PDF order. */
+/* Difficulty is a human's rating.  Until there is one the chip says "none", with the AI's estimate in small print;
+   that estimate still drives the difficulty filter and the automatic PDF order. */
 const diffName = slug => (S.getTag(cat, 'difficulty', slug) || { name: slug }).name;
 function difficultyChip(p) {
   if (p.difficultySource === 'human') return tagBadge('difficulty', p.difficulty);
@@ -124,8 +121,7 @@ const difficultyText = p => p.difficultySource === 'human' ? diffName(p.difficul
   : p.difficultySource === 'ai' ? `Difficulty none (AI: ${diffName(p.difficulty)})` : 'Difficulty none';
 
 /* ------------------------------------------------------------------ the search bar: titles as you type, and the tags the words could mean */
-/* What is typed filters the titles at once.  Under the bar, the tags those words could stand for: only tags that some
-   problem has, each with its number of problems (methods only while they are shown). */
+/* The tags offered under the bar: only those that some problem has (methods only while they are shown). */
 function listItems() {
   const q = $('bank-search').value;
   if (!S.normalize(q)) return [];
@@ -181,15 +177,15 @@ function moveActive(delta) {
 }
 
 function openList() { state.list.open = true; state.list.active = -1; renderList(); fitList(true); }
-/* On a small window, or over a phone's keyboard, the list would open below what can be seen: on opening, the search box goes up
-   to the header; and whenever it is drawn, the list keeps to the room left below it. */
+/* Over a phone's keyboard the list would open out of sight: on opening, the search box goes up to the header; the
+   list keeps to the room left below it. */
 function fitList(scroll = false) {
   const box = $('bank-listbox');
   if (box.hidden) return;
   const vv = window.visualViewport, bottom = vv ? vv.height + vv.offsetTop : innerHeight;
   let top = box.getBoundingClientRect().top;
   if (scroll && top + box.offsetHeight > bottom) {
-    const up = $('bank-searchbox').getBoundingClientRect().top - document.querySelector('.site-head').offsetHeight - 8;
+    const up = $('bank-searchbox').getBoundingClientRect().top - headHeight() - 8;
     if (up > 0) { window.scrollBy(0, up); top -= up; }
   }
   box.style.setProperty('max-height', `${Math.max(120, Math.min(innerHeight * .6, bottom - top - 8))}px`);
@@ -209,13 +205,11 @@ function chooseItem(i) {
 }
 
 /* ------------------------------------------------------------------ the filters: a word each, and its menu */
-/* Under the search bar, one word per filter.  A word opens its menu under it: every choice with the number of problems
-   it would leave, whatever else is chosen, so that no choice is a dead end.  A filter that is set is filled, says what it
-   keeps and carries a cross that clears it.  One rule, no "and" or "or" to choose: inside one filter any of its choices
-   will do (Easy and Medium: problems that are either), and every filter set must hold (Easy and IMC: easy IMC problems). */
+/* Each choice of a menu shows the number of problems it would leave, so that no choice is a dead end.  How choices
+   and filters combine: bank-search.js::matches. */
 
-/* Origin years: two handles that step through the years that occur in the bank (not a linear scale: most problems are
-   recent, a few are centuries old).  Both handles at the ends = no year filter. */
+/* Origin years: two handles that step through the years that occur in the bank (not a linear scale: a few problems
+   are centuries old).  Both handles at the ends = no year filter. */
 const YEARS = [...new Set(problems.map(p => p.originYear).filter(y => Number.isInteger(y)))].sort((a, b) => a - b);
 const YMAX = Math.max(0, YEARS.length - 1);
 
@@ -232,7 +226,7 @@ function yearIndices(f) {
 const SOLVED = { all: 'Any', full: 'Full solution', incomplete: 'Incomplete solution' };      // the words of the row markers
 const few = (names, word) => names.length <= 2 ? names.join(', ') : `${names.length} ${word}`;
 const tagNames = (type, slugs) => [...cat.byType[type].values()].filter(t => slugs.includes(t.slug)).map(t => t.name);      // in the order of tags.yml
-/* What would be left with one filter changed: the numbers beside the choices of a menu, and beside the topics of the tree. */
+/* What would be left with one filter changed: the numbers in a menu and in the tree. */
 const without = change => S.filterProblems(problems, { ...state.filters, ...change }, cat);
 function flip(type, slug) {
   const f = state.filters;
@@ -240,7 +234,7 @@ function flip(type, slug) {
   update();
 }
 
-/* The pieces of a menu.  A choice is a tick box (or one of a set, `one`) with its number; none left: it steps back. */
+/* A choice of a menu: a tick box (or one of a set, `one`) with its number. */
 function choice(key, label, n, on, pick, one = false) {
   const row = el('div', { class: 'bank-option' + (on ? ' bank-option-selected' : '') + (n || on ? '' : ' bank-option-none'), role: one ? 'radio' : 'checkbox', 'aria-checked': String(!!on), tabindex: '-1', 'data-opt': key },
     el('span', { class: 'bank-option-label', text: label }), el('span', { class: 'bank-option-count', text: String(n) }));
@@ -272,7 +266,7 @@ function yearsMenu(f) {
   };
   const moved = e => {
     lo = Number(from.value); hi = Number(to.value);
-    if (lo > hi) { if (e.target === from) { lo = hi; from.value = String(lo); } else { hi = lo; to.value = String(hi); } }     // the dragged handle stops at the other one
+    if (lo > hi) { if (e.target === from) { lo = hi; from.value = String(lo); } else { hi = lo; to.value = String(hi); } }
     const full = lo === 0 && hi === YMAX;
     f.yearFrom = full ? null : YEARS[lo];
     f.yearTo = full ? null : YEARS[hi];
@@ -333,7 +327,7 @@ const FILTERS = [
     menu: f => [menuNote('Problems sent in that have not yet been checked.'), menuSwitch('bank-show-proposed', 'Show the proposed problems', f.showProposed, on => { f.showProposed = on; update(); })] },
 ].filter(Boolean);
 
-/* The focus fell with what had it (a button gone, hidden or disabled): it is on the page itself. */
+/* The focus fell with what had it (a button gone, hidden or disabled). */
 const lost = () => !document.activeElement || document.activeElement === document.body;
 function focusFilter(key, cross = false) {
   const e = document.querySelector(`.bank-filter-${cross ? 'x' : 'word'}[data-filter="${key}"]`) || document.querySelector(`.bank-filter-word[data-filter="${key}"]`);
@@ -353,7 +347,7 @@ function renderFilters() {
     onclick: () => { clearFilters(); focusFilter(FILTERS[0].key); } }, 'Clear all'));      // its room kept while hidden: setting a first filter never wraps the row (site.css)
   if (again) focusFilter(...again);
 }
-/* The menu of the open word, under it; what had the keyboard in it keeps it. */
+/* The menu of the open word; what had the keyboard in it keeps it. */
 function renderMenu(enter = false) {
   const menu = $('bank-menu'), F = FILTERS.find(x => x.key === state.menu);
   menu.hidden = !F;
@@ -361,13 +355,13 @@ function renderMenu(enter = false) {
   const at = menu.scrollTop, had = menu.contains(document.activeElement) ? document.activeElement : null;
   const again = had && (had.dataset.opt != null ? `[data-opt="${had.dataset.opt}"]` : had.id ? `#${had.id}` : null);
   menu.replaceChildren(...F.menu(state.filters));
-  // one Tab stop for its choices, the one in hand (or the first chosen, or the first): the arrows go through the others
+  // one Tab stop for its choices: the arrows go through the others
   const rows = [...menu.querySelectorAll('.bank-option')], hold = (again && menu.querySelector(again)) || rows.find(r => r.getAttribute('aria-checked') === 'true') || rows[0];
   if (hold && hold.classList.contains('bank-option')) hold.tabIndex = 0; else if (rows[0]) rows[0].tabIndex = 0;
   menu.setAttribute('aria-label', F.label);
   const word = document.querySelector(`.bank-filter-word[data-filter="${F.key}"]`).parentElement;
   menu.style.setProperty('--at', `${Math.max(0, Math.min(word.offsetLeft - $('bank-filters').scrollLeft, $('bank-tools').clientWidth - menu.offsetWidth))}px`);
-  // as tall as the room left on screen (above a phone's Create PDF bar), so that all of it can be reached without scrolling the page
+  // as tall as the room left on screen (above a phone's Create PDF bar)
   const vv = window.visualViewport, bar = $('bank-actions');
   let bottom = vv ? vv.height + vv.offsetTop : innerHeight;
   if (bar.classList.contains('has-ticks') && getComputedStyle(bar).position === 'fixed') bottom = Math.min(bottom, bar.getBoundingClientRect().top);
@@ -383,7 +377,7 @@ function closeMenu(refocus = false) {
   renderFilters(); renderMenu();
   if (refocus) focusFilter(key);
 }
-/* Clear all: the words and every filter; the topic chosen in the tree stays (a list the words had opened goes with them). */
+/* Clear all: the words and every filter; the tree's topic stays (a list the words had opened goes). */
 function clearFilters() {
   const area = state.filters.area;
   state.filters = { ...S.emptyFilters(), area };
@@ -394,18 +388,15 @@ function clearFilters() {
 }
 
 /* ------------------------------------------------------------------ Preview: one problem, read here */
-/* The statement is typeset by pdfTeX (bank-compile.js makePreview) and drawn into the page by PDF.js (site/static/pdfjs/,
-   copied by build.py; fetched once a list is shown, at the latest with the first statement): no frame, no toolbar, the page's own background and ink, and the size
-   of the page's own text, which is Computer Modern too.  A text layer over the drawing lets it be selected and read
-   aloud.  Where PDF.js cannot run, the browser's PDF frame as before.  The build has typeset every statement in advance
-   (data.previews, C.pickPreview): a statement opens without the LaTeX engine, at once; the page typesets it itself only
-   when that fails, or for a statement the build left out. */
+/* A statement is a PDF page drawn by PDF.js (site/static/pdfjs/, copied by build.py) at the page's text size, under a
+   text layer (selection, reading aloud).  The build typeset every statement in advance (data.previews, C.pickPreview);
+   the page typesets one itself (bank-compile.js makePreview) only when that fails or the build left it out.  Where
+   PDF.js cannot run: the browser's PDF frame. */
 let preview = null;         // {id, panel, btn, row, url, task, sheet, abort, status, done, measure, folding, watch}: one open at a time
 const EASE = F.EASE;
 const PREVIEWS = data.previews || null;
-const typeset = new Map();  // the URL of a PDF of the build's previews -> {bytes, task}: kept open, the next statement shares its fonts
-/* A PDF of the build's previews, fetched whole and at once: with the drawing code (PDF.js), not after it (on slow 4G
-   that halves the wait for a first statement). */
+const typeset = new Map();  // URL of a build preview PDF -> {bytes, task}: kept open, the next statement shares its fonts
+/* Fetched with the drawing code (PDF.js), not after it: on slow 4G that halves the wait for a first statement. */
 function typesetPdf(url) {
   let t = typeset.get(url);
   if (!t) {
@@ -415,11 +406,10 @@ function typesetPdf(url) {
   return t;
 }
 
-const loadPdfjs = () => D.loadPdfjs(data.pdfjs);    // PDF.js, fetched once (bank-page.js)
+const loadPdfjs = () => D.loadPdfjs(data.pdfjs);
 
-/* The drawing code of the statements (PDF.js, some 540 KB) comes once a list has been on screen a moment, when the
-   browser has nothing else to do and the connection does not ask to save data: a first statement then waits for its
-   PDF alone (on slow 4G about 2 s instead of 5). */
+/* PDF.js (some 540 KB) comes once a list has been on screen a moment, unless the connection saves data: a first
+   statement then waits for its PDF alone (slow 4G: about 2 s instead of 5). */
 let drawingAsked = false;
 function prefetchDrawing() {
   if (drawingAsked) return;
@@ -429,23 +419,22 @@ function prefetchDrawing() {
   setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 2000 }) : go()), 1500);
 }
 
-/* The measure of the statement, in pt: what the panel holds at the page's text size (the sheets' when it holds more). */
 function panelWidth(panel) {
   const cs = getComputedStyle(panel);
   return panel.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
 }
+/* The statement's measure, in pt: what the panel holds at the page's text size, at most the sheets'. */
 function previewMeasure(panel) {           // 3 pt to spare: a line may end a hair past the measure
   return Math.max(150, Math.min(SHEET_PT, panelWidth(panel) / pxPerPt() - 2 * C.PREVIEW_MARGIN_PT - 3));
 }
 
-
-/* A page of a PDF into a canvas (as far right as the text goes), with its text layer.  `from`: {pdf}, the statement
-   typeset here, or {url, page, fill}, a page of the build's previews (C.pickPreview), `fill` times the page's text size
-   to fill the panel.  Resolves the element. */
+/* A PDF page into a canvas (as far right as its text goes), with its text layer.  `from`: {pdf}, typeset here, or
+   {url, page, fill}, a page of the build's previews (C.pickPreview), `fill` times the text size to fill the panel.
+   Resolves the element. */
 async function drawSheet(mine, from) {
   const lib = await loadPdfjs();
   if (mine.task) { mine.task.destroy(); mine.task = null; }      // the drawing of an older measure
-  const opts = D.docOptions();                 // with the page's own worker; on a touch screen, glyphs as shapes
+  const opts = D.docOptions();
   let doc;
   if (from.url) {
     const t = typesetPdf(from.url);
@@ -467,7 +456,7 @@ async function drawSheet(mine, from) {
   let right = 0;
   for (const it of text.items) if (it.str && it.width) right = Math.max(right, it.transform[4] + it.width);
   const w = Math.min(pt.width, Math.ceil((right || pt.width) + C.PREVIEW_MARGIN_PT));
-  // a formula wider than a phone: the statement a little smaller, to fit (down to 70%; past that, it scrolls sideways)
+  // a formula wider than a phone: the statement smaller to fit, down to 70%; past that it scrolls sideways
   const s = Math.max(.7 * pxPerPt(), Math.min(pxPerPt() * (from.fill || 1), panelWidth(mine.panel) / w));
   mine.sheet = { page, w, h: pt.height, s, mag: 1, drawing: null };
   const canvas = await sheetCanvas(mine);
@@ -477,12 +466,11 @@ async function drawSheet(mine, from) {
   const sheet = el('div', { class: 'bank-sheet' }, canvas, layer);
   sheet.style.width = `${(w * s).toFixed(2)}px`;
   sheet.style.height = `${(pt.height * s).toFixed(2)}px`;
-  return el('div', { class: 'bank-sheet-scroll' }, sheet);     // a formula wider than a phone: scrolled sideways
+  return el('div', { class: 'bank-sheet-scroll' }, sheet);
 }
 
-/* The drawing itself, with the pixels the screen shows: sharp on this screen at the page's size, on a touch screen still
-   sharp at 1.5x zoom before anything is drawn again, and drawn again, sharp, once a pinch has magnified the page (site.js
-   says so: 'pagezoom' below); within this setup's PIXELS.  A newer drawing ends an older one. */
+/* The drawing, with the pixels the screen shows; on a touch screen still sharp at 1.5x zoom before it is drawn again
+   ('pagezoom' below); within PIXELS.  A newer drawing ends an older one. */
 async function sheetCanvas(mine) {
   const sheet = mine.sheet, mag = magnified(mine.panel);
   let k = sheet.s * (window.devicePixelRatio || 1) * Math.max(matchMedia('(pointer: coarse)').matches ? 1.5 : 1, mag);
@@ -497,8 +485,7 @@ async function sheetCanvas(mine) {
   return canvas;
 }
 
-/* The page was magnified, or brought back (site.js says so when the pinch has ended): the statement on screen is drawn
-   again for that size.  Only the drawing: the text laid over it is the page's own, and follows by itself. */
+/* A pinch has ended (site.js): the statement is drawn again for that size.  Its text layer follows by itself. */
 window.addEventListener('pagezoom', async () => {
   const mine = preview;
   if (!mine || !mine.sheet || mine.folding || Math.abs(magnified(mine.panel) / mine.sheet.mag - 1) < .05) return;
@@ -509,10 +496,10 @@ window.addEventListener('pagezoom', async () => {
   } catch (e) { /* a newer drawing took its place, or the statement was closed */ }
 });
 
-/* The panel goes smoothly from its height before `change` to its height after, what `change` brings fading in. */
+/* The panel goes smoothly from its height before `change` to its height after. */
 function morph(panel, change) {
   const from = panel.getBoundingClientRect().height;
-  for (const a of panel.getAnimations()) a.cancel();       // an earlier one still running would hold the panel at its height: the panel jumped open late
+  for (const a of panel.getAnimations()) a.cancel();       // an earlier one still running would hold the panel at its height
   change();
   if (!panel.animate || reducedMotion()) return Promise.resolve();
   const to = panel.getBoundingClientRect().height;
@@ -520,11 +507,10 @@ function morph(panel, change) {
   return panel.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 320, easing: EASE }).finished.catch(() => {});
 }
 
-
 function closePreview() {
   if (!preview) return;
   freeCanvases(preview.panel);
-  preview.abort.abort();                        // a compile still waiting for the engine is dropped, not run for nothing
+  preview.abort.abort();                        // a compile still waiting for the engine is dropped
   if (preview.url) URL.revokeObjectURL(preview.url);
   if (preview.task) preview.task.destroy();
   if (preview.watch) preview.watch.disconnect();
@@ -534,7 +520,6 @@ function closePreview() {
   preview = null;
 }
 
-/* The title pressed again: the statement folds away, then goes. */
 function foldPreview() {
   const mine = preview;
   mine.btn.setAttribute('aria-expanded', 'false');       // the chevron turns back at once
@@ -545,20 +530,17 @@ function foldPreview() {
   mine.folding.finished.then(() => { if (preview === mine) closePreview(); }, () => {});
 }
 
-/* Where the problem comes from, under its statement: the source by name, a link when it can be read online.  The build
-   reads both from the problem's header (bank/sources.py; index rows `source` and `link`).  Nothing for a problem of
-   unknown origin. */
+/* The source's name under the statement, a link when it is online (index rows `source`, `link`: bank/sources.py). */
 function sourceLine(p) {
   if (!p.source) return null;
   const online = /^https?:\/\//.test(p.link || '');
-  // a range of pages or of years, 593–610, is not cut at the end of a line
+  // a range, 593–610, is not cut at the end of a line
   const words = p.source.split(/(\d+–\d+)/).map((t, i) => (i % 2 ? el('span', { class: 'bank-source-range', text: t }) : t));
   return el('p', { class: 'bank-source' }, el('span', { class: 'visually-hidden', text: 'Source: ' }),
     online ? el('a', { href: p.link, target: '_blank', rel: 'noopener noreferrer' }, ...words) : el('span', {}, ...words));
 }
 
-/* Drawn at the panel's measure, as the build typeset it or typeset here; again when that measure changes (a phone
-   turned, a window made narrower). */
+/* Drawn at the panel's measure; again (`first` false) when that measure changes. */
 async function showStatement(mine, p, first) {
   const measure = previewMeasure(mine.panel);
   mine.measure = measure;
@@ -587,18 +569,14 @@ async function showStatement(mine, p, first) {
   }
   if (preview !== mine) return;
   mine.done = true;
-  mine.panel.dataset.typeset = by;              // by the build, or here (where it came from, for whoever looks)
-  const from = sourceLine(p);                  // the statement, then where it comes from, in letters no bigger than its own
+  mine.panel.dataset.typeset = by;              // where it came from, for whoever looks
+  const from = sourceLine(p);                  // the source line, in letters no bigger than the statement's
   if (from && mine.sheet) from.style.setProperty('--k', (mine.sheet.s / pxPerPt()).toFixed(3));
   const body = el('div', {}, shown, from);
-  if (first) {
-    await morph(mine.panel, () => mine.panel.replaceChildren(body));
-    if (preview === mine) mine.panel.scrollIntoView({ behavior: smooth(), block: 'nearest' });
-  } else {       // typeset again for a new width (a window resized): the rows below glide to their new place
-    const old = [...mine.panel.querySelectorAll('canvas')];
-    await morph(mine.panel, () => mine.panel.replaceChildren(body));
-    for (const c of old) { c.width = 0; c.height = 0; }
-  }
+  const old = [...mine.panel.querySelectorAll('canvas')];      // typeset again for a new width: the older drawing
+  await morph(mine.panel, () => mine.panel.replaceChildren(body));
+  for (const c of old) { c.width = 0; c.height = 0; }
+  if (first && preview === mine) mine.panel.scrollIntoView({ behavior: smooth(), block: 'nearest' });
 }
 
 /* Open PDF and Download always; the PDF itself in the page only where the browser has a PDF viewer. */
@@ -612,8 +590,8 @@ async function togglePreview(p, row, btn) {
   const wasOpen = preview && preview.row === row && !preview.folding;
   if (wasOpen) { foldPreview(); return; }
   closePreview();
-  // typeset by the build, it comes in a moment: words only if that moment is long (a slow line).  What a Create will
-  // need is fetched once it is drawn (the statement first), or at once when the statement waits for it too.
+  // typeset by the build: words only if it takes long (a slow line).  What a Create will need is fetched once the
+  // statement is drawn, or at once when the statement waits for it too.
   const ahead = !!(PREVIEWS && PREVIEWS.ids.includes(p.id));
   if (!ahead) prefetch();
   const status = el('div', { class: 'small text-muted', role: 'status', text: ahead ? '' : 'Compiling this problem…' });
@@ -622,7 +600,7 @@ async function togglePreview(p, row, btn) {
   btn.setAttribute('aria-controls', panel.id);
   const mine = preview = { id: p.id, panel, btn, row, url: null, task: null, abort: new AbortController(), status, done: false, ahead };
   if (ahead) setTimeout(() => { if (preview === mine && !mine.done && status.isConnected && !status.textContent) status.textContent = 'Opening the statement…'; }, 500);
-  morph(panel, () => row.append(panel));        // inside the problem's row (of the list or of the tree): not an extra item
+  morph(panel, () => row.append(panel));        // inside the problem's row: not an extra list item
   panel.scrollIntoView({ behavior: smooth(), block: 'nearest' });
   try {
     await showStatement(mine, p, true);
@@ -645,16 +623,14 @@ async function togglePreview(p, row, btn) {
 }
 
 /* ------------------------------------------------------------------ rendering: results */
-/* A calm page: on arrival the tree of topics and no list.  The list comes, on the right of the tree, with what is chosen
-   there: a topic, or All problems (a search with nothing chosen chooses All problems: typed words, a tag picked under
-   the bar).  A filter only narrows: the numbers of the tree, and the list if one is there; it opens nothing.  What is
-   lit in the tree is what is listed, and a click on it lets it go.  Ticked problems stay ticked while no list is shown. */
+/* On arrival the tree of topics and no list.  The list comes with what is chosen in the tree: a topic, or All problems
+   (a search with nothing chosen chooses All problems).  A filter only narrows the tree's numbers and a list already
+   there: it opens nothing.  What is lit in the tree is what is listed, and a click on it lets it go.  Ticked problems
+   stay ticked while no list is shown. */
 function listShown() { return shownTotal() > 0 && (!!state.picked || state.all || state.filters.area.length > 0); }
 
-/* Every row is built once (in ID order, the order of the results) and afterwards only hidden or shown: typing, filtering
-   and ticking do not rebuild the list, and focus stays where it was.  They are built ahead, a few at a time while the
-   browser has nothing else to do, so that the first list costs no more than any other; whatever is still missing when a
-   list is shown is built at once. */
+/* Every row is built once (in ID order) and afterwards only hidden or shown: focus stays where it was.  Built ahead
+   while the browser is idle; what is still missing when a list is shown is built at once. */
 const rows = new Map();     // id -> {li, cb}
 let built = 0;              // problems[0 .. built) have their row in the list
 function buildRows(enough = () => false) {
@@ -680,7 +656,7 @@ function buildRow(p) {
   for (const a of p.area) tags.append(tagBadge('area', a));
   if (p.origin) {
     const chip = tagBadge('origin', p.origin);
-    // a paper, a journal, a book: the tag says what kind of source it is, its bubble which one (bank/sources.py PUBLICATIONS)
+    // a book or a journal: the tag says the kind of source, its bubble which one (bank/sources.py PUBLICATIONS)
     if (p.source && ['book', 'journal'].includes((S.getTag(cat, 'origin', p.origin) || {}).kind)) chip.dataset.tip = p.source;
     tags.append(chip);
   }
@@ -696,9 +672,7 @@ function buildRow(p) {
     : !S.isComplete(p) ? el('span', { class: 'bank-marker bank-marker-incomplete', text: 'Incomplete solution' }) : null;
   const review = data.index.preview ? el('span', { class: `bank-review bank-review-${p.review}`, 'data-tip': p.review === 'human' ? 'Checked by the club.' : 'Not checked yet.', text: `Review: ${p.review}` })
     : p.proposed ? el('span', { class: 'bank-review bank-review-proposed', 'data-tip': 'Sent in and not yet checked.', text: 'Proposed' }) : null;
-  // no per-problem Edit link for now: it comes back with the administrator mode (TODO.md)
   const badge = p.provisional ? el('span', { class: 'bank-review bank-review-new', 'data-tip': 'Just proposed, not in the bank yet.', text: 'New' }) : null;
-  // the title opens the statement under it (togglePreview), and closes it; the box beside it is the tick
   const title = el('button', { type: 'button', class: 'bank-row-title', 'aria-expanded': 'false' }, el('span', { class: 'bank-title', text: p.title }), el('span', { class: 'chev', 'aria-hidden': 'true' }));
   const li = el('li', { class: 'bank-row' + (cb.checked ? ' bank-row-selected' : ''), 'data-id': p.id, hidden: true },
     cb,
@@ -720,17 +694,17 @@ function syncRow(id) {
 let shownKey = '';
 function renderResults() {
   const f = state.filters;
-  // the selection listed: what was ticked, whatever the filters (unticked there, a problem stays until the list goes)
+  // the selection listed: what was ticked then, whatever the filters
   state.results = state.picked ? problems.filter(p => state.picked.has(p.id)) : S.filterProblems(problems, f, cat);
   const shown = listShown(), list = $('bank-results'), total = shownTotal(), n = state.results.length;
   if (shown && built < problems.length) buildRows();
   const visible = new Set(shown ? state.results.map(p => p.id) : []);
   const key = shown ? `${state.picked ? '*' : f.area.join(',')}|${state.results.map(p => p.id).join(',')}` : '';
-  if (key !== shownKey) {            // other problems: their list starts at the top (it scrolls in its own box on a computer)
+  if (key !== shownKey) {            // other problems: their list starts at the top
     const moved = shown && shownKey.split('|')[0] !== key.split('|')[0];
     shownKey = key;
     $('bank-tree-panel').scrollTop = 0;
-    if (moved && list.animate && !reducedMotion()) list.animate([{ opacity: 0, transform: 'translateX(-12px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: EASE });   // another topic: its list comes in from the tree's side
+    if (moved && list.animate && !reducedMotion()) list.animate([{ opacity: 0, transform: 'translateX(-12px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: EASE });
   }
   if (preview && !visible.has(preview.id)) closePreview();
   for (const [id, r] of rows) {
@@ -740,7 +714,6 @@ function renderResults() {
   }
   list.classList.toggle('bank-show-methods', !!f.showMethods);
   for (const chip of list.querySelectorAll('.bank-chip-alsoin')) chip.hidden = !f.origin.includes(chip.dataset.slug);
-  // the head of the list says what the list is; the line it hangs on takes the colour of its topic
   const where = tagNames('area', f.area);
   const counted = state.picked ? 'Your selection' : `${n} problem${n === 1 ? '' : 's'}${where.length ? ` in ${where.join(' and ')}` : ''}`;
   if ($('bank-count').textContent !== counted) $('bank-count').textContent = counted;      // (role=status: the same words are not read out again)
@@ -771,7 +744,7 @@ function renderSelectionState() {
   picked.textContent = n || state.picked ? `${n} selected` : '';
   picked.hidden = !n && !state.picked;
   if (picked.getAttribute('aria-pressed') !== String(!!state.picked)) picked.setAttribute('aria-pressed', String(!!state.picked));
-  for (const x of document.querySelectorAll('.bank-out-x')) x.disabled = state.busy;          // while a PDF is made, Cancel
+  for (const x of document.querySelectorAll('.bank-out-x')) x.disabled = state.busy;
   $('bank-clear-selection').hidden = n === 0;
   // busy: aria-disabled, not disabled, so a keyboard user's focus stays on the button while the PDF is made
   const create = $('bank-create');
@@ -780,7 +753,7 @@ function renderSelectionState() {
   if (state.busy && n > 0) create.setAttribute('aria-disabled', 'true'); else create.removeAttribute('aria-disabled');
   const makeSolutions = $('bank-make-solutions');
   if (makeSolutions) makeSolutions.disabled = state.busy;
-  // PDF order comes with the second tick, in a place kept for it beside Create PDF; while a PDF is made, Cancel has that place
+  // PDF order keeps its place beside Create PDF; while a PDF is made, Cancel has that place
   const order = $('bank-order-btn');
   order.textContent = state.order ? 'PDF order: yours' : 'PDF order';
   order.disabled = n < 2;
@@ -790,8 +763,7 @@ function renderSelectionState() {
   $('bank-actions').classList.toggle('has-ticks', n > 0 || !!job);
   if (n < 2 && !$('bank-order').hidden) toggleOrderPanel(false);
   else if (!$('bank-order').hidden && orderKey(pdfOrder()) !== orderShown) renderOrder();     // only when the ticks or their order changed
-  // the solutions are offered for exactly the problems of the PDF on screen: once the ticks or their order change,
-  // the offer goes (Create PDF again makes a new pair)
+  // the solutions are offered for exactly the problems of the PDF on screen: the ticks or their order change, it goes
   if (lastCreate && !state.busy && !output.solutions && pdfOrder().join(',') !== lastCreate.ids.join(',')) {
     lastCreate = null;
     $('bank-out-solutions').hidden = true;
@@ -799,7 +771,7 @@ function renderSelectionState() {
   }
 }
 
-/* Everything that follows the filters, drawn again.  menu false: the open menu stays as it is (a handle of it is being dragged). */
+/* Everything that follows the filters, drawn again.  menu false: the open menu stays (a handle of it is being dragged). */
 function update(menu = true) {
   renderFilters();
   renderResults();
@@ -810,26 +782,21 @@ function update(menu = true) {
 }
 
 /* ------------------------------------------------------------------ the tree of topics */
-/* On the left the topics of tags.yml, each first level in its colour (site.css .bank-tree [data-topic]).  Two things on
-   every line, All problems included.  The round button folds or unfolds what hangs under the line, one level: under All
-   problems that is the tree itself, which comes and goes.  The name chooses: the problems of that topic (its sub-topics'
-   too) are listed on the right, tied to the name by a line; a second click on the same name lets go of it.  One topic at
-   a time: it is the Area filter (state.filters.area), so a link carries it.  The numbers follow the filters and the typed
-   words: a topic with nothing left steps back.  The tree starts folded: its first line comes written in the page
-   (build.py tree_top) and is drawn here again, the same, so that nothing jumps; the lines are site.css's. */
+/* The topics of tags.yml, each first level in its colour (site.css .bank-tree [data-topic]).  On every line a round
+   button folds or unfolds one level, and the name chooses.  One topic at a time: it is the Area filter
+   (state.filters.area), so a link carries it.  The numbers follow the filters and the typed words.  The first line
+   comes written in the page (build.py tree_top) and is drawn here again, the same, so that nothing jumps. */
 const ROOT = '';            // All problems, in tree.open
-// The tree starts folded, All problems alone (Antoine, 2026-11-22): its + brings the topics; a link to a topic, or a search
-// that finds one, unfolds what holds it (reveal).  linked: a name has just been chosen (its line draws itself)
+// linked: a name has just been chosen (its line to the list draws itself)
 const tree = { open: new Set(), counts: new Map(), linked: false, phoneOpen: false };
 const PHONE = matchMedia('(max-width: 52rem)');
-// the topics under one that hold problems, and a chosen one even without (a hand-written link: it shows, lit, faint)
+// the topics under one that hold problems, and a chosen one even without (a hand-written link)
 const subTopics = slug => (slug ? cat.byType.area.get(slug).children : [...cat.byType.area.values()].filter(t => !t.parent).map(t => t.slug))
   .filter(c => countOf('area', c) > 0 || state.filters.area.some(a => a === c || (cat.ancestors.get(a) || []).includes(c)));
 const foldLabel = (slug, open) => slug ? `${open ? 'Fold' : 'Unfold'} ${cat.byType.area.get(slug).name}` : open ? 'Fold the tree' : 'Unfold the tree';
 /* What holds a topic unfolds, so that it can be seen. */
 function reveal(slug) { for (const a of [...(cat.ancestors.get(slug) || []), ROOT]) tree.open.add(a); }
 
-/* A click on a name. */
 function chooseTopic(slug) {
   const f = state.filters, over = !!state.picked;     // the selection was listed over the tree's choice: a name now chooses
   state.picked = null;
@@ -840,14 +807,13 @@ function chooseTopic(slug) {
   tree.phoneOpen = false;
   const treeShown = PHONE.matches && !$('bank-tree-topics').hidden;
   update();
-  // a phone: the tree has folded into its one line, which may now be far above the screen: back to it, the list under it
-  if (treeShown && $('bank-tree-topics').hidden && $('bank-topicline').getBoundingClientRect().top < document.querySelector('.site-head').offsetHeight) $('bank-topicline').scrollIntoView({ block: 'start' });
+  // a phone: the tree has folded into its one line, maybe far above the screen: back to it
+  if (treeShown && $('bank-tree-topics').hidden && $('bank-topicline').getBoundingClientRect().top < headHeight()) $('bank-topicline').scrollIntoView({ block: 'start' });
   if (treeShown && $('bank-tree-topics').hidden && lost()) $('bank-topicline').focus({ preventScroll: true });    // the name pressed went with the tree
 }
 
-/* The tree.  Drawn from scratch only when what it holds changes (what is unfolded, and which topics have problems: the
-   proposed ones count only when shown); otherwise brought up to date where it is (the numbers, the topics with nothing
-   left, the light), so that a change costs little, nothing moves and nothing loses the keyboard. */
+/* Drawn from scratch only when what the tree holds changes (what is unfolded, whether proposed problems count);
+   otherwise brought up to date where it is, so that nothing moves and nothing loses the keyboard. */
 // (JSON: All problems is the empty name, which a plain join would not tell from nothing unfolded)
 const drawnFor = () => `${state.filters.showProposed ? 1 : 0}|${JSON.stringify([...tree.open].sort())}`;
 function renderTopics() {
@@ -855,7 +821,7 @@ function renderTopics() {
   const left = without({ area: [] });
   tree.counts = S.tagCounts(left, cat);
   tree.left = left.length;
-  tree.lit = new Set(shown && !state.picked ? (f.area.length ? f.area : [ROOT]) : []);        // what is listed is lit: a topic, or All problems (the selection: its button)
+  tree.lit = new Set(shown && !state.picked ? (f.area.length ? f.area : [ROOT]) : []);        // what is listed is lit: a topic, or All problems
   let again = null;
   if (tree.drawn !== drawnFor()) {
     const had = document.activeElement && box.contains(document.activeElement) ? document.activeElement : null;
@@ -871,7 +837,7 @@ function renderTopics() {
     }
   }
   tree.linked = false;
-  // a phone: the list takes the tree's place once something is chosen; one line says where you are and brings the tree back
+  // a phone: the list takes the tree's place once something is chosen; one line brings the tree back
   const folded = PHONE.matches && shown && !tree.phoneOpen;
   box.hidden = folded;
   line.hidden = !folded;
@@ -911,9 +877,7 @@ function branchList(slug) {
   return ul;
 }
 
-/* + and −: what hangs under the line unfolds to its height (its items fading in), or folds away.  Folding closes every
-   branch under the line too: unfolded again, it shows one level, whatever was open in it before (the whole tree, from the
-   root, starts afresh). */
+/* + and −.  Folding closes every branch under the line too: unfolded again, it shows one level. */
 function toggleTopic(li, slug, tg) {
   const key = slug || ROOT, open = !tree.open.has(key);
   if (open) tree.open.add(key);
@@ -934,9 +898,8 @@ function toggleTopic(li, slug, tg) {
   tree.drawn = drawnFor();         // what is on screen is the tree as it is now: what follows only brings it up to date
   if (!open) foldChoice(slug);
 }
-/* What is folded away cannot stay lit.  A topic hidden by a fold hands its light, and its list, to the line folded (to
-   All problems when the whole tree folds away): the right side always shows what is lit, and what is lit can always be
-   seen, with its line to the list. */
+/* What is folded away cannot stay lit: a topic hidden by a fold hands its light, and its list, to the line folded (to
+   All problems when the whole tree folds away). */
 function foldChoice(slug) {
   const f = state.filters;
   const hidden = f.area.filter(a => !slug || (cat.ancestors.get(a) || []).includes(slug));
@@ -947,7 +910,7 @@ function foldChoice(slug) {
   tree.linked = true;
   update();
 }
-/* A branch slides open, or folds with what is open inside it: tree-fold.js, shared with the Propose page. */
+/* Shared with the Propose page (tree-fold.js). */
 const { slide, foldBranch } = F;
 
 /* ------------------------------------------------------------------ selection + PDF order */
@@ -962,7 +925,7 @@ function select(ids, on) {
   if (state.order && !state.order.length) state.order = null;
 }
 
-/* The ticked problems in PDF order: the hand-made order if there is one, else the automatic one. */
+/* The ticked problems in PDF order. */
 function pdfOrder() {
   if (state.order) return state.order.filter(id => state.selection.has(id));
   return S.autoOrder([...state.selection], byId, cat);
@@ -980,9 +943,7 @@ function toggleOrderPanel(open) {
   }
 }
 
-const HANDLE = () => el('span', { class: 'bank-order-handle', 'aria-hidden': 'true', title: 'Drag to move' }, '↕');
-
-// what the open order panel shows, so it is drawn again only when that changes (not on every keystroke or Create)
+// what the open order panel shows: drawn again only when that changes
 let orderShown = '';
 const orderKey = ids => (state.order ? 'yours:' : 'automatic:') + ids.join(',');
 
@@ -1011,7 +972,7 @@ function renderOrder() {
       list.scrollTop += again.getBoundingClientRect().top - y0;
       window.scrollBy(0, again.getBoundingClientRect().top - y0);
     };
-    const handle = HANDLE();
+    const handle = el('span', { class: 'bank-order-handle', 'aria-hidden': 'true', title: 'Drag to move' }, '↕');
     const li = el('li', { class: 'list-group-item bank-order-row', 'data-id': id },
       handle,
       el('span', { class: 'bank-order-pos', text: `${k + 1}.` }),
@@ -1024,9 +985,9 @@ function renderOrder() {
   });
 }
 
-/* Drag by the handle (mouse, pen or touch): the row follows the pointer; on release the new order is kept.
-   Listeners sit on window: moving the row in the DOM would release a pointer capture on the handle.  Near the top or
-   bottom edge of the list (or beyond it) the list scrolls by itself, so every row can be reached in one drag. */
+/* Drag by the handle (mouse, pen or touch); on release the new order is kept.  Listeners sit on window: moving the row
+   in the DOM would release a pointer capture on the handle.  Near the list's top or bottom edge (or beyond it) the
+   list scrolls by itself, so every row can be reached in one drag. */
 function startDrag(e, li) {
   if (e.button !== undefined && e.button !== 0) return;
   e.preventDefault();
@@ -1099,14 +1060,18 @@ function texFilename(ids, variant, ext) {
   return `moc-${variant}-${ids.length}p${ext}`;
 }
 
+function dropUrls(card) {             // the PDF and .tex links the card made
+  for (const u of card._urls || []) URL.revokeObjectURL(u);
+  card._urls = [];
+}
+
 function renderOutput(variant, res, err, idsForName) {
   const card = $(`bank-out-${variant}`);
   card.hidden = false;
   card.querySelector('.bank-out-x').hidden = false;
   const body = card.querySelector('.bank-out-body');
   body.replaceChildren();
-  for (const u of card._urls || []) URL.revokeObjectURL(u);
-  card._urls = [];
+  dropUrls(card);
   const mk = (bytes, type) => { const u = URL.createObjectURL(new Blob([bytes], { type })); card._urls.push(u); return u; };
   const ids = res ? res.ids : idsForName;
   const actions = res && res.pdf ? pdfLinks(mk(res.pdf, 'application/pdf'), texFilename(ids, variant, '.pdf')) : el('div', { class: 'bank-out-actions' });
@@ -1125,15 +1090,13 @@ function renderOutput(variant, res, err, idsForName) {
   }
 }
 
-/* A PDF's cross: it goes, with what was made from it.  The problem set takes its solutions with it (the place of the PDFs
-   is empty again); the solutions alone leave their offer, to be built again. */
+/* A PDF's cross: the problem set takes its solutions with it; the solutions alone leave their offer, to be built again. */
 function clearOutput(variant) {
   if (state.busy) return;
   const a = document.activeElement, inside = !!a && $('bank-output').contains(a);
   const drop = v => {
     const card = $(`bank-out-${v}`);
-    for (const u of card._urls || []) URL.revokeObjectURL(u);
-    card._urls = [];
+    dropUrls(card);
     card.querySelector('.bank-out-body').replaceChildren();
     card.querySelector('.bank-out-x').hidden = true;
     card.hidden = true;
@@ -1142,7 +1105,6 @@ function clearOutput(variant) {
   drop('solutions');
   if (variant === 'problems') { drop('problems'); lastCreate = null; $('bank-output').hidden = true; }
   else if (lastCreate) renderSolutionsOffer();
-  // the keyboard: back to what makes it again
   const back = variant === 'problems' ? $('bank-create') : $('bank-make-solutions');
   if (inside || lost()) (back && !back.disabled ? back : $('bank-search')).focus({ preventScroll: true });
 }
@@ -1176,8 +1138,7 @@ function renderSolutionsOffer() {
   const card = $('bank-out-solutions');
   card.hidden = false;
   card.querySelector('.bank-out-x').hidden = true;      // an offer, not a PDF: nothing to clear
-  for (const u of card._urls || []) URL.revokeObjectURL(u);
-  card._urls = [];
+  dropUrls(card);
   card.querySelector('.bank-out-body').replaceChildren(
     el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary', id: 'bank-make-solutions', onclick: onCreateSolutions }, 'Build the PDF with the solutions'));
 }
@@ -1242,7 +1203,7 @@ async function onCreate() {
       renderSolutionsOffer();
     } else if (done === 'cancelled') {
       setStatus('Cancelled.');
-      if (before.problems && before.lastCreate) {         // the PDFs that were on screen come back
+      if (before.problems && before.lastCreate) {
         output.problems = before.problems; output.solutions = before.solutions; lastCreate = before.lastCreate;
         renderOutput('problems', before.problems, null, lastCreate.ids);
         if (before.solutions) renderOutput('solutions', before.solutions, null, lastCreate.ids); else renderSolutionsOffer();
@@ -1255,27 +1216,25 @@ async function onCreate() {
     job = null;
     state.busy = false;
     renderSelectionState();
-    if (mine.signal.aborted) focusCreate(); else focusOutput('problems');
+    if (mine.signal.aborted) focusAfterCancel($('bank-create')); else focusOutput('problems');
   }
 }
 
-/* Cancel hides itself: a keyboard user goes back to Create. */
-function focusCreate() {
-  const a = document.activeElement;
-  if (!a || a === document.body || a === $('bank-cancel')) $('bank-create').focus({ preventScroll: true });
+/* Cancel hides itself: a keyboard user goes back to the button that started the PDF. */
+function focusAfterCancel(button) {
+  if (button && (lost() || document.activeElement === $('bank-cancel'))) button.focus({ preventScroll: true });
 }
 
-/* When a PDF is ready, a keyboard user who is still on the button (or whose button was replaced) moves to its card,
-   instead of Tabbing through the whole list to reach it. */
+/* A PDF is ready: a keyboard user still on the button (or whose button was replaced) moves to its card. */
 function focusOutput(variant) {
   const card = $(`bank-out-${variant}`);
   const a = document.activeElement;
   if (card.hidden || (a && a !== document.body && a !== $('bank-create') && !card.contains(a))) return;
   card.querySelector('.card-header').focus({ preventScroll: true });
-  // in sight: on a phone the scroll aimed at it when Create was pressed stops short (rows above it drawn meanwhile, taller
-  // than their estimate), and nothing seemed to happen
+  // in sight: on a phone the scroll made when Create was pressed stops short (rows above it drawn meanwhile, taller
+  // than their estimate)
   const r = card.getBoundingClientRect();
-  if (r.top < document.querySelector('.site-head').offsetHeight || r.top > innerHeight * .5) card.scrollIntoView({ block: 'start', behavior: smooth() });
+  if (r.top < headHeight() || r.top > innerHeight * .5) card.scrollIntoView({ block: 'start', behavior: smooth() });
 }
 
 async function onCreateSolutions() {
@@ -1291,19 +1250,18 @@ async function onCreateSolutions() {
   let done = 'failed';
   try {
     done = await compileInto('solutions', ids, showMethods, 'The PDF with the solutions is ready.', mine.signal);
-    if (done === 'cancelled') renderSolutionsOffer();        // the problems PDF is still there: offer again
+    if (done === 'cancelled') renderSolutionsOffer();
   } finally {
     job = null;
     state.busy = false;
     renderSelectionState();
-    if (done === 'cancelled') { const b = $('bank-make-solutions'); const a = document.activeElement; if (b && (!a || a === document.body || a === $('bank-cancel'))) b.focus({ preventScroll: true }); }
-    else focusOutput('solutions');
+    if (done === 'cancelled') focusAfterCancel($('bank-make-solutions')); else focusOutput('solutions');
   }
 }
 
-/* The engine (some 16 MB) and the problem texts are fetched ahead only on a clear sign that a PDF is coming: a first tick,
-   a Preview (once its statement is drawn), the pointer or the focus on a Create that can be used.  Not on a mere scroll or click on the page, and for the
-   engine not at all on a touch screen or a slow connection (bank-compile.js mayPrefetchEngine): there, Create starts it. */
+/* The engine (some 16 MB) and the problem texts are fetched ahead only on a clear sign that a PDF is coming: a first
+   tick, a statement opened (once it is drawn), the pointer or the focus on a Create that can be used.  The engine not
+   at all on a touch screen or a slow connection (bank-compile.js mayPrefetchEngine): there, Create starts it. */
 let prefetched = false;
 function prefetch() {             // after the next frame: the tick or the click that asked for it shows first
   if (prefetched) return;
@@ -1314,14 +1272,14 @@ function prefetch() {             // after the next frame: the tick or the click
 /* ------------------------------------------------------------------ wiring */
 function wire() {
   const input = $('bank-search');
-  // what is typed filters the titles live; the list under the bar offers the tags those words could mean
   input.addEventListener('input', () => {
     const f = state.filters;
     f.text = input.value.trim();
-    if (S.normalize(f.text)) state.picked = null;         // a search lists what it finds
-    // a search lists what it finds: with nothing chosen in the tree, under All problems; its words erased, that list goes
-    if (S.normalize(f.text) && !state.all && !f.area.length) { state.all = true; state.searched = 'words'; tree.linked = true; tree.phoneOpen = false; }
-    else if (!S.normalize(f.text) && state.searched === 'words') { state.all = false; state.searched = false; }
+    const words = !!S.normalize(f.text);
+    if (words) state.picked = null;         // a search lists what it finds
+    // with nothing chosen in the tree, under All problems; its words erased, that list goes
+    if (words && !state.all && !f.area.length) { state.all = true; state.searched = 'words'; tree.linked = true; tree.phoneOpen = false; }
+    else if (!words && state.searched === 'words') { state.all = false; state.searched = false; }
     state.list.open = true; state.list.active = -1; update();
   });
   input.addEventListener('focus', () => { if (S.normalize(input.value) && !state.list.open) openList(); });
@@ -1331,9 +1289,9 @@ function wire() {
     else if (e.key === 'Enter') {
       e.preventDefault();
       const best = !state.results.length ? state.list.items.findIndex(it => it.tag) : -1;
-      if (state.list.active >= 0) chooseItem(state.list.active);     // a tag picked with the arrow keys
+      if (state.list.active >= 0) chooseItem(state.list.active);
       else if (best >= 0) chooseItem(best);                          // no title contains the words: the best tag, not an empty list
-      else {                                                        // otherwise the typed words stay as a title search
+      else {
         closeList();
         if (matchMedia('(hover: none)').matches) input.blur();      // a phone's keyboard goes, and the results can be seen
       }
@@ -1371,7 +1329,6 @@ function wire() {
     if (lit) { lit.focus({ preventScroll: true }); lit.scrollIntoView({ block: 'nearest' }); }
   });
   PHONE.addEventListener('change', () => renderTopics());
-  // "N selected": the selection listed, or no longer
   $('bank-selected-count').addEventListener('click', () => {
     state.picked = state.picked ? null : new Set(state.selection);
     tree.phoneOpen = false;
@@ -1438,12 +1395,11 @@ function watchStuckBars() {
 watchStuckBars();
 window.addEventListener('resize', watchStuckBars);
 
-/* The row wraps when its content does not fit (several filters set, a narrow window), and a message can take several lines:
-   the status line sticks under the row's real height, the list under both, and a focused element stops below all of it
-   (site.css: --bar-h, --status-h). */
+/* The row of filters may wrap, and a message may take several lines: the status line sticks under the row's real
+   height, the list under both, and a focused element stops below all of it (site.css: --bar-h, --status-h). */
 function syncStuckHeights() {
-  // a magnified page keeps the sizes it had (site.js holdStuck): the list's box and the tree's column changing under the
-  // fingers would move what they are pinching, and a shorter page would scroll; measured again when the pinch is over
+  // a magnified page keeps the sizes it had (site.js holdStuck): changing them under the fingers would move what they
+  // are pinching; measured again when the pinch is over
   if (document.documentElement.classList.contains('is-zoomed')) return;
   const bar = stickyBar(), status = $('bank-status'), style = document.documentElement.style;
   const barH = bar ? bar.offsetHeight : 0;

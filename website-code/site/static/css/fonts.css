@@ -1,12 +1,10 @@
-/* fonts.css: the site's two web fonts, Computer Modern Serif and Typewriter.  A file of its own, put to use by site.js
-   once the page has been painted: Safari paints nothing until the web fonts it has been told about have arrived (1.4 s on
-   a slow phone line, measured), while the fallbacks of site.css take the same room, so the swap moves nothing.  On the
-   next pages of a visit site.js puts it to use at once (the fonts come from the cache).  base.html fetches it early. */
+/* fonts.css: the site's two web fonts, Computer Modern Serif and Typewriter. A file of its own, applied by site.js after
+   the first paint (at once on a visit's next pages): Safari paints nothing until the web fonts it knows of have arrived
+   (1.4 s on a slow phone line, measured). The fallbacks of site.css take the same room, so the swap moves nothing. */
 
-/* Each weight (the serif's regular and bold, the typewriter's regular: it is never bold) comes in two files: the basic
-   Latin every page uses, with the few other letters the site's own text shows (ě ă ț φ σ τ, and the riddles' α β γ π), and the rest (accents,
-   Greek), which a browser downloads only for a page that shows one of them. The ranges are those of
-   tools/subset_fonts.py. */
+/* Each weight (serif 400 and 700; the typewriter 400 only) comes in two files: the basic Latin with the few other
+   letters the site's own text shows, and the rest ("-ext": accents, Greek), downloaded only by a page that shows one.
+   The ranges must stay those of tools/subset_fonts.py (a test checks). */
 @font-face { font-family: "MOC Typewriter"; src: url("../fonts/moc-typewriter-400-v3.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap;
   unicode-range: U+0020-007E, U+00A0-00FF, U+0103, U+011B, U+0131, U+0152-0153, U+021B, U+03B1-03B3, U+03C0, U+03C3-03C4, U+03C6, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+FB00-FB06; }
 @font-face { font-family: "MOC Typewriter"; src: url("../fonts/moc-typewriter-400-ext-v3.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap;

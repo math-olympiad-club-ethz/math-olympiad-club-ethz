@@ -1,0 +1,46 @@
+% paper.tex — the page of a competition's paper, put around a competition's files (competitions/<date>-<name>/), which
+% have no preamble: for a competition what preview.tex is for a problem.
+% It is given \paperfile (the competition's own file), \paperproblems (what reads its problems), \papertitle,
+% \paperdate, and \withsolutions to print the solutions, by .vscode/bank-preview.sh (VS Code, on every save).
+% The website reads only the page, from the mark to \begin{document} (website-code/bank/competitions.py): keep the mark.
+\documentclass[11pt]{article}
+\input{preamble}
+% ---- the page ----
+\providecommand{\papertitle}{Competition}
+\providecommand{\paperdate}{}
+
+% the margins; the masthead, with the club's seal (association-documents/logo/logo.pdf) on the left
+\geometry{top=3.4cm, bottom=2.5cm, left=2.4cm, right=2.4cm, headheight=2.1cm}
+\graphicspath{{../association-documents/logo/}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\newlength{\logocentre}
+\fancyhead[L]{\setlength{\logocentre}{\dimexpr(2\baselineskip+\fontcharht\font`M)/2\relax}%
+    \raisebox{\dimexpr\logocentre-0.5\height\relax}[\dimexpr\logocentre+0.5\height\relax][\dimexpr0.5\height-\logocentre+4pt\relax]{\includegraphics[height=1.6cm, trim={7.5bp 7.5bp 7.5bp 7.5bp}, clip]{logo.pdf}}}
+\fancyhead[R]{\textbf{Math Olympiad Club at ETHZ}\\\papertitle\\\paperdate}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+
+% the instructions under the paper's title, the numbered problems, each solution after its problem or none
+\newenvironment{instructions}{\begin{center}{\Large\textbf{\papertitle}}\\[0.5em]}{\end{center}}
+\newcounter{prob}
+\renewenvironment{problem}{\refstepcounter{prob}\bankresetcounters\bigskip\par\textbf{Problem \theprob.}\ \ignorespaces}{\par}
+\ifdefined\withsolutions
+    \renewenvironment{solution}{\par\smallskip\textit{Solution.}\ \ignorespaces}{\par}
+\else
+    \excludecomment{solution}
+\fi
+
+\begin{document}
+
+\ifdefined\paperfile
+    \input{\paperfile}
+    \paperproblems
+\else
+    Not compiled alone: save a competition's own file in VS Code, or run \texttt{python3 -m bank.competitions} in
+    \texttt{website-code/}.
+\fi
+
+\bankappendixall % the shared results the solutions cite
+\end{document}

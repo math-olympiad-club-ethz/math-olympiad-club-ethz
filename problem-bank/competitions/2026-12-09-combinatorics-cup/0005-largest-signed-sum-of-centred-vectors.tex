@@ -1,0 +1,57 @@
+% title:          Largest signed sum of centred vectors
+% area:           combinatorial-geometry, expected-value
+% methods:        probabilistic-method, construction
+% difficulty:     hard
+% difficulty-ai:  hard
+% status:
+% review:         human
+% --- history: all optional, leave EMPTY if unknown ---
+% origin:         original
+% origin-date:    2026-12
+% origin-number:
+% also-in:        paper
+% references:     Earliest known appearance (to the best of our knowledge): composed with Astra for the club's Combinatorics Cup (9 December 2026); an AI search found similarities with earlier sources: A. Joós, Z. Lángi, Isoperimetric problems for zonotopes, arXiv:2206.03204 (2022), proof of Theorem 5 and Remark 4 - https://arxiv.org/abs/2206.03204 (d + 1 vectors of any lengths summing to zero; averaging over the balanced sign vectors gives max |e_1 p_1 + ... + e_(d+1) p_(d+1)|^2 >= (d+1)/d (|p_1|^2 + ... + |p_(d+1)|^2) for odd d, and the same argument with a slightly different computation for even d, our case; equality only for the regular simplex); The unit-vector case of the lower bound: G. Ambrus, B. González Merino, Large signed subset sums, Mathematika 67 (2021), 579-595, Theorem 6 - https://doi.org/10.1112/mtk.12091 (arXiv:2012.13164, December 2020), which says it was also posed at the MIPT Combinatorial Olympiad 2018, Problem 7 (M. Grigorev, A. Polyanskii; not found); The question goes back to M. Brugger, M. Fiedler, B. González Merino, A. Kirschbaum, Additive colourful Carathéodory type results with an application to radii, arXiv:1712.03416 (2017), Conjecture 4.2 - https://arxiv.org/abs/1712.03416
+% history:        ai
+\begin{problem}
+    Suppose \( v_1,\ldots,v_{2027}\in\mathbb{R}^{2026} \) satisfy
+    \( \displaystyle
+    v_1+\cdots+v_{2027}=0 \) and \( \displaystyle
+    \lVert v_1\rVert^2+\cdots+\lVert v_{2027}\rVert^2=1 \).
+
+    Over all such \( v_1, \ldots, v_{2027} \), determine the smallest possible value of
+    \(
+    \displaystyle\max
+    \left\lVert \pm v_1\pm\cdots\pm v_{2027}\right\rVert^2
+    \)
+    where the maximum is taken over all choices of signs.
+\end{problem}
+\begin{solution}
+    The answer is \( \frac{2028}{2027} \).
+
+    Write \( N = 2027 \). Since \( \sum_j v_j = 0 \) and \( \sum_i \lVert v_i\rVert^2 = 1 \), we have \( \sum_{i \neq j} \langle v_i, v_j \rangle = -1 \). Let \( M \) denote the maximum over all choices of signs. For any choice of signs,
+    \[
+        \left\lVert \sum_i \varepsilon_i v_i \right\rVert^2 = 1 + \sum_{i \neq j} \varepsilon_i \varepsilon_j \langle v_i, v_j \rangle.
+    \]
+
+    \emph{Lower bound.} Choose the signs uniformly at random among all sign vectors with \( 1014 \) entries \( +1 \) and \( 1013 \) entries \( -1 \). Then \( \sum_i \varepsilon_i = 1 \), so \( \sum_{i \neq j} \varepsilon_i \varepsilon_j = 1 - N \). By symmetry, every ordered pair \( i \neq j \) has \( \mathbb{E}[\varepsilon_i \varepsilon_j] = \frac{1-N}{N(N-1)} = -\frac{1}{N} \). Hence
+    \[
+        \mathbb{E} \left\lVert \sum_i \varepsilon_i v_i \right\rVert^2 = 1 - \frac{1}{N} \cdot (-1) = \frac{N+1}{N}=\frac{2028}{2027},
+    \]
+    so in particular there exist signs \( \varepsilon_i \) such that \( \left\lVert \sum_i \varepsilon_i v_i \right\rVert^2 \ge \frac{2028}{2027} \), and hence \( M \ge \frac{2028}{2027} \). This holds for every admissible collection of vectors, so the smallest possible value of \( M \) is at least \( \frac{2028}{2027} \).
+
+    \emph{Attainment.} Let \( q_1 = \frac{1}{\sqrt{N}} (1, \dots, 1) \in \mathbb{R}^N \), complete it to an orthonormal basis \( q_1, \dots, q_N \) of \( \mathbb{R}^N \), and let \( Q \) be the orthogonal \( N \times N \) matrix with rows \( q_1, \dots, q_N \).
+    Let \( A \) be the \( (N-1) \times N \) matrix with rows \( \frac{1}{\sqrt{N-1}} q_2, \dots, \frac{1}{\sqrt{N-1}} q_N \), and let \( v_1, \dots, v_N \in \mathbb{R}^{N-1} \) be its columns.
+    The rows of \( A \) are orthogonal to \( q_1 \), so \( \sum_i v_i \), which is \( A \) applied to the vector \( (1, \dots, 1) \), is \( 0 \).
+    Each row of \( A \) has squared norm \( \frac{1}{N-1} \), so \( \sum_i \lVert v_i\rVert^2 \), the sum of the squares of all the entries of \( A \), is \( 1 \). Hence this collection is admissible.
+
+    Fix signs and write \( \varepsilon = (\varepsilon_1, \dots, \varepsilon_N) \), so that \( \sum_i \varepsilon_i v_i = A\varepsilon \).
+    The first coordinate of \( Q\varepsilon \) is \( \langle q_1, \varepsilon \rangle = \frac{1}{\sqrt{N}} \sum_i \varepsilon_i \), and the others are those of \( \sqrt{N-1}\, A\varepsilon \). Since \( Q \) is orthogonal, \( \lVert Q\varepsilon \rVert^2 = \lVert \varepsilon \rVert^2 = N \), so
+    \[
+        \left\lVert \sum_i \varepsilon_i v_i \right\rVert^2
+        = \frac{\lVert Q\varepsilon \rVert^2 - \langle q_1, \varepsilon \rangle^2}{N-1}
+        = \frac{1}{N-1} \left( N - \frac{\left(\sum_i \varepsilon_i\right)^2}{N} \right).
+    \]
+    Since \( N \) is odd, \( \sum_i \varepsilon_i \) is odd, so its square is at least \( 1 \).
+    The displayed expression is therefore at most \( \frac{1}{N-1} \left( N - \frac{1}{N} \right) = \frac{N+1}{N} \), with equality when \( \sum_i \varepsilon_i = \pm 1 \).
+    Thus this collection has \( M = \frac{2028}{2027} \), which is the smallest possible value.
+\end{solution}

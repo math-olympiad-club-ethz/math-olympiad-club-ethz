@@ -1,13 +1,10 @@
-// End-to-end test of the site's own pinch on a trackpad (site.js): the page is magnified and the header is not; while the
-// fingers move only a transform changes; and in Safari, when they rest or leave, the magnified page is laid out at the
-// whole number at or above the zoom and brought down to it, which is what keeps it sharp there at every zoom (a stretched picture is soft, but a headless browser's screenshot does not show
-// that: the checks are on the state of the page and on where things are).  The clock is the test's own, so every frame
-// and every timer comes when the test says.
+// End-to-end test of the site's own pinch on a trackpad (site.js, which says how it works).  A headless screenshot
+// does not show sharpness: the checks are on the state of the page and on where things are.  The clock is the test's
+// own, so every frame and every timer comes when the test says.
 // Needs a built site (python3 build.py --preview).
-//   node tests/e2e/pinch.mjs             headless Chromium: its own way (the transform alone), and Safari's way, which
-//                                        site.js takes when the browser has Safari's gesture events (the test gives it some)
-//   node tests/e2e/pinch.mjs webkit      WebKit, Safari's engine: Safari's way as it is, and the transform alone
-// exit 0 = pass
+//   node tests/e2e/pinch.mjs           Chromium: the transform alone, and Safari's way, which site.js takes when the
+//                                      browser has Safari's gesture events (the test gives it some)
+//   node tests/e2e/pinch.mjs webkit    WebKit: Safari's way as it is, and the transform alone
 import { chromium, webkit } from 'playwright';
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -25,15 +22,13 @@ const check = (cond, msg) => { if (!cond) { failures.push(msg); console.log('  â
 
 const server = await startServer(SITE);
 const base = `http://127.0.0.1:${server.port}`;
-// Chromium stands in for Safari here.  On Linux (CI) it rounds the width of every letter to whole pixels at each size
-// (font hinting): a line laid out twice as big is then not quite twice as wide, and may break a word earlier, every box
-// under it a line down (23 to 33 px, measured on CI).  Without hinting its letters scale as Safari's do.
+// No font hinting in Chromium: on Linux (CI) it rounds each letter's width to whole pixels, so a line laid out twice
+// as big may break a word earlier, every box under it a line down.  Without it the letters scale as Safari's do.
 const browser = await (engine === 'webkit' ? webkit : chromium).launch(engine === 'webkit' ? {} : { args: ['--font-render-hinting=none'] });
 const errors = [];
 const AT = { x: 900, y: 500 };          // where the pointer is during the pinches: on the right, to see the zoom go there
-// How far a box may be from where the transform alone had put it, once the page is laid out twice as big.  In WebKit that
-// layout is the page exactly, twice as big.  Chromium, which never takes this way outside this test, gives a line that
-// mixes two fonts a whole number of pixels: a few boxes end up a pixel or two away.
+// How far (px) a box may be from where the transform alone had put it, once the page is laid out bigger.  Chromium,
+// which takes this way only in this test, gives a line that mixes two fonts a whole number of pixels.
 const NEAR = engine === 'webkit' ? 1.5 : 4;
 // what tells site.js that it is in Safari, given or taken away before the page's scripts run
 const asSafari = () => { if (!('GestureEvent' in window)) window.GestureEvent = function GestureEvent() {}; };
@@ -69,12 +64,12 @@ const pin = p => p.evaluate(({ x, y }) => {
   window.__pin = { e, fx: (x - r.left) / r.width, fy: (y - r.top) / r.height, x, y };
 }, AT);
 const pinned = p => p.evaluate(() => { const { e, fx, fy, x, y } = window.__pin, r = e.getBoundingClientRect(); return Math.hypot(r.left + fx * r.width - x, r.top + fy * r.height - y); });
-/* A screenshot.  In WebKit Playwright prepares it with a style sheet of its own, which the page's Content-Security-Policy
-   refuses: that error in the console is not the site's, and open() leaves it out. */
+/* In WebKit, Playwright prepares a screenshot with a style sheet of its own, which the page's Content-Security-Policy
+   refuses: open() leaves that console error out. */
 let shooting = 0;
 const shot = async p => { shooting++; try { return await p.screenshot(); } finally { shooting--; } };
-/* Every box of the page, where it is on screen.  Not the rows of the problem list: built ahead while the browser is idle
-   (bank-ui.js buildRowsIdle), hidden until a list is shown, they would change which boxes come first. */
+/* Where every box of the page is on screen.  Not the rows of the problem list: built while the browser is idle
+   (bank-ui.js buildRowsIdle), they would change which boxes come first. */
 const boxes = p => p.evaluate(() => [...document.querySelectorAll('main *:not(#bank-results *), footer *')].slice(0, 400).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }));
 /* The layout a magnified page has in Safari: the whole number at or above the zoom (site.js laidFor) */
 const whole = z => (z <= 1 ? 1 : Math.ceil(z - 1e-9));
@@ -101,8 +96,8 @@ async function pinchBackToNormal(p) {
   await p.clock.runFor(400);
   return state(p);
 }
-/* How different two screenshots are, seen from a little way off (each reduced four times, so that the grain of the
-   letters' edges does not count, only where things are): the mean difference of their pixels, 0 to 255. */
+/* The mean difference of two screenshots' pixels, 0 to 255, each reduced four times: where things are counts, not
+   the grain of the letters' edges. */
 let meter = null;
 async function differ(a, b) {
   if (!meter) { meter = await (await browser.newContext()).newPage(); await meter.goto('about:blank'); }
@@ -251,8 +246,7 @@ try {
 
   console.log('6b. a pinch at the end of the page, the whole bank listed and its box scrolled: nothing jumps');
   {
-    // set up on the real clock: under the test's clock WebKit does not draw the rows a scroll brings on screen, which a
-    // real Safari has always drawn before a pinch can begin
+    // set up on the real clock: under the test's clock WebKit does not draw the rows that a scroll brings on screen
     const p = await open('/problems.html', { clock: false });
     await p.locator('#bank-tree-topics .tt-name[data-slug=""]').click();
     await p.mouse.move(AT.x, AT.y);                                      // the click left the pointer on the tree

@@ -1,12 +1,11 @@
-"""Site data for the problem bank: the problem index and the tag catalogue as JSON.
+"""Site data for the problem bank: the problem index and the tag catalogue, which the pages carry inline.
 
-Visibility rule: every problem with a final number is published.  The ones without `review: human` are proposed
-(is_proposed): their index row says so, the origin line of their PDF heading ends with PROPOSED_NOTE (the `note` of
-their stitch source, stitch.origin_line), and the Problems page lists them only behind the switch of its Proposed
-filter ("Show the proposed problems").  Their solutions are masked (mask_solutions): the site
-shows their statements only, the solution stays in the .tex file until it is reviewed.  In preview mode
-(build.py --preview) every problem is included with its solution and carries its review status so the maintainer can
-review in the real UI (nothing is marked proposed there); new-*.tex files appear under their provisional number.
+Visibility rule: every problem with a final number is published.  One without `review: human` is proposed
+(is_proposed): its index row says so, the origin line of its PDF heading ends with PROPOSED_NOTE (the `note` of its
+stitch source, stitch.origin_line), the Problems page lists it only behind "Show the proposed problems", and its
+solution is masked (mask_solutions): it stays in the .tex file until reviewed.  A preview build (build.py --preview)
+shows every problem with its solution and its review status, none marked proposed, and new-*.tex files under a
+provisional number.
 """
 import re
 
@@ -20,28 +19,24 @@ MASKED_SOLUTION = r"\bankunderreview"
 
 
 def is_proposed(p):
-    """A published problem that nobody has reviewed yet: no `review: human` (unknown values count as unreviewed)."""
+    """A problem nobody has reviewed yet: no `review: human` (an unknown value counts as unreviewed)."""
     return p.get("review") != "human"
 
 
 def mask_solutions(source, proposed_ids):
-    """The public site shows a proposed problem's statement, not its solution: in the stitch sources `source`
-    (stitch.bank_sources) of the IDs `proposed_ids` ("0042"), the solution becomes MASKED_SOLUTION and the problem
-    cites no shared result (a result that only a masked solution cites is not published either).  The .tex files are
-    not touched.  Returns `source`."""
+    """In the stitch sources `source` (stitch.bank_sources) of the IDs `proposed_ids` ("0042"), the solution becomes
+    MASKED_SOLUTION and the problem cites no shared result (one that only masked solutions cite is not published
+    either)."""
     for s in source:
         if s["id"] in proposed_ids and s.get("solution") is not None:
             s["solution"] = MASKED_SOLUTION
             s["cites"] = []
-    return source
 
 
 def visible_problems(problems, preview=False):
-    """The problems that go to the site.  Never raises.  A problem without an ID (new-*.tex) is never listed; a
-    provisional ID is shown only in preview.  Unreviewed problems are published too, marked proposed (is_proposed)."""
-    if preview:
-        return [p for p in problems if p.get("id") is not None]
-    return [p for p in problems if p.get("id") is not None and not p.get("provisional")]
+    """The problems that go to the site: those with an ID; one with a provisional ID (new-*.tex) only in preview.
+    Unreviewed problems are among them (is_proposed)."""
+    return [p for p in problems if p.get("id") is not None and (preview or not p.get("provisional"))]
 
 
 def origin_year(p):
@@ -50,9 +45,8 @@ def origin_year(p):
 
 
 def index_entry(p, tags=None):
-    """One row of the index (the Problems page carries it inline).  Derived fields are computed here, never typed by
-    hand.  tags (bank/tags.py): with them the row says where the problem comes from, `source`, and where that can be
-    read, `link` (bank/sources.py); the Problems page prints it under the statement."""
+    """One row of the index.  With tags (bank/tags.py) the row says where the problem comes from, `source`, and where
+    that can be read, `link` (bank/sources.py): the Problems page prints them under the statement."""
     src = source(p, tags) if tags else {"label": "", "url": None}
     return {
         "id": p["id"],
@@ -90,8 +84,8 @@ def _tag_public(t):
 
 
 def build_tag_catalogue(tags):
-    """The tag catalogue (the pages carry it inline): the four tag types as the browser needs them (area keeps
-    parent/children, and a first-level topic its colours, light and dark: colours.py)."""
+    """The tag catalogue: the four tag types as the browser needs them (area keeps parent/children, and a first-level
+    topic its colours, light and dark: colours.py)."""
     area, colours = [], topic_colours(tags)
     for slug, t in tags["area"].items():
         e = _tag_public(t)

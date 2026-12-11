@@ -1,4 +1,4 @@
-// Unit tests of the riddle of the day (node --test): which riddle a day gets.  No dependencies.
+// Unit tests of the riddle of the day (node --test): which riddle a day gets.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dayOf, placeOf } from '../../site/static/js/riddle.js';

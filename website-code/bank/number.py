@@ -1,20 +1,15 @@
 """Give proposed problems their number.
 
-A proposed problem arrives as problem-bank/problems/new-<title>.tex: added by whoever receives a proposal (the
-Propose page mails new-<title>.tex), or written by hand.
-Once it is merged into main, the GitHub Action .github/workflows/number-new-problems.yml runs
-
-    python3 -m bank.number --apply
-
-which renames every new-*.tex to NNNN-<title>.tex with `git mv`: NNNN = the next number after the highest one
-ever given (the largest of the highest existing ID, problems/_last-id.txt, which the same command updates, and the
-highest number in the git history, so a deleted problem's number is never given again), new files taken in file-name
-order, <title> = the kebab-case title.  It first validates the whole folder and renames nothing if anything is wrong.
-Preview builds (build.py --preview) show new files under the same numbers, marked provisional.
-
     python3 -m bank.number                    # only print what would be renamed
     python3 -m bank.number --apply            # git mv
     python3 -m bank.number --apply --no-git   # plain rename (outside a git checkout)
+
+A proposal is problem-bank/problems/new-<title>.tex.  Once it is merged into main,
+.github/workflows/number-new-problems.yml runs --apply: every new-*.tex becomes NNNN-<kebab-case title>.tex, in
+file-name order, NNNN = the next number after the highest ever given (the largest of the existing IDs,
+problems/_last-id.txt, which this command updates, and the git history: a deleted problem's number is never given
+again).  The whole folder is validated first, and nothing is renamed if anything is wrong.  Preview builds
+(build.py --preview) show the new files under the same numbers, marked provisional (assign_provisional_ids).
 """
 import argparse
 import os
@@ -44,7 +39,7 @@ def read_last_id(problems_dir=paths.PROBLEMS_DIR):
 
 def check_last_id(problems_dir, problems):
     """[(path, line, message)]: _last-id.txt exists, is one number, is not below the highest ID, and the proposed
-    problems still get four-digit numbers.  Run by the validator, build.py (every pull request) and the numbering."""
+    problems still get four-digit numbers.  Part of the build's check (validate.folder_errors)."""
     path = os.path.join(problems_dir, LAST_ID_FILE)
     if not os.path.exists(path):
         return [(path, 1, f"{LAST_ID_FILE} is missing: it keeps the highest number ever given, so that no number is given twice")]
@@ -100,7 +95,6 @@ def assign_provisional_ids(problems, last_id=0):
     for p, pid, _ in plan(problems, last_id):
         p["id"] = pid
         p["provisional"] = True
-    return problems
 
 
 def main(argv=None):
@@ -112,16 +106,15 @@ def main(argv=None):
     a = ap.parse_args(argv)
     from .tags import load_tags
     from .validate import check_bank
-    # Never number (and push) a tree the build would reject, e.g. a proposal merged while its checks were red:
-    # the build's own check, so that nothing it looks at can be missed here.
+    # The build's own check: never number (and push) a tree the build would reject.
     problems, _, errors = check_bank(load_tags(paths.TAGS_FILE), a.problems_dir)
     try:
         last_id = read_last_id(a.problems_dir)
     except ValueError:
         last_id = 0                             # reported by folder_errors
     if a.apply and not a.no_git:
-        # git history is the real record of the numbers given: it covers a _last-id.txt lowered together with the
-        # deletion of the top problem, and shows a value raised by hand (all later numbers would jump).
+        # The git history is the real record of the numbers given: it covers a _last-id.txt lowered with the deletion
+        # of the top problem, and shows one raised by hand (all later numbers would jump).
         top = history_max_id(a.problems_dir)
         if top is not None and last_id > top:
             errors.append((os.path.join(a.problems_dir, LAST_ID_FILE), 1, f"{LAST_ID_FILE} says {last_id}, but the highest "
@@ -153,10 +146,10 @@ def main(argv=None):
         write_last_id(a.problems_dir, max(last_id, todo[-1][1]))
         if not a.no_git:
             subprocess.run(["git", "add", LAST_ID_FILE], cwd=a.problems_dir, check=True)
-    if a.apply and a.message:
-        title = f"Number {len(todo)} new problem{'s' if len(todo) > 1 else ''}"
-        with open(a.message, "w", encoding="utf-8") as f:
-            f.write(title + "\n\n" + "\n".join(lines) + "\n")
+        if a.message:
+            title = f"Number {len(todo)} new problem{'s' if len(todo) > 1 else ''}"
+            with open(a.message, "w", encoding="utf-8") as f:
+                f.write(title + "\n\n" + "\n".join(lines) + "\n")
     return 0
 
 

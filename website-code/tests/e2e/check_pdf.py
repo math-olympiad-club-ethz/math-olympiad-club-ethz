@@ -1,11 +1,9 @@
-"""check_pdf.py FILE N [K [LINK ...]] — exit 1 unless the PDF has the headings 'Problem 1.' … 'Problem N.' (pypdf) and
-prints no problem ID ('(#NNNN)'): the ID is only the order of arrival in the repository and means nothing to readers.
-K (default 0): the number of shared results the PDF must end with, headed 'A.1.' … 'A.K.' after 'Appendix', without
-their file names (printed in author mode only).  No reference may print '??'.
-LINK ...: addresses the PDF must link to (the sources of its problems, website-code/bank/sources.py), each as often as it
-is given, and each drawn in the grey of the line under its heading, not in the colour of the links of the text
-(\\bankproblem, problem-bank/preamble.tex).
-The order of the problems is checked by the browser test on the LaTeX source (the \\bankproblem lines)."""
+"""check_pdf.py FILE N [K [LINK ...]] : exit 1 unless the PDF has the headings 'Problem 1.' … 'Problem N.', prints no
+problem ID ('(#NNNN)': the website never shows it) and no '??'.
+K (default 0): the shared results the PDF must end with, 'A.1.' … 'A.K.' after 'Appendix', without their file names.
+LINK ...: addresses the PDF must link to (the sources of its problems), each as often as it is given and drawn in the
+grey of the line under its heading (\\bankproblem, problem-bank/preamble.tex), not in the colour of the text's links.
+The order of the problems is checked by the browser test, on the LaTeX source."""
 import collections
 import re
 import sys

@@ -62,11 +62,13 @@ Then open http://localhost:8000/problems.html. `python3 -m venv .venv`, `pip ins
 association-documents/      ← statutes.tex + statutes.pdf, signed founding minutes
   logo/logo.pdf             ← the club's seal for documents (LaTeX, print); the website's drawings of it are in website-code/site/static/images/seal-*.svg
 problem-bank/
-  problems/                 ← one .tex per problem; _template.tex; _preview.tex (VS Code)
+  problems/                 ← one .tex per problem
   appendix/                 ← shared results (theorem + proof), cited from solutions with \appendixref{name}
+  competitions/             ← the club's own competitions, a folder each: its own file and its problems, one file each, written like the bank's
   miscellaneous/            ← the riddles of the website's Miscellaneous corner (a riddle a day on the home page)
-  competitions/             ← the club's own competitions, a folder each: the paper (.tex, on the shared preamble) and event.yml
-  tags.yml, preamble.tex, references.bib
+  preamble.tex              ← the shared preamble; preview.tex puts it around one problem or shared result, paper.tex around a competition
+  templates/                ← a blank problem, shared result and competition, to copy
+  tags.yml, references.bib
   work-in-progress/         ← problems still in construction (magic problems), git-ignored, local only
   known-errors.md           ← mistakes in statements/solutions still to fix (temporary)
   history-review.md         ← AI history pass results to review (temporary)

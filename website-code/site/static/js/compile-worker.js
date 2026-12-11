@@ -1,39 +1,26 @@
-/* compile-worker.js — pdfTeX (BusyTeX / WebAssembly) in a Web Worker for the problem bank.
+/* compile-worker.js: pdfTeX (BusyTeX, WebAssembly) in a Web Worker, driven by bank-compile.js.  Its files are in
+   site/static/busytex/ (manifest.json and FILES), built by tools/busytex_bundle.py.
 
    Protocol (postMessage):
-     → {type:'init', base}                   load + cache the bundle, instantiate the engine (idempotent)
+     → {type:'init', base}                   load + cache the bundle, start the engine (idempotent)
      ← {type:'progress', stage, loaded?, total?}   stage 'manifest' | 'download' (compressed bytes so far / expected,
-                                             from manifest.json; only files not in the cache) | 'instantiate'
+                                             only of the files not in the cache) | 'instantiate'
      ← {type:'ready'}
      → {type:'compile', id, mainTex, files?: {name: Uint8Array}, base}
-     ← {type:'started', id}                  pdfTeX starts (the engine is loaded): the page starts its timeout here
-     ← {type:'marker', id, pid}              a line "BANK:<pid>" on the terminal (\typeout before each problem, and
-                                             "BANK:a-<name>" before each shared result)
+     ← {type:'started', id}                  pdfTeX starts: the page starts its timeout here
+     ← {type:'marker', id, pid}              a line "BANK:<pid>" on the terminal (bank-compile.js::withMarkers)
      ← {type:'result', id, version, exit, pdf?, log, pages, errors}
-     ← {type:'error', id?, message}          message: a short sentence for the page (details go to the console)
-
-   Assets (site/static/busytex/, built by tools/busytex_bundle.py): manifest.json, busytex.js.gz, busytex.wasm.gz,
-   club.fmt.gz, club-texlive.data.gz (+ club-texlive.json index, sent as it is).  The four big files are gzip'd on disk and
-   decompressed here with DecompressionStream, so nothing depends on the server's Content-Encoding.  The compressed responses
-   are stored in the Cache API (one 'bank-engine' cache across versions); a second visit downloads only manifest.json.
-   Every file is checked against its sha256 in manifest.json before it is used (from the network or from the cache):
-   a damaged or stale copy is dropped and downloaded once more.
-
-   Engine facts used here: busytex.js is a single-threaded Emscripten MODULARIZE build (no SharedArrayBuffer,
-   no COOP/COEP needed).  callMain() mutates its argument (copy it).  State between runs is reset like
-   busytex_pipeline.js does: snapshot the first 64 MB of the heap after init and restore it after each run.
-   A document can write without end (\wlog or \write16 in a loop): the terminal output kept, the log read back and
-   the files a run may write are all capped, so a runaway document cannot take the tab's memory.
-*/
+     ← {type:'error', id?, message}          message: a short sentence for the page (details go to the console) */
 'use strict';
 
-const MEM_HEADER = 2 ** 26;
+const MEM_HEADER = 2 ** 26;                            // 64 MB of heap, copied after init and put back after each run (as busytex_pipeline.js does)
 const PROJECT = '/home/web_user/project_dir';
 const FILES = ['busytex.js.gz', 'busytex.wasm.gz', 'club.fmt.gz', 'club-texlive.data.gz', 'club-texlive.json'];
 const OUT_MAX = 131072, OUT_KEEP = 65536;              // terminal output kept per run: the last 64 to 128 kB
 const LOG_TAIL = 131072;                               // bytes of main.log read back (errors and rerun hints are at the end)
 const FILE_CAP = 16 * 2 ** 20, PDF_CAP = 128 * 2 ** 20; // largest file a run may write in the project dir (main.pdf: PDF_CAP)
-let state = null;          // {manifest, Module, header, io, reset}
+let state = null;          // {manifest, Module, header}
+let stdout = '';           // the terminal output of the current run
 let initPromise = null;
 let currentJob = null;     // id of the compile running now (for the markers)
 let capping = false;       // true while pdfTeX runs
@@ -64,8 +51,8 @@ async function openCache(name, version) {
   if (!self.caches) return null;
   try {
     const cache = await caches.open(name);
-    // one cache across versions: a new version downloads only the files that changed (each is checked against manifest.json,
-    // and a stale one is replaced). Its finished PDFs do go: a new engine makes other ones.
+    // one cache across versions (the responses kept compressed): a new version downloads only the files that changed.
+    // The old engine's PDFs go.
     const seen = await cache.match(ENGINE_VERSION_KEY);
     if (!seen || await seen.text() !== version) {
       await caches.delete('bank-pdfs');
@@ -78,9 +65,8 @@ async function openCache(name, version) {
 async function download(ctx, name, again) {
   const url = ctx.url(name);
   let resp;
-  // a second try asks past every cache: a CDN edge that lags behind the deploy may still answer the plain URL.
-  // The first one keeps out of the browser's HTTP cache, since the file goes into the Cache API; where that is not
-  // available (blocked site data), the HTTP cache is all there is: it may answer, after asking the server (an ETag).
+  // A second try asks past every cache: a CDN edge that lags behind the deploy may still answer the plain URL.
+  // The first keeps out of the HTTP cache (the file goes into the Cache API), unless there is no Cache API.
   try { resp = await fetch(again ? url + '?v=' + encodeURIComponent(ctx.manifest.version) : url, { cache: again || ctx.cache ? 'no-store' : 'no-cache' }); }
   catch (e) { throw userError(`Could not download the LaTeX engine (network error). ${RELOAD}`, e); }
   if (!resp.ok) throw userError(`Could not download the LaTeX engine (HTTP ${resp.status} for ${name}). ${RELOAD}`);
@@ -94,7 +80,8 @@ async function forget(ctx, name) {
   try { await ctx.puts[name]; await ctx.cache.delete(ctx.url(name)); } catch (e) { /* ignore */ }
 }
 
-/* The decompressed bytes of one file; the wasm is compiled while it streams in (`compiling`, null if that failed). */
+/* The bytes of one file, decompressed here (so nothing depends on the server's Content-Encoding); the wasm is compiled
+   while it streams in (`compiling`, null if that failed). */
 async function decode(ctx, name, resp, counted) {
   let body = resp.body;
   if (counted) body = body.pipeThrough(new TransformStream({ transform(chunk, c) { ctx.progress(chunk.byteLength); c.enqueue(chunk); } }));
@@ -149,9 +136,8 @@ async function init(base) {
   };
   ctx.addTotal = n => { ctx.total += size(n); };
 
-  // 1. what the cache already holds, all at once; then the rest from the network, one file at a time and the smallest
-  //    first: a file is stored only once complete, so a visitor who leaves during the download (a minute or more on a phone)
-  //    keeps whatever has arrived. The wasm is compiled while it streams out of the gunzip, and every file is checked before it is used.
+  // 1. what the cache holds, all at once; then the rest from the network, one file at a time, the smallest first: a
+  //    file is stored only once complete, so a visitor who leaves during the download keeps what has arrived.
   if (cache) await Promise.all(FILES.map(async n => { try { ctx.cached[n] = (await cache.match(ctx.url(n))) || null; } catch (e) { ctx.cached[n] = null; } }));
   for (const n of FILES) if (!ctx.cached[n]) ctx.addTotal(n);
   if (ctx.total) post({ type: 'progress', stage: 'download', loaded: 0, total: ctx.total });
@@ -164,10 +150,10 @@ async function init(base) {
   const fmtBytes = fmt.bytes, dataBytes = data.bytes, wasmModule = wasm.module;
 
   // 2. the Emscripten factory: busytex.js declares `var busytex = ...` and has a UMD tail that is inert in a worker.
+  //    A single-threaded MODULARIZE build: no SharedArrayBuffer, no COOP/COEP needed.
   post({ type: 'progress', stage: 'instantiate' });
   if (typeof self.busytex !== 'function') (0, eval)(jsText);
   const factory = self.busytex;
-  let stdout = '';
   let instantiateFailed;
   const failed = new Promise((_, reject) => { instantiateFailed = reject; });
   const Module = await Promise.race([failed, factory({
@@ -198,12 +184,13 @@ async function init(base) {
   })]);
   capWrites(Module.FS);
   const header = Uint8Array.from(Module.HEAPU8.subarray(0, MEM_HEADER));
-  state = { manifest, Module, header, io: () => ({ stdout }), reset: () => { stdout = ''; } };
+  state = { manifest, Module, header };
   post({ type: 'ready' });
 }
 
-/* While pdfTeX runs, a write that would make a file in the project dir larger than its cap fails with ENOSPC
-   (pdfTeX goes on without it).  Emscripten's own syscalls call FS.write, so wrapping it here is enough. */
+/* A document can write without end, and must not take the tab's memory: while pdfTeX runs, a write that would take a
+   file of the project dir past its cap fails with ENOSPC (pdfTeX goes on without it).  Emscripten's own syscalls call
+   FS.write, so wrapping it is enough. */
 function capWrites(FS) {
   const write = FS.write;
   FS.write = function (stream, buffer, offset, length, position) {
@@ -217,7 +204,7 @@ function capWrites(FS) {
 
 function runTeX(args) {
   const { Module } = state;
-  state.reset(); capped.clear();
+  stdout = ''; capped.clear();
   let exit;
   capping = true;
   try {
@@ -225,7 +212,7 @@ function runTeX(args) {
     Module._flush_streams();
   } finally { capping = false; }
   Module.HEAPU8.fill(0); Module.HEAPU8.set(state.header);
-  return { exit, ...state.io() };
+  return { exit, stdout };
 }
 
 /* The end of a (possibly huge) file, without reading the rest. */
@@ -279,7 +266,7 @@ function ensureInit(base) {
 self.onmessage = async ({ data }) => {
   try {
     if (data.type === 'init') {
-      if (initPromise) {                         // already initialised (or in progress): answer once it is ready
+      if (initPromise) {                         // loaded or loading: answer once it is ready
         await initPromise;
         post({ type: 'ready' });
         return;
