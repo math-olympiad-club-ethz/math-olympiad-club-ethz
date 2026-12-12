@@ -736,14 +736,15 @@ function renderSelectionState() {
   picked.textContent = n || state.picked ? `${n} selected` : '';
   picked.hidden = !n && !state.picked;
   if (picked.getAttribute('aria-pressed') !== String(!!state.picked)) picked.setAttribute('aria-pressed', String(!!state.picked));
-  for (const x of document.querySelectorAll('.bank-out-x')) x.disabled = state.busy;
+  $('bank-out').querySelector('.bank-out-x').disabled = state.busy;
+  // busy: aria-disabled, not disabled, so the keyboard stays on the switch while its PDF is made
+  if (state.busy) $('bank-with-solutions').setAttribute('aria-disabled', 'true'); else $('bank-with-solutions').removeAttribute('aria-disabled');
   $('bank-clear-selection').hidden = n === 0;
   // busy: aria-disabled, not disabled, so a keyboard user's focus stays on the button while the PDF is made
   const create = $('bank-create');
   create.disabled = n === 0;
   create.classList.toggle('disabled', state.busy && n > 0);
   if (state.busy && n > 0) create.setAttribute('aria-disabled', 'true'); else create.removeAttribute('aria-disabled');
-  for (const b of [$('bank-make-solutions'), $('bank-show-problems')]) if (b) b.disabled = state.busy;
   // PDF order keeps its place beside Create PDF; while a PDF is made, Cancel has that place
   const order = $('bank-order-btn');
   order.textContent = state.order ? 'PDF order: yours' : 'PDF order';
@@ -754,11 +755,10 @@ function renderSelectionState() {
   $('bank-actions').classList.toggle('has-ticks', n > 0 || !!job);
   if (n < 2 && !$('bank-order').hidden) toggleOrderPanel(false);
   else if (!$('bank-order').hidden && orderKey(pdfOrder()) !== orderShown) renderOrder();     // only when the ticks or their order changed
-  // the solutions are offered for exactly the problems of the PDF on screen: the ticks or their order change, it goes
+  // the solutions are offered for exactly the problems of the PDF on screen: the ticks or their order change, the switch goes
   if (lastCreate && !state.busy && !output.solutions && pdfOrder().join(',') !== lastCreate.ids.join(',')) {
     lastCreate = null;
-    $('bank-out-solutions').hidden = true;
-    $('bank-out-solutions').querySelector('.bank-out-body').replaceChildren();
+    $('bank-solutions-line').hidden = true;
   }
 }
 
@@ -1024,9 +1024,14 @@ function startDrag(e, li) {
   window.addEventListener('pointercancel', end);
 }
 
-/* ------------------------------------------------------------------ Create → the problems PDF, solutions on demand */
+/* ------------------------------------------------------------------ Create → the problem set; its switch → the same with solutions
+   One card, one PDF.  The switch "With solutions" puts the set with its solutions in the place of the set, and back:
+   each is compiled once and kept (output), so the switch then goes from one to the other at once.  The solutions are
+   never built by themselves, only asked for there, for exactly the problems of the set on the screen: a projected or
+   shared problem set cannot give them away by accident. */
 const output = { problems: null, solutions: null };
-let shownPdf = 'problems';      // which of the two is on the screen (showPdf)
+let shownPdf = 'problems';      // which of the two is on the screen
+let makingSolutions = false;    // the switch was turned on and its PDF is not there yet
 let preambleText = null;
 let preambleReady = Promise.resolve();            // needed only for the .tex link: the PDF does not wait for it to start
 const preambleOrTimeout = () => Promise.race([preambleReady, new Promise(r => setTimeout(r, 1500))]);    // nor for long to show
@@ -1058,15 +1063,15 @@ function dropUrls(card) {             // the PDF and .tex links the card made
 }
 
 function renderOutput(variant, res, err, idsForName) {
-  const card = $(`bank-out-${variant}`);
-  card.hidden = false;
+  const card = $('bank-out');
+  shownPdf = variant;
+  $('bank-with-solutions').checked = variant === 'solutions';
   card.querySelector('.bank-out-x').hidden = false;
   const body = card.querySelector('.bank-out-body');
   body.replaceChildren();
   dropUrls(card);
   const mk = (bytes, type) => { const u = URL.createObjectURL(new Blob([bytes], { type })); card._urls.push(u); return u; };
   const ids = res ? res.ids : idsForName;
-  if (res && res.pdf) shownPdf = variant;
   const actions = res && res.pdf ? pdfLinks(mk(res.pdf, 'application/pdf'), texFilename(ids, variant, '.pdf')) : el('div', { class: 'bank-out-actions' });
   const tex = res ? res.mainTex : err && err.mainTex;
   if (tex) {
@@ -1083,23 +1088,16 @@ function renderOutput(variant, res, err, idsForName) {
   }
 }
 
-/* A PDF's cross: the problem set takes its solutions with it; the solutions alone leave their offer, to be built again. */
-function clearOutput(variant) {
+/* The card's cross: the problem set goes, with its solutions. */
+function clearOutput() {
   if (state.busy) return;
-  const a = document.activeElement, inside = !!a && $('bank-output').contains(a);
-  const drop = v => {
-    const card = $(`bank-out-${v}`);
-    dropUrls(card);
-    card.querySelector('.bank-out-body').replaceChildren();
-    card.querySelector('.bank-out-x').hidden = true;
-    card.hidden = true;
-    output[v] = null;
-  };
-  drop('solutions');
-  if (variant === 'problems') { drop('problems'); lastCreate = null; $('bank-output').hidden = true; }
-  else if (lastCreate) showPdf('problems');
-  const back = variant === 'problems' ? $('bank-create') : $('bank-make-solutions');
-  if (inside || lost()) (back && !back.disabled ? back : $('bank-search')).focus({ preventScroll: true });
+  const card = $('bank-out'), inside = card.contains(document.activeElement);
+  dropUrls(card);
+  card.querySelector('.bank-out-body').replaceChildren();
+  output.problems = output.solutions = lastCreate = null;
+  $('bank-output').hidden = true;
+  const back = $('bank-create');
+  if (inside || lost()) (back.disabled ? $('bank-search') : back).focus({ preventScroll: true });
 }
 
 const resetLink = err => D.resetButton(err, onResetEngine);
@@ -1120,39 +1118,20 @@ async function onResetEngine() {
   }
 }
 
-/* The solutions PDF is never built by itself: it is offered here, for exactly the problems of the PDF above,
-   so a projected or shared problem set can never give the solutions away by accident.  Built, it is offered here
-   again while the problem set is shown: one PDF on the screen at a time. */
-function renderSolutionsOffer() {
-  const card = $('bank-out-solutions');
-  card.hidden = false;
-  card.querySelector('.bank-out-x').hidden = !output.solutions;      // only an offer to build: nothing to clear
-  dropUrls(card);
-  card.querySelector('.bank-out-body').replaceChildren(output.solutions
-    ? el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary', id: 'bank-make-solutions', onclick: () => switchPdf('solutions') }, 'Show the PDF with the solutions')
-    : el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary', id: 'bank-make-solutions', onclick: onCreateSolutions }, 'Build the PDF with the solutions'));
-}
-
-/* While the solutions are shown, the problem set is offered in its card; its × still clears it with its solutions. */
-function renderProblemsOffer() {
-  const card = $('bank-out-problems');
-  card.hidden = false;
-  card.querySelector('.bank-out-x').hidden = false;
-  dropUrls(card);
-  card.querySelector('.bank-out-body').replaceChildren(
-    el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary', id: 'bank-show-problems', onclick: () => switchPdf('problems') }, 'Show the problem set'));
-}
-
-/* One PDF on the screen at a time, the problem set or the PDF with its solutions: the other is offered in its card. */
+/* The switch is there while the set on the screen is the one the ticks ask for (lastCreate). */
 function showPdf(variant) {
-  if (variant === 'solutions' && output.solutions) { renderOutput('solutions', output.solutions, null, lastCreate.ids); renderProblemsOffer(); }
-  else { renderOutput('problems', output.problems, null, lastCreate.ids); renderSolutionsOffer(); }
+  renderOutput(variant, output[variant], null, lastCreate.ids);
 }
 
-function switchPdf(variant) {
-  if (state.busy || !lastCreate) return;
-  showPdf(variant);
-  focusOutput(variant);
+async function onSolutionsSwitch() {
+  const sw = $('bank-with-solutions');
+  if (state.busy) {                          // turned off while its solutions are made: that cancels them; any other press is undone
+    if (makingSolutions && !sw.checked) job.abort(); else sw.checked = !sw.checked;
+    return;
+  }
+  if (!sw.checked) showPdf('problems');
+  else if (output.solutions) showPdf('solutions');
+  else await buildSolutions();
 }
 
 /* Resolves 'ok', 'cancelled' or 'failed'. */
@@ -1193,9 +1172,9 @@ async function onCreate() {
   output.solutions = null;
   lastCreate = null;
   $('bank-output').hidden = false;
-  $('bank-out-problems').hidden = false; $('bank-out-solutions').hidden = true;
-  for (const x of document.querySelectorAll('.bank-out-x')) x.hidden = true;
-  $('bank-out-problems').querySelector('.bank-out-body').replaceChildren(el('div', { class: 'small text-muted', text: 'Compiling…' }));
+  $('bank-solutions-line').hidden = true;
+  $('bank-out').querySelector('.bank-out-x').hidden = true;
+  $('bank-out').querySelector('.bank-out-body').replaceChildren(el('div', { class: 'small text-muted', text: 'Compiling…' }));
   $('bank-output').scrollIntoView({ behavior: smooth(), block: 'start' });
   try {
     try {
@@ -1212,14 +1191,14 @@ async function onCreate() {
     const done = mine.signal.aborted ? 'cancelled' : await compileInto('problems', ids, showMethods, 'The PDF is ready.', mine.signal);
     if (done === 'ok') {
       lastCreate = { ids, showMethods };
-      renderSolutionsOffer();
+      $('bank-solutions-line').hidden = false;
     } else if (done === 'cancelled') {
       setStatus('Cancelled.');
-      if (before.problems && before.lastCreate) {
+      if (before.problems && before.lastCreate) {          // what was on the screen comes back
         output.problems = before.problems; output.solutions = before.solutions; lastCreate = before.lastCreate;
         showPdf(before.shown);
+        $('bank-solutions-line').hidden = false;
       } else {
-        $('bank-out-problems').hidden = true;
         $('bank-output').hidden = true;
       }
     }
@@ -1227,7 +1206,7 @@ async function onCreate() {
     job = null;
     state.busy = false;
     renderSelectionState();
-    if (mine.signal.aborted) focusAfterCancel($('bank-create')); else focusOutput('problems');
+    if (mine.signal.aborted) focusAfterCancel($('bank-create')); else focusOutput();
   }
 }
 
@@ -1236,11 +1215,11 @@ function focusAfterCancel(button) {
   if (button && (lost() || document.activeElement === $('bank-cancel'))) button.focus({ preventScroll: true });
 }
 
-/* A PDF is ready: a keyboard user still on the button (or whose button was replaced) moves to its card. */
-function focusOutput(variant) {
-  const card = $(`bank-out-${variant}`);
+/* The problem set is ready: a keyboard user still on Create PDF moves to its card. */
+function focusOutput() {
+  const card = $('bank-out');
   const a = document.activeElement;
-  if (card.hidden || (a && a !== document.body && a !== $('bank-create') && !card.contains(a))) return;
+  if ($('bank-output').hidden || (a && a !== document.body && a !== $('bank-create') && !card.contains(a))) return;
   card.querySelector('.card-header').focus({ preventScroll: true });
   // in sight: on a phone the scroll made when Create was pressed stops short (rows above it drawn meanwhile, taller
   // than their estimate)
@@ -1248,25 +1227,27 @@ function focusOutput(variant) {
   if (r.top < headHeight() || r.top > innerHeight * .5) card.scrollIntoView({ block: 'start', behavior: smooth() });
 }
 
-async function onCreateSolutions() {
-  if (state.busy || !lastCreate) return;
+/* The switch turned on for the first time: the set stays on the screen, greyed, until its solutions take its place
+   (a cancel leaves it there, the switch off again).  The focus stays on the switch. */
+async function buildSolutions() {
   state.busy = true;
   const mine = job = new AbortController();
   renderSelectionState();
   const { ids, showMethods } = lastCreate;
-  const card = $('bank-out-solutions');
-  card.hidden = false;
-  card.querySelector('.bank-out-x').hidden = true;
-  card.querySelector('.bank-out-body').replaceChildren(el('div', { class: 'small text-muted', text: 'Compiling…' }));
+  const body = $('bank-out').querySelector('.bank-out-body'), sw = $('bank-with-solutions');
+  body.classList.add('is-stale');
+  makingSolutions = true;
   let done = 'failed';
   try {
     done = await compileInto('solutions', ids, showMethods, 'The PDF with the solutions is ready.', mine.signal);
-    if (done === 'ok') renderProblemsOffer(); else if (done === 'cancelled') renderSolutionsOffer();
   } finally {
+    makingSolutions = false;
+    body.classList.remove('is-stale');
+    if (done === 'cancelled') sw.checked = false;
     job = null;
     state.busy = false;
     renderSelectionState();
-    if (done === 'cancelled') focusAfterCancel($('bank-make-solutions')); else focusOutput('solutions');
+    if (done === 'cancelled') focusAfterCancel(sw);
   }
 }
 
@@ -1345,7 +1326,8 @@ function wire() {
     tree.phoneOpen = false;
     update();
   });
-  for (const x of document.querySelectorAll('.bank-out-x')) x.addEventListener('click', () => clearOutput(x.dataset.clear));
+  $('bank-out').querySelector('.bank-out-x').addEventListener('click', clearOutput);
+  $('bank-with-solutions').addEventListener('change', onSolutionsSwitch);
   $('bank-clear-selection').addEventListener('click', () => {
     if (!state.busy) setStatus(''); state.selection.clear(); state.order = null;
     if (state.picked) { state.picked = null; update(); } else { renderResults(); syncUrl(); }

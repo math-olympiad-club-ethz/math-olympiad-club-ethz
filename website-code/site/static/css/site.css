@@ -712,7 +712,6 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 .bank-option-sub { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); color: var(--ink-dim); }
 .bank-option-count { margin-left: auto; padding-left: 1ch; font-size: var(--fs-xs); color: var(--ink-dim); }
 .bank-option-none .bank-option-label { color: var(--ink-dim); }        /* a choice that would leave nothing */
-#bank-make-solutions { white-space: normal; }               /* a narrow phone: it wraps rather than leaving the screen */
 
 /* a bubble: the note of a tag (tips.js moves the one bubble of the page) */
 [data-tip]:not([data-tip=""]) { cursor: help; }
@@ -904,9 +903,13 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 .bank-order-dragging .bank-order-handle { cursor: grabbing; }
 @media (max-width: 40rem) { .bank-order-meta { display: none; } }
 
-/* the PDFs */
-.bank-output > .card + .card { margin-top: calc(var(--u) * 2); }
+/* the PDF made */
 .bank-out-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.bank-out-switch { min-height: 36px; margin-bottom: 6px; }       /* "With solutions": the set with its solutions in the set's place */
+.bank-out-switch input[aria-disabled="true"], .bank-out-switch input[aria-disabled="true"] + label { opacity: .55; }
+.bank-out-body { transition: opacity .15s; }
+@media (prefers-reduced-motion: reduce) { .bank-out-body { transition: none; } }
+.bank-out-body.is-stale { opacity: .4; pointer-events: none; }  /* its solutions are being made: the set waits, greyed */
 .bank-pdf { display: block; width: 100%; height: 70vh; margin-top: 8px; border: 1px solid var(--chip-line); }
 .bank-preview-pdf { height: 55vh; }
 @media (max-width: 40rem) { .bank-pdf { height: 55vh; } .bank-option-type { display: none; } }

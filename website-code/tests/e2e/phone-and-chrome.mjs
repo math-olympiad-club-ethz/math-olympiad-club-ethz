@@ -67,7 +67,7 @@ try {
     await p.goto(`${base}/problems.html?sel=${IDS[0]}`);
     await p.waitForFunction(() => document.documentElement.hasAttribute('data-ready'));
     await p.click('#bank-create');
-    await p.waitForSelector('#bank-out-problems a[download$=".pdf"]', { timeout: 240000 });
+    await p.waitForSelector('#bank-out a[download$=".pdf"]', { timeout: 240000 });
     await p.waitForTimeout(1500);                               // the last engine file is stored while the PDF is shown
     await p.goto(`${base}/problems.html`);
     await showAll(p);

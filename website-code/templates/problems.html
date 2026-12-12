@@ -89,17 +89,13 @@
     </div>
   </section>
 
-  <!-- the two PDFs, one on the screen at a time: the other card offers it (bank-ui.js::showPdf) -->
-  <section id="bank-output" class="bank-output mt-4" hidden aria-label="Generated PDFs">
-    <div id="bank-out-problems" class="card" hidden>
-      <div class="card-header bank-out-head" tabindex="-1">Problem set<button type="button" class="bank-out-x" data-clear="problems" aria-label="Clear the problem set" hidden></button></div>
+  <!-- the PDF made: the problem set, or the same set with its solutions while the switch is on (bank-ui.js) -->
+  <section id="bank-output" class="bank-output mt-4" hidden aria-label="Generated PDF">
+    <div id="bank-out" class="card">
+      <div class="card-header bank-out-head" tabindex="-1">Problem set<button type="button" class="bank-out-x" aria-label="Clear the problem set" hidden></button></div>
+      <div id="bank-solutions-line" class="form-check form-switch bank-out-switch" hidden><input type="checkbox" role="switch" id="bank-with-solutions"><label class="form-check-label" for="bank-with-solutions">With solutions</label></div>
       <div class="bank-out-body"></div>
     </div>
-    <div id="bank-out-solutions" class="card" hidden>
-      <div class="card-header bank-out-head" tabindex="-1">Problem set with solutions<button type="button" class="bank-out-x" data-clear="solutions" aria-label="Clear the problem set with solutions" hidden></button></div>
-      <div class="bank-out-body"></div>
-    </div>
-    <p class="legal"><a href="{{ url_for('static', filename='busytex/NOTICE.txt') }}" target="_blank" rel="noopener">licences</a></p>
   </section>
 
   <script type="application/json" id="bank-data">{{ bank_data_json }}</script>
