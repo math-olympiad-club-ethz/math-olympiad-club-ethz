@@ -38,7 +38,7 @@
     \textit{Solution 2.}
     Take the smallest interval such that \( C \subseteq [a,b] \) for \( a<b \in \mathbb{R} \). Since \( C \) is closed and bounded, its endpoints are part of the interval. \newline
 
-    We assume that for all \( x\in C \) it holds that \( f(x)\neq x \). Consider \( M := \{x \in C | f(x) > x\} \), and let \( s := \sup (M) \). The set \( M \) is nonempty since \( f(a)>a \) as \( f \) goes from \( C \) to \( C \). We now also claim that \( s \in C \). Indeed, as it's the supremum of a nonempty set, it is an accumulation point of \( M \subseteq C \), and as \( C \) is compact, it contains its accumulation points and hence \( s \in C \). Thus \( f \) is defined for \( s \). \newline
+    We assume that for all \( x\in C \) it holds that \( f(x)\neq x \). Consider \( M := \{x \in C | f(x) > x\} \), and let \( s := \sup (M) \). The set \( M \) is non-empty since \( f(a)>a \) as \( f \) goes from \( C \) to \( C \). We now also claim that \( s \in C \). Indeed, as it's the supremum of a non-empty set, it is an accumulation point of \( M \subseteq C \), and as \( C \) is compact, it contains its accumulation points and hence \( s \in C \). Thus \( f \) is defined for \( s \). \newline
 
     We now also claim that \( s \in M \). Recall \( s \) is an accumulation point of \( M \), hence consider \( (x_n)_n \subseteq M \) with limit \( s \). As \( f(x_n) > x_n \forall n \in \mathbb{N} \), this inequality passes to the limit, yielding \( f(s)= f(\lim_{n\to\infty} x_n) =\lim_{n\to\infty} f(x_n) \ge \lim_{n\to\infty} x_n=s \). By assumption \( f(s)\neq s \) and therefore \( f(s)>s \), i.e. \( s\in M \).\newline
 

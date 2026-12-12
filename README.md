@@ -4,7 +4,7 @@ The repository of the Math Olympiad Club at ETH Zürich: the club's documents, i
 
 **Website:** https://math-olympiad-club-ethz.github.io/math-olympiad-club-ethz/
 
-**Repository owner:** GitHub organization [`math-olympiad-club-ethz`](https://github.com/math-olympiad-club-ethz)
+**Repository owner:** GitHub organisation [`math-olympiad-club-ethz`](https://github.com/math-olympiad-club-ethz)
 
 | Where | What |
 |---|---|
