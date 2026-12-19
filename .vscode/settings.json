@@ -8,10 +8,17 @@
   "latex-workshop.latex.external.build.command": "/bin/sh",
   "latex-workshop.latex.external.build.args": [".vscode/bank-preview.sh"],
   "latex-workshop.latex.autoBuild.run": "onSave",
-  "latex-workshop.view.pdf.viewer": "tab",
-  "latex-workshop.message.update.show": false,
   "latex-workshop.message.error.show": false,
   "latex-workshop.message.warning.show": false,
+
+  // Cmd+S re-indents a .tex before the build above runs: LaTeX Workshop runs latexindent, the standard tool, with its
+  // default settings and the editor's indentation (4 spaces). It needs latexindent 4.0 or later: an earlier version
+  // leaves the body of "problem" unindented. The line breaks stay as written.
+  "latex-workshop.formatting.latex": "latexindent",
+  "[latex]": {
+    "editor.defaultFormatter": "James-Yu.latex-workshop",
+    "editor.formatOnSave": true
+  },
 
   // VS Code's defaults, and the .synctex.gz: it stays on disk for the Cmd-click jump, hidden in the Explorer.
   "files.exclude": {
