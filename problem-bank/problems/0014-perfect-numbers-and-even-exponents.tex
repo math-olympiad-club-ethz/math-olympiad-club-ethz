@@ -24,20 +24,20 @@
         s\left(n\right) = \prod_{i=1}^{k} \left(\sum_{j=0}^{e_i}p_{i}^{j}\right) = 2n = 2p_{1}^{e_{1}} \cdots p_{k}^{e_{k}}.
     \]
     Since \( e_{1} \) is an odd number, \( p_{1} + 1 \) divides the first factor\footnote{\text{One could also see it as follows. Since:}
-    \[
-        \left\{\left(1+p_{1}\right)\left(\sum_{j=0}^{\frac{e_{1}-1}{2}}\left(-p_{1}\right)^j\right),\left(1-p_{1}\right)\left(\sum_{j=0}^{\frac{e_{1}-1}{2}}\left(-p_{1}\right)^j\right)\right\}=\left\{\left(1-p_{1}^{\frac{e_1+1}{2}}\right),\left(1+p_{1}^{\frac{e_1+1}{2}}\right)\right\}
-    \]
-    \text{where identifying which one is which one depends on the parity of} \( \frac{e_1-1}{2} \)\text{. We must have that}
-    \[
-        \sum_{j=0}^{e_1}p_{1}^{j}=\frac{1-p_{1}^{e_1+1}}{1-p_{1}}=\frac{\left(1-p_{1}^{\frac{e_1+1}{2}}\right)\left(1+p_{1}^{\frac{e_1+1}{2}}\right)}{1-p_{1}} =\frac{\left(1+p_{1}\right)\left(\sum_{j=0}^{\frac{e_{1}-1}{2}}\left(-p_{1}\right)^j\right)\left(1-p_{1}\right)\left(\sum_{j=0}^{\frac{e_{1}-1}{2}}\left(-p_{1}\right)^j\right)}{1-p_{1}}
-    \]
-    \[
-        =\left(1+p_{1}\right)\left(\sum_{j=0}^{\frac{e_{1}-1}{2}}\left(-p_{1}\right)^j\right)^2.
-    \]
+        \[
+            \left\{\left(1+p_{1}\right)\left(\sum_{j=0}^{\frac{e_{1}-1}{2}}\left(-p_{1}\right)^j\right),\left(1-p_{1}\right)\left(\sum_{j=0}^{\frac{e_{1}-1}{2}}\left(-p_{1}\right)^j\right)\right\}=\left\{\left(1-p_{1}^{\frac{e_1+1}{2}}\right),\left(1+p_{1}^{\frac{e_1+1}{2}}\right)\right\}
+        \]
+        \text{where identifying which one is which one depends on the parity of} \( \frac{e_1-1}{2} \)\text{. We must have that}
+        \[
+            \sum_{j=0}^{e_1}p_{1}^{j}=\frac{1-p_{1}^{e_1+1}}{1-p_{1}}=\frac{\left(1-p_{1}^{\frac{e_1+1}{2}}\right)\left(1+p_{1}^{\frac{e_1+1}{2}}\right)}{1-p_{1}} =\frac{\left(1+p_{1}\right)\left(\sum_{j=0}^{\frac{e_{1}-1}{2}}\left(-p_{1}\right)^j\right)\left(1-p_{1}\right)\left(\sum_{j=0}^{\frac{e_{1}-1}{2}}\left(-p_{1}\right)^j\right)}{1-p_{1}}
+        \]
+        \[
+            =\left(1+p_{1}\right)\left(\sum_{j=0}^{\frac{e_{1}-1}{2}}\left(-p_{1}\right)^j\right)^2.
+        \]
     \text{Comparing with the previous factorization and using its uniqueness yields:}
-    \[
-        \left(\sum_{j=0}^{\frac{e_1-1}{2}}p_1^{2j}\right)=\left(\sum_{j=0}^{\frac{e_{1}-1}{2}}\left(-p_{1}\right)^j\right)^2
-    \]
+        \[
+            \left(\sum_{j=0}^{\frac{e_1-1}{2}}p_1^{2j}\right)=\left(\sum_{j=0}^{\frac{e_{1}-1}{2}}\left(-p_{1}\right)^j\right)^2
+        \]
     }:
     \[
         \sum_{j=0}^{e_1}p_{1}^{j}=\left(\sum_{j=0}^{\frac{e_1-1}{2}}p_1^{2j}\right)+\left(\sum_{j=0}^{\frac{e_1-1}{2}}p_1^{2j+1}\right)=\left(1+p_1\right)\left(\sum_{j=0}^{\frac{e_1-1}{2}}p_1^{2j}\right)

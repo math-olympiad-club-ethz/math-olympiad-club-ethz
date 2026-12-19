@@ -35,22 +35,22 @@
         \label{appendix:convex-tangent-inequality:theorem}
         \begin{enumerate}
             \item \label{appendix:convex-tangent-inequality:convex} If \( C \) and \( f \) are convex, then, for all \( x, y \in C \) such that \( f'\left(x;y-x\right) \) exists,
-                \begin{equation}
-                    \label{appendix:convex-tangent-inequality:general} \tag{1} f\left(y\right) \geq f\left(x\right)+f'\left(x;y-x\right).
-                \end{equation}
-                In particular, if \( E = \mathbb{R}^n \) for some \( n \in \mathbb{N}_{\geq 1} \), \( C \) and \( f \) are convex, \( x \in \mathring{C} \) and \( f \) is differentiable at \( x \), then, for all \( y \in C \),
-                \begin{equation}
-                    \label{appendix:convex-tangent-inequality:gradient} \tag{2} f\left(y\right) \geq f\left(x\right)+\left\langle \nabla f\left(x\right), y-x \right\rangle,
-                \end{equation}
-                that is, \( \nabla f\left(x\right) \) is a \href{https://en.wikipedia.org/wiki/Subderivative}{subgradient} of \( f \) at \( x \). Likewise, again by \eqref{appendix:convex-tangent-inequality:general}, if \( E = \mathbb{R} \), \( C = I \) is an interval, \( f \) is convex and \( f \) is differentiable at \( x \in I \) (an endpoint of \( I \) included), then, for all \( y \in I \),
-                \begin{equation}
-                    \label{appendix:convex-tangent-inequality:differentiable} \tag{3} f\left(y\right) \geq f\left(x\right)+f'\left(x\right)\left(y-x\right).
-                \end{equation}
-                More generally, again by \eqref{appendix:convex-tangent-inequality:general}, if \( E = \mathbb{R} \), \( C = I \) is an interval and \( f \) is convex, then, for all \( \left(x, y\right) \in I^2 \) with \( x < y \) (respectively \( y < x \)) such that \( f'^{+}\left(x\right) \) (respectively \( f'^{-}\left(x\right) \)) exists,
-                \begin{equation}
-                    \label{appendix:convex-tangent-inequality:one-sided} \tag{4} f\left(y\right) \geq f\left(x\right)+f'^{+}\left(x\right)\left(y-x\right) \quad \left(\text{respectively } f\left(y\right) \geq f\left(x\right)+f'^{-}\left(x\right)\left(y-x\right)\right),
-                \end{equation}
-                which extends \eqref{appendix:convex-tangent-inequality:differentiable} to the points at which \( f \) is not differentiable, one side at a time.
+                  \begin{equation}
+                      \label{appendix:convex-tangent-inequality:general} \tag{1} f\left(y\right) \geq f\left(x\right)+f'\left(x;y-x\right).
+                  \end{equation}
+                  In particular, if \( E = \mathbb{R}^n \) for some \( n \in \mathbb{N}_{\geq 1} \), \( C \) and \( f \) are convex, \( x \in \mathring{C} \) and \( f \) is differentiable at \( x \), then, for all \( y \in C \),
+                  \begin{equation}
+                      \label{appendix:convex-tangent-inequality:gradient} \tag{2} f\left(y\right) \geq f\left(x\right)+\left\langle \nabla f\left(x\right), y-x \right\rangle,
+                  \end{equation}
+                  that is, \( \nabla f\left(x\right) \) is a \href{https://en.wikipedia.org/wiki/Subderivative}{subgradient} of \( f \) at \( x \). Likewise, again by \eqref{appendix:convex-tangent-inequality:general}, if \( E = \mathbb{R} \), \( C = I \) is an interval, \( f \) is convex and \( f \) is differentiable at \( x \in I \) (an endpoint of \( I \) included), then, for all \( y \in I \),
+                  \begin{equation}
+                      \label{appendix:convex-tangent-inequality:differentiable} \tag{3} f\left(y\right) \geq f\left(x\right)+f'\left(x\right)\left(y-x\right).
+                  \end{equation}
+                  More generally, again by \eqref{appendix:convex-tangent-inequality:general}, if \( E = \mathbb{R} \), \( C = I \) is an interval and \( f \) is convex, then, for all \( \left(x, y\right) \in I^2 \) with \( x < y \) (respectively \( y < x \)) such that \( f'^{+}\left(x\right) \) (respectively \( f'^{-}\left(x\right) \)) exists,
+                  \begin{equation}
+                      \label{appendix:convex-tangent-inequality:one-sided} \tag{4} f\left(y\right) \geq f\left(x\right)+f'^{+}\left(x\right)\left(y-x\right) \quad \left(\text{respectively } f\left(y\right) \geq f\left(x\right)+f'^{-}\left(x\right)\left(y-x\right)\right),
+                  \end{equation}
+                  which extends \eqref{appendix:convex-tangent-inequality:differentiable} to the points at which \( f \) is not differentiable, one side at a time.
             \item \label{appendix:convex-tangent-inequality:concave} If \( C \) is convex and \( f \) is concave, the inequalities of \ref{appendix:convex-tangent-inequality:convex} are reversed.
         \end{enumerate}
     \end{theorem}
@@ -72,15 +72,15 @@
         Let \( I \subset \mathbb{R} \) be an interval and \( f \colon I \longrightarrow \mathbb{R} \) be such that \( f'^{+}\left(x\right) \) exists for all \( x \in I \setminus \left\{\sup I\right\} \) and \( f'^{-}\left(x\right) \) exists for all \( x \in I \setminus \left\{\inf I\right\} \), which defines the maps \( f'^{+} \colon I \setminus \left\{\sup I\right\} \longrightarrow \mathbb{R} \) and \( f'^{-} \colon I \setminus \left\{\inf I\right\} \longrightarrow \mathbb{R} \).
         \begin{enumerate}
             \item \label{appendix:convex-tangent-inequality:corollary-convex} The map \( f \) is convex if and only if the following two conditions hold:
-                \begin{enumerate}
-                    \renewcommand{\theenumi}{} \renewcommand{\theenumii}{(\alph{enumii})} \renewcommand{\labelenumii}{\theenumii}
-                    \item \label{appendix:convex-tangent-inequality:corollary-a} for all \( x \in \mathring{I} \), \( f'^{-}\left(x\right) \leq f'^{+}\left(x\right) \), and
-                    \item \label{appendix:convex-tangent-inequality:corollary-b} for all \( \left(x, y\right) \in I^2 \) with \( x < y \),
-                        \[
-                            f'^{+}\left(x\right) \leq \frac{f\left(y\right)-f\left(x\right)}{y-x} \leq f'^{-}\left(y\right).
-                        \]
-                \end{enumerate}
-                Moreover, if \( f \) is convex, then \( f'^{+} \) and \( f'^{-} \) are increasing. Lastly, for every \( f \colon I \longrightarrow \mathbb{R} \) (without the hypothesis above on the one-sided derivatives), if \( f \) is continuous on \( I \) and differentiable on \( \mathring{I} \), with derivative \( f' \colon \mathring{I} \longrightarrow \mathbb{R} \), then \( f \) is convex if and only if \( f' \) is increasing.
+                  \begin{enumerate}
+                      \renewcommand{\theenumi}{} \renewcommand{\theenumii}{(\alph{enumii})} \renewcommand{\labelenumii}{\theenumii}
+                      \item \label{appendix:convex-tangent-inequality:corollary-a} for all \( x \in \mathring{I} \), \( f'^{-}\left(x\right) \leq f'^{+}\left(x\right) \), and
+                      \item \label{appendix:convex-tangent-inequality:corollary-b} for all \( \left(x, y\right) \in I^2 \) with \( x < y \),
+                            \[
+                                f'^{+}\left(x\right) \leq \frac{f\left(y\right)-f\left(x\right)}{y-x} \leq f'^{-}\left(y\right).
+                            \]
+                  \end{enumerate}
+                  Moreover, if \( f \) is convex, then \( f'^{+} \) and \( f'^{-} \) are increasing. Lastly, for every \( f \colon I \longrightarrow \mathbb{R} \) (without the hypothesis above on the one-sided derivatives), if \( f \) is continuous on \( I \) and differentiable on \( \mathring{I} \), with derivative \( f' \colon \mathring{I} \longrightarrow \mathbb{R} \), then \( f \) is convex if and only if \( f' \) is increasing.
             \item \label{appendix:convex-tangent-inequality:corollary-concave} The same holds with ``\( f \) is concave'' instead of ``\( f \) is convex'', the inequalities reversed and ``decreasing'' instead of ``increasing'' in \ref{appendix:convex-tangent-inequality:corollary-convex}.
         \end{enumerate}
     \end{corollary}
@@ -96,14 +96,14 @@
         Letting \( t \) tend to \( 0 \) from the right then gives \( f'^{-}\left(x\right) \leq f'^{+}\left(x\right) \), which is \ref{appendix:convex-tangent-inequality:corollary-a}.
         \\\\
         Conversely, assume \ref{appendix:convex-tangent-inequality:corollary-a} and \ref{appendix:convex-tangent-inequality:corollary-b}, and let \( x, y \in I \) and \( t \in \left[0;1\right] \). The convexity inequality is clear if \( x = y \) or \( t \in \left\{0, 1\right\} \). Moreover, the inequality for \( \left(x, y, t\right) \) is the same as the one for \( \left(y, x, 1-t\right) \) (both sides are unchanged when \( x \) and \( y \) are swapped and \( t \) is replaced by \( 1-t \)), and \( t \longmapsto 1-t \) is a bijection of \( \left]0;1\right[ \), so that it suffices to show it when \( x < y \) and \( t \in \left]0;1\right[ \). Then \( z := \left(1-t\right)x+ty \in \left]x;y\right[ \subset \mathring{I} \), and \ref{appendix:convex-tangent-inequality:corollary-b} at \( \left(x, z\right) \), \ref{appendix:convex-tangent-inequality:corollary-a} at \( z \) and \ref{appendix:convex-tangent-inequality:corollary-b} at \( \left(z, y\right) \) give
-        \[
-            \frac{f\left(z\right)-f\left(x\right)}{z-x} \leq f'^{-}\left(z\right) \leq f'^{+}\left(z\right) \leq \frac{f\left(y\right)-f\left(z\right)}{y-z}.
-        \]
-        As \( z-x = t\left(y-x\right) > 0 \) and \( y-z = \left(1-t\right)\left(y-x\right) > 0 \), multiplying by \( t\left(1-t\right)\left(y-x\right) > 0 \) gives \( \left(1-t\right)\left(f\left(z\right)-f\left(x\right)\right) \leq t\left(f\left(y\right)-f\left(z\right)\right) \), that is, \( f\left(z\right) \leq \left(1-t\right)f\left(x\right)+tf\left(y\right) \).
-        \\\\
-        If \( f \) is convex, then \( f'^{+} \) and \( f'^{-} \) are increasing: for all \( \left(x, y\right) \in I^2 \) with \( x < y \), \ref{appendix:convex-tangent-inequality:corollary-a} and \ref{appendix:convex-tangent-inequality:corollary-b} give \( f'^{+}\left(x\right) \leq \frac{f\left(y\right)-f\left(x\right)}{y-x} \leq f'^{-}\left(y\right) \leq f'^{+}\left(y\right) \) if \( y \in I \setminus \left\{\sup I\right\} \) (then \( \inf I \leq x < y < \sup I \), so that \( y \in \mathring{I} \)), and \( f'^{-}\left(x\right) \leq f'^{+}\left(x\right) \leq \frac{f\left(y\right)-f\left(x\right)}{y-x} \leq f'^{-}\left(y\right) \) if \( x \in I \setminus \left\{\inf I\right\} \) (then \( x \in \mathring{I} \) likewise).
-        \\\\
-        Lastly, let \( f \colon I \longrightarrow \mathbb{R} \) be continuous on \( I \) and differentiable on \( \mathring{I} \), and assume first that \( f \) is convex. Then, for all \( \left(x, y\right) \in \mathring{I}^2 \) with \( x < y \), \eqref{appendix:convex-tangent-inequality:differentiable} at \( x \) and at \( y \) gives \( f\left(y\right) \geq f\left(x\right)+f'\left(x\right)\left(y-x\right) \) and \( f\left(x\right) \geq f\left(y\right)+f'\left(y\right)\left(x-y\right) \), i.e., rearranging and dividing by \( y-x > 0 \), \( f'\left(x\right) \leq \frac{f\left(y\right)-f\left(x\right)}{y-x} \leq f'\left(y\right) \), so that \( f' \) is increasing. Conversely, let \( f' \) be increasing, and let \( x, y \in I \) and \( t \in \left[0;1\right] \). As above, it suffices to consider \( x < y \) and \( t \in \left]0;1\right[ \), and then \( z := \left(1-t\right)x+ty \in \left]x;y\right[ \). As \( f \) is continuous on \( \left[x;z\right] \) and on \( \left[z;y\right] \), and differentiable on \( \left]x;z\right[ \) and on \( \left]z;y\right[ \) (both subsets of \( \mathring{I} \)), the mean value theorem gives \( c_1 \in \left]x;z\right[ \) and \( c_2 \in \left]z;y\right[ \) with
+            \[
+                \frac{f\left(z\right)-f\left(x\right)}{z-x} \leq f'^{-}\left(z\right) \leq f'^{+}\left(z\right) \leq \frac{f\left(y\right)-f\left(z\right)}{y-z}.
+            \]
+            As \( z-x = t\left(y-x\right) > 0 \) and \( y-z = \left(1-t\right)\left(y-x\right) > 0 \), multiplying by \( t\left(1-t\right)\left(y-x\right) > 0 \) gives \( \left(1-t\right)\left(f\left(z\right)-f\left(x\right)\right) \leq t\left(f\left(y\right)-f\left(z\right)\right) \), that is, \( f\left(z\right) \leq \left(1-t\right)f\left(x\right)+tf\left(y\right) \).
+            \\\\
+            If \( f \) is convex, then \( f'^{+} \) and \( f'^{-} \) are increasing: for all \( \left(x, y\right) \in I^2 \) with \( x < y \), \ref{appendix:convex-tangent-inequality:corollary-a} and \ref{appendix:convex-tangent-inequality:corollary-b} give \( f'^{+}\left(x\right) \leq \frac{f\left(y\right)-f\left(x\right)}{y-x} \leq f'^{-}\left(y\right) \leq f'^{+}\left(y\right) \) if \( y \in I \setminus \left\{\sup I\right\} \) (then \( \inf I \leq x < y < \sup I \), so that \( y \in \mathring{I} \)), and \( f'^{-}\left(x\right) \leq f'^{+}\left(x\right) \leq \frac{f\left(y\right)-f\left(x\right)}{y-x} \leq f'^{-}\left(y\right) \) if \( x \in I \setminus \left\{\inf I\right\} \) (then \( x \in \mathring{I} \) likewise).
+            \\\\
+            Lastly, let \( f \colon I \longrightarrow \mathbb{R} \) be continuous on \( I \) and differentiable on \( \mathring{I} \), and assume first that \( f \) is convex. Then, for all \( \left(x, y\right) \in \mathring{I}^2 \) with \( x < y \), \eqref{appendix:convex-tangent-inequality:differentiable} at \( x \) and at \( y \) gives \( f\left(y\right) \geq f\left(x\right)+f'\left(x\right)\left(y-x\right) \) and \( f\left(x\right) \geq f\left(y\right)+f'\left(y\right)\left(x-y\right) \), i.e., rearranging and dividing by \( y-x > 0 \), \( f'\left(x\right) \leq \frac{f\left(y\right)-f\left(x\right)}{y-x} \leq f'\left(y\right) \), so that \( f' \) is increasing. Conversely, let \( f' \) be increasing, and let \( x, y \in I \) and \( t \in \left[0;1\right] \). As above, it suffices to consider \( x < y \) and \( t \in \left]0;1\right[ \), and then \( z := \left(1-t\right)x+ty \in \left]x;y\right[ \). As \( f \) is continuous on \( \left[x;z\right] \) and on \( \left[z;y\right] \), and differentiable on \( \left]x;z\right[ \) and on \( \left]z;y\right[ \) (both subsets of \( \mathring{I} \)), the mean value theorem gives \( c_1 \in \left]x;z\right[ \) and \( c_2 \in \left]z;y\right[ \) with
         \[
             \frac{f\left(z\right)-f\left(x\right)}{z-x} = f'\left(c_1\right) \leq f'\left(c_2\right) = \frac{f\left(y\right)-f\left(z\right)}{y-z},
         \]

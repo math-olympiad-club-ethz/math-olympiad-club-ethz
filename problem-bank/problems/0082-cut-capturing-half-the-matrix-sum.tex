@@ -53,10 +53,10 @@
     We claim that every maximiser \( M \) of \( F \) satisfies \( S\left(M, M\right) \leq \frac{1}{2} F\left(M\right) \). If \( M \) is empty, both sides are \( 0 \). Else let \( k \in M \) and put \( M' := M \setminus \left\{k\right\} \), so that \( M = M' \sqcup \left\{k\right\} \) and \( \left(M'\right)^{c} = M^{c} \sqcup \left\{k\right\} \). Separating the terms of row \( k \) or column \( k \), we obtain
     \[
         \begin{aligned}
-            S\left(M, M^{c}\right) &= S\left(M', M^{c}\right) + \sum_{j \in M^{c}} a_{k,j}, \\
-            S\left(M^{c}, M\right) &= S\left(M^{c}, M'\right) + \sum_{i \in M^{c}} a_{i,k}, \\
-            S\left(M', \left(M'\right)^{c}\right) &= S\left(M', M^{c}\right) + \sum_{i \in M'} a_{i,k}, \\
-            S\left(\left(M'\right)^{c}, M'\right) &= S\left(M^{c}, M'\right) + \sum_{j \in M'} a_{k,j}.
+            S\left(M, M^{c}\right)                & = S\left(M', M^{c}\right) + \sum_{j \in M^{c}} a_{k,j}, \\
+            S\left(M^{c}, M\right)                & = S\left(M^{c}, M'\right) + \sum_{i \in M^{c}} a_{i,k}, \\
+            S\left(M', \left(M'\right)^{c}\right) & = S\left(M', M^{c}\right) + \sum_{i \in M'} a_{i,k},    \\
+            S\left(\left(M'\right)^{c}, M'\right) & = S\left(M^{c}, M'\right) + \sum_{j \in M'} a_{k,j}.
         \end{aligned}
     \]
     Adding the first two lines and subtracting the last two, we obtain
@@ -70,9 +70,9 @@
     Summing these inequalities over \( k \in M \), and using
     \[
         \begin{aligned}
-            \sum_{k \in M} \sum_{j \in M^{c}} a_{k,j} &= S\left(M, M^{c}\right), \\
-            \sum_{k \in M} \sum_{i \in M^{c}} a_{i,k} &= S\left(M^{c}, M\right), \\
-            \sum_{k \in M} \sum_{j \in M} a_{k,j} = \sum_{k \in M} \sum_{i \in M} a_{i,k} &= S\left(M, M\right),
+            \sum_{k \in M} \sum_{j \in M^{c}} a_{k,j}                                     & = S\left(M, M^{c}\right), \\
+            \sum_{k \in M} \sum_{i \in M^{c}} a_{i,k}                                     & = S\left(M^{c}, M\right), \\
+            \sum_{k \in M} \sum_{j \in M} a_{k,j} = \sum_{k \in M} \sum_{i \in M} a_{i,k} & = S\left(M, M\right),
         \end{aligned}
     \]
     we obtain \( 0 \leq F\left(M\right) - 2 S\left(M, M\right) \), i.e., \( S\left(M, M\right) \leq \frac{1}{2} F\left(M\right) \), which proves the claim.
@@ -84,8 +84,8 @@
     (Equivalently, one may compare \( F\left(J\right) \) with \( F\left(J \cup \left\{k\right\}\right) \) for \( k \notin J \): since \( \left(J \cup \left\{k\right\}\right)^{c} = J^{c} \setminus \left\{k\right\} \) and, by the first fact, \( F \) does not change when a set is replaced by its complement, this is the computation in the proof of the claim, for \( M = J^{c} \).) By the second fact for \( I = J \), we have
     \[
         \begin{aligned}
-            \sum_{i,j=1}^{n} a_{i,j} = S\left(N, N\right) &= S\left(J, J\right) + S\left(J^{c}, J^{c}\right) + F\left(J\right) \\
-            &\leq \frac{1}{2} F\left(J\right) + \frac{1}{2} F\left(J\right) + F\left(J\right) = 2 F\left(J\right).
+            \sum_{i,j=1}^{n} a_{i,j} = S\left(N, N\right) & = S\left(J, J\right) + S\left(J^{c}, J^{c}\right) + F\left(J\right)                                   \\
+                                                          & \leq \frac{1}{2} F\left(J\right) + \frac{1}{2} F\left(J\right) + F\left(J\right) = 2 F\left(J\right).
         \end{aligned}
     \]
     Therefore, \( F\left(J\right) \geq \frac{1}{2} \sum_{i,j=1}^{n} a_{i,j} \), i.e., the subset \( J \subseteq N \) satisfies the inequality from the statement.

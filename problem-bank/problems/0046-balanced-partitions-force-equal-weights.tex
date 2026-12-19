@@ -19,10 +19,10 @@
     Reformulated with a first-order formula of two free variables \( \mathbf{y}, n \) (obviously in an extension by definition of set theory for the new notation):
     \[
         \phi\left(\mathbf{y}, n\right):\begin{cases}
-            n \in \mathbb{N} \\
-            \wedge \\
-            \mathbf{y}: 2 \cdot n + 1 \to \mathbb{R} \\
-            \wedge \\
+            n \in \mathbb{N}                                                                                                                    \\
+            \wedge                                                                                                                              \\
+            \mathbf{y}: 2 \cdot n + 1 \to \mathbb{R}                                                                                            \\
+            \wedge                                                                                                                              \\
             \forall j \in 2 \cdot n + 1 \, \exists \tau_j: 2 \cdot n \overset{\text{bij}}{\rightarrow} 2 \cdot n + 1 \setminus \left\{j\right\} \\
             \quad \sum_{k \in n} \mathbf{y}\left(\tau_j\left(k\right)\right) = \sum_{t \in 2 \cdot n \setminus n} \mathbf{y}\left(\tau_j\left(t\right)\right)
         \end{cases}
@@ -155,11 +155,11 @@
     \]
     which becomes, by definition, substitution, and switching the finite sums:
     \begin{align*}
-        \sum_{x_j \in S} \sum_{k \in n} \Delta_{x_{j}}(\tau_{l}(k)) \cdot x_j &= \sum_{x_j \in S} \sum_{k \in n} \sigma_{\tau_{l}(k)}(x_j) \cdot x_j \\
-        &= \sum_{k \in n} \sum_{x_j \in S} \sigma_{\tau_{l}(k)}(x_j) \cdot x_j \\
-        &= \sum_{t \in 2n \setminus n} \sum_{x_j \in S} \sigma_{\tau_{l}(t)}(x_j) \cdot x_j \\
-        &= \sum_{x_j \in S} \sum_{t \in 2n \setminus n} \sigma_{\tau_{l}(t)}(x_j) \cdot x_j \\
-        &= \sum_{x_j \in S} \sum_{k \in 2n \setminus n} \Delta_{x_{j}}(\tau_{l}(k)) \cdot x_j
+        \sum_{x_j \in S} \sum_{k \in n} \Delta_{x_{j}}(\tau_{l}(k)) \cdot x_j & = \sum_{x_j \in S} \sum_{k \in n} \sigma_{\tau_{l}(k)}(x_j) \cdot x_j                \\
+                                                                              & = \sum_{k \in n} \sum_{x_j \in S} \sigma_{\tau_{l}(k)}(x_j) \cdot x_j                \\
+                                                                              & = \sum_{t \in 2n \setminus n} \sum_{x_j \in S} \sigma_{\tau_{l}(t)}(x_j) \cdot x_j   \\
+                                                                              & = \sum_{x_j \in S} \sum_{t \in 2n \setminus n} \sigma_{\tau_{l}(t)}(x_j) \cdot x_j   \\
+                                                                              & = \sum_{x_j \in S} \sum_{k \in 2n \setminus n} \Delta_{x_{j}}(\tau_{l}(k)) \cdot x_j
     \end{align*}
     Since \( S \) is free, we must have the uniqueness of the coefficients, for each \( x_j \in S \):
     \[

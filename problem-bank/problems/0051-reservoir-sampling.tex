@@ -62,9 +62,9 @@
     \begin{itemize}
         \item We generate a number \( u \) uniformly at random in \( \left[0;1\right] \) and store \( x_{j+1} \) in the variable \texttt{store} if \( u \le \frac{1}{\left(j+1\right)+1} \leq \frac{1}{2} \). Thus \( x_{j+1} \) is stored with probability \( \frac{1}{\left(j+1\right)+1} \).
         \item For any previous element \( x_k \) with \( 0 \le k \le j \), the probability that it remains in \texttt{store} is the probability it was already stored (\( \frac{1}{j+1} \) by the inductive hypothesis) \emph{and} that it is not replaced by \( x_{j+1} \). Since all numbers are generated independently, this probability is
-            \[
-                \frac{1}{j+1} \cdot \left(1 - \frac{1}{j+2}\right) = \frac{1}{j+1} \cdot \frac{j+1}{j+2} = \frac{1}{j+2}.
-            \]
+              \[
+                  \frac{1}{j+1} \cdot \left(1 - \frac{1}{j+2}\right) = \frac{1}{j+1} \cdot \frac{j+1}{j+2} = \frac{1}{j+2}.
+              \]
     \end{itemize}
     Hence, when \texttt{current} \( \gets x_{j+1} \) (so at the end of this loop), the variable \texttt{store} contains an element selected uniformly at random among \( x_0, \dots, x_{j+1} \) (with probability \( \frac{1}{\left(j+1\right)+1} \)). This concludes the induction step.
     \\\\

@@ -30,7 +30,7 @@
     \]
     so that for all \( n \in \mathbb{N}_{\geq 1} \),
     \[
-        \begin{pmatrix} a_n \\ a_{n-1} \end{pmatrix} = A^{n-1} \cdot \begin{pmatrix} a_1 \\ a_0
+        \begin{pmatrix} a_n \\ a_{n-1} \end{pmatrix} = A^{n-1} \cdot \begin{pmatrix}a_1 \\ a_0
         \end{pmatrix}.
     \]
     Now,
@@ -50,10 +50,10 @@
     So for \( P = \begin{pmatrix} 2 & \frac{1}{2} \\ 1 & 1 \end{pmatrix} \) we have \( P^{-1} = \begin{pmatrix} \frac{2}{3} & -\frac{1}{3} \\ -\frac{2}{3} & \frac{4}{3} \end{pmatrix} \) and \( AP = P \begin{pmatrix} 2 & 0 \\ 0 & \frac{1}{2} \end{pmatrix} \), i.e., \( A = P \begin{pmatrix} 2 & 0 \\ 0 & \frac{1}{2} \end{pmatrix} P^{-1} \). Hence, for all \( n \in \mathbb{N}_{\geq 1} \),
     \[
         \begin{pmatrix} a_n \\ a_{n-1} \end{pmatrix} = P \begin{pmatrix} 2^{n-1} & 0 \\ 0 &
-            \left(\frac{1}{2}\right)^{n-1} \end{pmatrix} P^{-1} \begin{pmatrix} a_1 \\ a_0 \end{pmatrix}
+                        \left(\frac{1}{2}\right)^{n-1}\end{pmatrix} P^{-1} \begin{pmatrix} a_1 \\ a_0 \end{pmatrix}
         = \begin{pmatrix} 2^n & \left(\frac{1}{2}\right)^n \\ 2^{n-1} &
-            \left(\frac{1}{2}\right)^{n-1} \end{pmatrix} \begin{pmatrix} \frac{2}{3} & -\frac{1}{3} \\
-            -\frac{2}{3} & \frac{4}{3} \end{pmatrix} \begin{pmatrix} a_1 \\ a_0 \end{pmatrix}
+                        \left(\frac{1}{2}\right)^{n-1}\end{pmatrix} \begin{pmatrix} \frac{2}{3}  & -\frac{1}{3} \\
+                        -\frac{2}{3} & \frac{4}{3}\end{pmatrix} \begin{pmatrix} a_1 \\ a_0 \end{pmatrix}
     \]
     \[
         = \frac{1}{3} \begin{pmatrix} 2^{n+1} - \left(\frac{1}{2}\right)^{n-1} & \left(\frac{1}{2}\right)^{n-2} - 2^n \\ 2^n - \left(\frac{1}{2}\right)^{n-2} & \left(\frac{1}{2}\right)^{n-3} - 2^{n-1} \end{pmatrix} \begin{pmatrix} \frac{3}{2} \\ 0 \end{pmatrix} = \frac{1}{3} \begin{pmatrix} \frac{3}{2}\left(2^{n+1} - \left(\frac{1}{2}\right)^{n-1}\right) \\ \frac{3}{2}\left(2^n - \left(\frac{1}{2}\right)^{n-2}\right) \end{pmatrix}

@@ -6,10 +6,10 @@
         Let \( R \) be a commutative unital ring and \( n \in \mathbb{N}_{>0} \). For any vector \( \boldsymbol{x} \in R^n \), let \( V_{\boldsymbol{x}} \in R^{n \times n} \) be the Vandermonde matrix defined by \( \left(i,j\right) \mapsto x_i^j \) for \( i, j \in n \) (where \( x^0 = 1_R \) even if \( x = 0_R \)), i.e.,
         \[
             V_{\boldsymbol{x}} = \begin{pmatrix}
-                1_R & x_0 & \dots & x_0^{n-1} \\
-                1_R & x_1 & \dots & x_1^{n-1} \\
-                \vdots & \vdots & \ddots & \vdots \\
-                1_R & x_{n-1} & \dots & x_{n-1}^{n-1}
+                1_R    & x_0     & \dots  & x_0^{n-1}     \\
+                1_R    & x_1     & \dots  & x_1^{n-1}     \\
+                \vdots & \vdots  & \ddots & \vdots        \\
+                1_R    & x_{n-1} & \dots  & x_{n-1}^{n-1}
             \end{pmatrix}.
         \]
         Then:
@@ -28,7 +28,7 @@
         \[
             V'_{\boldsymbol{x}}\left(i, j\right) =
             \begin{cases}
-                1_R & \text{if } j = 0 \\
+                1_R                                                     & \text{if } j = 0 \\
                 x_i^j - x_0 x_i^{j-1} = x_i^{j-1}\left(x_i - x_0\right) & \text{if } j > 0
             \end{cases}
         \]

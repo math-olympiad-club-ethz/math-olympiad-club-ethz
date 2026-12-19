@@ -18,122 +18,122 @@
 \begin{solution}
     Let us to the trivial cases. \\
     If \( \alpha<0 \) we notice that \( \forall n\in\mathbb{N}^{*} \) we have: \( \mathbb{N}\ni n^{\alpha}=\frac{1}{n^{|\alpha|}} \). Since \( x\mapsto x^{|\alpha|}:=exp\left(|\alpha|\cdot ln\left(x\right)\right) \) is strictly increasing over \( ]0;+\infty[ \) (it is derivable over \( ]0;+\infty[ \) with positive derivative \( |\alpha|\cdot x^{|\alpha|} \)) we must have (since \( x\mapsto\frac{1}{x} \) is strictly decreasing over \( ]0;+\infty[ \)) that \( x\mapsto x^{\alpha} \) is strictly decreasing over \( ]0;+\infty[ \). So:
-    \[
-        1<2\rightarrow 1=1^{\alpha}>2^{\alpha}\in\mathbb{N}\Rightarrow 0=2^{\alpha}=exp\left(\alpha\cdot ln\left(2\right)\right)
-    \]
-    a contradiction since \( 0\notin ran\left(exp\right)=\mathbb{R}_{>0} \). \\
-    Therefore we cannot have \( \alpha<0 \) and we must have \( \alpha\geq 0 \).
-    \\\\
-    If \( \alpha=0 \) (this is a valid solution) we are done.
-    \\\\
-    If \( \alpha>0 \), let us get some intuition a bit by doing an informal discussion on how this sentence:
-    \[
-        \forall n\in\mathbb{N}^{*}\, n^{\alpha}\in\mathbb{N}
-    \]
-    is intricate with the strictly growing function \( x\mapsto x^{\alpha} \) and how the discrete property of the integers \( \mathbb{Z} \) and their realisation in the continuum realm of the real number \( \mathbb{R} \) can be cleverly used. \\
-    For now a simple heuristic shows that if \( 0<\alpha<1 \) then taking the first \( 2 \) number \( 1,2 \) we must have \( 1=1^{\alpha} \) and \( 2^\alpha\in\mathbb{N} \) but \( 2^\alpha=\exp\left(\alpha\ln\left(2\right)\right)<\exp\left(1\ln\left(2\right)\right)=2^1=2 \) so that \( 2^\alpha=1 \) but then \( \alpha=0 \) a contradiction. Thus there is no \( \alpha\in]0,1[ \) such that the statement holds. Cotninuing on this idea if \( 1<\alpha<2 \) then \( 1^{\alpha}=1 \) and
-    \\\\
-    What is the "minimal" distance one has to do between integer i.e. \( \left(n+1\right)-n \)? Of course it is one unit of distance, lets call this distance the \( 0 \)-th order distance. Now, how much this unit distance is being increased when it comes to taking it to the exponent \( \alpha \) i.e. \( \left(n+1\right)^{\alpha}-n^{\alpha} \) (this is a positive value in the \( 1 \)-th order case since \( x\mapsto x^{\alpha} \) is strictly increasing) ? Knowing a close form of this \( 1 \)-th order distance can be helpful because we know \( \left(n+1\right)^{\alpha},n^{\alpha}\in\mathbb{N} \) and thus this distance being \( positive \) should be a strictly positive natural number i.e. \( \left(n+1\right)^{\alpha}-n^{\alpha}\in\mathbb{N}^{*} \) ! Imagine if we could quantify that it was \( <2 \) uniformly over all \( n\in\mathbb{N}^{*} \), then we would know \( \left(n+1\right)^{\alpha}-n^{\alpha}=1 \) which in turn would imply (by the binomial theorem) that \( \alpha=1 \). This idea of trying to force the value of the distance uniformly over the strictly positive natural number is a thing to dig because it is helpful since we are free to roll \( n\in\mathbb{N} \) in particular make it tend to \( +\infty \). \\
-    But what if this distance was \( \geq 2 \) ? Then we could hope to quantify the \( 2 \)-th order distance i.e. the distance between the \( 1 \)-th order distance:
-    \[
-        \left(\left(\left(n+1\right)+1\right)^{\alpha}-\left(n+1\right)^{\alpha}\right)-\left(\left(n+1\right)^{\alpha}-n^{\alpha}\right)
-    \]
-    \[
-        =(\left(\left(n+2\right)^{\alpha}-\left(n+1\right)^{\alpha}\right)-\left(\left(n+1\right)^{\alpha}-n^{\alpha}\right)=\left(n+2\right)^{\alpha}+n^{\alpha}-2\left(n+1\right)^{\alpha}
-    \]
-    which this times may be simple an integer in \( \mathbb{Z} \), and we can try to get some useful information. We can continue on the \( 3 \)-th order distance:
-    \[
-        \left(\left(\left(\left(n+1\right)+2\right)^{\alpha}-\left(\left(n+1\right)+1\right)^{\alpha}\right)-\left(\left(\left(n+1\right)+1\right)^{\alpha}-\left(n+1\right)^{\alpha}\right)\right)
-    \]
-    \[
-        -\left(\left(\left(n+2\right)^{\alpha}-\left(n+1\right)^{\alpha}\right)-\left(\left(n+1\right)^{\alpha}-n^{\alpha}\right)\right)
-    \]
-    \[
-        =\left(n+3\right)^{\alpha}-3\left(n+2\right)^{\alpha}+\left(n+1\right)^{\alpha}-n^{\alpha}\in\mathbb{N}^{*}
-    \]
-    This starts to go messy... The key here is to notice that at some point i.e. at some \( k \)-th order distance and at some rank \( n\geq N \) we are \textbf{forced} to take some specific integer value ! And from there we can hope to deduce something about \( \alpha \).
-    \\\\
-    Surprisingly (or not so surprisingly in fact) we can exactly give a closed form for each of these \( k \)-th order distance. Remember by using the mean value theorem we have the existence of \( \theta_{1}\in]0;1[ \) such that:
-    \[
-        \alpha\cdot \left(n+\theta_1\right)^{\alpha-1}=\frac{\left(n+1\right)^{\alpha}-n^{\alpha}}{\left(n+1\right)-n}=\left(n+1\right)^{\alpha}-n^{\alpha}
-    \]
-    Our above feel that iterating this process (\( x\mapsto x^{\alpha}\in C^{\infty}(]0;+\infty[,\mathbb{R}) \)) until some point is correct. In fact after \( \lfloor\alpha\rfloor+1 \) iteration of the mean value theorem, the expression on the LHS which really is \( \prod_{i=0}^{\lfloor\alpha\rfloor+1}\left(\alpha-i\right) \) multiplied by \( \left(n+\theta_{\lfloor\alpha\rfloor+1}\right)^{\left(\alpha-\left(\lfloor\alpha\rfloor+1\right)\right)<0} \) where \( \theta_{\lfloor\alpha\rfloor+1}\in]0;\lfloor\alpha\rfloor+1[ \) should represent the \( \lfloor\alpha\rfloor+1 \)-th order distance (which is an integer) ! And this must hold for any \( n\in\mathbb{N} \) ! In particular balading \( n \) to infinity we must have (as the distance is an integer) that this distance is zero, (this uses \( \left(\alpha-\left(\lfloor\alpha\rfloor+1\right)\right)<0 \)). This tell us that such a distance at some point must be zero and therefore that \( \alpha=\lfloor\alpha\rfloor \) which will show that \( \alpha\in\mathbb{N} \) !
-    \\\\
-    Let us make this more formally by defining the following operation the \href{https://en.m.wikipedia.org/wiki/Finite_difference}{difference operator }:
-    \[\begin{tikzcd}
-            {\Delta:\mathcal{F}(\mathbb{R},\mathbb{R})} & {\mathcal{F}(\mathbb{R};\mathbb{R})} \\
-            f & {\Delta(f):\mathbb{R}} & {\mathbb{R}} \\
-            & x & {f(x+1)-f(x)}
-            \arrow[from=1-1, to=1-2]
-            \arrow[maps to, from=2-1, to=2-2]
-            \arrow[from=2-2, to=2-3]
-            \arrow[maps to, from=3-2, to=3-3]
-        \end{tikzcd}\]
-    It has the property that \( \Delta\left[C^{\infty}\left(\mathbb{R},\mathbb{R}\right)\right]\subset C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) and that (restricted to \( C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \)) the following diagram commutes:
-    \[\begin{tikzcd}
-            {C^{\infty}(\mathbb{R},\mathbb{R})} & {C^{\infty}(\mathbb{R},\mathbb{R})} \\
-            {C^{\infty}(\mathbb{R},\mathbb{R})} & {C^{\infty}(\mathbb{R},\mathbb{R})}
-            \arrow["\Delta", from=1-1, to=1-2]
-            \arrow["{\frac{d}{dx}}"', from=1-1, to=2-1]
-            \arrow["{\frac{d}{dx}}", from=1-2, to=2-2]
-            \arrow["\Delta"', from=2-1, to=2-2]
-        \end{tikzcd}\]
-    Indeed for \( f\in C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) and \( \tilde{x}\in\mathbb{R} \) we have:
-    \[
-        \left(\left(\frac{d}{dx}\circ\Delta\right) \left(f\right)\right)\left(\tilde{x}\right)=\left(\frac{d}{dx}\left(\Delta\left(f\right)\right)\right)\left(\tilde{x}+1\right)
-    \]
-    \[
-        =\left(\frac{d}{dx}\left(f\right)\right)\left(\tilde{x}+1\right)\cdot \left(\frac{d}{dx}\left(\_+1\right)\right)\left(\tilde{x}\right)-\left(\frac{d}{dx}\left(f\right)\right)\left(\tilde{x}\right)=\left(\frac{d}{dx}\left(f\right)\right)\left(\tilde{x}+1\right)-\left(\frac{d}{dx}\left(f\right)\right)\left(\tilde{x}\right)
-    \]
-    \[
-        =\left(\Delta\left(\frac{d}{dx}\left(f\right)\right)\right)\left(\tilde{x}\right)=\left(\left(\Delta\circ\frac{d}{dx}\right)\left(f\right)\right)\left(\tilde{x}\right)
-    \]
-    We define by recursion along the integers; for \( k\in\mathbb{N} \):
-    \[
-        \Delta^{\left(k\right)}=\begin{cases}
-            Id\text{ if } k = 0\\
-            \Delta\circ \Delta^{\left(k-1\right)}\text{ if } k\geq 1
-        \end{cases}
-    \]
-    and we define the set:
-    \[
-    \mathcal{A}:=\left\{k\in\mathbb{N}\,:\, \forall f\in C^{\infty}\left(\mathbb{R},\mathbb{R}\right)\forall x\in\mathbb{R}\exists\theta_{k}\in]0;k[\, \left(\frac{d^k}{dx^k}\left(f\right)\right)\left(x+\theta_{k}\right)=\left(\Delta^{\left(k\right)}\left(f\right)\right)\left(x\right)\right\}
-    \]
-    (This is just formal induction) \\We claim \( \mathcal{A}=\mathbb{N} \). One inclusion is trivial. For the other inclusion: suppose \( \mathbb{N}\setminus\mathcal{A}\neq\varnothing \) then we can take:
-    \[
-        m:=min\, \mathbb{N}\setminus\mathcal{A}
-    \]
-    As for any function \( f\in C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) we have:
-    \[
-        \left(\frac{d^0}{dx^0}\left(f\right)\right):=f=Id\left(f\right)=\left(\Delta^{\left(0\right)}\left(f\right)\right)
-    \]
-    this means that \( 0\in\mathcal{A} \) so \( m\neq 0 \) i.e. \( m \) is a succesor natural number with \( m=\left(m-1\right)+1 \) and \( m-1\in\mathcal{A} \) (by minimality). Fix \( f\in C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) by hypothesis we know that for \( \frac{d}{dx}\left(f\right)\in C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) that \( \exists \theta_{m-1}\in\mathcal{F}(\mathbb{R};]0;m-1[) \) with \( \forall \tilde{x}\in\mathbb{R} \):
-    \[
-        \left(\frac{d^{m-1}}{dx^{m-1}}\left(\frac{d}{dx}\left(f\right)\right)\right)\left(\tilde{x}+\theta_{m-1}\left(\tilde{x}\right)\right)=\left(\Delta^{\left(m-1\right)}\left(\frac{d}{dx}\left(f\right)\right)\right)\left(\tilde{x}\right)
-    \]
-    Also as \( \Delta\left[C^{\infty}\left(\mathbb{R},\mathbb{R}\right)\right]\subset C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) we must have \( \Delta^{\left(m-1\right)}\left(f\right)\in C^{\infty}\left(\mathbb{R};\mathbb{R}\right) \). Fixing \( \tilde{x}\in\mathbb{R} \), so we can apply the mean value theorem to obtain \( \exists u\in ]0;1[ \) such that:
-    \[
-        \left(\Delta^{\left(m\right)}\left(f\right)\right)\left(\tilde{x}\right)\overset{def}{=}\left(\Delta^{\left(m-1\right)}\left(f\right)\right)\left(\tilde{x}+1\right)-\left(\Delta^{\left(m-1\right)}\left(f\right)\right)\left(\tilde{x}\right)
-    \]
-    \[
-        \frac{\left(\Delta^{\left(m-1\right)}\left(f\right)\right)\left(\tilde{x}+1\right)-\left(\Delta^{\left(m-1\right)}\left(f\right)\right)\left(\tilde{x}\right)}{\left(\tilde{x}+1\right)-\tilde{x}}\overset{mean}{=}\left(\frac{d}{dx}\left(\Delta^{\left(m-1\right)}\left(f\right)\right)\right)\left(\tilde{x}+u\right)
-    \]
-    \[
-        \overset{\frac{d}{dx}\circ\Delta=\Delta\circ\frac{d}{dx}}{=}\left(\Delta^{\left(m-1\right)}\left(\frac{d}{dx}\left(f\right)\right)\right)\left(\tilde{x}+u\right)\overset{hyp}{=}\left(\frac{d^{m-1}}{dx^{m-1}}\left(\frac{d}{dx}\left(f\right)\right)\right)\left(\tilde{x}+u+\theta_{m-1}\left(\tilde{x}+u\right)\right)
-    \]
-    \[
-        =\left(\frac{d^{m}}{dx^{m}}\left(f\right)\right)\left(\tilde{x}+u+\theta_{m-1}\left(\tilde{x}+u\right)\right)
-    \]
-    Since \( u+\theta_{m-1}\left(\tilde{x}+u\right)\in]0;m[ \) we conclude. As \( \tilde{x}\in\mathbb{R} \) and \( f\in C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) were arbitrary we conclude \( m\in\mathcal{A} \). This is a contradiction and \( \mathcal{A}=\mathbb{N} \) as desired.
-    \\\\
-    Take the function:
-    \[
-        f\left(x\right):=\begin{cases}
-            x^{\alpha} \text{ if } x\in\mathbb{R}_{+}    \\
-            0 \text{ else }
-        \end{cases}
-    \]
-    we have \( f\in C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) (not analytic!), so we can apply the theorem to obtain that for \( \lfloor\alpha\rfloor+1\in\mathbb{N}=\mathcal{A} \) and \( \forall n\in\mathbb{N}^{*}\exists\theta_{\lfloor\alpha\rfloor+1}\in]0;\lfloor\alpha\rfloor+1[ \) with:
+        \[
+            1<2\rightarrow 1=1^{\alpha}>2^{\alpha}\in\mathbb{N}\Rightarrow 0=2^{\alpha}=exp\left(\alpha\cdot ln\left(2\right)\right)
+        \]
+        a contradiction since \( 0\notin ran\left(exp\right)=\mathbb{R}_{>0} \). \\
+        Therefore we cannot have \( \alpha<0 \) and we must have \( \alpha\geq 0 \).
+        \\\\
+        If \( \alpha=0 \) (this is a valid solution) we are done.
+        \\\\
+        If \( \alpha>0 \), let us get some intuition a bit by doing an informal discussion on how this sentence:
+        \[
+            \forall n\in\mathbb{N}^{*}\, n^{\alpha}\in\mathbb{N}
+        \]
+        is intricate with the strictly growing function \( x\mapsto x^{\alpha} \) and how the discrete property of the integers \( \mathbb{Z} \) and their realisation in the continuum realm of the real number \( \mathbb{R} \) can be cleverly used. \\
+        For now a simple heuristic shows that if \( 0<\alpha<1 \) then taking the first \( 2 \) number \( 1,2 \) we must have \( 1=1^{\alpha} \) and \( 2^\alpha\in\mathbb{N} \) but \( 2^\alpha=\exp\left(\alpha\ln\left(2\right)\right)<\exp\left(1\ln\left(2\right)\right)=2^1=2 \) so that \( 2^\alpha=1 \) but then \( \alpha=0 \) a contradiction. Thus there is no \( \alpha\in]0,1[ \) such that the statement holds. Cotninuing on this idea if \( 1<\alpha<2 \) then \( 1^{\alpha}=1 \) and
+        \\\\
+        What is the "minimal" distance one has to do between integer i.e. \( \left(n+1\right)-n \)? Of course it is one unit of distance, lets call this distance the \( 0 \)-th order distance. Now, how much this unit distance is being increased when it comes to taking it to the exponent \( \alpha \) i.e. \( \left(n+1\right)^{\alpha}-n^{\alpha} \) (this is a positive value in the \( 1 \)-th order case since \( x\mapsto x^{\alpha} \) is strictly increasing) ? Knowing a close form of this \( 1 \)-th order distance can be helpful because we know \( \left(n+1\right)^{\alpha},n^{\alpha}\in\mathbb{N} \) and thus this distance being \( positive \) should be a strictly positive natural number i.e. \( \left(n+1\right)^{\alpha}-n^{\alpha}\in\mathbb{N}^{*} \) ! Imagine if we could quantify that it was \( <2 \) uniformly over all \( n\in\mathbb{N}^{*} \), then we would know \( \left(n+1\right)^{\alpha}-n^{\alpha}=1 \) which in turn would imply (by the binomial theorem) that \( \alpha=1 \). This idea of trying to force the value of the distance uniformly over the strictly positive natural number is a thing to dig because it is helpful since we are free to roll \( n\in\mathbb{N} \) in particular make it tend to \( +\infty \). \\
+        But what if this distance was \( \geq 2 \) ? Then we could hope to quantify the \( 2 \)-th order distance i.e. the distance between the \( 1 \)-th order distance:
+        \[
+            \left(\left(\left(n+1\right)+1\right)^{\alpha}-\left(n+1\right)^{\alpha}\right)-\left(\left(n+1\right)^{\alpha}-n^{\alpha}\right)
+        \]
+        \[
+            =(\left(\left(n+2\right)^{\alpha}-\left(n+1\right)^{\alpha}\right)-\left(\left(n+1\right)^{\alpha}-n^{\alpha}\right)=\left(n+2\right)^{\alpha}+n^{\alpha}-2\left(n+1\right)^{\alpha}
+        \]
+        which this times may be simple an integer in \( \mathbb{Z} \), and we can try to get some useful information. We can continue on the \( 3 \)-th order distance:
+        \[
+            \left(\left(\left(\left(n+1\right)+2\right)^{\alpha}-\left(\left(n+1\right)+1\right)^{\alpha}\right)-\left(\left(\left(n+1\right)+1\right)^{\alpha}-\left(n+1\right)^{\alpha}\right)\right)
+        \]
+        \[
+            -\left(\left(\left(n+2\right)^{\alpha}-\left(n+1\right)^{\alpha}\right)-\left(\left(n+1\right)^{\alpha}-n^{\alpha}\right)\right)
+        \]
+        \[
+            =\left(n+3\right)^{\alpha}-3\left(n+2\right)^{\alpha}+\left(n+1\right)^{\alpha}-n^{\alpha}\in\mathbb{N}^{*}
+        \]
+        This starts to go messy... The key here is to notice that at some point i.e. at some \( k \)-th order distance and at some rank \( n\geq N \) we are \textbf{forced} to take some specific integer value ! And from there we can hope to deduce something about \( \alpha \).
+        \\\\
+        Surprisingly (or not so surprisingly in fact) we can exactly give a closed form for each of these \( k \)-th order distance. Remember by using the mean value theorem we have the existence of \( \theta_{1}\in]0;1[ \) such that:
+            \[
+                \alpha\cdot \left(n+\theta_1\right)^{\alpha-1}=\frac{\left(n+1\right)^{\alpha}-n^{\alpha}}{\left(n+1\right)-n}=\left(n+1\right)^{\alpha}-n^{\alpha}
+            \]
+            Our above feel that iterating this process (\( x\mapsto x^{\alpha}\in C^{\infty}(]0;+\infty[,\mathbb{R}) \)) until some point is correct. In fact after \( \lfloor\alpha\rfloor+1 \) iteration of the mean value theorem, the expression on the LHS which really is \( \prod_{i=0}^{\lfloor\alpha\rfloor+1}\left(\alpha-i\right) \) multiplied by \( \left(n+\theta_{\lfloor\alpha\rfloor+1}\right)^{\left(\alpha-\left(\lfloor\alpha\rfloor+1\right)\right)<0} \) where \( \theta_{\lfloor\alpha\rfloor+1}\in]0;\lfloor\alpha\rfloor+1[ \) should represent the \( \lfloor\alpha\rfloor+1 \)-th order distance (which is an integer) ! And this must hold for any \( n\in\mathbb{N} \) ! In particular balading \( n \) to infinity we must have (as the distance is an integer) that this distance is zero, (this uses \( \left(\alpha-\left(\lfloor\alpha\rfloor+1\right)\right)<0 \)). This tell us that such a distance at some point must be zero and therefore that \( \alpha=\lfloor\alpha\rfloor \) which will show that \( \alpha\in\mathbb{N} \) !
+        \\\\
+        Let us make this more formally by defining the following operation the \href{https://en.m.wikipedia.org/wiki/Finite_difference}{difference operator }:
+        \[\begin{tikzcd}
+                {\Delta:\mathcal{F}(\mathbb{R},\mathbb{R})} & {\mathcal{F}(\mathbb{R};\mathbb{R})} \\
+                f & {\Delta(f):\mathbb{R}} & {\mathbb{R}} \\
+                & x & {f(x+1)-f(x)}
+                \arrow[from=1-1, to=1-2]
+                \arrow[maps to, from=2-1, to=2-2]
+                \arrow[from=2-2, to=2-3]
+                \arrow[maps to, from=3-2, to=3-3]
+            \end{tikzcd}\]
+        It has the property that \( \Delta\left[C^{\infty}\left(\mathbb{R},\mathbb{R}\right)\right]\subset C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) and that (restricted to \( C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \)) the following diagram commutes:
+        \[\begin{tikzcd}
+                {C^{\infty}(\mathbb{R},\mathbb{R})} & {C^{\infty}(\mathbb{R},\mathbb{R})} \\
+                {C^{\infty}(\mathbb{R},\mathbb{R})} & {C^{\infty}(\mathbb{R},\mathbb{R})}
+                \arrow["\Delta", from=1-1, to=1-2]
+                \arrow["{\frac{d}{dx}}"', from=1-1, to=2-1]
+                \arrow["{\frac{d}{dx}}", from=1-2, to=2-2]
+                \arrow["\Delta"', from=2-1, to=2-2]
+            \end{tikzcd}\]
+        Indeed for \( f\in C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) and \( \tilde{x}\in\mathbb{R} \) we have:
+        \[
+            \left(\left(\frac{d}{dx}\circ\Delta\right) \left(f\right)\right)\left(\tilde{x}\right)=\left(\frac{d}{dx}\left(\Delta\left(f\right)\right)\right)\left(\tilde{x}+1\right)
+        \]
+        \[
+            =\left(\frac{d}{dx}\left(f\right)\right)\left(\tilde{x}+1\right)\cdot \left(\frac{d}{dx}\left(\_+1\right)\right)\left(\tilde{x}\right)-\left(\frac{d}{dx}\left(f\right)\right)\left(\tilde{x}\right)=\left(\frac{d}{dx}\left(f\right)\right)\left(\tilde{x}+1\right)-\left(\frac{d}{dx}\left(f\right)\right)\left(\tilde{x}\right)
+        \]
+        \[
+            =\left(\Delta\left(\frac{d}{dx}\left(f\right)\right)\right)\left(\tilde{x}\right)=\left(\left(\Delta\circ\frac{d}{dx}\right)\left(f\right)\right)\left(\tilde{x}\right)
+        \]
+        We define by recursion along the integers; for \( k\in\mathbb{N} \):
+        \[
+            \Delta^{\left(k\right)}=\begin{cases}
+                Id\text{ if } k = 0 \\
+                \Delta\circ \Delta^{\left(k-1\right)}\text{ if } k\geq 1
+            \end{cases}
+        \]
+        and we define the set:
+        \[
+        \mathcal{A}:=\left\{k\in\mathbb{N}\,:\, \forall f\in C^{\infty}\left(\mathbb{R},\mathbb{R}\right)\forall x\in\mathbb{R}\exists\theta_{k}\in]0;k[\, \left(\frac{d^k}{dx^k}\left(f\right)\right)\left(x+\theta_{k}\right)=\left(\Delta^{\left(k\right)}\left(f\right)\right)\left(x\right)\right\}
+            \]
+            (This is just formal induction) \\We claim \( \mathcal{A}=\mathbb{N} \). One inclusion is trivial. For the other inclusion: suppose \( \mathbb{N}\setminus\mathcal{A}\neq\varnothing \) then we can take:
+            \[
+                m:=min\, \mathbb{N}\setminus\mathcal{A}
+            \]
+            As for any function \( f\in C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) we have:
+            \[
+                \left(\frac{d^0}{dx^0}\left(f\right)\right):=f=Id\left(f\right)=\left(\Delta^{\left(0\right)}\left(f\right)\right)
+            \]
+            this means that \( 0\in\mathcal{A} \) so \( m\neq 0 \) i.e. \( m \) is a succesor natural number with \( m=\left(m-1\right)+1 \) and \( m-1\in\mathcal{A} \) (by minimality). Fix \( f\in C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) by hypothesis we know that for \( \frac{d}{dx}\left(f\right)\in C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) that \( \exists \theta_{m-1}\in\mathcal{F}(\mathbb{R};]0;m-1[) \) with \( \forall \tilde{x}\in\mathbb{R} \):
+            \[
+                \left(\frac{d^{m-1}}{dx^{m-1}}\left(\frac{d}{dx}\left(f\right)\right)\right)\left(\tilde{x}+\theta_{m-1}\left(\tilde{x}\right)\right)=\left(\Delta^{\left(m-1\right)}\left(\frac{d}{dx}\left(f\right)\right)\right)\left(\tilde{x}\right)
+            \]
+            Also as \( \Delta\left[C^{\infty}\left(\mathbb{R},\mathbb{R}\right)\right]\subset C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) we must have \( \Delta^{\left(m-1\right)}\left(f\right)\in C^{\infty}\left(\mathbb{R};\mathbb{R}\right) \). Fixing \( \tilde{x}\in\mathbb{R} \), so we can apply the mean value theorem to obtain \( \exists u\in ]0;1[ \) such that:
+            \[
+                \left(\Delta^{\left(m\right)}\left(f\right)\right)\left(\tilde{x}\right)\overset{def}{=}\left(\Delta^{\left(m-1\right)}\left(f\right)\right)\left(\tilde{x}+1\right)-\left(\Delta^{\left(m-1\right)}\left(f\right)\right)\left(\tilde{x}\right)
+            \]
+            \[
+                \frac{\left(\Delta^{\left(m-1\right)}\left(f\right)\right)\left(\tilde{x}+1\right)-\left(\Delta^{\left(m-1\right)}\left(f\right)\right)\left(\tilde{x}\right)}{\left(\tilde{x}+1\right)-\tilde{x}}\overset{mean}{=}\left(\frac{d}{dx}\left(\Delta^{\left(m-1\right)}\left(f\right)\right)\right)\left(\tilde{x}+u\right)
+            \]
+            \[
+                \overset{\frac{d}{dx}\circ\Delta=\Delta\circ\frac{d}{dx}}{=}\left(\Delta^{\left(m-1\right)}\left(\frac{d}{dx}\left(f\right)\right)\right)\left(\tilde{x}+u\right)\overset{hyp}{=}\left(\frac{d^{m-1}}{dx^{m-1}}\left(\frac{d}{dx}\left(f\right)\right)\right)\left(\tilde{x}+u+\theta_{m-1}\left(\tilde{x}+u\right)\right)
+            \]
+            \[
+                =\left(\frac{d^{m}}{dx^{m}}\left(f\right)\right)\left(\tilde{x}+u+\theta_{m-1}\left(\tilde{x}+u\right)\right)
+            \]
+            Since \( u+\theta_{m-1}\left(\tilde{x}+u\right)\in]0;m[ \) we conclude. As \( \tilde{x}\in\mathbb{R} \) and \( f\in C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) were arbitrary we conclude \( m\in\mathcal{A} \). This is a contradiction and \( \mathcal{A}=\mathbb{N} \) as desired.
+            \\\\
+            Take the function:
+            \[
+                f\left(x\right):=\begin{cases}
+                    x^{\alpha} \text{ if } x\in\mathbb{R}_{+} \\
+                    0 \text{ else }
+                \end{cases}
+            \]
+            we have \( f\in C^{\infty}\left(\mathbb{R},\mathbb{R}\right) \) (not analytic!), so we can apply the theorem to obtain that for \( \lfloor\alpha\rfloor+1\in\mathbb{N}=\mathcal{A} \) and \( \forall n\in\mathbb{N}^{*}\exists\theta_{\lfloor\alpha\rfloor+1}\in]0;\lfloor\alpha\rfloor+1[ \) with:
     \[
         \left(\Delta^{\left(\lfloor\alpha\rfloor+1\right)}\left(f\right)\right)\left(n\right)=\left(\frac{d^{\lfloor\alpha\rfloor+1}}{dx^{\lfloor\alpha\rfloor+1}}f\right)\left(n+\theta_{\lfloor\alpha\rfloor+1}\right)
     \]

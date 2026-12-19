@@ -28,7 +28,7 @@
 
     Now, given that \( x_{2n-1} \leq 1 \),
     \begin{align*}
-        x_{2n+1} &= x_{2n} + \sin(x_{2n}) = x_{2n-1} - \sin(x_{2n-1}) + \sin\left(x_{2n-1} - \sin(x_{2n-1})\right) \leq x_{2n-1}
+        x_{2n+1} & = x_{2n} + \sin(x_{2n}) = x_{2n-1} - \sin(x_{2n-1}) + \sin\left(x_{2n-1} - \sin(x_{2n-1})\right) \leq x_{2n-1}
     \end{align*}
     as such \( x_{2n+1} \) is bounded from above and below, thus there exists a limit. \( x = x - \sin\left(x\right) + \sin\left(x - \sin\left(x\right)\right) \) implies \( \sin\left(x\right) = \sin\left(x - \sin\left(x\right)\right) \), with the limit being between \( 0 \) and \( 1 \). But if \( 1 \geq x > 0 \), \( \sin\left(x\right) > \sin\left(x - \sin\left(x\right)\right) \), thus \( \sin\left(x\right) = 0 \), which means \( x = 0 \).
 
@@ -48,8 +48,8 @@
 
     Using this theorem, notice that:
     \begin{align*}
-        \log\left( \left| \log(x_{2n+1}) \right| \right) - \log\left( \left| \log(x_{2n-1}) \right| \right) &= \log\left( \dfrac{ \left| \log(x_{2n+1}) \right| }{ \left| \log(x_{2n-1}) \right| } \right) \\
-        &= \log\left( \dfrac{3 \log(x_{2n-1}) + O(1)}{\log(x_{2n-1})} \right) = \log(3),
+        \log\left( \left| \log(x_{2n+1}) \right| \right) - \log\left( \left| \log(x_{2n-1}) \right| \right) & = \log\left( \dfrac{ \left| \log(x_{2n+1}) \right| }{ \left| \log(x_{2n-1}) \right| } \right) \\
+                                                                                                            & = \log\left( \dfrac{3 \log(x_{2n-1}) + O(1)}{\log(x_{2n-1})} \right) = \log(3),
     \end{align*}
     since \( \log\left(x_{2n-1}\right) \to -\infty \). Thus
     \[

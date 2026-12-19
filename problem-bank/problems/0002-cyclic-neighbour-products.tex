@@ -28,33 +28,33 @@
 \begin{solution}
     \begin{enumerate}
         \item[(a)] Let \( Q_0 = \left(a, b, c, d\right) \) be the original 4-tuple and let \( Q_n \) be the 4-tuple after \( n \) transformations. We consider the product of all elements:
-            \[
-                abcd.
-            \]
-            Note that the product at a subsequent step is exactly the square of the product at the preceding step.
+              \[
+                  abcd.
+              \]
+              Note that the product at a subsequent step is exactly the square of the product at the preceding step.
 
-            If \( abcd > 1 \), then at each step, the product of the transformed values is strictly increasing, making a return to the initial 4-tuple impossible. Similarly, if \( abcd < 1 \), the product is strictly decreasing, again preventing a return. Therefore, the only possibility for a return is if \( abcd = 1 \).
+              If \( abcd > 1 \), then at each step, the product of the transformed values is strictly increasing, making a return to the initial 4-tuple impossible. Similarly, if \( abcd < 1 \), the product is strictly decreasing, again preventing a return. Therefore, the only possibility for a return is if \( abcd = 1 \).
 
-            Next, define \( M\left(Q\right) \) as the largest number in the 4-tuple \( Q \). If at least one number in \( Q_1 \) is not \( 1 \), then necessarily \( M\left(Q_1\right) > 1 \). Moreover, in \( Q_3 \), each element is the square of some element from \( Q_1 \) (this can be shown using that \( abcd=1 \)), implying:
-            \[
-                M\left(Q_3\right) = M\left(Q_1\right)^2.
-            \]
-            Since squaring a number greater than \( 1 \) results in an even larger number, the sequence \( M\left(Q_1\right), M\left(Q_3\right), M\left(Q_5\right), \dots \) grows indefinitely. This precludes any possibility of returning to the original 4-tuple, as a return would imply cycling, contradicting the unbounded growth of \( M\left(Q_n\right) \).
+              Next, define \( M\left(Q\right) \) as the largest number in the 4-tuple \( Q \). If at least one number in \( Q_1 \) is not \( 1 \), then necessarily \( M\left(Q_1\right) > 1 \). Moreover, in \( Q_3 \), each element is the square of some element from \( Q_1 \) (this can be shown using that \( abcd=1 \)), implying:
+              \[
+                  M\left(Q_3\right) = M\left(Q_1\right)^2.
+              \]
+              Since squaring a number greater than \( 1 \) results in an even larger number, the sequence \( M\left(Q_1\right), M\left(Q_3\right), M\left(Q_5\right), \dots \) grows indefinitely. This precludes any possibility of returning to the original 4-tuple, as a return would imply cycling, contradicting the unbounded growth of \( M\left(Q_n\right) \).
 
         \item[(b)] After \( r \) transformations, the first element of the \( n \)-tuple can be written as:
-            \[
-                a_1 \prod_{i=1}^{r} a_{i+1}^{\binom{r}{i}},
-            \]
-            where \( \binom{r}{i} \) is the binomial coefficient. By induction, after \( n = 2^k \) transformations, this simplifies to:
-            \[
-                a_1^2 \prod_{i=1}^{n-1} a_{i+1}^{\binom{n}{i}}.
-            \]
-            It suffices to prove that \( \binom{n}{i} \) is even for all \( 0 < i < n \) when \( n \) is a power of \( 2 \).
+              \[
+                  a_1 \prod_{i=1}^{r} a_{i+1}^{\binom{r}{i}},
+              \]
+              where \( \binom{r}{i} \) is the binomial coefficient. By induction, after \( n = 2^k \) transformations, this simplifies to:
+              \[
+                  a_1^2 \prod_{i=1}^{n-1} a_{i+1}^{\binom{n}{i}}.
+              \]
+              It suffices to prove that \( \binom{n}{i} \) is even for all \( 0 < i < n \) when \( n \) is a power of \( 2 \).
 
-            This follows from the fact that in Pascal's triangle, the binomial coefficient \( \binom{n}{i} \) is given by:
-            \[
-                \binom{n}{i} = \frac{n!}{i!\left(n-i\right)!}.
-            \]
-            Since \( n = 2^k \), the highest power of \( 2 \) dividing \( n \) is greater than the highest power of \( 2 \) dividing \( i \) or \( n-i \), ensuring that \( \binom{n}{i} \) is always even for \( 0 < i < n \). Thus, all elements in the sequence eventually become \( 1 \), completing the proof.
+              This follows from the fact that in Pascal's triangle, the binomial coefficient \( \binom{n}{i} \) is given by:
+              \[
+                  \binom{n}{i} = \frac{n!}{i!\left(n-i\right)!}.
+              \]
+              Since \( n = 2^k \), the highest power of \( 2 \) dividing \( n \) is greater than the highest power of \( 2 \) dividing \( i \) or \( n-i \), ensuring that \( \binom{n}{i} \) is always even for \( 0 < i < n \). Thus, all elements in the sequence eventually become \( 1 \), completing the proof.
     \end{enumerate}
 \end{solution}

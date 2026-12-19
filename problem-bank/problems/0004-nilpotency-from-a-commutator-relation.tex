@@ -29,31 +29,31 @@
     \textit{Solution 1.}
     \begin{enumerate}
         \item[(a)] We prove the result by induction on \( k \). The base case \( k = 1 \) is given by the assumption. Assume that the formula holds for some \( k \geq 1 \), i.e.,
-            \[
-                F^k \circ G - G \circ F^k = \alpha k F^k.
-            \]
-            We compute:
-            \begin{align*}
-                F^{k+1} \circ G - G \circ F^{k+1}
-                &= F^k \circ(F \circ G) - G \circ F^k \circ F \\
-                &= F^k \circ(G \circ F + \alpha F) - G \circ F^k\circ F \\
-                &= F^k\circ G \circ F + \alpha F^{k+1} - G \circ F^{k}\circ F \\
-                &= (F^k \circ G - G\circ F^k) \circ F + \alpha F^{k+1} \\
-                &= (\alpha k F^k) \circ F + \alpha F^{k+1} \\
-                &= \alpha k F^{k+1} + \alpha F^{k+1} \\
-                &= \alpha (k+1) F^{k+1}.
-            \end{align*}
-            This completes the induction step, proving the result.
+              \[
+                  F^k \circ G - G \circ F^k = \alpha k F^k.
+              \]
+              We compute:
+              \begin{align*}
+                  F^{k+1} \circ G - G \circ F^{k+1}
+                   & = F^k \circ(F \circ G) - G \circ F^k \circ F                 \\
+                   & = F^k \circ(G \circ F + \alpha F) - G \circ F^k\circ F       \\
+                   & = F^k\circ G \circ F + \alpha F^{k+1} - G \circ F^{k}\circ F \\
+                   & = (F^k \circ G - G\circ F^k) \circ F + \alpha F^{k+1}        \\
+                   & = (\alpha k F^k) \circ F + \alpha F^{k+1}                    \\
+                   & = \alpha k F^{k+1} + \alpha F^{k+1}                          \\
+                   & = \alpha (k+1) F^{k+1}.
+              \end{align*}
+              This completes the induction step, proving the result.
 
         \item[(b)] Consider the linear operator \( L \) defined on the space of \( n \times n \) matrices by
-            \[
-                L\left(F\right) = F \circ G - G \circ F.
-            \]
-            By the given assumption, we have \( L\left(F\right) = \alpha F \). Also using part (a), we obtain
-            \[
-                L\left(F^k\right) = \alpha k F^k.
-            \]
-            The operator \( L \) acts on an \( n^2 \)-dimensional space and can have at most \( n^2 \) distinct eigenvalues. However, if \( F^k \neq 0 \) for all \( k \), then \( L \) has infinitely many eigenvalues \( \alpha k \), which contradicts the fact that the space is finite-dimensional. Hence, there must exist some \( k \geq 1 \) such that \( F^k = 0 \).
+              \[
+                  L\left(F\right) = F \circ G - G \circ F.
+              \]
+              By the given assumption, we have \( L\left(F\right) = \alpha F \). Also using part (a), we obtain
+              \[
+                  L\left(F^k\right) = \alpha k F^k.
+              \]
+              The operator \( L \) acts on an \( n^2 \)-dimensional space and can have at most \( n^2 \) distinct eigenvalues. However, if \( F^k \neq 0 \) for all \( k \), then \( L \) has infinitely many eigenvalues \( \alpha k \), which contradicts the fact that the space is finite-dimensional. Hence, there must exist some \( k \geq 1 \) such that \( F^k = 0 \).
     \end{enumerate}
 
     % Solution 2 is a student's solution from the seminar repository (compmath,
@@ -70,8 +70,8 @@
     So let's assume the equality holds for \( k \), and we wish to show it for \( k+1 \). We have:
     \begin{align*}
         A^{k+1}B & \underset{\clap{\tiny \text{condition \eqref{eq:p13-condition}}}}{=} A^k \cdot (\alpha A + BA)        \\
-        & \underset{\clap{\tiny \text{inductive hypothesis}}}{=} \alpha A^{k+1} + (k \alpha A^k + BA^k) \cdot A \\
-        & \overset{\checkmark}{=} (k + 1) \alpha A^{k+1} + BA^{k+1} \quad .
+                 & \underset{\clap{\tiny \text{inductive hypothesis}}}{=} \alpha A^{k+1} + (k \alpha A^k + BA^k) \cdot A \\
+                 & \overset{\checkmark}{=} (k + 1) \alpha A^{k+1} + BA^{k+1} \quad .
     \end{align*}
     This completes the induction step and hence the proof of part (a).
 

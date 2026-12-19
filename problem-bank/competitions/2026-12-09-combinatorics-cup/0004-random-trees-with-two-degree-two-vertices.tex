@@ -26,8 +26,8 @@
             \draw (0,0) -- (1.2,0) -- (2.4,0) -- (3.6,0) -- (4.8,0);
             \draw (2.4,0) -- (2.4,1);
             \foreach \p in {(-0.9,0.7), (-0.9,-0.7), (0,0), (2.4,0), (2.4,1), (4.8,0)} {
-                \node[dot] at \p {};
-            }
+                    \node[dot] at \p {};
+                }
             \node[hollow, label={below:\( v \)}] at (1.2,0) {};
             \node[dot, label={below:\( w \)}] at (3.6,0) {};
             \draw[->] (5.6,0) -- node[above] {\small remove \( v \)} (8,0);
@@ -37,8 +37,8 @@
                 \draw (0,0) -- (2.4,0) -- (3.6,0) -- (4.8,0);
                 \draw (2.4,0) -- (2.4,1);
                 \foreach \p in {(-0.9,0.7), (-0.9,-0.7), (0,0), (2.4,0), (2.4,1), (4.8,0)} {
-                    \node[dot] at \p {};
-                }
+                        \node[dot] at \p {};
+                    }
                 \node[dot, label={below:\( w \)}] at (3.6,0) {};
             \end{scope}
         \end{tikzpicture}
@@ -52,21 +52,21 @@
         \begin{tikzpicture}[scale=0.6, dot/.style={circle, fill, inner sep=1.2pt}, hollow/.style={circle, draw, fill=white, inner sep=1.4pt}]
             % v in the middle of each of the 6 edges of T'; in the last two trees it is next to w
             \foreach \vx/\vy/\dx/\dy/\side/\adjacent in {-0.45/0.35/0/0/above right/0, -0.45/-0.35/7.4/0/below right/0, 1.2/0/14.8/0/above/0, 2.4/0.5/0/-3.2/right/0, 3/0/7.4/-3.2/above/1, 4.2/0/14.8/-3.2/above/1} {
-                \begin{scope}[shift={(\dx,\dy)}]
-                    \draw (-0.9,0.7) -- (0,0) -- (-0.9,-0.7);
-                    \draw (0,0) -- (2.4,0) -- (3.6,0) -- (4.8,0);
-                    \draw (2.4,0) -- (2.4,1);
-                    \ifnum\adjacent=1
-                        \draw[very thick] (\vx,\vy) -- (3.6,0);
-                        \node at (3.3,-1.3) {\small adjacent};
-                    \fi
-                    \foreach \p in {(-0.9,0.7), (-0.9,-0.7), (0,0), (2.4,0), (2.4,1), (4.8,0)} {
-                        \node[dot] at \p {};
-                    }
-                    \node[dot, label={below:\( w \)}] at (3.6,0) {};
-                    \node[hollow, label={\side:\( v \)}] at (\vx,\vy) {};
-                \end{scope}
-            }
+                    \begin{scope}[shift={(\dx,\dy)}]
+                        \draw (-0.9,0.7) -- (0,0) -- (-0.9,-0.7);
+                        \draw (0,0) -- (2.4,0) -- (3.6,0) -- (4.8,0);
+                        \draw (2.4,0) -- (2.4,1);
+                        \ifnum\adjacent=1
+                            \draw[very thick] (\vx,\vy) -- (3.6,0);
+                            \node at (3.3,-1.3) {\small adjacent};
+                        \fi
+                        \foreach \p in {(-0.9,0.7), (-0.9,-0.7), (0,0), (2.4,0), (2.4,1), (4.8,0)} {
+                                \node[dot] at \p {};
+                            }
+                        \node[dot, label={below:\( w \)}] at (3.6,0) {};
+                        \node[hollow, label={\side:\( v \)}] at (\vx,\vy) {};
+                    \end{scope}
+                }
         \end{tikzpicture}
     \end{center}
 

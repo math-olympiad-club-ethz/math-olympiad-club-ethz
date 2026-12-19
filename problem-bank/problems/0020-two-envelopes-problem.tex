@@ -24,10 +24,10 @@
         \item The player randomly selects one envelope (with equal probability).
         \item The player observes the content \( x \) of the selected envelope (without knowing \( \alpha \)).
         \item The player must decide whether to:
-            \begin{itemize}
-                \item Keep the current envelope, or
-                \item Switch to the other envelope (this decision is irrevocable).
-            \end{itemize}
+              \begin{itemize}
+                  \item Keep the current envelope, or
+                  \item Switch to the other envelope (this decision is irrevocable).
+              \end{itemize}
     \end{enumerate}
     Although the game is played once, the player's objective is still to maximize their \textit{expected gain}. Assuming access to \textit{randomness}, how can they do better than always keeping the first envelope?
 \end{problem}
@@ -151,9 +151,9 @@
         \begin{itemize}
             \item The naive strategy yields an expected gain of \( \frac{k+1}{2}\alpha \).
             \item The improved strategy, using any increasing function \( g \colon \mathbb{R}_{>0} \to \left[0;1\right] \), gives an expected gain of:
-                \[
-                    \frac{k+1}{2}\alpha + \frac{k-1}{2}\alpha\bigl(g\left(k\alpha\right) - g\left(\alpha\right)\bigr).
-                \]
+                  \[
+                      \frac{k+1}{2}\alpha + \frac{k-1}{2}\alpha\bigl(g\left(k\alpha\right) - g\left(\alpha\right)\bigr).
+                  \]
         \end{itemize}
         This setting is equivalent to considering \( \alpha \) and \( k\alpha \) where \( 0 < k \neq 1 \) since we can simply swap the roles of the envelopes:
         \begin{itemize}
