@@ -4,6 +4,12 @@
 // Bank files have no \documentclass, so LaTeX Workshop finds no root file and its recipes never run: the build is the
 // external command .vscode/bank-preview.sh, which says which files it compiles and what it deletes.
 {
+  // Text files (LaTeX, Markdown, plain text): a long line is wrapped at the edge of the window, whatever its width
+  // (problem-bank/writing-style.md, item 12). Only the display changes: the file keeps its line breaks.
+  "[latex][markdown][plaintext]": {
+    "editor.wordWrap": "on"
+  },
+
   // Runs from the workspace folder on every save of a .tex.
   "latex-workshop.latex.external.build.command": "/bin/sh",
   "latex-workshop.latex.external.build.args": [".vscode/bank-preview.sh"],

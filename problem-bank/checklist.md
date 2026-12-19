@@ -4,7 +4,7 @@ What to check before a problem, a solution or a shared result is done. `writing-
 
 ## Source layout
 
-Antoine's editor does the first when he saves a file; in the seminar folder, by hand: `python3 indent.py FILE --write`. That folder, `seminar_antoine_problems_solutions/`, is local (git-ignored): the tools this list names in it (`indent.py`, `leftright.py`), its `TO-CHECK.md` and its `appendix/` are not in the public repository. The other two are the writer's.
+VS Code does the first when a file is saved, through the repository's `.vscode/settings.json`; in the seminar folder, by hand: `python3 indent.py FILE --write`. That folder, `seminar_antoine_problems_solutions/`, is local (git-ignored): the tools this list names in it (`indent.py`, `leftright.py`), its `TO-CHECK.md` and its `appendix/` are not in the public repository. The other two are the writer's.
 
 1. **Indentation**: 4 spaces per nesting level (`writing-style.md`, section 7, "Source layout").
 2. **Line breaks**: the writer's, never at a fixed width (same section).
