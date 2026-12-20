@@ -41,14 +41,13 @@ Details (by hand, file format, review): [`problem-bank/README.md`](problem-bank/
 
 ```bash
 cd website-code
-python3 -m venv .venv
+uv sync
 source .venv/bin/activate
-pip install -r requirements.txt
 npm ci
 python3 build.py --preview --no-compile --no-bundle
 python3 -m http.server 8000 --directory site
 ```
-Then open http://localhost:8000/problems.html. `python3 -m venv .venv`, `pip install` and `npm ci` are needed once. `source .venv/bin/activate` is needed in every new terminal, before any `python3` or `npm` command of this repository: the site's Python packages are installed in that environment only (a Python from Homebrew has none of them and refuses a plain `pip install`), and the tests start `python3` too.
+Then open http://localhost:8000/problems.html. It needs [uv](https://docs.astral.sh/uv/) (`brew install uv` on a Mac). `uv sync` puts in `website-code/.venv` the Python fixed by `.python-version` (downloaded if your computer lacks it) and the exact packages of `uv.lock`, the same as CI; run it once, then again after a pull that changes `uv.lock`, and `npm ci` after one that changes `package-lock.json`. `source .venv/bin/activate` is needed in every new terminal, before any `python3` command of this repository: the site's Python packages are installed in that environment only. The `npm` scripts go through `uv run` and need no activation. To add or upgrade a Python package, edit `pyproject.toml` and run `uv lock` (or `uv lock --upgrade` to take the latest of everything), then commit `pyproject.toml` and `uv.lock` together.
 
 - `--preview` shows every problem with its solution and a `review:` badge, and the `new-<title>.tex` files under provisional numbers, so you can review in the real UI. (The public build publishes every numbered problem too, the unreviewed ones as "proposed", without their solutions.)
 - Without `--no-compile` every problem is compiled with your local TeX Live (MacTeX) — what CI does.

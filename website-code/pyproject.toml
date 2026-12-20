@@ -1,0 +1,17 @@
+# The Python side of the site: build.py, bank/ and the tests.  uv installs the Python of .python-version and the
+# packages of uv.lock into website-code/.venv, on a member's computer (README.md, "Run locally") as in CI.
+# After a change here, `uv lock` writes uv.lock again; commit both files together.
+[project]
+name = "math-olympiad-club-ethz"
+version = "1.0.0"
+description = "Website and problem bank of the Math Olympiad Club at ETHZ, hosted on GitHub Pages."
+requires-python = ">=3.15"
+dependencies = [
+    "jinja2>=3.1.6",
+    "pypdf>=7.1.1",
+    "pyyaml>=6.0.4",
+]
+
+[tool.uv]
+# Not a package to install: uv only installs the dependencies above.
+package = false

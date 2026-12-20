@@ -20,6 +20,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45          # a first run (TeX Live + engine assets uncached) takes about 15 min; a stuck compile stops here
+    env:
+      UV_LOCKED: '1'             # every uv command fails if website-code/uv.lock no longer matches pyproject.toml
     outputs:
       left_out: ${{ steps.leave_out.outputs.left_out }}
       left_out_files: ${{ steps.leave_out.outputs.files }}
@@ -31,10 +33,12 @@ jobs:
         with:
           persist-credentials: false   # nothing here pushes: no token left in .git/config for problem code to read
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      # uv installs the Python of website-code/.python-version and the packages of website-code/uv.lock, as on a
+      # member's computer (README.md, "Run locally").  setup-uv publishes no moving major tag (@v10 does not exist).
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
-          python-version: '3.15'
+          working-directory: website-code
 
       - name: Set up Node
         uses: actions/setup-node@v7
@@ -43,8 +47,8 @@ jobs:
           cache: npm
           cache-dependency-path: website-code/package-lock.json
 
-      - name: Python dependencies
-        run: pip install -r requirements.txt
+      - name: Python and its dependencies
+        run: uv sync
 
       - name: Node dependencies
         run: npm ci
@@ -94,12 +98,12 @@ jobs:
       - name: Leave out broken problems (main only)
         id: leave_out
         if: github.event_name != 'pull_request'
-        run: python3 -m bank.leave_out --delete
+        run: uv run python -m bank.leave_out --delete
 
       # --preview takes EVERY problem (reviewed or not, and new-*.tex) and trims the engine bundle against all of them:
       # the deployed bundle covers whatever the public site needs, and a proposal is tested in the browser engine too.
       - name: Build (validate + compile every problem, site data for all problems, engine bundle, HTML)
-        run: python3 build.py --preview
+        run: uv run python build.py --preview
 
       - name: Unit tests (search, propose, JS/Python parity)
         run: npm run test:unit
@@ -113,11 +117,11 @@ jobs:
           npm run test:e2e
 
       - name: Public build (numbered problems, the unreviewed marked proposed; keeps the bundle built above)
-        run: python3 build.py --no-compile --no-bundle
+        run: uv run python build.py --no-compile --no-bundle
 
       # The public build is the one deployed: nothing of the preview build may be left in it.
       - name: Check the public build
-        run: python3 tests/python/check_public_build.py
+        run: uv run python tests/python/check_public_build.py
 
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'

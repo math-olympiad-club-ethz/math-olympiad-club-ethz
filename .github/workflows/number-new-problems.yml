@@ -34,13 +34,15 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - uses: actions/setup-python@v7
+      # The Python of website-code/.python-version and the packages of website-code/uv.lock, as in deploy.yml.
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
-          python-version: '3.15'
+          working-directory: website-code
 
       # PyYAML: bank.number validates the problems against tags.yml.
-      - name: Python dependencies
-        run: pip install -r website-code/requirements.txt
+      - name: Python and its dependencies
+        working-directory: website-code
+        run: uv sync --locked
 
       - name: Rename new-*.tex to NNNN-*.tex, commit and push
         id: number
@@ -50,7 +52,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            (cd website-code && python3 -m bank.number --apply --message "$RUNNER_TEMP/message.txt")
+            (cd website-code && uv run --locked python -m bank.number --apply --message "$RUNNER_TEMP/message.txt")
             if git diff --cached --quiet; then
               echo "Nothing to number."
               echo "pushed=false" >> "$GITHUB_OUTPUT"

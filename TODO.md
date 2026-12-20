@@ -149,8 +149,6 @@ What we lack of the calendars: `missing.txt`.
 
 - [ ] **A faster first PDF on a slow connection** (2026-11-23, information). The first Create on a device downloads the LaTeX engine (16.3 MB; stored afterwards). Measured from Antoine's Mac that day: GitHub Pages 14 to 63 KB/s, Cloudflare 91 KB/s, jsDelivr 113 KB/s (a slow line that day; a normal one takes 1 to 3 s). Options: host the site on Cloudflare Pages (free; about twice as fast as GitHub Pages on that line), or a server that compiles the PDF (the browser then gets some 100 KB instead of the engine; costs money and upkeep).
 
-- [ ] **Move the site's Python to uv** (Antoine, 2026-11-15), later. CI and Antoine's Mac both run Python 3.15 since 2026-11-25 (`setup-python` in the two workflows, `website-code/.venv`), but nothing pins it, so the two can drift apart again. To do: replace `website-code/requirements.txt` with `pyproject.toml` + `uv.lock` (Python version pinned), run the `package.json` scripts through `uv run`, make `deploy.yml` and `number-new-problems.yml` install uv and run `uv sync --locked` in place of `pip install -r requirements.txt`, update "Run locally" in `README.md`. One commit of its own: a failed run deploys nothing, and a pull request runs the build and the tests without deploying. uv is already on the Mac (Homebrew). Until then: the virtual environment of `README.md`, "Run locally".
-
 ## Repository
 
 - [ ] Local `inspiration/` folder (each member's own, git-ignored), later: are the two images of the Bernoulli 2026 P5 solution the same write-up; have the problems in `proposals/` been added to the bank; is `competitions/putnam/Very Nice Putnam problem.png` in the bank; clean the old 2025 notes in `problem_collection.tex`.
