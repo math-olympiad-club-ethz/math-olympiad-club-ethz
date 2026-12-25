@@ -2,7 +2,7 @@
 
 The repository of the Math Olympiad Club at ETH Zürich: the club's documents, its problem bank and its website (hosted on GitHub Pages).
 
-**Website:** https://math-olympiad-club-ethz.github.io/math-olympiad-club-ethz/
+**Website:** https://ethmathclub.ch
 
 **Repository owner:** GitHub organisation [`math-olympiad-club-ethz`](https://github.com/math-olympiad-club-ethz)
 

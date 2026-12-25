@@ -1,5 +1,5 @@
 % title:          Largest signed sum of centred vectors
-% area:           combinatorial-geometry, expected-value
+% area:           combinatorial-geometry
 % methods:        probabilistic-method, construction
 % difficulty:     hard
 % difficulty-ai:  hard
@@ -28,7 +28,7 @@
 \begin{solution}
     The answer is \( \frac{2028}{2027} \).
 
-    Write \( N = 2027 \). Since \( \sum_j v_j = 0 \) and \( \sum_i \lVert v_i\rVert^2 = 1 \), we have \( \sum_{i \neq j} \langle v_i, v_j \rangle = -1 \). Let \( M \) denote the maximum over all choices of signs. For any choice of signs,
+    Write \( N := 2027 \). Since \( \sum_j v_j = 0 \) and \( \sum_i \lVert v_i\rVert^2 = 1 \), we have \( \sum_{i \neq j} \langle v_i, v_j \rangle = -1 \). Let \( M \) denote the maximum over all choices of signs. For any choice of signs,
     \[
         \left\lVert \sum_i \varepsilon_i v_i \right\rVert^2 = 1 + \sum_{i \neq j} \varepsilon_i \varepsilon_j \langle v_i, v_j \rangle.
     \]
@@ -39,12 +39,12 @@
     \]
     so in particular there exist signs \( \varepsilon_i \) such that \( \left\lVert \sum_i \varepsilon_i v_i \right\rVert^2 \ge \frac{2028}{2027} \), and hence \( M \ge \frac{2028}{2027} \). This holds for every admissible collection of vectors, so the smallest possible value of \( M \) is at least \( \frac{2028}{2027} \).
 
-    \emph{Attainment.} Let \( q_1 = \frac{1}{\sqrt{N}} (1, \dots, 1) \in \mathbb{R}^N \), complete it to an orthonormal basis \( q_1, \dots, q_N \) of \( \mathbb{R}^N \), and let \( Q \) be the orthogonal \( N \times N \) matrix with rows \( q_1, \dots, q_N \).
+    \emph{Attainment.} Let \( q_1 := \frac{1}{\sqrt{N}} (1, \dots, 1) \in \mathbb{R}^N \), complete it to an orthonormal basis \( q_1, \dots, q_N \) of \( \mathbb{R}^N \), and let \( Q \) be the orthogonal \( N \times N \) matrix with rows \( q_1, \dots, q_N \).
     Let \( A \) be the \( (N-1) \times N \) matrix with rows \( \frac{1}{\sqrt{N-1}} q_2, \dots, \frac{1}{\sqrt{N-1}} q_N \), and let \( v_1, \dots, v_N \in \mathbb{R}^{N-1} \) be its columns.
     The rows of \( A \) are orthogonal to \( q_1 \), so \( \sum_i v_i \), which is \( A \) applied to the vector \( (1, \dots, 1) \), is \( 0 \).
     Each row of \( A \) has squared norm \( \frac{1}{N-1} \), so \( \sum_i \lVert v_i\rVert^2 \), the sum of the squares of all the entries of \( A \), is \( 1 \). Hence this collection is admissible.
 
-    Fix signs and write \( \varepsilon = (\varepsilon_1, \dots, \varepsilon_N) \), so that \( \sum_i \varepsilon_i v_i = A\varepsilon \).
+    Fix signs and write \( \varepsilon := (\varepsilon_1, \dots, \varepsilon_N) \), so that \( \sum_i \varepsilon_i v_i = A\varepsilon \).
     The first coordinate of \( Q\varepsilon \) is \( \langle q_1, \varepsilon \rangle = \frac{1}{\sqrt{N}} \sum_i \varepsilon_i \), and the others are those of \( \sqrt{N-1}\, A\varepsilon \). Since \( Q \) is orthogonal, \( \lVert Q\varepsilon \rVert^2 = \lVert \varepsilon \rVert^2 = N \), so
     \[
         \left\lVert \sum_i \varepsilon_i v_i \right\rVert^2

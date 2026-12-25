@@ -27,7 +27,7 @@
         \]
         Because \( \sigma\left(M\right) = \left\{0_{\mathbb{F}}\right\} \), we must have \( \operatorname{ran}\left(\boldsymbol{\lambda}\right) = \left\{0_{\mathbb{F}}\right\} \). Hence (as \( k > 0 \)), \( \operatorname{tr}\left(M^k\right) = \sum_{i \in r} 0_{\mathbb{F}} = 0_{\mathbb{F}} \).
         \\\\
-        \( 4. \Rightarrow 5. \): This is trivial (use \( t = 0 \)).
+        \( 4. \Rightarrow 5. \): This is trivial (use \( t := 0 \)).
         \\\\
         To finish, we need to show that \( 5. \Rightarrow 1. \). Now, notice that \( 3. \Rightarrow 1. \): indeed, the characteristic polynomial has degree \( r \), so \( P_{\text{char}, M}\left(X\right) = \prod_{\lambda \in \sigma\left(M\right)} \left(X - \lambda\right)^{m_{P_{\text{char}, M}\left(X\right)}\left(\lambda\right)} \overset{\sigma\left(M\right)=\left\{0_{\mathbb{F}}\right\}}{=} X^r \). We have by the Cayley-Hamilton theorem (valid over any field) that \( M^r = \mathbf{0}_{r \times r} \). Hence \( 1.\Leftrightarrow 3. \), and so it suffices, in fact, to show \( 5.\Rightarrow 3. \). This relies on the lemma [\appendixref{vanishing-power-sums}]. Let \( \boldsymbol{\lambda} \in \left(\mathbb{F}^{\text{alg}}\right)^r \) be any vector (the order in this vector doesn't matter) of exactly all the eigenvalues of \( M \) counted with their respective algebraic multiplicities. By the Spectral Mapping Theorem [\appendixref{spectral-mapping-theorem}], for all \( k \in \mathbb{N}_{\geq 1} \), \( \operatorname{tr}\left(M^k\right) = \sum_{i \in r} \lambda_i^k \). Hence if there exists \( t \in \mathbb{N} \) such that \( \forall k \in \llbracket 1;r \rrbracket, \operatorname{tr}\left(M^{t+k}\right) = 0_{\mathbb{F}} \), then by our lemma [\appendixref{vanishing-power-sums}], we have \( \forall i \in r, \lambda_i = 0_{\mathbb{F}} \). Hence \( \sigma\left(M\right) = \left\{0_{\mathbb{F}}\right\} \) (since \( \sigma\left(M\right) \neq \varnothing \)).
         \\\\
@@ -35,9 +35,9 @@
         \\\\
         Let \( r := 3 \) and consider the field \( \mathbb{C} \). Let \( \omega := e^{2\pi i / 3} \) be a primitive third root of unity, and define the diagonal matrix:
         \[
-            M = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \omega & 0 \\ 0 & 0 & \omega^2 \end{pmatrix}
+            M := \begin{pmatrix} 1 & 0 & 0 \\ 0 & \omega & 0 \\ 0 & 0 & \omega^2 \end{pmatrix}
         \]
-        The eigenvalues of \( M \) are \( 1, \omega, \) and \( \omega^2 \). Since none are zero, \( M \) is not nilpotent. However, if we look at the non-consecutive set of powers \( S = \left\{1, 2, 4\right\} \) (note \( \left|S\right| = 3 = r \)), we find (because \( X^3-1 = \left(X-1\right)\left(X^2+ X + 1\right) \)):
+        The eigenvalues of \( M \) are \( 1, \omega, \) and \( \omega^2 \). Since none are zero, \( M \) is not nilpotent. However, if we look at the non-consecutive set of powers \( S := \left\{1, 2, 4\right\} \) (note \( \left|S\right| = 3 = r \)), we find (because \( X^3-1 = \left(X-1\right)\left(X^2+ X + 1\right) \)):
         \begin{itemize}
             \item \( \operatorname{tr}\left(M^1\right) = 1 + \omega + \omega^2 = 0 \)
             \item \( \operatorname{tr}\left(M^2\right) = 1^2 + \omega^2 + \omega^4 = 1 + \omega^2 + \omega = 0 \)

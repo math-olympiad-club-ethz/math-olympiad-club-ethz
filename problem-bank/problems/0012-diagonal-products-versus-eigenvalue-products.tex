@@ -1,5 +1,5 @@
 % title:          Diagonal products versus eigenvalue products
-% area:           bilinear-forms, eigenvalues, trace
+% area:           bilinear-forms, eigenvalues
 % methods:        trace-argument, eigenvalue-arguments
 % difficulty:     easy
 % difficulty-ai:  easy
@@ -10,8 +10,8 @@
 % origin-date:    2014-08-01
 % origin-number:  Day 2, Problem 2
 % also-in:
-% references:     Earliest known appearance (to the best of our knowledge): IMC 2014 (21st IMC, Blagoevgrad), Day 2, Problem 2, proposed by Martin Niepel (Comenius University, Bratislava) - https://www.imc-math.org.uk/?year=2014&item=problems ; questions https://www.imc-math.org.uk/archive/problems/2014/IMC_2014_Day_2_Problems.pdf ; official solution https://www.imc-math.org.uk/archive/problems/2014/IMC_2014_Day_2_Problems_and_Solutions.pdf . Mathematical background: equivalent to sum a_ii^2 <= sum lambda_i^2, a consequence of Schur's 1923 diagonal/eigenvalue inequalities (N. Higham, 'Eigenvalue Inequalities for Hermitian Matrices', 2021 - https://nhigham.com/2021/03/09/eigenvalue-inequalities-for-hermitian-matrices/)
-% history:        human
+% references:     Earliest known appearance (to the best of our knowledge): IMC 2014 (21st IMC, Blagoevgrad), Day 2, Problem 2, proposed by Martin Niepel (Comenius University, Bratislava) - https://www.imc-math.org.uk/?year=2014&item=problems ; questions https://www.imc-math.org.uk/archive/problems/2014/IMC_2014_Day_2_Problems.pdf ; official solution https://www.imc-math.org.uk/archive/problems/2014/IMC_2014_Day_2_Problems_and_Solutions.pdf . The inequality and its equality case are the case k = 2 of an older theorem: I. Schur, Über eine Klasse von Mittelbildungen mit Anwendungen auf die Determinantentheorie, Sitzungsber. Berl. Math. Ges. 22 (1923) 9-20: for a positive Hermitian matrix each elementary symmetric function c_k, k >= 2, of the diagonal entries is at least that of the eigenvalues, with equality for diagonal matrices only (read in its review, JFM 49.0054.01 - https://zbmath.org/49.0054.01); A + tI reduces any symmetric matrix to a positive one. Equivalent form: sum a_ii^2 <= sum lambda_i^2 (N. Higham, 'Eigenvalue Inequalities for Hermitian Matrices', 2021 - https://nhigham.com/2021/03/09/eigenvalue-inequalities-for-hermitian-matrices/)
+% history:        ai
 \begin{problem}
     Let \( A = \left(a_{ij}\right)_{i,j=1}^{n} \) be a symmetric \( n \times n \) matrix with real entries, and let \( \lambda_{1}, \lambda_{2}, \ldots, \lambda_{n} \) denote its eigenvalues. Show that
     \[

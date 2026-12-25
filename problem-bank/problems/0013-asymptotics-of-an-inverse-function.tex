@@ -7,10 +7,10 @@
 % review:         human
 % --- history: all optional, leave EMPTY if unknown ---
 % origin:         journal
-% origin-date:
-% origin-number:
+% origin-date:    1976-06
+% origin-number:  Problem 15927
 % also-in:        book
-% references:     Earliest known appearance (to the best of our knowledge): Gazeta Matematica (Bucharest), proposed by I. Tomescu, issue/year/number not identified (credited in the book's solution); R. Gelca, T. Andreescu, Putnam and Beyond, Springer 2007, Problem 414 (Section 3.2.4, L'Hopital's rule; 2nd ed., Springer 2017, Problem 502) - https://books.google.ch/books/about/Putnam_and_Beyond.html?id=eqnUG85ZIJMC
+% references:     Earliest known appearance (to the best of our knowledge): I. Tomescu, Problem 15927, Gazeta Matematică (Bucharest) 81 (1976), no. 6, p. 210 (June 1976; solution by V. Doboşan, a pupil, in no. 10, p. 374; seen only in short extracts and in the lists of the words of the two pages, HathiTrust volume coo.31924000862635: for any real λ, the real solution of an equation with a logarithm, a limit to prove, signed Ioan Tomescu; the book that follows credits I. Tomescu in this journal); R. Gelca, T. Andreescu, Putnam and Beyond, Springer 2007, Problem 414 (Section 3.2.4, L'Hopital's rule; 2nd ed., Springer 2017, Problem 502, p. 150, with the credit on p. 556) - https://books.google.ch/books/about/Putnam_and_Beyond.html?id=eqnUG85ZIJMC; A case of an older result: G. H. Hardy, Orders of Infinity, Cambridge Tracts 12, Cambridge 1910, 'The approximate solution of equations', § 4 (i), p. 45 (x = y k(y) gives y ~ x/k(x) for a slowly varying k; here k(y) = 1 + ln y) - https://www.gutenberg.org/ebooks/38079
 % history:        ai
 \begin{problem}
     For any real number \( \lambda \geq 1 \), denote by \( f\left(\lambda\right) \) the real solution to the equation
@@ -23,7 +23,7 @@
     \]
 \end{problem}
 \begin{solution}
-    The function \( h : \left[1;+\infty\right[ \rightarrow \left[1;+\infty\right[ \) given by \( h\left(t\right) = t\left(1 + \ln t\right) \) is strictly increasing, and \( h\left(1\right) = 1 \), \( \lim_{t \to +\infty} h\left(t\right) = +\infty \). Hence \( h \) is bijective, and its inverse is clearly the function \( f : \left[1;+\infty\right[ \rightarrow \left[1;+\infty\right[ \), \( \lambda \rightarrow f\left(\lambda\right) \) satisfying \( \lambda=f\left(\lambda\right)\left(1+\ln\left(f\left(\lambda\right)\right)\right) \). Since \( h \) is differentiable with \( h'\left(t\right)=2+\ln\left(t\right) \) which never vanishes for \( t\in\left[1;+\infty\right[ \) so is \( f \), and
+    The function \( h : \left[1;+\infty\right[ \rightarrow \left[1;+\infty\right[ \) given by \( h\left(t\right) := t\left(1 + \ln t\right) \) is strictly increasing, and \( h\left(1\right) = 1 \), \( \lim_{t \to +\infty} h\left(t\right) = +\infty \). Hence \( h \) is bijective, and its inverse is clearly the function \( f : \left[1;+\infty\right[ \rightarrow \left[1;+\infty\right[ \), \( \lambda \rightarrow f\left(\lambda\right) \) satisfying \( \lambda=f\left(\lambda\right)\left(1+\ln\left(f\left(\lambda\right)\right)\right) \). Since \( h \) is differentiable with \( h'\left(t\right)=2+\ln\left(t\right) \) which never vanishes for \( t\in\left[1;+\infty\right[ \) so is \( f \), and
     \[
         f'\left(\lambda\right) = \frac{1}{h'\left(f\left(\lambda\right)\right)} = \frac{1}{2 + \ln f\left(\lambda\right)}.
     \]

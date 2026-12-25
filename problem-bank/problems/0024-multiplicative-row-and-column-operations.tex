@@ -1,5 +1,5 @@
 % title:          Multiplicative row and column operations
-% area:           processes, determinant
+% area:           processes, matrices
 % methods:        invariants, determinant-argument
 % difficulty:     easy
 % difficulty-ai:  easy
@@ -15,7 +15,7 @@
 \begin{problem}
     Ivan writes the matrix
     \[
-        A = \begin{bmatrix} 2 & 2 \\ 3 & 4 \end{bmatrix}
+        A := \begin{bmatrix} 2 & 2 \\ 3 & 4 \end{bmatrix}
     \]
     on the board. Then he performs the following operation on the matrix several times:
     \begin{itemize}
@@ -24,7 +24,7 @@
     \end{itemize}
     Can Ivan end up with the matrix
     \[
-        B = \begin{bmatrix} 2 & 2 \\ 4 & 3 \end{bmatrix}
+        B := \begin{bmatrix} 2 & 2 \\ 4 & 3 \end{bmatrix}
     \]
     after finitely many steps?
 \end{problem}
@@ -33,7 +33,7 @@
     \\\\
     Notice first that the allowed operations preserve the positivity of entries; all matrices Ivan can reach have only positive entries. The key insight is to recognize that the operations resemble standard row/column addition/subtraction operations (which preserve determinants), but here addition/subtraction is replaced by multiplication/division. This suggests the need for a group morphism. Hence, we define boldly for any matrix \( X = \begin{bmatrix} x_{11} & x_{12} \\ x_{21} & x_{22} \end{bmatrix} \in \mathbb{R}_{>0}^{2 \times 2} \) with positive entries, the following auxiliary logarithmic transformation matrix:
     \[
-        L\left(X\right) = \begin{bmatrix} \log_2\left(x_{11}\right) & \log_2\left(x_{12}\right) \\ \log_2\left(x_{21}\right) & \log_2\left(x_{22}\right) \end{bmatrix}.
+        L\left(X\right) := \begin{bmatrix} \log_2\left(x_{11}\right) & \log_2\left(x_{12}\right) \\ \log_2\left(x_{21}\right) & \log_2\left(x_{22}\right) \end{bmatrix}.
     \]
     By taking logarithms of the entries, which transform multiplication to addition (as it is a group morphism from \( \left(\mathbb{R}_{>0},\cdot\right) \) to \( \left(\mathbb{R},+\right) \)), Ivan's operations on \( L\left(X\right) \) translate to adding or subtracting a row or column of \( L\left(X\right) \) to itself. Such standard row and column operations are well known to preserve the determinant. Hence, if Ivan performs one operation on matrix \( X_0 \) to obtain \( X_1 \), then:
     \[

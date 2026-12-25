@@ -10,13 +10,13 @@
 % origin-date:    2014-07-31
 % origin-number:  Day 1, Problem 4
 % also-in:
-% references:     Earliest known appearance (to the best of our knowledge): IMC 2014 (21st IMC, Blagoevgrad), Day 1, Problem 4, proposed by Javier Rodrigo (Universidad Pontificia Comillas) - https://www.imc-math.org.uk/?year=2014&item=problems ; questions https://www.imc-math.org.uk/archive/problems/2014/IMC_2014_Day_1_Problems.pdf ; official solution https://www.imc-math.org.uk/archive/problems/2014/IMC_2014_Day_1_Problems_and_Solutions.pdf
-% history:        human
+% references:     Earliest known appearance (to the best of our knowledge): IMC 2014 (21st IMC, Blagoevgrad), Day 1, Problem 4, proposed by Javier Rodrigo (Universidad Pontificia Comillas) - https://www.imc-math.org.uk/?year=2014&item=problems ; questions https://www.imc-math.org.uk/archive/problems/2014/IMC_2014_Day_1_Problems.pdf ; official solution https://www.imc-math.org.uk/archive/problems/2014/IMC_2014_Day_1_Problems_and_Solutions.pdf; It follows from three older results. Every even perfect number is 2^m (2^(m+1) - 1) with m + 1 prime, which gives the even case: L. Euler, De numeris amicabilibus (E798, written in 1747), § 8, printed in Commentationes arithmeticae collectae II, Petersburg 1849, p. 630, read in Opera postuma I, Petersburg 1862, p. 88 - https://archive.org/details/leonhardieuleri00petrgoog; An odd perfect number has exactly one prime with an odd exponent: L. Euler, Tractatus de numerorum doctrina (E792), § 109, same volumes, p. 514 and pp. 14-15; That prime is not the smallest, with the same proof as ours: J. Carvallo, Théorie des nombres parfaits, Paris 1883, no. 7, p. 7 - https://archive.org/details/thoriedesnombre00carvgoog, and again J. A. B. Dris, J. Integer Sequences 15 (2012), Article 12.4.4 - https://arxiv.org/pdf/1103.1090v14
+% history:        ai
 \begin{problem}
     Let \( n > 6 \) be a perfect number, and let \( n = p_{1}^{e_{1}} \cdots p_{k}^{e_{k}} \) be its
     prime factorisation with \[1 < p_{1} < \ldots < p_{k}.\] Prove that \( e_{1} \) is an even
     number. \\
-    A number \( n \) is \textit{perfect} if \( s\left(n\right) = 2n \), where \( s\left(n\right)=\sum_{\mathbb{N}\ni d|_{\mathbb{Z}}n}d \) is the sum of the divisors of \( n \).
+    A number \( n \) is \textit{perfect} if \( s\left(n\right) = 2n \), where \( s\left(n\right):=\sum_{\mathbb{N}\ni d|_{\mathbb{Z}}n}d \) is the sum of the divisors of \( n \).
 \end{problem}
 \begin{solution}
     Suppose that \( e_{1} \) is odd, contrary to the statement. We know that

@@ -65,7 +65,7 @@
             \begin{proof}
                 We define the set of ordered pairs from the domain \( I \) as follows:
                 \[
-                    D = <_{I\times I}=\left\{ \left(x,y\right) \in I \times I \mid x < y \right\} \subset I \times I .
+                    D := <_{I\times I}=\left\{ \left(x,y\right) \in I \times I \mid x < y \right\} \subset I \times I .
                 \]
                 Since \( I \) is an interval, the set \( D \) is convex. Indeed, let \( A = \left(x_1,y_1\right) \) and \( B = \left(x_2,y_2\right) \) be points in \( D \), and let \( \lambda \in \left[ 0,1 \right] \). Since \( x_1 < y_1 \), \( x_2 < y_2 \), and \( \lambda, 1-\lambda \geq 0 \), the convex combination satisfies
                 \[
@@ -79,7 +79,7 @@
                 \\\\
                 We now define a difference function \( g : D \to \mathbb{R} \) by
                 \[
-                    g\left(x,y\right) = h\left(y\right) - h\left(x\right).
+                    g\left(x,y\right) := h\left(y\right) - h\left(x\right).
                 \]
                 Since \( h \) is continuous on \( I \), the function \( g \) is continuous on \( D \), being the composition
                 \[
@@ -142,23 +142,23 @@
         Since \( f \) is strictly increasing we could consider \( \pm \infty \) as fixed point. So there is always fixed point, We provide the construction for an interval \( \left(a, b\right) \) of fixed point \( a<b \) where \( f\left(x\right) > x \). The case for \( f\left(x\right) < x \) is analogous, and the global function is formed by the union of such constructions and the identity on the set of fixed points.
 
         \begin{enumerate}
-            \item \textit{Fundamental Interval:} Pick an arbitrary point \( x_0 \in \left(a, b\right) \). Let \( x_1 := f\left(x_0\right) \). Since \( f\left(x\right) > x \), we have \( x_0 < x_1 \). We define the sequence \( x_{n+1} = f\left(x_n\right) \) for all \( n \in \mathbb{Z} \).
+            \item \textit{Fundamental Interval:} Pick an arbitrary point \( x_0 \in \left(a, b\right) \). Let \( x_1 := f\left(x_0\right) \). Since \( f\left(x\right) > x \), we have \( x_0 < x_1 \). We define the sequence \( x_{n+1} := f\left(x_n\right) \) for all \( n \in \mathbb{Z} \).
 
             \item \textit{Seed Map:} Choose a value \( c \) such that \( x_0 < c < x_1 \). Define \( g \) on the interval \( \left[x_0, c\right] \) as any strictly increasing continuous function such that \( g\left(x_0\right) = c \) and \( g\left(c\right) = x_1 \).
 
             \item \textit{Functional Extension:} For \( x \in \left[c, x_1\right] \), we are forced by the requirement \( g\left(g\left(x\right)\right) = f\left(x\right) \) to define:
                   \[
-                      g\left(x\right) = f\left(g^{-1}\left(x\right)\right)
+                      g\left(x\right) := f\left(g^{-1}\left(x\right)\right)
                   \]
                   Because \( g: \left[x_0, c\right] \to \left[c, x_1\right] \) is a bijection, \( g^{-1} \) is well-defined. This defines \( g \) on the entire "fundamental interval" \( \left[x_0, x_1\right] \).
 
             \item \textit{Inductive Propagation:} We extend \( g \) to the rest of \( \left(a, b\right) \) using the identity:
                   \[
-                      g\left(x\right) = f\left(g\left(f^{-1}\left(x\right)\right)\right)
+                      g\left(x\right) := f\left(g\left(f^{-1}\left(x\right)\right)\right)
                   \]
                   If \( g \) is defined on \( \left[x_n, x_{n+1}\right] \), this relation defines it on \( \left[x_{n+1}, x_{n+2}\right] \). Since \( f \) and \( f^{-1} \) are continuous and strictly increasing, \( g \) remains continuous and strictly increasing across the nodes \( x_n \).
 
-            \item \textit{Boundary Conditions:} Set \( g\left(a\right) = a \) and \( g\left(b\right) = b \). Since \( \lim_{n \to -\infty} x_n = a \) and \( \lim_{n \to \infty} x_n = b \), the monotonic nature of the construction ensures continuity at the fixed points.
+            \item \textit{Boundary Conditions:} Set \( g\left(a\right) := a \) and \( g\left(b\right) := b \). Since \( \lim_{n \to -\infty} x_n = a \) and \( \lim_{n \to \infty} x_n = b \), the monotonic nature of the construction ensures continuity at the fixed points.
         \end{enumerate}
         Thus, \( g \) is a continuous iterative square root of \( f \).
     \end{proof}
@@ -167,7 +167,7 @@
     \end{lemma}
 
     \begin{proof}
-        Consider the function \( g\left(x\right) = f\left(x\right) - x \), which is continuous. Assume by contradiction that \( f \) has no fixed point. Then \( g\left(x\right) \) never vanishes, and by the Intermediate Value Theorem, it must maintain a constant sign on \( \mathbb{R} \).
+        Consider the function \( g\left(x\right) := f\left(x\right) - x \), which is continuous. Assume by contradiction that \( f \) has no fixed point. Then \( g\left(x\right) \) never vanishes, and by the Intermediate Value Theorem, it must maintain a constant sign on \( \mathbb{R} \).
 
         Without loss of generality, assume \( g\left(x\right) > 0 \) for all \( x \in \mathbb{R} \). This implies that \( f\left(x\right) > x \) for all \( x \). Applying this inequality inductively to the iterates of \( a \), we get:
         \[

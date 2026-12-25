@@ -27,7 +27,7 @@ The pass covered the 80 problems the bank held that day (0001-0080). Fields writ
 ## Still unknown
 
 - **No origin:** 0015 (9^x+4^x+2^x = 8^x+6^x+1) — nothing found; not in Putnam and Beyond (full text grepped).
-- **Origin without a date:** 0013 (Gazeta Matematică, proposer I. Tomescu, year/number not found), 0019, 0032, 0037, 0048, 0052, 0053, 0060, 0061 (folklore), 0066, 0067 (historical, pre-modern).
+- **Origin without a date:** 0019, 0032, 0053 (folklore), 0066, 0067 (historical, pre-modern).
 
 ## Established names found — NOT applied (title and file name unchanged)
 

@@ -1,6 +1,6 @@
 % title:          Stone game with non-increasing moves
 % area:           games
-% methods:        induction
+% methods:        induction, p-adic-valuations
 % difficulty:     medium
 % difficulty-ai:  medium
 % status:
@@ -18,7 +18,7 @@
 \begin{solution}
     The answer is \( 4 \).
 
-    For a positive integer \( n \), let \( p(n) = 2^{v_2(n)} \), where \( v_2(n) \) is the largest integer \( a \ge 0 \) such that \( 2^a \) divides \( n \).
+    For a positive integer \( n \), let \( p(n) := 2^{v_2(n)} \), where \( v_2(n) \) is the largest integer \( a \ge 0 \) such that \( 2^a \) divides \( n \).
     Write \( (n, m) \) for the position with \( n \ge 1 \) stones remaining and a limit of \( m \ge 1 \) stones on the next move.
     We claim that the position \( (n, m) \) is winning for the player about to move exactly when \( m \ge p(n) \).
     We prove this by strong induction on \( n \).
@@ -30,7 +30,7 @@
     If \( m \ge p(n) \), remove \( p(n) \) stones. If this empties the pile, the player wins immediately.
     Otherwise, the opponent faces the position \( (n', m') \) with
     \[
-        n' = n - p(n), \qquad m' = p(n).
+        n' := n - p(n), \qquad m' := p(n).
     \]
     Write \( n = p(n) k \) with \( k \) odd. Then \( n' = p(n)(k-1) \) and \( k-1 \) is even, so \( n' \) is divisible by \( 2p(n) \), and therefore
     \[
@@ -40,7 +40,7 @@
 
     If \( m < p(n) \), consider any legal removal of \( r \) stones, so that \( 1 \le r \le m < p(n) \le n \). Then \( n - r \neq 0 \), so the game is not finished, and the opponent faces the position \( (n', m') \) with
     \[
-        n' = n - r, \qquad m' = r.
+        n' := n - r, \qquad m' := r.
     \]
     Since \( p(r) \le r < p(n) \) and both \( p(r) \) and \( p(n) \) are powers of \( 2 \), the number \( n \) is divisible by \( 2p(r) \), whereas \( r \) is divisible by \( p(r) \) but not by \( 2p(r) \). Hence
     \[

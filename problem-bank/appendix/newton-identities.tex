@@ -27,7 +27,7 @@
         \]
         The \emph{weight} \( w \colon \mathcal{A}\left(n, k\right) \rightarrow R\left[\mathbf{X}\right] \) is defined by \( \left\langle A, j, i \right\rangle \mapsto \left(-1\right)_R^{i} \left(\prod_{a \in A} X_a\right) X_j^i \in R\left[\mathbf{X}\right] \setminus \left\{0_{R\left[\mathbf{X}\right]}\right\} \). The sum of the weights of all elements in \( \mathcal{A}\left(n, k\right) \), namely \( \sum_{e \in \mathcal{A}\left(n, k\right)} w\left(e\right) \), is readily seen to be equal to \hyperref[eq:star]{(*)}. To show this sum is zero, define the function \( T \colon \mathcal{A}\left(n, k\right) \to \mathcal{A}\left(n, k\right) \) as:
         \[
-            T\left(\left\langle A, j, i \right\rangle\right) =
+            T\left(\left\langle A, j, i \right\rangle\right) :=
             \begin{cases}
                 \left\langle A \setminus \left\{j\right\}, j, i + 1 \right\rangle, & \text{if } j \in A,    \\
                 \left\langle A \cup \left\{j\right\}, j, i - 1 \right\rangle,      & \text{if } j \notin A.

@@ -10,7 +10,7 @@
 % origin-date:    2017-12-02
 % origin-number:  B4
 % also-in:
-% references:     Earliest known appearance (to the best of our knowledge): Putnam 2017, 78th William Lowell Putnam Mathematical Competition, 2 December 2017, Problem B4 - https://kskedlaya.org/putnam-archive/2017.tex; official solution - https://kskedlaya.org/putnam-archive/2017s.tex
+% references:     Earliest known appearance (to the best of our knowledge): Putnam 2017, 78th William Lowell Putnam Mathematical Competition, 2 December 2017, Problem B4 - https://kskedlaya.org/putnam-archive/2017.tex; solution by K. Kedlaya and L. Ng (unofficial) - https://kskedlaya.org/putnam-archive/2017s.tex
 % history:        ai
 \begin{problem}
     Show that
@@ -53,7 +53,7 @@
     \[
         S_N = \left(\sum_{n=2}^{4N+5} \left(-1\right)^n a_n\right)+\log\left(2\right)\left(\sum_{n=1}^{2N+2} \left(-1\right)^{n+1}\frac{1}{n}\right)-\left(\sum_{n=2}^{2N+2} \left(-1\right)^n a_n\right).
     \]
-    Now, famously, \( \sum_{n=1}^{2N+2} \left(-1\right)^{n+1}\frac{1}{n} \overset{N \to +\infty}{\longrightarrow} \log\left(2\right) \) (Mercator series, valid for \( -1 < x \leq 1 \), plug \( x = 1 \)). Moreover, by the alternating series criterion, \( \sum_{n=2}^{+\infty} \left(-1\right)^n a_n \) converges if \( a|_{\mathbb{N}_{\geq 2}} \) is eventually positive or eventually negative, if \( \left|a|_{\mathbb{N}_{\geq 2}}\right|_{\mathbb{R}} \) is eventually decreasing and if \( \lim_{n \to +\infty} a_n = 0 \). First, \( a|_{\mathbb{N}_{\geq 2}} \) is eventually positive. Second, for all \( x \in \left]0;+\infty\right[ \),
+    Now, famously, \( \sum_{n=1}^{2N+2} \left(-1\right)^{n+1}\frac{1}{n} \overset{N \to +\infty}{\longrightarrow} \log\left(2\right) \) (Mercator series, valid for \( -1 < x \leq 1 \), plug \( x := 1 \)). Moreover, by the alternating series criterion, \( \sum_{n=2}^{+\infty} \left(-1\right)^n a_n \) converges if \( a|_{\mathbb{N}_{\geq 2}} \) is eventually positive or eventually negative, if \( \left|a|_{\mathbb{N}_{\geq 2}}\right|_{\mathbb{R}} \) is eventually decreasing and if \( \lim_{n \to +\infty} a_n = 0 \). First, \( a|_{\mathbb{N}_{\geq 2}} \) is eventually positive. Second, for all \( x \in \left]0;+\infty\right[ \),
         \[
         \left(\frac{\log}{\mathrm{Id}}\right)'\left(x\right) = \frac{\log'\left(x\right)x-\log\left(x\right)\mathrm{Id}'\left(x\right)}{x^2} = \frac{1-\log\left(x\right)}{x^2} < 0 \Leftrightarrow 1 < \log\left(x\right) \Leftrightarrow x \in \left]e;+\infty\right[,
     \]

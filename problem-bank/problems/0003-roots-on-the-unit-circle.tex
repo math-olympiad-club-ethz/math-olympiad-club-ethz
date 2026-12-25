@@ -10,8 +10,8 @@
 % origin-date:    1989-12-02
 % origin-number:  A3
 % also-in:        book
-% references:     Earliest known appearance (to the best of our knowledge): Putnam 1989, A3 (exam of 2 Dec 1989) - https://kskedlaya.org/putnam-archive/1989.pdf; Kalva archive (statement and z^9-modulus solution) - https://prase.cz/kalva/putnam/putn89.html and https://prase.cz/kalva/putnam/psoln/psol893.html; official report: Klosinski, Alexanderson, Larson, The Fiftieth William Lowell Putnam Mathematical Competition, Amer. Math. Monthly 98 (1991), no. 4, 319-327, doi:10.1080/00029890.1991.12000760 - https://api.crossref.org/works/10.1080/00029890.1991.12000760; Kedlaya, Poonen, Vakil, The William Lowell Putnam Mathematical Competition 1985-2000, MAA 2002, 1989 A3, p. 101 ff. (several solutions) - https://archive.org/details/Putnam19852000; Andreescu, Andrica, Complex Numbers from A to ... Z, 2nd ed., Birkhauser 2014, Sect. 5.2 'Algebraic Equations and Polynomials', Problem 7, p. 194 - https://archive.org/details/complexnumbersfr0000andr_b4d8 (bibliographic record https://api.crossref.org/works/10.1007/978-0-8176-8415-0); solutions sheet - https://www.sfu.ca/~lockhart/richard/Putnam1989Sol.pdf
-% history:        human
+% references:     Earliest known appearance (to the best of our knowledge): Putnam 1989, A3 (exam of 2 Dec 1989) - https://kskedlaya.org/putnam-archive/1989.pdf; Kalva archive (statement and z^9-modulus solution) - https://prase.cz/kalva/putnam/putn89.html and https://prase.cz/kalva/putnam/psoln/psol893.html; official report: Klosinski, Alexanderson, Larson, The Fiftieth William Lowell Putnam Mathematical Competition, Amer. Math. Monthly 98 (1991), no. 4, 319-327, doi:10.1080/00029890.1991.12000760 - https://api.crossref.org/works/10.1080/00029890.1991.12000760; Kedlaya, Poonen, Vakil, The William Lowell Putnam Mathematical Competition 1985-2000, MAA 2002, 1989 A3, p. 101 ff. (several solutions) - https://archive.org/details/Putnam19852000; Andreescu, Andrica, Complex Numbers from A to ... Z, 2nd ed., Birkhauser 2014, Sect. 5.2 'Algebraic Equations and Polynomials', Problem 7, p. 194 - https://archive.org/details/complexnumbersfr0000andr_b4d8 (bibliographic record https://api.crossref.org/works/10.1007/978-0-8176-8415-0); solutions sheet - https://www.sfu.ca/~lockhart/richard/Putnam1989Sol.pdf; The equation is a case of an older theorem: I. Schur, Über Potenzreihen, die im Innern des Einheitskreises beschränkt sind (Fortsetzung), J. reine angew. Math. 148 (1918) 122-145, p. 136 (all the roots are distinct and of modulus 1 if and only if c_0 conj(c_{n-v}) = conj(c_n) c_v for all v and the derivative has all its roots inside the unit circle) - https://gdz.sub.uni-goettingen.de/download/pdf/PPN243919689_0148/LOG_0011.pdf
+% history:        ai
 \begin{problem}
     Prove that if the complex number \( z \) satisfies the equation
 
@@ -35,7 +35,7 @@
     \end{align*}
     If we define \( |z^9| = N/D \) where
     \begin{equation*}
-        N = 121 + 100|z|^2 + 220 \Im z, \quad D = 100 + 121|z|^2 + 220 \Im z,
+        N := 121 + 100|z|^2 + 220 \Im z, \quad D := 100 + 121|z|^2 + 220 \Im z,
     \end{equation*}
     then their difference is given by
     \begin{equation*}
@@ -66,7 +66,7 @@
     \end{equation*}
     and after multiplying by \( i \), the equation becomes \( P\left(w\right) = 0 \), where
     \begin{equation*}
-        P\left(w\right) = 11\left(w^5 - 5w^3 + 5w\right) - 10\left(w^4 - 4w^2 + 2\right).
+        P\left(w\right) := 11\left(w^5 - 5w^3 + 5w\right) - 10\left(w^4 - 4w^2 + 2\right).
     \end{equation*}
 
     \medskip \noindent\emph{Claim: all five roots of \( P \) are real and lie in \( \left(-2, 2\right) \).} For \( w = 2\cos\theta \) we have \( w^5 - 5w^3 + 5w = 2\cos 5\theta \) and \( w^4 - 4w^2 + 2 = 2\cos 4\theta \), so

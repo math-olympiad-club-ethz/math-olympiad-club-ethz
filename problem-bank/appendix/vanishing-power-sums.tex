@@ -8,7 +8,7 @@
         \[
             S_m := \left\{ \boldsymbol{\lambda} \colon m \to R \,\middle|\, \exists t \in \mathbb{N}, \forall k \in \left\llbracket 1;m \right\rrbracket, \sum_{i \in m} \lambda_i^{t+k} = 0_{R} \right\}
         \]
-        is equal to the singleton set \( \left\{0_m\right\} \), where \( 0_m \colon m \to R \) is defined by \( i \mapsto 0_{R} \) and where \( x^0 = 1_R \) even if \( x = 0_R \).
+        is equal to the singleton set \( \left\{0_m\right\} \), where \( 0_m \colon m \to R \) is defined by \( i \mapsto 0_{R} \) and where \( x^0 := 1_R \) even if \( x = 0_R \).
     \end{lemma}
     \begin{proof}
         This is proven by induction on \( m \in \mathbb{N}_{\geq 1} \), assuming \( \operatorname{char}\left(R\right) = 0 \) or \( m < \operatorname{char}\left(R\right) \).
@@ -46,7 +46,7 @@
         \]
         By the condition \( \boldsymbol{\lambda} \in S_{m+1} \), it is clear that there exists a minimal \( t_{\boldsymbol{\lambda}} \in \mathbb{N} \) such that \( p_{t_{\boldsymbol{\lambda}}+k} = 0_{R} \) for all \( k \in \left\llbracket 1;m+1 \right\rrbracket \). Consider the polynomial whose roots are the coordinates of \( \boldsymbol{\lambda} \):
         \[
-            P\left(X\right) = \prod_{i \in m+1} \left(X - \lambda_i\right) = \sum_{j=0}^{m+1} \left(-1\right)_R^j e_j X^{m+1-j} \in R\left[X\right].
+            P\left(X\right) := \prod_{i \in m+1} \left(X - \lambda_i\right) = \sum_{j=0}^{m+1} \left(-1\right)_R^j e_j X^{m+1-j} \in R\left[X\right].
         \]
         One has for all \( i \in m+1 \), \( 0_{R} = P\left(\lambda_i\right) \), so that:
         \[

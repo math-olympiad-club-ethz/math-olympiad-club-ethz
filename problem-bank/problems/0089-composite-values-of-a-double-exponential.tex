@@ -1,6 +1,6 @@
 % title:          Composite values of a double exponential
 % area:           primes, divisibility
-% methods:        telescoping, induction
+% methods:        telescoping, induction, p-adic-valuations
 % difficulty:     medium
 % difficulty-ai:  medium
 % status:
@@ -10,7 +10,7 @@
 % origin-date:
 % origin-number:
 % also-in:        jarnik
-% references:     Earliest known appearance (to the best of our knowledge): question by Georges Z. on the Number Theory List, answered by Zhi-Wei Sun on 2005-03-25 that the numbers are composite for n>=3 (Fermat-number argument), quoted in the comments of OEIS A103743 - https://oeis.org/A103743; also VJIMC 2009, Category I, Problem 2 - https://vjimc.osu.cz/storage/uploads/j19problems1.pdf
+% references:     Earliest known appearance (to the best of our knowledge): question by Georges Z. on the Number Theory List, answered by Zhi-Wei Sun on 2005-03-25 that the numbers are composite for n>=3 (Fermat-number argument), quoted in the comments of OEIS A103743 - https://oeis.org/A103743; also VJIMC 2009, Category I, Problem 2 - https://vjimc.osu.cz/storage/uploads/j19problems1.pdf; The idea of the solution is older: R. Crocker, On the sum of a prime and of two powers of two, Pacific J. Math. 36 (1971), no. 1, 103-107, Lemma I, p. 104 - https://msp.org/pjm/1971/36-1/pjm-v36-n1-p09-s.pdf (for 2^n > a > b > 0 the number 2^(2^n) - 1 - 2^a - 2^b is divisible by 2^(2^r) + 1, where 2^r is the largest power of 2 dividing a - b; with a = n + 1 and b = 0, a case left out there, it is twice our number; the lemma is credited there to A. Schinzel, and said to be also in W. Sierpiński, Elementary Theory of Numbers, 1964, p. 413, not opened); Z.-W. Sun, M.-H. Le, Integers not of the form c(2^a + 2^b) + p^α, Acta Arith. 99 (2001), no. 2, 183-190, proof of Proposition 1 - http://maths.nju.edu.cn/~zwsun/43l.pdf (the same argument; our statement is not in it)
 % history:        ai
 \begin{problem}
     Show that for all \( n \in \mathbb{N}_{\geq 3} \),

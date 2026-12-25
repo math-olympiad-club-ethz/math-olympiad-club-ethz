@@ -1,5 +1,5 @@
 % title:          One polynomial fitting two matrices
-% area:           matrices, eigenvalues
+% area:           matrices
 % methods:        cayley-hamilton, chinese-remainder, eigenvalue-arguments, rank-nullity
 % difficulty:     medium
 % difficulty-ai:  medium
@@ -10,8 +10,8 @@
 % origin-date:    2024-06-03
 % origin-number:  1
 % also-in:
-% references:     Earliest known appearance (to the best of our knowledge): Bernoulli Competition (EPFL Bernoulli Center), 3 June 2024, Problem 1 (checked in the club's copy of the official solutions (Bernoulli 2023-2026 solutions PDF, not online)) - https://bernoulli.epfl.ch/youth-at-bernoulli/bernoulli-competition/; key ingredient: Sylvester's theorem (AX - XB = C is uniquely solvable for every C iff A and B have no common eigenvalue), J. Sylvester, Sur l'équation en matrices px = xq, C. R. Acad. Sci. Paris 99 (1884) - https://en.wikipedia.org/wiki/Sylvester_equation
-% history:        human
+% references:     Earliest known appearance (to the best of our knowledge): Bernoulli Competition (EPFL Bernoulli Center), 3 June 2024, Problem 1 (checked in the club's copy of the official solutions (Bernoulli 2023-2026 solutions PDF, not online)) - https://bernoulli.epfl.ch/youth-at-bernoulli/bernoulli-competition/; The problem joins two older facts and was found whole nowhere else; Step 1: J. J. Sylvester, Sur l'équation en matrices px = xq, C. R. Acad. Sci. Paris 99 (1884), 67-71 and 115-116, reprinted in the Collected Mathematical Papers IV, 176-180, p. 177 - https://www.rcin.org.pl//Content/121877/PDF/WA35_145270-11371-4_Art25.pdf (px = xq has a solution other than 0 iff p and q have a common eigenvalue, so AX - XB = C is solvable for every C iff they have none); Step 2: G. Frobenius, Ueber lineare Substitutionen und bilineare Formen, J. reine angew. Math. 84 (1878), 1-63, p. 13 - https://eudml.org/doc/148343 (a matrix is a root of its characteristic polynomial, and Bézout's identity between two polynomials is applied to a matrix; also theorem XI, p. 28: with no common eigenvalue, AP = PB forces P = 0); Ch. Hermite, Sur la formule d'interpolation de Lagrange, J. reine angew. Math. 84 (1878), 70-79, p. 70 - https://eudml.org/doc/148345 (the Chinese remainder theorem over C, as interpolation with derivatives); Both steps side by side: E. B. Davies, Algebraic aspects of spectral theory, arXiv:1006.4438 (2010), Lemma 38 and Theorem 39, p. 22 - https://arxiv.org/abs/1006.4438
+% history:        ai
 \begin{problem}
     Let \( A, B \in \mathrm{Mat}_{n \times n}\left(\mathbb{C}\right) \). Suppose that every matrix \( C \in \mathrm{Mat}_{n \times n}\left(\mathbb{C}\right) \) can be written in the form \( C = AD - DB \) for some \( D \in \mathrm{Mat}_{n \times n}\left(\mathbb{C}\right) \). Prove that there exists a polynomial \( R \in \mathbb{C}\left[x\right] \) such that
     \[
