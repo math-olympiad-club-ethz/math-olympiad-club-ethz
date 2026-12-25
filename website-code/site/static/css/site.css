@@ -377,9 +377,10 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 .dash { list-style: none; }
 .dash li { position: relative; padding-left: 1.1em; text-wrap: balance; }
 .dash li + li { margin-top: calc(var(--u) / 2); }
-/* Here the longest goal just fits on its line in the web font.  In a fallback, 2% wider for these words, it goes a little
-   into the margin: broken in two, it would push all that is below down until the web font comes. */
-@media (min-width: 389px) and (max-width: 396px) { .dash li { margin-right: -8px; } }
+/* Here the longest goal just fits on its line in the web font.  In a fallback, up to 4% wider for these words (Linux, which
+   rounds the width of each letter), it goes a little into the margin: broken in two, it would push all that is below down
+   until the web font comes. */
+@media (min-width: 389px) and (max-width: 401px) { .dash li { margin-right: -12px; } }
 .dash li::before, .riddles > li::before { content: ""; position: absolute; left: 0; top: .62em; width: .4em; height: .4em; background: var(--accent); }
 /* The committee: first the posts that one person holds, in large, on every screen. */
 .officers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 2) 32px; margin-bottom: calc(var(--u) * 3); }
