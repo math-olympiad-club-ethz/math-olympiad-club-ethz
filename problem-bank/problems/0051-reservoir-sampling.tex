@@ -22,7 +22,7 @@
 \begin{solution}
     (a) First, it is very important that we do not know \( n \); otherwise, the solution is easy: select in advance an index \( i \) between \( 0 \) and \( n \) with equal probability \( \frac{1}{n+1} \), traverse the list, and store the \( i \)-th element. The difficulty arises because we do not know the exact value of \( n \) in advance. Moreover, we also know that we cannot store the entire list in an array (unless \( n=0 \)) and choose uniformly one element from it once we reach the end.
     \\\\
-    We present the simplest version of the \href{https://en.wikipedia.org/wiki/Reservoir_sampling}{Reservoir Sampling} algorithm, which belongs to the family of randomized algorithms for selecting a random sample, without replacement, of \( k \geq 1 \) items from a population of unknown size \( n \geq k \) in a single pass over the items. Heuristically:
+    We present the simplest version of the \href{https://en.wikipedia.org/wiki/Reservoir_sampling}{Reservoir Sampling} algorithm, which belongs to the family of randomised algorithms for selecting a random sample, without replacement, of \( k \geq 1 \) items from a population of unknown size \( n \geq k \) in a single pass over the items. Heuristically:
     \begin{itemize}
         \item Start by storing the first element, since with only one element it must be selected.
         \item As we traverse the list, each new element should have a chance to replace the currently stored element. The probability of replacing the stored element should decrease as we move further along the list, to ensure that earlier elements retain their fair share of being selected.

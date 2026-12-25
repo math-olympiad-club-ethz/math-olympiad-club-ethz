@@ -52,7 +52,7 @@
     Indeed, writing \( m = 2^k \cdot p_1^{e_1} \cdots p_r^{e_r} \) for some distinct odd primes \( p_i \), \( k \geq 0 \) and \( e_1, \ldots, e_r \geq 1 \), since \( \varphi\left(m\right) = 2^{k-1} \cdot p_1^{e_1 - 1} \cdots p_r^{e_r - 1} \left(p_1 - 1\right) \cdots \left(p_r - 1\right) \), the only way for \( \varphi\left(m\right) \) to be a power of \( 2 \) is that:
     \begin{itemize}
         \item For each \( i \in \left\{1, \ldots, r\right\} \), we have \( e_i = 1 \).
-        \item Every odd prime \( p_i \) satisfies \( p_i - 1 = 2^{a_i} \) for some \( a_i \geq 0 \). In other words, every odd prime factor of \( m \) is a Fermat prime\footnote{A Fermat prime is a prime number of the form \( 2^j + 1 \). One can easily see (mental exercise) that \( j \) is necessarily \textbf{again} a power of \( 2 \). Indeed, if \( j \) is not a power of \( 2 \), then there is an odd prime \( p \mid j \) and \( 2^j + 1 = \left(2^{\frac{j}{p}}\right)^p - \left(-1\right)^p = \left(2^{\frac{j}{p}} + 1\right) \left( \sum_{s=0}^{p-1} \left(-1\right)^{p-1-s} \left(2^{\frac{j}{p}}\right)^s \right) \), which is a non-trivial factorization of \( 2^j + 1 \) since \( 1 < 2^{\frac{j}{p}} + 1 < 2^j + 1 \), contradicting the fact that \( 2^j + 1 \) is a prime number. \textit{Nota bene}: the only known Fermat primes are \( 3 = 2^{\left(2^0\right)} + 1 \), \( 5 = 2^{\left(2^1\right)} + 1 \), \( 17 = 2^{\left(2^{2}\right)} + 1 \), \( 257 = 2^{\left(2^{3}\right)} + 1 \), and \( 65537 = 2^{\left(2^{4}\right)} + 1 \), and we don't know if there are infinitely many of them.}.
+        \item Every odd prime \( p_i \) satisfies \( p_i - 1 = 2^{a_i} \) for some \( a_i \geq 0 \). In other words, every odd prime factor of \( m \) is a Fermat prime\footnote{A Fermat prime is a prime number of the form \( 2^j + 1 \). One can easily see (mental exercise) that \( j \) is necessarily \textbf{again} a power of \( 2 \). Indeed, if \( j \) is not a power of \( 2 \), then there is an odd prime \( p \mid j \) and \( 2^j + 1 = \left(2^{\frac{j}{p}}\right)^p - \left(-1\right)^p = \left(2^{\frac{j}{p}} + 1\right) \left( \sum_{s=0}^{p-1} \left(-1\right)^{p-1-s} \left(2^{\frac{j}{p}}\right)^s \right) \), which is a non-trivial factorisation of \( 2^j + 1 \) since \( 1 < 2^{\frac{j}{p}} + 1 < 2^j + 1 \), contradicting the fact that \( 2^j + 1 \) is a prime number. \textit{Nota bene}: the only known Fermat primes are \( 3 = 2^{\left(2^0\right)} + 1 \), \( 5 = 2^{\left(2^1\right)} + 1 \), \( 17 = 2^{\left(2^{2}\right)} + 1 \), \( 257 = 2^{\left(2^{3}\right)} + 1 \), and \( 65537 = 2^{\left(2^{4}\right)} + 1 \), and we don't know if there are infinitely many of them.}.
     \end{itemize}
     Hence \( 2^n = \varphi\left(m\right) = 2^{k-1} \prod_{i=1}^r 2^{a_i} \), and so the following equality holds:
     \[
@@ -107,7 +107,7 @@
     \]
     which is again a contradiction, so \( 0 \leq k \leq 2 \).
     \\\\
-    Summarizing, we have that a solution \( 3^n+n \) must be in the following set:
+    Summarising, we have that a solution \( 3^n+n \) must be in the following set:
     \[
         \left\{3^j + j \mid j \in \mathbb{N}, j \geq 4\right\}
     \]
@@ -122,5 +122,5 @@
     \]
     This shows that there is no integer \( n \geq 4 \) such that \( \varphi\left(3^n + n\right) = 2^n \).
     \\\\
-    To summarize, the only pairs that work are \( \left\{\left(2,1\right), \left(3,1\right), \left(3,3\right), \left(5,1\right)\right\} \), and this concludes.
+    To summarise, the only pairs that work are \( \left\{\left(2,1\right), \left(3,1\right), \left(3,3\right), \left(5,1\right)\right\} \), and this concludes.
 \end{solution}

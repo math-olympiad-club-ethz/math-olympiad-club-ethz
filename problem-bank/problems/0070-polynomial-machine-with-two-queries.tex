@@ -23,7 +23,7 @@
         \item We then choose \( b\in\mathbb{N} \) and get to know \( P\left(b\right) \).
         \item We \emph{lose} if we cannot algorithmically recover the polynomial.
     \end{itemize}
-    Let \( n=\deg P\left(X\right)\in \mathbb{N}\cup\left\{-\infty\right\} \), since \( P\left(X\right)\neq 0_{\mathbb{N}\left[X\right]} \) we get that \( n\in\mathbb{N} \). Now there exists \( a\in\mathbb{N}^{n+1} \) such that
+    Let \( n := \deg P\left(X\right)\in \mathbb{N}\cup\left\{-\infty\right\} \), since \( P\left(X\right)\neq 0_{\mathbb{N}\left[X\right]} \) we get that \( n\in\mathbb{N} \). Now there exists \( a\in\mathbb{N}^{n+1} \) such that
     \[
         P\left(X\right)=\sum_{i\in n+1}a_iX^i
     \]
@@ -33,7 +33,7 @@
     \]
     which we recognise as the base-\( b \) expansion of the number \( P\left(b\right) \) --- \emph{provided} that \( a_i\in b \) for every \( i\in n+1 \). Since the expansion in a given base is unique (proved below), computing the \( b \)-ary expansion of \( P\left(b\right) \) would return \( a \) and so we would know \( P\left(X\right) \). So it suffices to find a base \( b\in\mathbb{N}\setminus\left\{0,1\right\} \) with \( a_i<b \) for all \( i \); this is exactly what the first query buys us.
     \\\\
-    Indeed, every coefficient is non-negative, so querying with \( a=1 \) gives us
+    Indeed, every coefficient is non-negative, so querying with \( a := 1 \) gives us
     \[
         P\left(1\right)=\sum_{i\in n+1}a_i\;\ge\;a_j\qquad\text{for every }j\in n+1 .
     \]
@@ -89,7 +89,7 @@
     \end{proof}
     This settles the \emph{information} --- \( P \) is the unique element of \( \mathbb{N}\left[X\right] \) taking the value \( s:=P\left(e\right) \) --- and it remains only to extract it by an algorithm. Recall that \( n=\deg P \) and \( a\in\mathbb{N}^{n+1} \) satisfies \( P=\sum_{i=0}^{n}a_iX^i \) with \( a_n\ge 1 \). Hence \( s\geq 1 \).
     \\\\
-    Now, we can compute a rational \( q \) with \( s<q \) (which is possible since we may request \( s \) to any precision). Since \( a_n\ge 1 \), and \( e>0 \), we have \( e^{n}\le a_n e^{n}\le P\left(e\right)=s<q \), hence \( n\leq\lfloor\log\left(q\right)\rfloor \) and \( q\geq 1 \). We can compute a sufficiently close approximation of \( \log\left(q\right) \geq \log\left(1\right) = 0 \) such that taking its floor yields \( \lfloor\log\left(q\right)\rfloor\geq 0 \). We could also bound \( n \) without computing approximations of \( e \) and \( \log\left(q\right) \): simply compute recursively \( 3^0, 3^1, \dots, 3^k, \dots \) until finding the first \( T\in\mathbb{N} \) that satisfies \( 3^T > q \). Because \( e < 3 \), this guarantees \( e^n < 3^T \), so we know \( 0\leq n \leq T-1 \). In either case, there is an explicitly computable integer \( B_q \) depending on \( q \) (which could be optimized) such that \( 0\leq n \leq B_q \).
+    Now, we can compute a rational \( q \) with \( s<q \) (which is possible since we may request \( s \) to any precision). Since \( a_n\ge 1 \), and \( e>0 \), we have \( e^{n}\le a_n e^{n}\le P\left(e\right)=s<q \), hence \( n\leq\lfloor\log\left(q\right)\rfloor \) and \( q\geq 1 \). We can compute a sufficiently close approximation of \( \log\left(q\right) \geq \log\left(1\right) = 0 \) such that taking its floor yields \( \lfloor\log\left(q\right)\rfloor\geq 0 \). We could also bound \( n \) without computing approximations of \( e \) and \( \log\left(q\right) \): simply compute recursively \( 3^0, 3^1, \dots, 3^k, \dots \) until finding the first \( T\in\mathbb{N} \) that satisfies \( 3^T > q \). Because \( e < 3 \), this guarantees \( e^n < 3^T \), so we know \( 0\leq n \leq T-1 \). In either case, there is an explicitly computable integer \( B_q \) depending on \( q \) (which could be optimised) such that \( 0\leq n \leq B_q \).
     \\\\
     Now as \( e>0 \), for every \( 0\leq i\leq n \), we have \( a_ie^{i}\le P\left(e\right)=s<q \) so that \( a_i\leq\left\lfloor\frac{q}{e^i}\right\rfloor \), which is computable. To avoid computing approximations of \( e \), we could also directly bound \( a_i\leq \left\lfloor \frac{q}{2^i} \right\rfloor \). Therefore, the sequence of coefficients \( a \) lies in the finite, computable set \( \mathcal{A}_q \) depending on \( q \):
     \[
@@ -101,6 +101,6 @@
     Crucially, because we do not know which sequence \( a' \) is the correct one in advance, and because testing the true sequence \( a \) for equality (\( P\left(e\right) = s \)) will never halt, we must carry out these inequality tests for all candidates \( a'\in\mathcal{A}_q \) in \textbf{parallel} (which is computationally trivial since there are only finitely many of them). This ensures we \textbf{eventually} eliminate every incorrect candidate in finite time. Once exactly \( |\mathcal{A}_q| - 1 \) tests have terminated, the single non-halting process corresponds to the true sequence \( a \). Thus, \( a \) is the unique survivor of this process, and our algorithm halts.
 
     \begin{remark}
-        If \( \mathcal{A}_q \) were countably infinite, one might suggest parallelizing the tests recursively via \href{https://en.wikipedia.org/wiki/Dovetailing_(computer_science)}{dovetailing}: i.e., performing a ``triangle of computation'' where, with each new decimal lookup step, we introduce a new sequence into the parallel check. However, this strategy would still not suffice. Even though every incorrect candidate would individually halt and be eliminated in finite time, at any finite moment \( t\in\mathbb{N} \), there would always be infinitely many candidates that have not yet halted or are not yet in the computation line. We would never reach a definitive state where exactly one candidate remains, meaning the algorithm would never terminate.
+        If \( \mathcal{A}_q \) were countably infinite, one might suggest parallelising the tests recursively via \href{https://en.wikipedia.org/wiki/Dovetailing_(computer_science)}{dovetailing}: i.e., performing a ``triangle of computation'' where, with each new decimal lookup step, we introduce a new sequence into the parallel check. However, this strategy would still not suffice. Even though every incorrect candidate would individually halt and be eliminated in finite time, at any finite moment \( t\in\mathbb{N} \), there would always be infinitely many candidates that have not yet halted or are not yet in the computation line. We would never reach a definitive state where exactly one candidate remains, meaning the algorithm would never terminate.
     \end{remark}
 \end{solution}

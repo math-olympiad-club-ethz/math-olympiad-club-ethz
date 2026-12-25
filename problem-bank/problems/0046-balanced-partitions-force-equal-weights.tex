@@ -101,7 +101,7 @@
     \[
         0 \in \operatorname{ran}\left(\mathbf{z}\right) \wedge \operatorname{ran}\left(\mathbf{z}\right) \cap 2 \cdot \mathbb{N} + 1 \neq \varnothing \wedge \phi\left(\mathbf{z}, n\right)
     \]
-    From \( \phi\left(\mathbf{z}, n\right) \) we have choosing \( z_t = 0 \) and \( z_r \in 2 \cdot \mathbb{N} + 1 \) respectively that \( \exists \tau_t: 2 \cdot n \overset{\text{bij}}{\rightarrow} 2 \cdot n + 1 \setminus \left\{t\right\} \exists \tau_r: 2 \cdot n \overset{\text{bij}}{\rightarrow} 2 \cdot n + 1 \setminus \left\{r\right\} \) with:
+    From \( \phi\left(\mathbf{z}, n\right) \) we have choosing \( z_t := 0 \) and \( z_r \in 2 \cdot \mathbb{N} + 1 \) respectively that \( \exists \tau_t: 2 \cdot n \overset{\text{bij}}{\rightarrow} 2 \cdot n + 1 \setminus \left\{t\right\} \exists \tau_r: 2 \cdot n \overset{\text{bij}}{\rightarrow} 2 \cdot n + 1 \setminus \left\{r\right\} \) with:
     \[
         \sum_{l \in n} \mathbf{z}\left(\tau_t\left(l\right)\right) = \sum_{w \in 2 \cdot n \setminus n} \mathbf{z}\left(\tau_t\left(w\right)\right) =: E_1 \in \mathbb{N}
     \]
@@ -127,7 +127,7 @@
     \]
     \( \bullet \) Having solved for rational weights, we now use this for the general case, i.e., \( \operatorname{ran}\left(\textbf{x}\right) \subset \mathbb{R} \). The idea is to apply \( \dim_{\mathbb{Q}}\left(\langle \operatorname{ran}\left(\textbf{x}\right) \rangle_{\mathbb{Q}}\right) \) times the result for the rational case, to certain rational weights. We will express each \( x_i \) as a unique \( \mathbb{Q} \)-linear combination of elements in a certain basis of \( \operatorname{ran}\left(\textbf{x}\right) \). Conceptually, this will form a matrix with rational coefficients, where the \( i \)-th row (indexed by the basis) corresponds to those unique weighted rational coefficients in the expression of \( x_i \). By using the fact that \( \textbf{x} \) satisfies the property, we will deduce that each column of this matrix gives us a set of rational weighted coefficients which also satisfies the property. Therefore, by applying the result for the rational case on each column, we deduce that each of them consists of only one rational number. From this, we then easily see that each \( x_i \) must be equal.
     \\\\
-    We formalize this more properly: Let us therefore fix \( n \in \mathbb{N} \) and \( \mathbf{x}: 2 \cdot n + 1 \to \mathbb{R} \) with the property \( \phi\left(\mathbf{x}, n\right) \).
+    We formalise this more properly: Let us therefore fix \( n \in \mathbb{N} \) and \( \mathbf{x}: 2 \cdot n + 1 \to \mathbb{R} \) with the property \( \phi\left(\mathbf{x}, n\right) \).
 
     - If \( n = 0 \) then this is trivial as there is only one stone.
 
