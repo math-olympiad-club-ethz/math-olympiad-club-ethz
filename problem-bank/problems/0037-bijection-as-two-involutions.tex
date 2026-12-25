@@ -4,7 +4,7 @@
 % difficulty:     hard
 % difficulty-ai:  medium
 % status:
-% review:         none
+% review:         human
 % --- history: all optional, leave EMPTY if unknown ---
 % origin:         folklore
 % origin-date:    1908
@@ -16,8 +16,6 @@
     Let \( S \) be a set and \( f: S \rightarrow S \) a bijection. Show that \( f \) can be written as the composition of two involutions, where an involution \( h \) is a function that is its own inverse.
 \end{problem}
 \begin{solution}
-    \textit{Solution 1.}
-    \\\\
     For an arbitrary point \( s \in S \), its orbit is the set of elements
     \[
         s,\quad f\left(s\right),\quad f^{-1}\left(s\right),\quad f^{2}\left(s\right),\quad f^{-2}\left(s\right),\quad \ldots
@@ -128,11 +126,4 @@
                                  & = f^{m+1}\left( \operatorname{Orb}_{\operatorname{eval}}(s) \right) = f\left( f^{-m}\left( \operatorname{Orb}_{\operatorname{eval}}(s) \right) \right) = f(s).
     \end{align*}
     Since \( s \in S \) was arbitrary, we conclude.
-    \\\\
-    % Solution 2 is the official solution of IMC 1997, Second day, Problem 5
-    % (https://www.imc-math.org.uk/archive/problems/1997/IMC_1997_Day_2_Problems_and_Solutions.pdf), copied word for word on 2026-10-20 at Antoine's request,
-    % with its typo ("coinside") and the IMC's own names (the set X, the involutions g_1 and g_2), and := for what is set; not reviewed yet.
-    \textit{Solution 2.}
-    \\\\
-    Let \( f^n := \underbrace{f \circ f \circ \cdots \circ f}_{n \text{ times}} \), \( f^0 := id \), \( f^{-n} := \left(f^{-1}\right)^n \) for every natural number \( n \). Let \( T\left(x\right) := \left\{ f^n\left(x\right) : n \in \mathbb{Z} \right\} \) for every \( x \in X \). The sets \( T\left(x\right) \) for different \( x \)'s either coinside or do not intersect. Each of them is mapped by \( f \) onto itself. It is enough to prove the theorem for every such set. Let \( A := T\left(x\right) \). If \( A \) is finite, then we can think that \( A \) is the set of all vertices of a regular \( n \) polygon and that \( f \) is rotation by \( \frac{2\pi}{n} \). Such rotation can be obtained as a composition of 2 symmetries mapping the \( n \) polygon onto itself (if \( n \) is even then there are axes of symmetry making \( \frac{\pi}{n} \) angle; if \( n = 2k+1 \) then there are axes making \( k\frac{2\pi}{n} \) angle). If \( A \) is infinite then we can think that \( A = \mathbb{Z} \) and \( f\left(m\right) = m+1 \) for every \( m \in \mathbb{Z} \). In this case we define \( g_1 \) as a symmetry relative to \( \frac{1}{2} \), \( g_2 \) as a symmetry relative to \( 0 \).
 \end{solution}

@@ -4,7 +4,7 @@
 % difficulty:     easy
 % difficulty-ai:  easy
 % status:
-% review:         none
+% review:         human
 % --- history: all optional, leave EMPTY if unknown ---
 % origin:         jarnik
 % origin-date:    2015-03-27
@@ -19,7 +19,6 @@
     \]
 \end{problem}
 \begin{solution}
-    \textit{Solution 1.}
     By Cauchy's mean value theorem\footnote{Cauchy's mean value theorem is the following statement: if \( a, b \in \mathbb{R} \) with \( a < b \) and \( u, v \colon \left[a;b\right] \longrightarrow \mathbb{R} \) are continuous on \( \left[a;b\right] \) and differentiable on \( \left]a;b\right[ \), then there exists \( c \in \left]a;b\right[ \) with \( \left(u\left(b\right)-u\left(a\right)\right)v'\left(c\right) = \left(v\left(b\right)-v\left(a\right)\right)u'\left(c\right) \). Indeed, the function \( h := \left(u\left(b\right)-u\left(a\right)\right)v-\left(v\left(b\right)-v\left(a\right)\right)u \) is continuous on \( \left[a;b\right] \), differentiable on \( \left]a;b\right[ \), and \( h\left(a\right) = u\left(b\right)v\left(a\right)-v\left(b\right)u\left(a\right) = h\left(b\right) \), so that the mean value theorem gives \( c \in \left]a;b\right[ \) with \( h'\left(c\right) = \frac{h\left(b\right)-h\left(a\right)}{b-a} = 0 \), which is the claim.} applied to \( \arctan \in D^1\left(\mathbb{R},\mathbb{R}\right) \) and \( f \) on \( \left[0;1\right] \), we get that there exists \( c \in \left]0;1\right[ \) with
     \[
         \arctan'\left(c\right)\left(f\left(1\right)-f\left(0\right)\right) = f'\left(c\right)\left(\arctan\left(1\right)-\arctan\left(0\right)\right),
@@ -28,24 +27,4 @@
     \[
         \left(1+c^2\right)f'\left(c\right) = \frac{4}{\pi}\left(f\left(1\right)-f\left(0\right)\right).
     \]
-
-    % Solution 2 is a student's solution from the seminar repository (compmath,
-    % solutions/sol_mean_value_theorem.tex, lines 92-100; the general facts stated at the top of
-    % that file are in topics-in-competition-seminar/weird/mean-value-theorem-facts.tex), copied
-    % word for word on 2026-10-22 at Antoine's request (only the math delimiters, the := of what is
-    % set, and the source file's own macros and environments, changed so that it compiles here); not
-    % reviewed yet.
-    \textit{Solution 2.}
-    Let \( g(x):= f(tan(x)) \) on \( [0, \pi/4] \), then \( g'(x)= (1+(tan(x))^2) f'(tan(x)) \)
-
-    By MVT \( \Rightarrow \exists d \in [0, \pi/4] \) st
-    \[
-        \frac{g(\pi/4)-g(0)}{\pi/4}= g'(d)
-    \]
-    \[
-        \iff \frac{f(1)-f(0)}{\pi /4}= (1+ (tan(d))^2)f'(tan(d))
-    \]
-
-    Now take \( c := tan(d) \)
-
 \end{solution}

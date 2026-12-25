@@ -41,7 +41,7 @@
         \mathbb{E}\left(\pi_i\right)=\alpha\mathbb{P}_{\pi_i}\left(\left\{\alpha\right\}\right)+2\alpha\mathbb{P}_{\pi_i}\left(\left\{2\alpha\right\}\right)=\alpha\frac{1}{2}+2\alpha\frac{1}{2}=\frac{3}{2}\alpha.
     \]
     However, since we assume access to randomness, we can improve upon these deterministic strategies by incorporating some randomisation. The key observation is that while the player does not know \( \alpha \), i.e., they know only ``partially'' \( \Omega \) (having access to \( \Omega \) only through \( \pi_1 \); opening one of the envelopes only gives them a value \( x \) and the other one may be \( 2x \) or \( \frac{x}{2} \)), they still know that one value is strictly greater than the other, i.e., \( \alpha < 2\alpha \). \\
-    To exploit this without knowing \( \Omega \), the player, after having selected one envelope and having seen its content, introduces some randomisation. Say, they will generate\footnote{Practically, this could involve sampling from a physical source (e.g., thermal noise) or a deterministic \href{https://en.wikipedia.org/wiki/Pseudorandom_number_generator}{pseudorandom number generator} (PRNG) seeded by an unpredictable value (e.g., system clock nanoseconds); see \href{https://en.wikipedia.org/wiki/Hardware_random_number_generator}{Hardware random number generator} for more information.} a number in \( \left[0;1\right] \) and \textit{make a decision} with this number. Formally, we introduce an auxiliary probability space \( \left(\Sigma,\mathcal{A},\mu\right) \) and let \( U:\Sigma\rightarrow\left[0;1\right] \) be a uniform random variable, i.e., \( U \sim \text{Unif}\left(\left[0;1\right]\right) \)\footnote{We can construct \( \left(\Sigma,\mathcal{A},\mu\right) \) as \( \left(\left[0;1\right],\mathcal{B}\left(\left[0;1\right]\right),\lambda|_{\mathcal{B}\left(\left[0;1\right]\right)}\right) \), where \( \mathcal{B}\left(\left[0;1\right]\right) \) is the Borel sigma-algebra and \( \lambda \) is the Lebesgue measure on \( \mathbb{R} \). \( U \) can then be defined as the identity function, i.e., \( U\left(x\right) := x \) for \( x \in \left[0;1\right] \) and it is obviously a random variable with the uniform law on \( \left[0;1\right] \).}, that is, for any \( a,b \in\left[0;1\right] \) with \( a\leq b \) and any non-empty interval \( I\subset \left[0;1\right] \) with \( \inf I=a \) and \( \sup I=b \), we have \( \mu_{U}\left(I\right)= b-a \). Adjoining this new probability space to the preceding one, we obtain a product space (which is a probability space):
+    To exploit this without knowing \( \Omega \), the player, after having selected one envelope and having seen its content, introduces some randomisation. Say, they will generate\footnote{Practically, this could involve sampling from a physical source (e.g., thermal noise) or a deterministic \href{https://en.wikipedia.org/wiki/Pseudorandom_number_generator}{pseudorandom number generator} (PRNG) seeded by an unpredictable value (e.g., system clock nanoseconds); see \href{https://en.wikipedia.org/wiki/Hardware_random_number_generator}{Hardware random number generator} for more information.} a number between \( \left[0;1\right] \) and \textit{make a decision} with this number. Formally, we introduce an auxiliary probability space \( \left(\Sigma,\mathcal{A},\mu\right) \) and let \( U:\Sigma\rightarrow\left[0;1\right] \) be a uniform random variable, i.e., \( U \sim \text{Unif}\left(\left[0;1\right]\right) \)\footnote{We can construct \( \left(\Sigma,\mathcal{A},\mu\right) \) as \( \left(\left[0;1\right],\mathcal{B}\left(\left[0;1\right]\right),\lambda|_{\mathcal{B}\left(\left[0;1\right]\right)}\right) \), where \( \mathcal{B}\left(\left[0;1\right]\right) \) is the Borel sigma-algebra and \( \lambda \) is the Lebesgue measure on \( \mathbb{R} \). \( U \) can then be defined as the identity function, i.e., \( U\left(x\right) := x \) for \( x \in \left[0;1\right] \) and it is obviously a random variable with the uniform law on \( \left[0;1\right] \).}, that is, for any \( a,b \in\left[0;1\right] \) with \( a\leq b \) and any non-empty interval \( I\subset \left[0;1\right] \) with \( \inf I=a \) and \( \sup I=b \) then \( \mu_{U}\left(I\right)= b-a \). Adjoining this new probability space to the preceding one, we obtain a product space (which is a probability space):
     \[
         \left(\Omega\times\Sigma,\mathcal{F}\otimes\mathcal{A},\mathbb{P}\otimes\mu\right).
     \]
@@ -121,7 +121,7 @@
     \[
         \sup\left\{\inf\left\{g'\left(2x\right) - g'\left(x\right)\,|\, x\in\mathbb{R}_{>0}\right\}\,|\, g'\in\mathcal{G}\right\}=0
     \]
-    because if we assume for contradiction that there exist \( c>0 \) and \( g'\in \mathcal{G} \) such that
+    because if we assume for contradiction that there exists \( c>0 \) and \( g'\in \mathcal{G} \) such that
     \[
         g'\left(2x\right)-g'\left(x\right)\ge c \quad \text{for all } x>0,
     \]
@@ -129,12 +129,12 @@
     \[
         g'\left(2^n x\right)-g'\left(x\right) \ge nc \quad \text{for all } n\in\mathbb{N}.
     \]
-    Since \( g' \) is bounded above by \( 1 \) and bounded below by \( 0 \), this implies \( nc< 1 \) for every \( n \), which is impossible since \( c \) is not an \href{https://en.wikipedia.org/wiki/Archimedean_property}{infinitesimal element} w.r.t. \( 1 \). However if we had more information on \( \alpha \) (say some lower or/and upper bound) we may tune the hyperparameters \( t,c\in\mathbb{R}_{>0} \) by doing first-order optimisation on, for example: \\
+    Since \( g' \) is bounded above by \( 1 \) and bounded below by \( 0 \), this implies \( nc< 1 \) for every \( n \), which is impossible since \( c \) is not an \href{https://en.wikipedia.org/wiki/Archimedean_property}{infinitesimal element} w.r.t. \( 1 \). However if we had more information on \( \alpha \) (say some lower or/and upper bound) we may tune hyperparameter \( t,c\in\mathbb{R}_{>0} \) by doing first-order optimisation on for examples: \\
     \textit{Power-Law Functions}:
     \[
         g\left(x\right) := \frac{x^t}{x^t + c}.
     \]
-    For a given \( t \), larger \( c \) makes it easier to switch for less and less big \( x \) emphasising to keep only the very big \( x \), smaller \( c \) makes it harder to switch for bigger and bigger \( x \) emphasising to keep most of the \( x \). A fast transition occurs to the constant \( 1 \) when \( c\to 0 \). For a given \( c \), larger \( t \) makes it harder to switch for less and less big \( x \) emphasising to keep most of the \( x \), smaller \( t \) makes it easier to switch for less and less big \( x \) emphasising to keep only the very big \( x \). A fast transition to the constant \( \frac{1}{1+c} \) occurs when \( t\to 0 \). \\
+    For a given \( t \), larger \( c \) makes it easier to switch for less and less big \( x \) emphasising to keep on only the very big \( x \), smaller \( c \) makes it harder to switch for bigger and bigger \( x \) emphasising to keep most of the \( x \). A fast transition occurs to the constant \( 1 \) when \( c\to 0 \). For a given \( c \), larger \( t \) makes it harder to switch for less and less big \( x \) emphasising to keep most of the \( x \), smaller \( t \) makes it easier to switch for less and less big \( x \) emphasising to keep only the very big \( x \). A fast transitions to the constant \( \frac{1}{1+c} \) occurs when \( t\to 0 \). \\
     \textit{Logarithmic Functions}:
     \[
         g\left(x\right) := \frac{\ln\left(1 + x^t\right)}{\ln\left(1 + x^t\right) + c}.
@@ -162,7 +162,7 @@
         \end{itemize}
         In general, this framework is equivalent to considering any two distinct positive amounts \( \alpha \) and \( \beta \) with \( \alpha < \beta \), since we can express \( \beta = k\alpha \) where \( k := \frac{\beta}{\alpha} > 1 \).
     \end{remark}
-    Here is some code to simulate the game:
+    Here you can find a code to simulate:
     \begin{lstlisting}[style=mypython, caption={Decision Functions and Simulation Code}]
 import numpy as np
 import math
