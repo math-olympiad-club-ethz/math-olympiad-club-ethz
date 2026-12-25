@@ -172,9 +172,10 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 .page.is-laid { position: absolute; top: 0; left: 0; min-height: 100vh; }     /* 100vh is magnified with the page: a short page's footer stays in proportion */
 .zoom-room { position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none; }   /* its size: see site.js */
 .is-zoomed body { overflow-x: visible; }
-.is-zoomed :is(.bank-tools, .bank-actions, .bank-status, .bank-right, .bank-results-head, .pp-sheet-col) { position: static; }
+.is-zoomed :is(.bank-actions, .bank-status, .bank-right, .bank-results-head, .pp-sheet-col) { position: static; }
+.is-zoomed .bank-tools { position: relative; top: auto; }      /* a filter's menu hangs on it */
 .is-zoomed .is-stuck::before { content: none; }
-.is-zoomed .bank-row { content-visibility: visible; }      /* a row's estimated height would move the rows below at each new layout */
+.is-zoomed .bank-row, .bank-results.is-measured .bank-row { content-visibility: visible; }      /* a row's estimated height would move what is below at each new layout (bank-ui.js measureRows) */
 .is-laid .tt-panel { overflow-anchor: none; }               /* Safari's scroll anchoring corrects by the wrong amount under a zoom */
 
 /* a dot on the line, level with the middle of the x-height of the element's first line.
@@ -609,10 +610,11 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
 .bank-search::placeholder { color: var(--ink-dim); opacity: 1; }
 
 /* The row under the search: the filters (bank-ui.js FILTERS) and what is done with the ticks. On a computer it sticks,
-   solid once it is stuck (the page passes under it). The status of a PDF being made has its own line under it, kept
-   even when empty, so that a message never moves the tree; it sticks too. */
+   solid once it is stuck (the page passes under it); in a low window (a phone held sideways, a page zoomed far) it
+   scrolls away and leaves its room. It is never static: a filter's menu hangs on it. The status of a PDF being made has
+   its own line under it, kept even when empty, so that a message never moves the tree; it sticks too. */
 .bank-tools { position: relative; display: flex; align-items: flex-start; gap: 8px 16px; margin-top: 4px; padding: 8px 0; font-size: var(--fs-sm); line-height: var(--lh-sm); }
-@media (min-width: 40.01rem) {
+@media (min-width: 40.01rem) and (min-height: 26.01rem) {
   .bank-tools { position: sticky; top: var(--head-h); z-index: 16; }
   .bank-tools.is-stuck { background: var(--bg); box-shadow: 0 1px 0 var(--edge); }
 }
@@ -674,10 +676,6 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
   .bank-actions .btn { min-height: 40px; }
   .bank:has(.bank-actions.has-ticks) { padding-bottom: 56px; }
 }
-@media (max-height: 26rem) {     /* a phone in landscape, or a page zoomed far: the row scrolls away and leaves its room; the status line stays */
-  .bank-tools { position: static; }
-  .is-stuck::before { content: none; }
-}
 
 /* a tag: its type as a muted prefix, its value in ink */
 .bank-chip {
@@ -722,6 +720,7 @@ html[data-list]:not([data-ready]) .bank { min-height: 100vh; }     /* a link tha
   font-size: var(--fs-note); line-height: var(--lh-note);
   color: var(--ink); background: var(--surface); border: 1px solid var(--chip-line); border-left: 2px solid var(--accent);
 }
+.tip:not(.is-kept) { pointer-events: none; }
 /* origin-year slider: two range inputs on one track; only their handles take the pointer */
 .bank-range { position: relative; height: 32px; }
 .bank-range-track { position: absolute; left: 7px; right: 7px; top: 50%; height: 1px; background: var(--ink-dim); }

@@ -277,6 +277,21 @@ try {
     await p.context().close();
   }
 
+  console.log('6c. a filter\'s menu on a magnified page');
+  {
+    const p = await open('/problems.html?a=*', { clock: false });
+    await p.mouse.move(640, 300);
+    await p.keyboard.down('Control');
+    for (let i = 0; i < 20; i++) { await p.mouse.wheel(0, -3); await p.waitForTimeout(16); }
+    await p.keyboard.up('Control');
+    await p.waitForTimeout(500);
+    const s = await state(p);
+    await p.evaluate(() => document.querySelector('.bank-filter-word[data-filter="difficulty"]').click());
+    const gap = await p.evaluate(() => document.getElementById('bank-menu').getBoundingClientRect().top - document.getElementById('bank-tools').getBoundingClientRect().bottom);
+    check(s.zoom > 1.2 && Math.abs(gap) < 5 * s.zoom, `it opens under its row at ${s.zoom.toFixed(2)}x (${Math.round(gap)} px from it)`);
+    await p.context().close();
+  }
+
   for (const [label, before] of [['7. every other browser: the transform alone, as before', notSafari], ['8. a Safari that cannot lay a zoom out: the same', noZoomProperty]]) {
     console.log(label);
     const p = await open('/problems.html', { before });

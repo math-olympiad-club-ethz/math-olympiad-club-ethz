@@ -450,6 +450,8 @@ function askStartOver() { if (hasContent(readDraft())) $('pp-confirm').showModal
 function startOver() {
   clearTimeout(saveTimer);                              // or the pending autosave would write the old draft back
   pendingDraft = null;
+  sending = null;                                       // and a send under way would go on
+  $('pp-submit').removeAttribute('aria-disabled');
   try { localStorage.removeItem(DRAFT_KEY); savedJson = null; } catch (e) { /* ignore */ }
   state.submitted = false;
   state.sendAnyway = null;
@@ -735,8 +737,11 @@ function checkBeforeSending() {
   return d;
 }
 
-/* After a send the saved draft is marked, so that a reload does not present it as unsent work. */
+const unchanged = d => JSON.stringify(readDraft()) === JSON.stringify(d);
+/* After a send the saved draft is marked, so that a reload does not present it as unsent work.  Not when the form says
+   something else by now: that has not been sent, and stays saved as it is. */
 function markSent(d) {
+  if (!unchanged(d)) return;
   pendingDraft = { ...d, sent: true };
   saveNow();
 }
@@ -785,11 +790,18 @@ function prepareA4Now() {
   if (previewHeld || !C.engineSupported() || !$('pp-statement').value.trim()) return;
   makeA4().catch(() => {});
 }
+let sending = null;                                     // the send under way, {at: when it began, or asked for the menu}; Start again drops it
 async function sendToClub() {
-  const btn = $('pp-submit');
-  if (btn.getAttribute('aria-disabled') === 'true') return;      // preparing the PDF already
+  // one at a time: nothing while the PDF is prepared, nor at a second tap as the share menu opens (two seconds, no more:
+  // iOS may close that menu without telling the page)
+  if ($('pp-submit').getAttribute('aria-disabled') === 'true' || (sending && performance.now() - sending.at < 2000)) return;
   const d = checkBeforeSending();
   if (!d) return;
+  const mine = sending = { at: performance.now() };
+  try { await send(d, mine); } finally { if (sending === mine) sending = null; }
+}
+async function send(d, mine) {
+  const btn = $('pp-submit');
   const fd = fileDraft(d), tex = P.problemFile(fd), cur = currentPreview();
   let latexError = !!cur && cur.tex === state.preview.shownTex && state.preview.shownOk === false;   // what the sheet shows for exactly this text
   let pdf = null, prepared = false;
@@ -800,12 +812,14 @@ async function sendToClub() {
       setSubmitStatus('Preparing the PDF…');
       $('pp-typeset-line').hidden = true;
       let toldAt = 0;
-      const off = C.onStatus(m => { const at = performance.now(); if (at - toldAt > 1500) { toldAt = at; setSubmitStatus(m.text.replace(/^Compiling/, 'Preparing the PDF'), 'muted'); } });
+      const off = C.onStatus(m => { const at = performance.now(); if (sending === mine && at - toldAt > 1500) { toldAt = at; setSubmitStatus(m.text.replace(/^Compiling/, 'Preparing the PDF'), 'muted'); } });
       try { a4 = await makeA4(); } catch (e) { a4 = null; }
       off();
+      if (a4 && autoTypeset === false) startTypesetting();       // the engine is here now: the sheet follows the text
+      if (sending !== mine) return;                     // Start again meanwhile
       btn.removeAttribute('aria-disabled');
       prepared = true;
-      if (a4 && autoTypeset === false) startTypesetting();       // the engine is here now: the sheet follows the text
+      if (!unchanged(d)) { setSubmitStatus('Not sent yet: the text has changed. Press Send to the club again.', 'muted', 'again'); return; }
       // a long wait (the engine downloaded on a phone) spends the click: neither the menu nor the mail app would open
       if (a4 && a4.ok && navigator.userActivation && !navigator.userActivation.isActive) { setSubmitStatus('The PDF is ready. Press Send to the club again.', 'success', 'again'); return; }
     }
@@ -824,12 +838,14 @@ async function sendToClub() {
   if (shared) {
     const copied = await copyText(ADDRESS);
     setSubmitStatus(copied ? 'Choose Mail: the files are attached. The club\'s address is copied: paste it in To.' : `Choose Mail: the files are attached. Send it to ${ADDRESS}.`, 'muted', 'share');
+    mine.at = performance.now();
     try {
       await navigator.share({ files: shared, title: msg.subject, text: msg.body });
       markSent(d);
       setSubmitStatus('Thank you. We read every proposal and answer you by email.', 'success', 'sent');
       return;
     } catch (e) {
+      if (sending !== mine) return;
       if (e && e.name === 'AbortError') { setSubmitStatus('Not sent. Press Send to the club when you are ready.', 'muted', 'cancelled'); return; }
       if (e && e.name === 'NotAllowedError' && prepared) { setSubmitStatus('The PDF is ready. Press Send to the club again.', 'success', 'again'); return; }
       // the menu refused (a file it will not take): the mail app instead, below
@@ -882,7 +898,10 @@ function wire() {
   }
   for (const part of ['solution', 'from', 'about', 'note']) $(`pp-add-${part}`).addEventListener('click', () => togglePart(part));
   $('pp-typeset').addEventListener('click', startTypesetting);
-  $('pp-submit').addEventListener('click', () => { sendToClub().catch(e => setSubmitStatus(`Could not send: ${(e && e.message) || e}`, 'danger')); });
+  $('pp-submit').addEventListener('click', click => {
+    if (click.detail > 1) return;                       // the second click of a double click: it would send twice, or a LaTeX error unread
+    sendToClub().catch(e => setSubmitStatus(`Could not send: ${(e && e.message) || e}`, 'danger'));
+  });
   for (const ev of ['pointerenter', 'focus', 'touchstart']) $('pp-submit').addEventListener(ev, prepareA4Now, { passive: true });
   wireFrom();
   $('pp-clear').addEventListener('click', askStartOver);

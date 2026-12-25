@@ -25,6 +25,14 @@ const pdfText = (bytes) => {
   const py = spawnSync('python3', ['-c', 'import sys, pypdf; print("\\n".join(p.extract_text() or "" for p in pypdf.PdfReader(sys.argv[1]).pages))', f], { encoding: 'utf8' });
   return py.stdout || '';
 };
+// [Title, Author] of a PDF: what a browser's tab and the reader's properties show
+const pdfNamed = (bytes) => {
+  const f = join(mkdtempSync(join(tmpdir(), 'propose-e2e-')), 'sheet.pdf');
+  writeFileSync(f, Buffer.from(bytes));
+  const py = spawnSync('python3', ['-c', 'import json, sys, pypdf; m = pypdf.PdfReader(sys.argv[1]).metadata; print(json.dumps([m.title, m.author]))', f], { encoding: 'utf8' });
+  return JSON.stringify(JSON.parse(py.stdout || 'null'));
+};
+const named = (title) => JSON.stringify([title, 'Math Olympiad Club at ETHZ']);
 
 const server = await startServer(SITE);
 const base = `http://127.0.0.1:${server.port}`;
@@ -221,6 +229,7 @@ try {
   check(/TikZ drawing/.test(text) && /boxes here/.test(await status()), 'the drawing is a box, and the sheet says so');
   check(/special\s*\[1\],\s*see\s*also\s*\[2\]/.test(text) && /An Own Reference/.test(text) && /Solomon Hurwitz/.test(text), 'citations resolved from references.bib and the own entry');
   check(/Solution\.\s*By\s*induction/.test(text), 'the solution follows');
+  check(pdfNamed(await sheetBytes()) === named('Sum of two cubes'), `the PDF carries the problem's title, and the club as its author (${pdfNamed(await sheetBytes())})`);
   const width = await page.evaluate(() => window.propose.state.preview.width);
   check(width === null || (width > 150 && width < 426.79), `typeset at the sheet's own measure, its text at the page's size (${width} pt)`);
 
@@ -280,6 +289,10 @@ try {
   check(after === 'ok' && await page.locator('#pp-statement-error').isHidden(), `after a stuck compile the fixed text is typeset, not reported as a loop (${after}: ${await status()})`);
   check(/Chapter/.test(pdfText(await sheetBytes())), 'a diagram in \\[ … \\], a Greek letter and a DOI with _ compile on the sheet');
   await page.evaluate(() => { window.propose.state.preview.timeoutMs = 0; });
+  const typed = 'Erdős & Rényi: 100% of α, β = (x_1) #2 $';             // refused before sending, typeset meanwhile
+  await page.fill('#pp-title', typed);
+  check((await waitSheet('a title with TeX characters')) === 'ok' && pdfNamed(await sheetBytes()) === named(typed) && /Problem\s*1\.\s*Erd/.test(pdfText(await sheetBytes())),
+    `a title with accents, Greek letters and TeX characters is typeset, and the PDF carries it as typed (${await status()} ${pdfNamed(await sheetBytes())})`);
   await page.fill('#pp-title', '√2 is irrational');
   check(/cannot contain √/.test(await page.textContent('#pp-errors')), 'a title with √ is refused before sending (CI could not print it)');
   await page.evaluate(d => window.propose.setDraft(d), saved);
@@ -295,7 +308,8 @@ try {
   check(JSON.stringify(shared.files.map(f => f.name)) === '["sum-of-two-cubes.pdf","new-sum-of-two-cubes.tex.txt","sum-of-two-cubes-note.txt"]' && shared.files[0].head === '%PDF-'
     && shared.files[1].text === expected && shared.files[2].text === 'A cute identity hides behind it.\n',
     `the menu gets the three files: the PDF, the problem file (as .tex.txt: Chrome's menu refuses .tex), the note (${shared.files.map(f => f.name)})`);
-  check(/Problem\s*1\.\s*Sum of two cubes/.test(pdfText(shared.files[0].bytes)) && /Putnam 1989, A3/.test(pdfText(shared.files[0].bytes)), 'the PDF is the problem as the bank prints it');
+  check(/Problem\s*1\.\s*Sum of two cubes/.test(pdfText(shared.files[0].bytes)) && /Putnam 1989, A3/.test(pdfText(shared.files[0].bytes))
+    && pdfNamed(shared.files[0].bytes) === named('Sum of two cubes'), 'the PDF is the problem as the bank prints it, under its title');
   check(shared.title === 'Problem proposal: Sum of two cubes' && shared.text === 'Problem: Sum of two cubes\n', `and one line: "${shared.text.trim()}"`);
   check((await page.evaluate(() => navigator.clipboard.readText())) === 'olympiadclub@math.ethz.ch' && /Thank you\. We read every proposal/.test(await page.textContent('#pp-submit-status')),
     'the club\'s address was copied for To, and the page thanks the sender once it is sent');
@@ -406,6 +420,70 @@ try {
   await reload();
   check(await page.locator('#pp-clear').isHidden() && !/draft is back/.test(await page.textContent('#pp-saved')),
     'spaces alone are no draft: after a reload nothing is brought back, and "Start again" stays hidden');
+
+  console.log('10. one send at a time; what is written while the PDF is prepared is not lost');
+  const mails = () => page.evaluate(() => window.__mailto.length);
+  // the engine kept busy by a text that never ends: Send then says "Preparing the PDF…" for as long
+  const engine = (tex, ms) => page.evaluate(async ([tex, ms]) => {
+    const C = await import('./static/js/bank-compile.js' + new URL(document.querySelector('script[src*="bank-propose-ui.js"]').src).search);
+    await C.compileTex(tex, { timeoutMs: ms }).catch(() => {});
+  }, [tex, ms]);
+  const sendWhileBusy = async (title) => {
+    const freed = engine('\\begin{document}\\def\\x{\\x}\\x\\end{document}\n', 2500);
+    await page.fill('#pp-title', title);
+    await page.click('#pp-submit');
+    await page.waitForFunction(() => document.getElementById('pp-submit').getAttribute('aria-disabled') === 'true', null, { timeout: 5000 });
+    return { freed };                                   // in an object: awaited here, it would be over before the test goes on
+  };
+  await page.evaluate(() => window.propose.setDraft({ ...window.propose.P.emptyDraft(), title: 'Twice', statement: 'A statement.', area: ['primes'] }));
+  await page.fill('#pp-statement', 'Another statement.');
+  await waitSheet('to send twice');
+  await page.hover('#pp-submit');
+  await page.waitForFunction(() => !!window.propose.state.preview.a4, null, { timeout: 60000 });       // the PDF is ready: nothing slows the first click
+  downloads.length = 0;
+  await page.dblclick('#pp-submit');
+  await page.waitForTimeout(600);
+  check((await mails()) === 1 && downloads.length === 2, `a double click sends once (${await mails()} message, ${downloads.length} files)`);
+  await page.fill('#pp-statement', 'A \\notacommand{} statement.');
+  await waitSheet('error');
+  await page.dblclick('#pp-submit');
+  await page.waitForTimeout(300);
+  check((await mails()) === 1 && /again to send it as it is/.test(await page.textContent('#pp-submit-status')), 'and does not confirm a LaTeX error unread');
+  await page.fill('#pp-statement', 'Another statement.');
+  await waitSheet('fixed');
+  await page.evaluate(() => {
+    window.__menus = 0;
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: () => { window.__menus++; return new Promise(() => {}); } });
+  });
+  await page.click('#pp-submit');
+  await page.waitForFunction(() => window.__menus > 0, null, { timeout: 60000 });
+  await page.click('#pp-submit');
+  await page.waitForTimeout(200);
+  const second = await page.evaluate(() => window.__menus);
+  await page.waitForTimeout(2000);
+  await page.click('#pp-submit');
+  await page.waitForTimeout(200);
+  check(second === 1 && (await page.evaluate(() => window.__menus)) === 2 && (await mails()) === 1,
+    'a second press while the share menu opens does nothing; a menu that closed without a word does not block Send for good');
+  await noShareSheet();
+  await page.waitForTimeout(2000);
+  await sendWhileBusy('Before the correction');
+  await page.fill('#pp-title', 'After the correction');
+  await page.waitForFunction(() => !document.getElementById('pp-submit').hasAttribute('aria-disabled'), null, { timeout: 60000 });
+  await page.waitForTimeout(300);
+  check((await mails()) === 1 && /Not sent yet: the text has changed/.test(await page.textContent('#pp-submit-status')), `a text corrected while the PDF is prepared does not go out as it was (${await page.textContent('#pp-submit-status')})`);
+  await reload();
+  check((await page.inputValue('#pp-title')) === 'After the correction' && /Your draft is back/.test(await page.textContent('#pp-saved')), 'and the correction is there after a reload, as a draft not sent yet');
+  const { freed } = await sendWhileBusy('To be erased');
+  await page.click('#pp-clear');
+  await page.click('#pp-confirm-yes');
+  const free = !(await page.getAttribute('#pp-submit', 'aria-disabled'));
+  await freed;
+  await engine('\\begin{document}Last in the queue.\\end{document}\n', 60000);          // the erased text's PDF is made by now
+  await page.waitForTimeout(300);
+  check(free && (await mails()) === 0 && !(await page.evaluate(() => localStorage.getItem('bank-propose-draft-v1'))) && !(await page.textContent('#pp-submit-status')),
+    '"Start again" while the PDF is prepared stops the sending: nothing goes out, and the draft stays erased');
 
   check(consoleErrors.length === 0, 'no console errors' + (consoleErrors.length ? ': ' + consoleErrors.slice(0, 3).join(' | ') : ''));
   check(cspViolations.length === 0, 'no Content-Security-Policy violation in any of the above' + (cspViolations.length ? ': ' + cspViolations.slice(0, 3).join(' | ') : ''));

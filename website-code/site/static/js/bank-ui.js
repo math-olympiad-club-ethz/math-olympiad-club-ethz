@@ -360,11 +360,16 @@ function renderMenu(enter = false) {
   menu.setAttribute('aria-label', F.label);
   const word = document.querySelector(`.bank-filter-word[data-filter="${F.key}"]`).parentElement;
   menu.style.setProperty('--at', `${Math.max(0, Math.min(word.offsetLeft - $('bank-filters').scrollLeft, $('bank-tools').clientWidth - menu.offsetWidth))}px`);
-  // as tall as the room left on screen (above a phone's Create PDF bar)
-  const vv = window.visualViewport, bar = $('bank-actions');
+  // as tall as the room under the row (above a phone's Create PDF bar); a row low on the screen goes up first, as far as the header
+  const vv = window.visualViewport, bar = $('bank-actions'), cap = Math.min(.6 * innerHeight, 416), most = Math.min(cap, menu.scrollHeight + 4);
   let bottom = vv ? vv.height + vv.offsetTop : innerHeight;
   if (bar.classList.contains('has-ticks') && getComputedStyle(bar).position === 'fixed') bottom = Math.min(bottom, bar.getBoundingClientRect().top);
-  menu.style.setProperty('max-height', `${Math.max(160, Math.min(.6 * innerHeight, 416, bottom - menu.getBoundingClientRect().top - 8))}px`);
+  let room = bottom - menu.getBoundingClientRect().top - 8;
+  if (room < Math.min(most, 160)) {
+    const up = Math.min(most - room, $('bank-tools').getBoundingClientRect().top - headHeight(), document.documentElement.scrollHeight - innerHeight - scrollY);
+    if (up > 0) { scrollBy({ top: up, behavior: smooth() }); room += up; }
+  }
+  menu.style.setProperty('max-height', `${Math.max(96, Math.min(cap, room))}px`);
   menu.scrollTop = at;
   const next = (again && menu.querySelector(again)) || (enter ? menu.querySelector('input, [tabindex="0"]') : null);
   if (next) next.focus({ preventScroll: true });
@@ -1175,6 +1180,7 @@ async function onCreate() {
   $('bank-solutions-line').hidden = true;
   $('bank-out').querySelector('.bank-out-x').hidden = true;
   $('bank-out').querySelector('.bank-out-body').replaceChildren(el('div', { class: 'small text-muted', text: 'Compiling…' }));
+  measureRows();
   $('bank-output').scrollIntoView({ behavior: smooth(), block: 'start' });
   try {
     try {
@@ -1215,14 +1221,23 @@ function focusAfterCancel(button) {
   if (button && (lost() || document.activeElement === $('bank-cancel'))) button.focus({ preventScroll: true });
 }
 
+/* On a phone the PDF is below the list, and a row off screen has an estimated height until it is drawn (site.css,
+   content-visibility): a scroll over such rows would end screens away from it.  Drawn for two frames, they keep their
+   real height.  Not on a computer: there the list scrolls in a box of its own, whose rows would shift. */
+function measureRows() {
+  if (!PHONE.matches) return;
+  const list = $('bank-results');
+  list.classList.add('is-measured');
+  requestAnimationFrame(() => requestAnimationFrame(() => list.classList.remove('is-measured')));
+}
+
 /* The problem set is ready: a keyboard user still on Create PDF moves to its card. */
 function focusOutput() {
   const card = $('bank-out');
   const a = document.activeElement;
   if ($('bank-output').hidden || (a && a !== document.body && a !== $('bank-create') && !card.contains(a))) return;
   card.querySelector('.card-header').focus({ preventScroll: true });
-  // in sight: on a phone the scroll made when Create was pressed stops short (rows above it drawn meanwhile, taller
-  // than their estimate)
+  // in sight: at the press, without the PDF, the page may have been too short to bring the card up
   const r = card.getBoundingClientRect();
   if (r.top < headHeight() || r.top > innerHeight * .5) card.scrollIntoView({ block: 'start', behavior: smooth() });
 }

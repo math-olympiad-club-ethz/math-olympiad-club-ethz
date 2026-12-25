@@ -16,6 +16,7 @@ import { pageData } from '../lib/page-data.mjs';
 
 const DOCS = resolve(new URL('../../site', import.meta.url).pathname);
 const CHECK_PDF = resolve(new URL('./check_pdf.py', import.meta.url).pathname);
+const PDF_TITLE = { problems: '--title=Problems', solutions: '--title=Problems and solutions' };      // check_pdf.py: as on the cover
 const SHOTS = process.env.E2E_SHOTS || '';
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 if (!existsSync(join(DOCS, 'static', 'busytex', 'manifest.json'))) {
@@ -1026,10 +1027,10 @@ try {
   for (const [v, r] of [['problems', out.p], ['solutions', out.s]]) {
     const f = join(dir, `${v}.pdf`);
     writeFileSync(f, Buffer.from(r.bytes));
-    const py = spawnSync('python3', [CHECK_PDF, f, String(n20), String(v === 'solutions' ? cited.length : 0)], { encoding: 'utf8' });
+    const py = spawnSync('python3', [CHECK_PDF, PDF_TITLE[v], f, String(n20), String(v === 'solutions' ? cited.length : 0)], { encoding: 'utf8' });
     console.log('   ' + (py.stdout || py.stderr).trim());
     check(py.status === 0, `${v} PDF has the headings "Problem 1." … "Problem ${n20}."${v === 'solutions' && cited.length
-      ? ` and an Appendix A.1 … A.${cited.length}` : ''}, prints no problem number and no ?? reference`);
+      ? ` and an Appendix A.1 … A.${cited.length}` : ''}, prints no problem number and no ?? reference, and is named "${PDF_TITLE[v].slice(8)}", by the club`);
     check(same(texIds(r.tex), autoIds), `${v} PDF lists the problems in the automatic order`);
   }
   check((await page.locator('#bank-out a', { hasText: 'Download .tex' }).count()) === 1, 'Download .tex offered');
@@ -1261,7 +1262,7 @@ try {
     const dir = mkdtempSync(join(tmpdir(), 'bank-e2e-'));
     const f = join(dir, 'sources.pdf');
     writeFileSync(f, Buffer.from(made.bytes));
-    const py = spawnSync('python3', [CHECK_PDF, f, String(ids.length), '0', ...made.links], { encoding: 'utf8' });
+    const py = spawnSync('python3', [CHECK_PDF, PDF_TITLE.problems, f, String(ids.length), '0', ...made.links], { encoding: 'utf8' });
     console.log('   ' + (py.stdout || py.stderr).trim());
     check(py.status === 0, `the engine typesets every one of them, and the PDF's links lead where the page's do, in the grey of their line (${made.links.length} links)`);
     rmSync(dir, { recursive: true, force: true });
@@ -1340,7 +1341,7 @@ try {
     const f = join(dir2, `${v}.pdf`);
     writeFileSync(f, Buffer.from(bytes));
     const results = (tex.match(/^\\bankappendixitem\{/gm) || []).length;          // the same results, maybe reordered
-    const py = spawnSync('python3', [CHECK_PDF, f, String(n20), String(results)], { encoding: 'utf8' });
+    const py = spawnSync('python3', [CHECK_PDF, PDF_TITLE[v], f, String(n20), String(results)], { encoding: 'utf8' });
     console.log('   ' + (py.stdout || py.stderr).trim());
     check(py.status === 0, `${v} PDF has its ${n20} headings${results ? ` and its ${results} shared result(s)` : ''}, no problem number, no ??`);
     check(same(texIds(tex), want), `${v} PDF follows the hand-made order`);

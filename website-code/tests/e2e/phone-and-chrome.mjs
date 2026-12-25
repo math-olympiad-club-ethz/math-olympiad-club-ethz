@@ -36,6 +36,11 @@ const ROWS = '#bank-results > li:not([hidden])';
 const showAll = async (p) => { await p.waitForSelector('html[data-ready]'); if (!(await p.locator(ROWS).count())) await p.locator('#bank-tree-topics .tt-name[data-slug=""]').click(); await p.waitForSelector(ROWS); };
 const longTag = 'arithmetic-functions';
 const innerHeightOf = p => p.viewportSize().height;
+// the page has stopped moving: 40 frames at the same place
+const atRest = p => p.evaluate(() => new Promise(done => {
+  let y = scrollY, still = 0;
+  (function look() { if (scrollY === y) still++; else { y = scrollY; still = 0; } if (still > 40) done(); else requestAnimationFrame(look); })();
+}));
 
 try {
   console.log('1. the engine is downloaded only when asked for');
@@ -75,6 +80,17 @@ try {
     await p.locator('#bank-results > li:not([hidden]) .bank-check').first().check();
     await p.waitForFunction(() => !!window.bank.C._state.worker, null, { timeout: 5000 }).catch(() => {});
     check(await p.evaluate(() => !!window.bank.C._state.worker) && asked.length === before, 'on a phone, a tick starts an engine already stored here, with no download');
+    // the finished PDF comes to the screen, past a long list whose rows have not been drawn yet
+    for (const [width, height] of [[390, 664], [360, 640]]) {
+      await p.setViewportSize({ width, height });
+      await p.goto(`${base}/problems.html?a=*&sel=${IDS[0]}-${IDS[2]}`);
+      await p.waitForSelector(ROWS);
+      await p.click('#bank-create');
+      await p.waitForSelector('#bank-out a[download$=".pdf"]', { timeout: 240000 });
+      await atRest(p);
+      const at = await p.evaluate(() => ({ top: document.getElementById('bank-out').getBoundingClientRect().top, head: document.querySelector('.site-head').getBoundingClientRect().bottom, list: document.getElementById('bank-results').offsetHeight }));
+      check(at.top >= at.head && at.top < height / 2, `on a phone of ${width} x ${height}, Create brings the PDF to the screen, past a list ${at.list} px long (its card at ${Math.round(at.top)})`);
+    }
     await c.close();
 
     const d = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -108,6 +124,28 @@ try {
       const r = await p.evaluate(() => { const t = document.querySelector('.tip'); return t && !t.hidden ? t.getBoundingClientRect().top : null; });
       check(r === null, 'a bubble whose row is filtered away by typing goes at once');
     } else check(true, 'no unrated problem in Analysis (the bubble of a plain tag not tested)');
+
+    // the bubble under a tag covers the next title: a mouse on its way there goes through it
+    await p.goto(`${base}/problems.html?a=*`);
+    await p.waitForSelector(ROWS);
+    let spot = null;
+    for (let k = 0; k < 12 && !spot; k++) {
+      const tag = p.locator(ROWS).nth(k).locator('[data-tip]:not([data-tip=""])').first();
+      if (!(await tag.count())) continue;
+      await tag.hover();
+      await p.waitForSelector('.tip:not([hidden])');
+      spot = await p.evaluate(([rows, k]) => {
+        const next = document.querySelectorAll(rows)[k + 1].querySelector('.bank-row-title'), t = next.querySelector('.bank-title').getBoundingClientRect(), b = document.querySelector('.tip').getBoundingClientRect();
+        const left = Math.max(t.left, b.left), right = Math.min(t.right, b.right), top = Math.max(t.top, b.top), bottom = Math.min(t.bottom, b.bottom);
+        return right - left > 4 && bottom - top > 4 ? { x: (left + right) / 2, y: (top + bottom) / 2, k: k + 1 } : null;
+      }, [ROWS, k]);
+    }
+    if (spot) {
+      await p.mouse.move(spot.x, spot.y);
+      await p.mouse.down(); await p.mouse.up();
+      const opened = await p.locator(ROWS).nth(spot.k).locator('.bank-row-title').getAttribute('aria-expanded');
+      check(opened === 'true' && !(await p.locator('.tip').isVisible()), 'a title under the bubble of the tag above it takes the click: its statement opens, the bubble goes');
+    } else check(false, 'no bubble covers the next title in the first 12 rows: the click through a bubble is not tested');
     await c.close();
   }
 
@@ -171,6 +209,28 @@ try {
     });
     check(prog.top >= 0 && prog.top < prog.h && prog.onTop, `a phone in landscape: the progress of a PDF stays on screen (at ${Math.round(prog.top)} of ${prog.h})`);
     await land.close();
+
+    for (const [what, options] of [['a phone in landscape', devices['iPhone 14 landscape']], ['a page zoomed to 200 %', { viewport: { width: 640, height: 400 } }], ['a window 500 px high', { viewport: { width: 844, height: 500 } }]]) {
+      const low = await browser.newContext(options);
+      const m = watch(await low.newPage());
+      await m.goto(`${base}/problems.html?a=*&sel=${IDS[0]}-${IDS[1]}`);
+      await m.waitForSelector(ROWS);
+      const cut = [], words = await m.evaluate(() => [...document.querySelectorAll('.bank-filter-word')].map(w => w.dataset.filter));
+      for (const word of words) {
+        await m.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        await m.click(`.bank-filter-word[data-filter="${word}"]`);
+        await atRest(m);
+        const seen = await m.evaluate(() => {
+          const bar = document.getElementById('bank-actions'), menu = document.getElementById('bank-menu'), r = menu.getBoundingClientRect(), f = document.activeElement.getBoundingClientRect();
+          const top = document.querySelector('.site-head').getBoundingClientRect().bottom, bottom = getComputedStyle(bar).position === 'fixed' ? bar.getBoundingClientRect().top : innerHeight;
+          return { ok: r.top >= top && r.bottom <= bottom && menu.contains(document.activeElement) && f.top >= r.top && f.bottom <= r.bottom, at: `${Math.round(r.top)} to ${Math.round(r.bottom)}, screen ${Math.round(top)} to ${Math.round(bottom)}` };
+        });
+        if (!seen.ok) cut.push(`${word} (${seen.at})`);
+        await m.keyboard.press('Escape');
+      }
+      check(words.length > 4 && !cut.length, `${what}: every filter opens its menu on the screen, the keyboard in it${cut.length ? ': not ' + cut.join('; ') : ''}`);
+      await low.close();
+    }
 
     const small = await browser.newContext({ viewport: { width: 1280, height: 560 } });
     const q = watch(await small.newPage());
@@ -271,9 +331,18 @@ try {
 
   console.log('7. the page for a wrong address');
   {
-    const html = readFileSync(join(SITE, '404.html'), 'utf8');
-    const local = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m => m[1]).filter(u => !/^(https?:|mailto:|#|data:|blob:)/.test(u));
-    check(local.length > 0 && local.every(u => u.startsWith('/')), `its links are absolute, so they work at any depth${local.find(u => !u.startsWith('/')) ? ': ' + local.find(u => !u.startsWith('/')) : ''}`);
+    const p = await browser.newPage(), wrong = `${base}/no/such/page.html`, lost = [];
+    p.on('response', r => { if (!r.ok() && r.url() !== wrong) lost.push(r.url()); });
+    const answer = await p.goto(wrong, { waitUntil: 'networkidle' });
+    check(answer.status() === 404 && !lost.length && (await p.evaluate(() => getComputedStyle(document.querySelector('.site-head')).position)) === 'fixed',
+      `at any depth it has its style and all its files${lost.length ? ': not ' + lost.join(', ') : ''}`);
+    const links = await p.evaluate(() => [...new Set([...document.querySelectorAll('a[href]')].map(a => a.href).filter(h => h.startsWith(location.origin)))]);
+    const dead = [];
+    for (const u of links) if (!(await p.request.get(u)).ok()) dead.push(u);
+    check(links.length >= 4 && !dead.length, `its ${links.length} links lead to pages${dead.length ? ': not ' + dead.join(', ') : ''}`);
+    const picture = new URL(await p.getAttribute('meta[property="og:image"]', 'content'));
+    check(picture.origin === 'https://ethmathclub.ch' && existsSync(join(SITE, picture.pathname)), `the picture of a link's preview is asked for where the site is, and is there (${picture})`);
+    await p.close();
   }
 
   console.log('8. the home page: the seal and the committee');

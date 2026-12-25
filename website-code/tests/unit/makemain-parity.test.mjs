@@ -6,7 +6,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { appendixOrder, makeMain, makePreview, originLine, pickPreview, texUrl } from '../../site/static/js/bank-compile.js';
+import { appendixOrder, makeMain, makePreview, originLine, pdfInfo, pickPreview, texUrl } from '../../site/static/js/bank-compile.js';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 const BODIES = ROOT + 'site/static/bank/bodies.json';
@@ -92,6 +92,29 @@ test('JS originLine / texUrl == Python origin_line / tex_url (links with every c
     assert.equal(originLine({ origin: 'x' }), 'x');
     assert.equal(originLine({}), '');
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+// The PDF's Title and Author: the line that sets them, and the names of the two PDFs of the Problems page.
+test('JS pdfInfo == Python pdf_info (whatever a title holds); a problem set is named as on its cover', () => {
+  const titles = ['Problems', 'Sum of two cubes', 'Erdős & Rényi, 100% of α = (x_1) #2 $', 'x}, pdfauthor={y}', 'a\\b ~c^d \\& e', '\\input{x}%', '', 'é€𝔽 中文 😀', '  two  spaces '];
+  const py = spawnSync('python3', ['-c', 'import json, sys\nfrom bank.stitch import pdf_info\nprint(json.dumps([pdf_info(t) for t in json.load(sys.stdin)]))'],
+    { cwd: ROOT, encoding: 'utf8', input: JSON.stringify(titles) });
+  assert.equal(py.status, 0, py.stderr);
+  assert.deepEqual(titles.map(pdfInfo), JSON.parse(py.stdout));
+  const AUTHOR = ',pdfauthor={Math Olympiad Club at ETHZ}}';
+  for (const line of titles.map(pdfInfo)) {
+    assert.ok(line.startsWith('\\hypersetup{pdftitle={') && line.endsWith('}' + AUTHOR), line);
+    assert.doesNotMatch(line.slice('\\hypersetup{pdftitle={'.length, -AUTHOR.length - 1), /[{}~^]|\\(?![&%$#_])|(^|[^\\])[&%$#_]/, 'nothing left that TeX would read');
+  }
+  assert.equal(pdfInfo(titles[2]), '\\hypersetup{pdftitle={Erdős \\& Rényi, 100\\% of α = (x\\_1) \\#2 \\$}' + AUTHOR);
+  assert.equal(pdfInfo(titles[3]), '\\hypersetup{pdftitle={x, pdfauthor=y}' + AUTHOR);
+  const body = { id: '0042', title: 'T', origin: '', status: '', methods: [], statement: 'S', solution: 'Sol', cites: [], figures: {} };
+  for (const [variant, name] of [['problems', 'Problems'], ['solutions', 'Problems and solutions']]) {
+    const lines = makeMain({ '0042': body }, [42], variant).split('\n');
+    assert.equal(lines[0], '\\begin{document}');
+    assert.equal(lines[1], `\\hypersetup{pdftitle={${name}}${AUTHOR}`, 'before the first page, and without the problems\' numbers');
+    assert.ok(lines.includes(`{\\LARGE ${name}}\\\\[4ex]`), 'the title is the cover\'s line');
+  }
 });
 
 // The Problems page's previews: the build typesets every statement in advance (make_previews) from the head and the

@@ -7,7 +7,7 @@
    its own), newAreaUnder (name -> the slug of its parent topic) and newMethodsUnder (name -> the group). */
 // Imports carry this file's ?v=<build> (a relative import does not inherit it): modules of two deploys never mix.
 const V = new URL(import.meta.url).search;
-const [{ appendixOrder, texEscape }, { APPENDIX_LABEL_PREFIX, CITE_RE, DROP_RE, appendixCitations, citeKeys, citedNames, findFigures,
+const [{ appendixOrder, pdfInfo, texEscape }, { APPENDIX_LABEL_PREFIX, CITE_RE, DROP_RE, appendixCitations, citeKeys, citedNames, findFigures,
   labelRefs, malformedAppendixRefs, maskComments, parseBibEntries, parseBibText, placeholderFigures, pyStrip, refName,
   resolveCitations }] = await Promise.all([import(`./bank-compile.js${V}`), import(`./bank-tex.js${V}`)]);
 
@@ -395,7 +395,7 @@ export function previewMain(draft, cat, globalBib = {}, appendix = [], { width =
   const r = resolveCitations(st, so, bib);
   const title = effectiveTitle(d).replace(/[\\{}~^]/g, '');
   const methods = d.methods.map(m => (cat.byType.methods.get(m) || { name: m }).name);
-  const out = ['\\begin{document}'];
+  const out = ['\\begin{document}', pdfInfo(title)];
   if (width > 0) out.push(`\\ifdim${width.toFixed(2)}pt<\\textwidth\\textwidth=${width.toFixed(2)}pt\\sloppy\\fi\\hsize=\\textwidth\\linewidth=\\textwidth\\columnwidth=\\textwidth`);
   out.push(`\\bankproblem{1}{${texEscape(title)}}{${texEscape(originLabel(cat, d.origin, oneLine(d.originDate), oneLine(d.originNumber)))}}{new}`);
   if (methods.length) out.push(`\\bankmethods{${texEscape(methods.join(', '))}}`);

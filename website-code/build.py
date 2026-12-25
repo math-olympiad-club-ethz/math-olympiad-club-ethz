@@ -37,6 +37,7 @@ import re
 import shutil
 import subprocess
 import sys
+from urllib.parse import urlsplit
 
 from jinja2 import Environment, FileSystemLoader
 
@@ -216,8 +217,9 @@ def engine_download_mb():
 CLUB_EMAIL = "olympiadclub@math.ethz.ch"
 # The WhatsApp group chat: the home page and the Events page
 CLUB_CHAT = "https://chat.whatsapp.com/Lb3YqmnlctwBltOA1r1PLO"
-# Where GitHub Pages serves the site: the social preview's image needs a whole address
-SITE_URL = "https://{}.github.io/{}/".format(*paths.GITHUB_REPO.split("/"))
+# Where the site is served (a custom domain, set on GitHub's side): the picture of a link's preview needs a whole
+# address, and the page for a wrong address links from its root
+SITE_URL = "https://ethmathclub.ch/"
 
 PDFJS_PACKAGE = os.path.join(paths.WEBSITE, "node_modules", "pdfjs-dist")
 
@@ -405,7 +407,7 @@ def render_pages(index, catalogue, build, items, pdfjs, forms, previews, riddles
         with open(os.path.join(months_dir, f"{month['number']:02d}.html"), "w", encoding="utf-8") as f:
             f.write(env.get_template("riddle-list.html").render(riddles=month["riddles"]))
     # GitHub Pages serves this for a wrong address, at any depth: so its links are absolute (and the CSP has base-uri 'none')
-    root = "/" + paths.GITHUB_REPO.split("/")[1] + "/"
+    root = urlsplit(SITE_URL).path
     write("404.html", url_for=lambda endpoint, **kw: root + url_for(endpoint, **kw), page="404", page_title="Page not found")
 
 

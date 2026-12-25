@@ -111,8 +111,9 @@ test('preview document: club macros, heading line, figures as boxes (same line c
   const { tex, lines } = P.previewMain(d, cat, { g: { type: 'book', title: 'Global', year: '2000' } });
   const all = tex.split('\n');
   assert.equal(all[0], '\\begin{document}');
-  assert.equal(all[1], '\\bankproblem{1}{Cubes \\& squares}{Putnam 1989, A3}{new}');
-  assert.equal(all[2], '\\bankmethods{Induction}');
+  assert.equal(all[1], '\\hypersetup{pdftitle={Cubes \\& squares},pdfauthor={Math Olympiad Club at ETHZ}}', 'the PDF is named after the problem');
+  assert.equal(all[2], '\\bankproblem{1}{Cubes \\& squares}{Putnam 1989, A3}{new}');
+  assert.equal(all[3], '\\bankmethods{Induction}');
   assert.ok(!tex.includes('tikzpicture'));
   assert.ok(tex.includes(T.FIGURE_PLACEHOLDER));
   assert.equal(all[lines.statement[0] - 1], 'Look [1]:');
@@ -122,7 +123,10 @@ test('preview document: club macros, heading line, figures as boxes (same line c
   assert.ok(tex.includes('\\refitem{2} \\emph{Global}, 2000.'));
   assert.ok(tex.endsWith('\\end{solution}\n\\end{document}\n'));
   assert.ok(P.previewMain(draft(), cat).tex.includes('\\end{problem}\n\\banknosolution\n\\end{document}'));
-  assert.ok(P.previewMain(draft({ title: 'a{b}\\c' }), cat).tex.includes('\\bankproblem{1}{abc}{}{new}'));
+  assert.ok(P.previewMain(draft({ title: 'a{b}\\c' }), cat).tex.includes('\\hypersetup{pdftitle={abc},pdfauthor={Math Olympiad Club at ETHZ}}\n\\bankproblem{1}{abc}{}{new}'));
+  assert.ok(P.previewMain(draft({ title: ' ' }), cat).tex.includes('{pdftitle={Untitled problem},'), 'no title yet: the heading\'s words');
+  const typed = P.previewMain(draft({ title: 'x}, pdfauthor={y}  100% of $a_1 #2 ~ \\input{z}^' }), cat).tex.split('\n');
+  assert.equal(typed[1], '\\hypersetup{pdftitle={x, pdfauthor=y 100\\% of \\$a\\_1 \\#2  inputz},pdfauthor={Math Olympiad Club at ETHZ}}', 'whatever is typed stays inside the title');
 });
 
 test('a TeX error in the log is located in the form', () => {

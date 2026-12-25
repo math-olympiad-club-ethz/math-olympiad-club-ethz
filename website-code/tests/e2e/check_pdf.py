@@ -1,5 +1,6 @@
-"""check_pdf.py FILE N [K [LINK ...]] : exit 1 unless the PDF has the headings 'Problem 1.' … 'Problem N.', prints no
-problem ID ('(#NNNN)': the website never shows it) and no '??'.
+"""check_pdf.py [--title=TITLE] FILE N [K [LINK ...]] : exit 1 unless the PDF has the headings 'Problem 1.' …
+'Problem N.', prints no problem ID ('(#NNNN)': the website never shows it) and no '??', and carries the club's name as
+its Author and a Title without a problem ID (a browser's tab shows the title); with --title=TITLE, that title exactly.
 K (default 0): the shared results the PDF must end with, 'A.1.' … 'A.K.' after 'Appendix', without their file names.
 LINK ...: addresses the PDF must link to (the sources of its problems), each as often as it is given and drawn in the
 grey of the line under its heading (\\bankproblem, problem-bank/preamble.tex), not in the colour of the text's links.
@@ -11,10 +12,15 @@ import urllib.parse
 
 import pypdf
 
-path, n = sys.argv[1], int(sys.argv[2])
-k = int(sys.argv[3]) if len(sys.argv) > 3 else 0
-links = sys.argv[4:]
+AUTHOR = "Math Olympiad Club at ETHZ"
+args = sys.argv[1:]
+title = args.pop(0)[len("--title="):] if args[0].startswith("--title=") else None
+path, n = args[0], int(args[1])
+k = int(args[2]) if len(args) > 2 else 0
+links = args[3:]
 reader = pypdf.PdfReader(path)
+info = reader.metadata
+named = ((info.title or "") if info else "", (info.author or "") if info else "")
 text = "\n".join((p.extract_text() or "") for p in reader.pages)
 found = sorted({int(k) for k in re.findall(r"Problem\s+(\d+)\s*\.", text)})
 missing = [k for k in range(1, n + 1) if k not in found]
@@ -22,7 +28,11 @@ ids = re.findall(r"\(\s*#\s*\d{4}\s*\)", text)
 appendix = text[text.rfind("Appendix"):] if k else ""
 results = sorted({int(x) for x in re.findall(r"\bA\.(\d+)\.\s", appendix)})
 print(f"{path}: {len(reader.pages)} pages, headings {found[:n]}{'…' if len(found) > n else ''}, IDs printed: {len(ids)}"
-      + (f", appendix results {results}" if k else ""))
+      + (f", appendix results {results}" if k else "") + f", title {named[0]!r}, author {named[1]!r}")
+if named[1] != AUTHOR or not named[0] or re.search(r"\d{4}", named[0]) or (title is not None and named[0] != title):
+    want = f"the title {title!r}" if title is not None else "a title without a problem ID"
+    print(f"FAIL: expected {want} and the author {AUTHOR!r}")
+    sys.exit(1)
 if missing:
     print(f"FAIL: expected headings 1..{n}, missing {missing}")
     sys.exit(1)

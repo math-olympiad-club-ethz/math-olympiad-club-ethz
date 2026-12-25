@@ -254,6 +254,11 @@ export async function loadBodies() {
 export const texEscape = s => String(s).replace(/\\?[&%$#_]/g, m => (m.length === 2 ? m : '\\' + m));
 const pad4 = i => String(i).padStart(4, '0');
 
+/* The line that gives the PDF its Title (a browser's tab shows it) and its Author.  It must stand before the first
+   page: hyperref writes them with it.  `title`: plain text; \ { } ~ ^ are dropped, the other TeX specials escaped.
+   Mirrors bank/stitch.py::pdf_info. */
+export const pdfInfo = title => `\\hypersetup{pdftitle={${texEscape(String(title).replace(/[\\{}~^]/g, ''))}},pdfauthor={${CLUB_NAME}}}`;
+
 /* A link as \href takes it inside a heading's argument: characters TeX would read (spaces, ~ ^ { } \ $, quotes,
    parentheses, non-ASCII) become %XX, then \% \# \& \_.  Mirrors bank/sources.py::tex_url. */
 const URL_KEEP = /^[A-Za-z0-9\-._:/?#[\]@!*+,;=%&]$/;
@@ -291,9 +296,10 @@ export function appendixOrder(sel, appendix) {
    PDF whose solutions cite some ends with them. */
 export function makeMain(bodies, ids, variant, { showMethods = false, appendix = null } = {}) {
   const sel = ids.map(i => bodies[pad4(i)]).filter(Boolean);
-  const out = ['\\begin{document}', '\\thispagestyle{empty}', '\\vspace*{\\stretch{1}}', '\\begin{center}',
+  const name = variant === 'problems' ? 'Problems' : 'Problems and solutions';
+  const out = ['\\begin{document}', pdfInfo(name), '\\thispagestyle{empty}', '\\vspace*{\\stretch{1}}', '\\begin{center}',
     `{\\Huge\\bfseries ${CLUB_NAME}}\\\\[2ex]`,
-    `{\\LARGE ${variant === 'problems' ? 'Problems' : 'Problems and solutions'}}\\\\[4ex]`,
+    `{\\LARGE ${name}}\\\\[4ex]`,
     `{\\large ${sel.length} problem${sel.length === 1 ? '' : 's'}}\\\\[1ex]`,
     '\\end{center}', '\\vspace*{\\stretch{2}}', '\\newpage'];
   sel.forEach((b, k) => {

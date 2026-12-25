@@ -18,7 +18,7 @@ from bank import problems as P  # noqa: E402
 from bank import number  # noqa: E402
 from bank import sources as S  # noqa: E402
 from bank.data import MASKED_SOLUTION, PROPOSED_NOTE, build_index, build_tag_catalogue, mask_solutions, visible_problems  # noqa: E402
-from bank.stitch import bank_sources, build_bodies, figure_context, find_figures, make_main, namespace_labels, origin_line, parse_ids, resolve_citations, parse_bib, split_body  # noqa: E402
+from bank.stitch import bank_sources, build_bodies, figure_context, find_figures, make_main, namespace_labels, origin_line, parse_ids, pdf_info, resolve_citations, parse_bib, split_body  # noqa: E402
 from bank.validate import proof_sources  # noqa: E402
 from bank.tags import load_tags  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "tests", "python"))
@@ -170,6 +170,16 @@ class Stitch(unittest.TestCase):
         self.assertIn(r"\bankmethods{Induction}", so)
         self.assertNotIn(r"\bankmethods", make_main(bodies, [1], "solutions"))
         self.assertNotIn(r"\today", so)
+
+    def test_a_pdf_is_given_its_title_and_the_club_as_author(self):
+        bodies = {"0042": {"id": "0042", "title": "T", "origin": "", "status": "", "methods": [], "statement": "S", "solution": "Sol", "figures": {}}}
+        for variant, name in (("problems", "Problems"), ("solutions", "Problems and solutions")):
+            lines = make_main(bodies, [42], variant).split("\n")
+            # before the first page (hyperref writes them with it), named as on the cover, without the problems' numbers
+            self.assertEqual(lines[:2], [r"\begin{document}", r"\hypersetup{pdftitle={%s},pdfauthor={Math Olympiad Club at ETHZ}}" % name])
+            self.assertIn(r"{\LARGE %s}\\[4ex]" % name, lines)
+        self.assertEqual(pdf_info("x}, pdfauthor={y} 100% of $a_1 #2 & ~ \\input{z}^"),
+                         r"\hypersetup{pdftitle={x, pdfauthor=y 100\% of \$a\_1 \#2 \&  inputz},pdfauthor={Math Olympiad Club at ETHZ}}")
 
     def test_parse_ids_keeps_the_written_order(self):
         self.assertEqual(parse_ids("5,3,1-2"), [5, 3, 1, 2])

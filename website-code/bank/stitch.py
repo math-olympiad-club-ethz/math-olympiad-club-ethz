@@ -14,8 +14,9 @@ Per body: labels namespaced as pNNNN:key (problems share label names), TikZ pict
 local pdflatex, citations resolved from references.bib and the problem's own bibentries block (bank/bib.py).
 
 make_main writes the stitched main.tex that the browser compiles against club.fmt; build_previews typesets every
-statement in advance.  make_main, make_preview, origin_line and tex_escape must write the same bytes as their twins in
-site/static/js/bank-compile.js: tests/unit/makemain-parity.test.mjs compares them through this command line.
+statement in advance.  make_main, make_preview, origin_line, pdf_info and tex_escape must write the same bytes as
+their twins in site/static/js/bank-compile.js: tests/unit/makemain-parity.test.mjs compares them through this command
+line.
 """
 import argparse
 import hashlib
@@ -395,6 +396,13 @@ def tex_escape(s):
     return re.sub(r"(?<!\\)([&%$#_])", r"\\\1", s)
 
 
+def pdf_info(title):
+    """The line that gives the PDF its Title (a browser's tab shows it) and its Author.  It must stand before the first
+    page: hyperref writes them with it.  title: plain text; \\ { } ~ ^ are dropped, the other TeX specials escaped.
+    Mirrored in bank-compile.js::pdfInfo."""
+    return r"\hypersetup{pdftitle={%s},pdfauthor={%s}}" % (tex_escape(re.sub(r"[\\{}~^]", "", title)), CLUB_NAME)
+
+
 def origin_line(b):
     """The line under a problem's heading, as TeX: its origin, linked when it can be read online (bank/sources.py), then
     its note, if any (bank/data.py::PROPOSED_NOTE); "" with neither.  Mirrored in bank-compile.js::originLine."""
@@ -413,10 +421,11 @@ def make_main(bodies, ids, variant="problems", show_methods=False, appendix=None
     "appendix"; a solutions PDF ends with the shared results its solutions cite (bank/appendix.py::appendix_order)."""
     assert variant in ("problems", "solutions")
     sel = [bodies[f"{i:04d}"] for i in ids if f"{i:04d}" in bodies]
-    out = [r"\begin{document}"]
+    name = "Problems" if variant == "problems" else "Problems and solutions"
+    out = [r"\begin{document}", pdf_info(name)]
     out += [r"\thispagestyle{empty}", r"\vspace*{\stretch{1}}", r"\begin{center}",
             r"{\Huge\bfseries %s}\\[2ex]" % CLUB_NAME,
-            r"{\LARGE %s}\\[4ex]" % ("Problems" if variant == "problems" else "Problems and solutions"),
+            r"{\LARGE %s}\\[4ex]" % name,
             r"{\large %d problem%s}\\[1ex]" % (len(sel), "" if len(sel) == 1 else "s")]
     out += [r"\end{center}", r"\vspace*{\stretch{2}}", r"\newpage"]
     for k, b in enumerate(sel, 1):

@@ -1,7 +1,8 @@
 /* tips.js: the one bubble of the Problems page, moved to whatever element has data-tip="its text".  A mouse shows it
-   while over the element or the bubble; a click or a tap keeps it until the next one, or Escape.  A tap is read from
-   the pointer events: iOS sends no click for a tap on something without a handler of its own.  A tag that filters
-   when pressed gives no bubble. */
+   while over the element, and goes through it (site.css): it covers the title below, which must take the click.  A
+   click or a tap keeps it until the next one, or Escape: only then does it take the pointer (to select its text).  A
+   tap is read from the pointer events: iOS sends no click for a tap on something without a handler of its own.  A tag
+   that filters when pressed gives no bubble. */
 (function () {
   'use strict';
   var SEL = '[data-tip]:not([data-tip=""])';
@@ -24,6 +25,7 @@
     if (owner && owner !== el) owner.removeAttribute('aria-describedby');
     owner = el; kept = !!keep;
     box.textContent = el.getAttribute('data-tip');
+    box.classList.toggle('is-kept', kept);
     box.hidden = false;
     el.setAttribute('aria-describedby', 'tip');
     place();
@@ -37,7 +39,6 @@
 
   document.addEventListener('pointerover', function (e) {
     if (e.pointerType !== 'mouse' || kept || !e.target.closest) return;
-    if (box && box.contains(e.target)) { clearTimeout(timer); return; }   // the pointer can move onto the bubble
     var el = e.target.closest(SEL);
     if (el) { if (el === owner) clearTimeout(timer); else show(el); }
     else if (owner) { clearTimeout(timer); timer = setTimeout(hide, 150); }
