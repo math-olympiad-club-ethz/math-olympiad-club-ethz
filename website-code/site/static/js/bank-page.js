@@ -25,7 +25,7 @@ export function pdfLinks(url, filename) {
 }
 
 /* After an engine or compile failure: start again from a fresh download of the engine (not for a cancel, nor when
-   the page itself is out of date, nor when the texts did not download). */
+   the page itself is out of date, nor with noReset: no network, or the texts did not download). */
 export function resetButton(err, onclick) {
   if (err && (err.name === 'AbortError' || err.name === 'StaleError' || err.noReset)) return null;
   return el('button', { type: 'button', class: 'btn btn-link btn-sm bank-reset-engine', onclick }, 'Reset the LaTeX engine');

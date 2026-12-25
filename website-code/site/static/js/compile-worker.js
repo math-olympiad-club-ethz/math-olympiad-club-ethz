@@ -10,7 +10,8 @@
      ← {type:'started', id}                  pdfTeX starts: the page starts its timeout here
      ← {type:'marker', id, pid}              a line "BANK:<pid>" on the terminal (bank-compile.js::withMarkers)
      ← {type:'result', id, version, exit, pdf?, log, pages, errors}
-     ← {type:'error', id?, message}          message: a short sentence for the page (details go to the console) */
+     ← {type:'error', id?, message, network} message: a short sentence for the page (details go to the console);
+                                             network: true when the network did not answer */
 'use strict';
 
 const MEM_HEADER = 2 ** 26;                            // 64 MB of heap, copied after init and put back after each run (as busytex_pipeline.js does)
@@ -32,18 +33,29 @@ function post(msg, transfer) { self.postMessage(msg, transfer || []); }
 /* An error whose message is meant for the visitor; anything else is logged and replaced by a short sentence. */
 function userError(message, cause) { const e = new Error(message); e.forUser = true; if (cause) e.cause = cause; return e; }
 const RELOAD = 'Reload the page to try again.';
+const networkError = cause => Object.assign(userError(`Could not download the LaTeX engine (network error). ${RELOAD}`, cause), { network: true });
 
 const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
 async function streamToBytes(stream) { return new Uint8Array(await new Response(stream).arrayBuffer()); }
 
+/* The network first, so that a new deploy is noticed; when it does not answer, the manifest of the last start, if the
+   whole engine is stored. */
 async function getManifest(base) {
   let r;
   try { r = await fetch(new URL(base + 'manifest.json', self.location.href).href, { cache: 'no-cache' }); }
-  catch (e) { throw userError(`Could not download the LaTeX engine (network error). ${RELOAD}`, e); }
+  catch (e) { r = await storedManifest(base); if (!r) throw networkError(e); }
   if (!r.ok) throw userError(`Could not download the LaTeX engine (HTTP ${r.status} for manifest.json). ${RELOAD}`);
   const m = await r.json();
   if (!m || !m.version || !m.files) throw new Error('manifest.json has no version or files');
   return m;
+}
+
+async function storedManifest(base) {
+  try {
+    const cache = await caches.open('bank-engine');
+    const [manifest, ...files] = await Promise.all(['manifest.json', ...FILES].map(n => cache.match(new URL(base + n, self.location.href).href)));
+    return files.every(Boolean) ? manifest : null;
+  } catch (e) { return null; }           // no Cache API
 }
 
 /* The Cache API is optional: private windows (Firefox before 122) and blocked site data make it reject. */
@@ -68,7 +80,7 @@ async function download(ctx, name, again) {
   // A second try asks past every cache: a CDN edge that lags behind the deploy may still answer the plain URL.
   // The first keeps out of the HTTP cache (the file goes into the Cache API), unless there is no Cache API.
   try { resp = await fetch(again ? url + '?v=' + encodeURIComponent(ctx.manifest.version) : url, { cache: again || ctx.cache ? 'no-store' : 'no-cache' }); }
-  catch (e) { throw userError(`Could not download the LaTeX engine (network error). ${RELOAD}`, e); }
+  catch (e) { throw networkError(e); }
   if (!resp.ok) throw userError(`Could not download the LaTeX engine (HTTP ${resp.status} for ${name}). ${RELOAD}`);
   // not awaited: the file is decompressed (and the wasm compiled) while it arrives, and progress is shown
   if (ctx.cache) ctx.puts[name] = ctx.cache.put(url, resp.clone()).catch(e => console.warn('cache.put failed', name, e));
@@ -118,8 +130,7 @@ async function loadFile(ctx, name) {
     if (out) console.warn('engine file does not match manifest.json', name, cached ? '(cache)' : '(network)');
     await forget(ctx, name);
   }
-  throw failure ? userError(`Could not download the LaTeX engine (network error). ${RELOAD}`, failure)
-    : userError(`The LaTeX engine download was damaged. ${RELOAD}`);
+  throw failure ? networkError(failure) : userError(`The LaTeX engine download was damaged. ${RELOAD}`);
 }
 
 async function init(base) {
@@ -135,6 +146,7 @@ async function init(base) {
     if (now - ctx.lastPost >= 100 || ctx.loaded >= ctx.total) { ctx.lastPost = now; post({ type: 'progress', stage: 'download', loaded: ctx.loaded, total: Math.max(ctx.total, ctx.loaded) }); }
   };
   ctx.addTotal = n => { ctx.total += size(n); };
+  if (cache) cache.put(ctx.url('manifest.json'), new Response(JSON.stringify(manifest))).catch(() => { /* storage full */ });     // for storedManifest
 
   // 1. what the cache holds, all at once; then the rest from the network, one file at a time, the smallest first: a
   //    file is stored only once complete, so a visitor who leaves during the download keeps what has arrived.
@@ -280,6 +292,6 @@ self.onmessage = async ({ data }) => {
     console.error('LaTeX engine:', e);             // the details (and the stack) stay in the console
     const message = e && e.forUser ? e.message
       : data.type === 'init' || !state ? `The LaTeX engine could not start. ${RELOAD}` : 'The LaTeX engine failed. Try again.';
-    post({ type: 'error', id: data.id, message });
+    post({ type: 'error', id: data.id, message, network: !!(e && e.network) });
   }
 };

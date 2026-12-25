@@ -22,6 +22,7 @@
 
 <section class="sec ruled riddle-month" id="{{ month.name|lower }}" data-month="{{ month.number }}">
     <h2 class="sec-title">{{ month.name }}</h2>
+    <p role="alert" data-load-error hidden>The riddles could not load. Reload the page.</p>
     <ul class="riddles" data-src="{{ url_for('static', filename='riddles/months/%02d.html'|format(month.number)) }}"></ul>
 </section>
 {% endfor %}

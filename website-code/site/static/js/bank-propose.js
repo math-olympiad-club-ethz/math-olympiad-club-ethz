@@ -178,27 +178,40 @@ const dollarAt = text => {
   return m ? m.index + m[0].length - 1 : -1;
 };
 
-/* $ … $ and $$ … $$ rewritten the bank's way, \( … \) and \[ … \].  \$, comments and verbatim text stay; dollars that
-   do not pair up ($$ closed by $, one left over) leave the text as it is, for the check above to point at.  Lines
-   stay where they were. */
+/* $ … $ and $$ … $$ rewritten the bank's way, \( … \) and \[ … \], also one inside the \text{…} of another.  \$, comments
+   and verbatim text stay; dollars that do not pair up ($$ closed by $, one left over) leave the text as it is, for the
+   check above to point at.  Lines stay where they were. */
 export function bankDelimiters(text) {
   const src = String(text || ''), masked = maskVerbatim(src);
-  const at = [];
+  const at = dollarPairs(masked, true) || dollarPairs(masked, false);        // a brace left open: paired as they come
+  if (!at) return src;
+  let out = '', done = 0;
+  for (const [i, n, closes] of at) {
+    out += src.slice(done, i) + (n === 2 ? (closes ? '\\]' : '\\[') : (closes ? '\\)' : '\\('));
+    done = i + n;
+  }
+  return out + src.slice(done);
+}
+/* [[offset, 1 ($) or 2 ($$), whether it closes a formula]] of the dollars of `masked`, or null when they do not pair up.
+   `nested`: a dollar deeper in braces than the formula it is in opens one of its own. */
+function dollarPairs(masked, nested) {
+  const at = [], open = [];                             // open: [1 or 2, depth in braces] of the formulas not closed yet
+  let depth = 0;
   for (let i = 0; i < masked.length; i++) {
-    if (masked[i] !== '$') continue;
-    let k = 0;
-    while (i - 1 - k >= 0 && masked[i - 1 - k] === '\\') k++;
-    if (k % 2) continue;                                // \$: a dollar sign
-    if (masked[i + 1] === '$') { at.push([i, 2]); i++; } else at.push([i, 1]);
+    const c = masked[i];
+    if (c === '\\') i++;                                // \$ \{ \} \\: neither a dollar nor a brace
+    else if (c === '{') depth++;
+    else if (c === '}') depth--;
+    else if (c === '$') {
+      const n = masked[i + 1] === '$' ? 2 : 1, last = open[open.length - 1];
+      const closes = !!last && !(nested && depth > last[1]);
+      if (closes && last[0] !== n) return null;
+      if (closes) open.pop(); else open.push([n, depth]);
+      at.push([i, n, closes]);
+      i += n - 1;
+    }
   }
-  if (!at.length || at.length % 2) return src;
-  for (let j = 0; j < at.length; j += 2) if (at[j][1] !== at[j + 1][1]) return src;
-  let out = src;
-  for (let j = at.length - 1; j >= 0; j--) {
-    const [i, n] = at[j], open = j % 2 === 0;
-    out = out.slice(0, i) + (n === 2 ? (open ? '\\[' : '\\]') : (open ? '\\(' : '\\)')) + out.slice(i + n);
-  }
-  return out;
+  return open.length ? null : at;
 }
 const lineOf = (text, i) => text.slice(0, i).split('\n').length;
 
@@ -297,7 +310,7 @@ export function validateDraft(draft, cat, bibKeys = null, appendix = null) {
     m = /\\tikz(?![A-Za-z@])/.exec(text);
     if (m) err(field, `${where(m.index)}: inline \\tikz is not supported; draw inside \\begin{tikzpicture} … \\end{tikzpicture}.`);
     const dollar = dollarAt(text);
-    if (dollar >= 0) err(field, `${where(dollar)}: write mathematics as \\( … \\) and \\[ … \\], not $ … $ or $$ … $$.`);
+    if (dollar >= 0) err(field, `${where(dollar)}: write mathematics as \\( … \\) and \\[ … \\], not $ … $ or $$ … $$; a dollar sign is written \\$.`);
     for (const message of texErrors(text, where)) err(field, message);
     for (const message of appendixErrors(text, where, field === 'solution', results, labels)) err(field, message);
   }
@@ -381,7 +394,7 @@ const keepLines = t => t.replace(DROP_RE, m => (m.endsWith('\n') ? '%\n' : '%'))
    figures as placeholders, citations resolved as CI does.  Returns {tex, lines, figures}: figures = how many drawings
    became boxes; lines.statement / lines.solution = [first, last, lead, end] (1-based lines of main.tex holding that
    box; lead = blank lines dropped at its top; end = the page's own \end{problem} / \end{solution} line); lines.refs =
-   [[first, last], …] (the reference lists).
+   [[first, last], …] (the reference lists); lines.heading = the line of the title and the origin.
    `appendix`: the shared results [{name, title, cites}]; those the solution cites get a heading at the end (their
    text is not on this page), so \appendixref prints its number as in the bank's PDFs.
    `width` (pt): a narrower text block for a screen narrower than the sheet (\sloppy then); the page stays A4. */
@@ -397,9 +410,9 @@ export function previewMain(draft, cat, globalBib = {}, appendix = [], { width =
   const methods = d.methods.map(m => (cat.byType.methods.get(m) || { name: m }).name);
   const out = ['\\begin{document}', pdfInfo(title)];
   if (width > 0) out.push(`\\ifdim${width.toFixed(2)}pt<\\textwidth\\textwidth=${width.toFixed(2)}pt\\sloppy\\fi\\hsize=\\textwidth\\linewidth=\\textwidth\\columnwidth=\\textwidth`);
-  out.push(`\\bankproblem{1}{${texEscape(title)}}{${texEscape(originLabel(cat, d.origin, oneLine(d.originDate), oneLine(d.originNumber)))}}{new}`);
+  const heading = out.push(`\\bankproblem{1}{${texEscape(title)}}{${texEscape(originLabel(cat, d.origin, oneLine(d.originDate), oneLine(d.originNumber)))}}{new}`);
   if (methods.length) out.push(`\\bankmethods{${texEscape(methods.join(', '))}}`);
-  const lines = { statement: null, solution: null, refs: [] };
+  const lines = { heading, statement: null, solution: null, refs: [] };
   const push = (key, text, own, lead) => {
     const first = out.join('\n').split('\n').length + 1;
     const last = first + text.split('\n').length - 1;
@@ -430,15 +443,24 @@ export function previewMain(draft, cat, globalBib = {}, appendix = [], { width =
 const opensBraces = text => [...String(text || '').replace(/\\[\\{}%]|%[^\n]*/g, '')]
   .reduce((depth, c) => depth + (c === '{' ? 1 : c === '}' ? -1 : 0), 0) > 0;
 
+/* The field behind a TeX error of the heading: the one with a character LaTeX cannot print ('from': the line "Where is it
+   from?").  The checks have their own message for it. */
+const headingBox = d => (unprintable(effectiveTitle(d)).some(c => !TITLE_FORBIDDEN.includes(c)) ? 'title' : unprintable(oneLine(d.originNumber)).length ? 'from' : null);
+
+/* TeX's log has each byte of a character outside ASCII as ^^xx: the characters again (without one TeX cut in two). */
+const readable = s => s.replace(/(?:\^\^[89a-f][0-9a-f])+/g, run =>
+  new TextDecoder().decode(Uint8Array.from(run.slice(2).split('^^'), x => parseInt(x, 16))).replace(/\uFFFD/g, ''));
+
 /* The first TeX error of a preview log, located in the form:
-   {message, box: 'statement'|'solution'|'bibtex'|null, line (in that box, or null), source, unclosed}.
+   {message, box: 'title'|'from'|'statement'|'solution'|'bibtex'|null, line (in that box, or null), source, unclosed}.
    unclosed: a $, \[, { or environment opened in that box is never closed (TeX reports it on the page's own
-   \end{problem} / \end{solution} line, or at the end of the file with no line; `draft` then tells which box). */
+   \end{problem} / \end{solution} line, a drawing at its \begin, or at the end of the file with no line; `draft` then
+   tells which box). */
 export function explainLog(log, lines, draft = null) {
   const all = String(log || '').split('\n');
   const i = all.findIndex(l => l.startsWith('!'));
   if (i < 0) return null;
-  let message = all[i].replace(/^!\s*/, '').trim();
+  let message = readable(all[i].replace(/^!\s*/, '').trim());
   let box = null, line = null, source = '', unclosed = false, located = false;
   const boxLine = (key, n) => { const r = lines && lines[key]; return r && n >= r[0] && n <= r[1] ? n - r[0] + 1 + (r[2] || 0) : null; };
   for (let k = i + 1; k < Math.min(all.length, i + 40); k++) {
@@ -446,7 +468,7 @@ export function explainLog(log, lines, draft = null) {
     if (!m) continue;
     located = true;
     const n = Number(m[1]);
-    source = m[2];
+    source = readable(m[2]);
     for (const key of ['statement', 'solution']) {
       const r = lines && lines[key];
       if (!r) continue;
@@ -454,14 +476,20 @@ export function explainLog(log, lines, draft = null) {
       else if (n === (r[3] || r[1] + 1)) { box = key; unclosed = true; source = ''; }
     }
     if (!box && lines && (lines.refs || []).some(([a, b]) => n >= a && n <= b)) box = 'bibtex';
+    if (!box && lines && draft && n === lines.heading) box = headingBox(draft);
     break;
   }
-  if (unclosed) {                       // "\begin{itemize} on input line 7 ended by \end{problem}": that line is in the box
-    const m = / on input line (\d+)/.exec(message);
-    if (m && boxLine(box, Number(m[1])) !== null) { line = boxLine(box, Number(m[1])); message = message.replace(m[0], ''); }
-  }
+  // "\begin{itemize} on input line 7 ended by …": that line's number in the box, or none when it is the page's own
+  const named = / on input line (\d+)/.exec(message), at = named && boxLine(box, Number(named[1]));
+  if (named) message = message.replace(named[0], at === null || unclosed ? '' : ` on line ${at}`);
+  if (unclosed && at !== null) line = at;
+  // a drawing is a box in the preview (placeholderFigures): LaTeX meets only one that has no \end
+  const drawing = /^LaTeX Error: Environment (tikzpicture|tikzcd) undefined/.exec(message);
+  if (drawing && source.includes(`\\begin{${drawing[1]}}`)) { unclosed = true; source = ''; message = `\\begin{${drawing[1]}} with no \\end{${drawing[1]}}`; }
+  const lacks = /^LaTeX Error: Unicode character (.*) \((U\+[0-9A-F]+)\)/.exec(message);
+  if (lacks) message = `LaTeX has no character ${lacks[1]} (${lacks[2]}).`;
   if (!located && draft && /^File ended while scanning/.test(message)) {
-    box = ['statement', 'solution'].find(key => opensBraces(draft[key])) || null;
+    box = /use of \\bankproblem/.test(message) ? headingBox(draft) : ['statement', 'solution'].find(key => opensBraces(draft[key])) || null;
     unclosed = !!box;
   }
   return { message, box, line, source, unclosed };

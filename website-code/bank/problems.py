@@ -234,7 +234,7 @@ UNSAFE_TEX = [
 # then a $) outside comments, verbatim text and BibTeX is an error.  Same rule in bank-propose.js.
 DOLLAR_RE = re.compile(r"(?<!\\)(?:\\\\)*\$")
 _VERBATIM_RE = re.compile(r"\\begin\{(lstlisting|verbatim|minted|comment|bibentries)\}.*?\\end\{\1\}|\\verb\*?([^A-Za-z\s*]).*?\2", re.S)
-DOLLAR_MESSAGE = "write mathematics as \\( ... \\) and \\[ ... \\], not $ ... $ or $$ ... $$"
+DOLLAR_MESSAGE = "write mathematics as \\( ... \\) and \\[ ... \\], not $ ... $ or $$ ... $$; a dollar sign is written \\$"
 
 
 def dollar_at(masked):

@@ -13,6 +13,7 @@ import { pageData } from '../lib/page-data.mjs';
 const ROOT = new URL('../../', import.meta.url).pathname;
 const PROPOSE = ROOT + 'site/propose.html';           // the built page: the tags it checks a draft against, in its propose-data
 const BIB = ROOT + '../problem-bank/references.bib';
+const PRICE = 'It costs $5.';
 
 const PY = String.raw`
 import json, os, sys, tempfile
@@ -156,6 +157,7 @@ test('files made by the page pass the Python validator with the same fields; inv
     { ...base, statement: 'Show (\\ref{eq}).\\begin{equation}\\label{eq} x \\end{equation}', solution: 'By \\eqref{eq} and \\cref{l}. \\label{l}' },
     { ...base, newArea: ['Graph colourings: proper ones'], newMethods: ['Zig-zag pairing', 'A % sign'] },   // a comment line for the reviewer
     { ...base, statement: 'It costs 5\\$, the sign \\( \\$ \\). % $x$ in a comment' },   // \$ is a dollar sign
+    { ...base, statement: P.bankDelimiters('$f(x)=0 \\text{ for all $x$}$ and $$y \\text{ if $x$}$$') },   // a formula inside another one
   ];
   const bad = [
     { ...base, title: 'A & B' }, { ...base, title: 'one two three four five six seven' }, { ...base, originDate: '1989-13' },
@@ -178,6 +180,7 @@ test('files made by the page pass the Python validator with the same fields; inv
     { ...base, originDate: '0000' }, { ...base, area: ['primes', 'primes'] },
     // mathematics in \( \) and \[ \] only
     { ...base, statement: 'Let $x$ be real.' }, { ...base, solution: '$$x = 1$$' }, { ...base, statement: 'A line\\\\$x$' },
+    { ...base, statement: PRICE },
   ];
   const all = [...good, ...bad];
   const py = python({ files: all.map(d => [P.fileName(d), P.problemFile(d)]) }).files;
@@ -198,6 +201,7 @@ test('files made by the page pass the Python validator with the same fields; inv
     const r = py[good.length + i];
     assert.notDeepEqual(P.validateDraft(d, cat, bibKeys), [], `JS rejects bad draft ${i}`);
     assert.notDeepEqual(r.errors, [], `Python rejects bad draft ${i}: ${P.problemFile(d)}`);
+    if (d.statement === PRICE) for (const said of [P.validateDraft(d, cat, bibKeys)[0].message, r.errors[0]]) assert.match(said, /; a dollar sign is written \\\$/, 'both say how');
   });
 });
 

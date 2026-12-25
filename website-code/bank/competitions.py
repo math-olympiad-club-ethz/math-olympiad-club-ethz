@@ -217,7 +217,7 @@ def document(comp, page, bodies, with_solutions, results=None):
     instructions, the problems (`bodies`: bank/stitch.py::build_bodies), each followed by its solution when
     with_solutions, then the shared results those cite (`results`), as a PDF of the bank ends."""
     out = ["\\def\\papertitle{%s}\\def\\paperdate{%s}" % (tex_escape(comp["title"]), comp["day"]) + ("\\def" + SWITCH + "{}" if with_solutions else ""),
-           page, "\\begin{document}", "", "\\begin{instructions}", comp["instructions"], "\\end{instructions}"]
+           page, "\\begin{document}", "", "\\begin{instructions}", stitch.drop_comment_lines(comp["instructions"]), "\\end{instructions}"]
     sel = [bodies[f"{p['id']:04d}"] for p in comp["problems"]]
     for b in sel:
         out += ["", "\\begin{problem}", b["statement"], "\\end{problem}"]

@@ -284,6 +284,7 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
   position: relative; display: flex; width: fit-content; margin-top: calc(var(--u) * 2); align-items: center; column-gap: 10px; min-height: var(--logo); padding: 0 16px 0 12px;
   font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--ink); text-decoration-color: transparent; white-space: nowrap;
 }
+@media (max-width: 21rem) { .chat { column-gap: 9px; padding: 0 13px 0 10px; font-size: var(--fs-xs); } }     /* no wider than its column, even at 320 px */
 @media (hover: hover) { .chat:hover { color: var(--ink); text-decoration-color: var(--accent); } }
 .chat-logo { flex: none; width: 18px; height: 18px; }
 .chat::after { content: ""; position: absolute; inset: calc((var(--logo) - 44px) / 2) 0; }   /* a finger gets 44 px, as in the header */
@@ -304,8 +305,9 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 .seal-sq { left: 58.376%; top: 43.478%; width: 24.224%; height: 24.224%; }
 .sponsor-logo { position: absolute; left: 27.5%; top: 50%; width: 45%; height: auto; transform: translateY(-50%); fill: #231f20; }
 [data-theme="dark"] .sponsor-logo { fill: #fff; }
-/* "Exclusive sponsor": 25 of the seal's 644 units, 14 px when it is 368 px across; it comes once the lines are drawn */
-.seal-word { fill: var(--ink-dim); stroke: none; font-family: var(--mono); font-size: 25px; letter-spacing: .05em; animation: seal-word .8s ease 2.2s both; }
+/* "Exclusive sponsor": 25 of the seal's 644 units, 14 px when it is 368 px across, and more of them on a phone narrower
+   than 390 px, where they would be under 12 px; it comes once the lines are drawn */
+.seal-word { fill: var(--ink-dim); stroke: none; font-family: var(--mono); font-size: max(25px, 64px - 10vw); letter-spacing: .05em; animation: seal-word .8s ease 2.2s both; }
 @keyframes seal-word { from { opacity: 0; } }
 /* drawn line by line on arrival, in the order of the delays below (each line is one unit long: pathLength) */
 .seal-art [pathLength] { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: seal-draw 1s cubic-bezier(.45, 0, .25, 1) forwards; }
@@ -375,6 +377,9 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 .dash { list-style: none; }
 .dash li { position: relative; padding-left: 1.1em; text-wrap: balance; }
 .dash li + li { margin-top: calc(var(--u) / 2); }
+/* Here the longest goal just fits on its line in the web font.  In a fallback, 2% wider for these words, it goes a little
+   into the margin: broken in two, it would push all that is below down until the web font comes. */
+@media (min-width: 389px) and (max-width: 396px) { .dash li { margin-right: -8px; } }
 .dash li::before, .riddles > li::before { content: ""; position: absolute; left: 0; top: .62em; width: .4em; height: .4em; background: var(--accent); }
 /* The committee: first the posts that one person holds, in large, on every screen. */
 .officers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 2) 32px; margin-bottom: calc(var(--u) * 3); }
@@ -448,6 +453,9 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 .riddle-month:target, .riddle-month:has(:target) { display: block; }
 .months-js .riddle-month:not(.is-open) { display: none; }
 .months-js .riddle-month.is-open { display: block; }
+/* A link to a month: its riddles come a moment after the page and push the footer below the screen, so the footer is not
+   shown before them. */
+@media (scripting: enabled) { .shell:has(.riddle-month:target [data-load-error][hidden] + .riddles:not([data-loaded="yes"])) + .site-foot { visibility: hidden; } }
 
 /* ===================== events page ===================== */
 /* The club's own competitions. "Paper", "Solutions" and "Cancel" are buttons that look like the page's links: the first
@@ -485,6 +493,14 @@ main { flex: 1 0 auto; padding-top: calc(var(--head-h) + var(--u) * 5); padding-
 .carousel-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) { .carousel-btn:hover { color: var(--accent-text); } }
 @media (max-width: 40rem) { .carousel-arrows { padding: 0 8px; } }
+
+/* A finger gets 44 px where less is drawn, as on the capsules (.chat::after). The rows of months go apart for it. */
+@media (pointer: coarse) {
+  .riddle-months { row-gap: 22px; }
+  .riddle-months a, .fold > summary, .event-make, .event-cancel, .carousel-btn { position: relative; }
+  .riddle-months a::after, .fold > summary::after, .event-make::after, .event-cancel::after { content: ""; position: absolute; inset: calc(50% - 22px) 0; }
+  .carousel-btn::after { content: ""; position: absolute; inset: calc(50% - 22px); }
+}
 
 /* ===================== small layout helpers (also used by the scripts) ===================== */
 .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important;
@@ -971,6 +987,7 @@ textarea.pp-grow.is-full { overflow-y: auto; }
 .pp-from-list { position: absolute; left: 0; right: 0; top: 100%; }
 .pp-from-list .bank-option-label { flex: none; }
 .pp-tree .tt-name[aria-pressed="true"] { background: var(--wash-strong); background: color-mix(in srgb, var(--c) 30%, transparent); }
+#pp-methods { --c: var(--ink-dim); }                        /* no colours of their own: their + and − must be read (4.5:1 at least) */
 .pp-tree { margin: 2px 0 12px; }
 .pp-tree:focus { outline: none; }
 .pp-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
@@ -998,7 +1015,7 @@ textarea.pp-grow.is-full { overflow-y: auto; }
 .pp-sheet { position: relative; min-height: 8rem; padding: 22px; background: var(--surface); border: 1px solid var(--edge); border-radius: 2px;
   box-shadow: 0 1px 1px rgba(42, 38, 32, .04), 0 12px 32px -20px rgba(42, 38, 32, .4); }
 .pp-sheet-empty { color: var(--ink-dim); }
-.pp-pages { display: grid; gap: 18px; justify-items: start; transition: opacity .2s; }
+.pp-pages { display: grid; gap: 18px; justify-items: start; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--chip-line) transparent; transition: opacity .2s; }
 .pp-pages canvas { display: block; opacity: .9; }
 .pp-pages.is-stale { opacity: .4; }                              /* a LaTeX error: the last sheet that typeset, greyed */
 @media (prefers-reduced-motion: reduce) { .pp-pages { transition: none; } }
@@ -1099,7 +1116,14 @@ a, button, input, label, summary, .bank-option, .bank-chip-clickable { touch-act
   .tt-panel { max-height: none; overflow: visible; padding: 0; }
   .site-head { position: absolute; }
   .club-logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* The mask of the seal's lines is lost on paper (Chrome draws the lines through the logo, Safari a black box): the
+     same hole is painted white between the two, 12 px of the logo's own around its letters, and its round sign as a disc. */
+  .seal-lines { -webkit-mask: none; mask: none; }
+  .seal-lines::after { content: ""; position: absolute; left: 27.087%; top: 43.711%; width: 12.577%; height: 12.577%; border-radius: 50%; box-shadow: inset 0 0 0 99px #fff; }
+  .sponsor-logo { overflow: visible; stroke: #fff; stroke-width: 24px; stroke-linejoin: round; paint-order: stroke; }
   [data-theme="dark"] .sponsor-logo { fill: #231f20; }
+  [data-theme="dark"] .slide-logo.theme-light { display: block; }
+  [data-theme="dark"] .slide-logo.theme-dark { display: none; }
   [data-theme="dark"] .club-logo { background-image: url("../images/seal-light.svg"); }
   .item, .team > div, .bank-row, .slide { break-inside: avoid; }
   .carousel-track { display: block; overflow: visible; }

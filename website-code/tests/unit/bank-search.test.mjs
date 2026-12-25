@@ -156,6 +156,14 @@ test('URL state round-trips and drops unknown slugs', () => {
   assert.deepEqual(S.decodeState('', cat).filters, S.emptyFilters());
 });
 
+test('a very long search: the address holds what is read back, no more', () => {
+  const pasted = 'unit circle '.repeat(750);
+  const qs = S.encodeState(f({ text: pasted }), [], null, true);
+  const back = S.decodeState(qs, cat).filters.text;
+  assert.ok(qs.length < 200 && back.length >= 100 && pasted.startsWith(back), `${qs.length} characters, ${back.length} read back`);
+  assert.equal(S.encodeState(f({ text: back }), [], null, true), qs, 'a reload writes the same address');
+});
+
 test('methods filter only while shown: a link with m= and no sm=1 (made before that rule) turns "Show methods" on', () => {
   assert.deepEqual(S.decodeState('?m=induction', cat).filters, f({ methods: ['induction'], showMethods: true }));
   assert.equal(S.decodeState('?m=nope', cat).filters.showMethods, false);     // an unknown method is dropped first: nothing to show

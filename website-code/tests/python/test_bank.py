@@ -18,7 +18,7 @@ from bank import problems as P  # noqa: E402
 from bank import number  # noqa: E402
 from bank import sources as S  # noqa: E402
 from bank.data import MASKED_SOLUTION, PROPOSED_NOTE, build_index, build_tag_catalogue, mask_solutions, visible_problems  # noqa: E402
-from bank.stitch import bank_sources, build_bodies, figure_context, find_figures, make_main, namespace_labels, origin_line, parse_ids, pdf_info, resolve_citations, parse_bib, split_body  # noqa: E402
+from bank.stitch import bank_sources, build_bodies, drop_comment_lines, figure_context, find_figures, make_main, namespace_labels, origin_line, parse_ids, pdf_info, resolve_citations, parse_bib, split_body  # noqa: E402
 from bank.validate import proof_sources  # noqa: E402
 from bank.tags import load_tags  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "tests", "python"))
@@ -152,6 +152,28 @@ class Stitch(unittest.TestCase):
         self.assertIn("[2, 1]", sol)
         self.assertIn(r"\begin{problemreferences}", sol)
         self.assertNotIn(r"\cite", st + sol)
+
+    def test_comment_lines_are_not_published(self):
+        tex = ["% written by a tool, to check", "Half \\% of it, \\href{https://example.org/Newton%27s}{a link},", "    % indented", "\t%% twice",
+               "the same paragraph.", "", "% between two paragraphs", "", "\\begin{lstlisting}", "% printed as it stands", "\\end{lstlisting}", "%"]
+        # an empty line ends a paragraph: none may come or go
+        self.assertEqual(drop_comment_lines("\n".join(tex)).split("\n"), [tex[k] for k in (1, 4, 5, 7, 8, 9, 10)])
+        # where % is an ordinary character every line stays, and the note after it still goes
+        for lines, gone in ((["\\verb+n % 2+ is odd. \\begin{lstlisting}", "print('%d'", "      % n)", "\\end{lstlisting}", "% a note"], [4]),
+                            (["\\begin {verbatim*}", "% printed", "\\end {verbatim*}", "% printed too", "\\end{verbatim*}", "% a note"], [5]),
+                            (["\\href{https://example.org/Pisot", "%E2%80%93Vijayaraghavan}{a link}", "% a note"], [2]),
+                            (["\\verb|n % 2| is odd.", "% a note", "Then \\( |x| < 1 \\)."], [1]),
+                            (["a % \\begin{lstlisting}", "% a note", "b \\\\% \\begin{verbatim}", "% a note", "50 \\% \\begin{verbatim}", "% printed", "\\end{verbatim}"], [1, 3])):
+            self.assertEqual(drop_comment_lines("\n".join(lines)).split("\n"), [line for k, line in enumerate(lines) if k not in gone], lines)
+        source = [{"id": "0001", "title": "T", "origin": "", "status": "", "statement": "Show it.\n    % a note", "solution": "% a note\nDone."},
+                  {"id": "0002", "title": "T", "origin": "", "status": "", "statement": "Show it too.", "solution": None},
+                  # a note goes before labels and citations are read: it is not joined to its neighbours, and cites nothing
+                  {"id": "0003", "title": "T", "origin": "", "status": "", "statement": "See \\cref{eq:a,\n    % a note\n    eq:b}.",
+                   "solution": "Clear.\n% to check: \\cite{mckay1959cauchy}"}]
+        with tempfile.TemporaryDirectory() as out:
+            bodies, _ = build_bodies(source, out)
+        self.assertEqual([(b["statement"], b["solution"]) for b in bodies.values()],
+                         [("Show it.", "Done."), ("Show it too.", None), ("See \\cref{p0003:eq:a,p0003:eq:b}.", "Clear.")])
 
     def test_make_main_variants_and_not_solved_marker(self):
         bodies = {"0001": {"id": "0001", "title": "A & B", "origin": "Putnam 1989, A3", "status": "", "methods": ["Induction"], "statement": "S1", "solution": "Sol1", "figures": {}},
@@ -557,7 +579,8 @@ class BlockStructure(unittest.TestCase):
         p = parse("0001-good-problem.tex")
         main, body = proof_sources(p, TAGS, with_solution=False)
         self.assertNotIn("Solution.", body)
-        self.assertEqual(body.split("\n")[6], "\\begin{problem}Statement.\\end{problem}")   # file line 7: errors point into the file
+        # file line 7: errors point into the file; the closing line apart: a comment that ends the statement must not take it
+        self.assertEqual(body.split("\n")[6:8], ["\\begin{problem}Statement.", "\\end{problem}"])
         main, body = proof_sources(p, TAGS, with_solution=True)
         self.assertEqual(body.split("\n")[5], "\\begin{problem}")                    # file line 6
 
@@ -1054,7 +1077,7 @@ class SharedResults(unittest.TestCase):
     def test_website_text_of_a_result(self):
         from bank.stitch import build_appendix
         items, _, _ = item_probe({"alpha.tex": RESULT % ("Alpha", "\\begin{equation}\\label{eq} x\\end{equation} (\\ref{eq}), "
-                                                         "\\eqref{appendix:alpha:eq2}, \\appendixref{beta}, \\cite{mckay1959cauchy}."),
+                                                         "\\eqref{appendix:alpha:eq2}, \\appendixref{beta}, \\cite{mckay1959cauchy}.\n% a note"),
                                   "beta.tex": RESULT % ("Beta", "y")})
         with tempfile.TemporaryDirectory() as out:
             data, stats = build_appendix(list(items.values()), ["alpha"], out)
@@ -1066,6 +1089,7 @@ class SharedResults(unittest.TestCase):
         self.assertIn("\\appendixref{beta}", a["text"])
         self.assertIn("[1]", a["text"])
         self.assertIn("\\begin{problemreferences}", a["text"])
+        self.assertNotIn("a note", a["text"])
         self.assertEqual((a["cites"], stats["citations"]), (["beta"], 1))
         self.assertEqual(namespace_labels("\\ref{appendix:x} \\ref{y}", "p0001"), "\\ref{appendix:x} \\ref{p0001:y}")
 
@@ -1145,6 +1169,9 @@ class PublicBuildCheck(unittest.TestCase):
                                                                              "0002": {"figures": {}, "note": "proposed, not reviewed yet",
                                                                                       "solution": "A proof."}}})
             self.assertIn("the solutions of proposed problems must not be published: ['0002']", "\n".join(check_site(site, [good, other])))
+            write(site, "static/bank/bodies.json", {"build": "b1", "problems": {"0001": {"figures": {"fig0001-1.pdf": {}}, "solution": "Done.\n  % a note"},
+                                                                             "0002": {"figures": {}, "note": "proposed, not reviewed yet"}}})
+            self.assertEqual(check_site(site, [good, other]), ["static/bank/bodies.json: comment lines (working notes) must not be published: ['0001']"])
             index = build_index([good, other])
             index["problems"][1]["proposed"] = False                                    # an unreviewed problem shown as reviewed
             page(index)

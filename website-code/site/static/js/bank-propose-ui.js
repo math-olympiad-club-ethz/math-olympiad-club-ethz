@@ -18,11 +18,12 @@ const state = {
   bib: null,              // references.bib, parsed ({key: fields}); null until loaded (then \cite keys are checked)
   submitted: false,       // after the first Send, missing required fields are shown too
   // shownTex: the document whose result (drawing or error) is on the sheet; shownOk: true = it typeset, false = LaTeX
-  // error, null = no verdict (engine failure, timeout); pdf, width: the last drawing that typeset, and its measure
-  // (null = the bank's own); a4: the document sent by email, typeset ({tex, pdf, ok, log, lines}).  running: one
-  // typesetting at a time, the newest text after it (never a queue of old ones)
-  preview: { shownTex: null, shownOk: null, shownStatus: ['', 'muted', ''], pdf: null, width: null, a4: null, drawn: null, timer: null, running: false, again: false },
+  // error, null = no verdict (engine failure, timeout); noEngine: it failed for want of the engine; pdf, width: the
+  // last drawing that typeset, and its measure (null = the bank's own); a4: the document sent by email, typeset
+  // ({tex, pdf, ok, log, lines}).  running: one typesetting at a time, the newest text after it (never a queue of old ones)
+  preview: { shownTex: null, shownOk: null, shownStatus: ['', 'muted', ''], noEngine: false, pdf: null, width: null, a4: null, drawn: null, timer: null, running: false, again: false },
   sendAnyway: null,       // the file the sender chose to send although its LaTeX does not typeset
+  withoutPdf: null,       // the file whose PDF could not be made while the click lasted: the next Send does not wait for it
 };
 
 /* ------------------------------------------------------------------ the trees: topics ("What is it about?") and methods */
@@ -31,9 +32,25 @@ const state = {
    each open branch, names one the tree lacks, for the reviewer to add to tags.yml.
    nodes: the first level, [{key, name, slug (null: a group of methods, only folded), topic (its colour)}]; kids(key):
    the nodes under one; find(name): the slug of a tag of this tree with that name (named anew, it is chosen instead);
-   path(slug): the keys to unfold for it to be seen. */
-function choiceTree(root, { nodes, kids, find, path, word, onChange }) {
+   path(slug): the keys to unfold for it to be seen, from the first level; onTyping: at each letter of a new name. */
+function choiceTree(root, { nodes, kids, find, path, word, onChange, onTyping }) {
   const chosen = [], added = [], open = new Set();        // added: [{name, under: the key it hangs under, or null}]
+  const naming = new Set();                               // the lines where a name is being typed: [{li, input, under}]
+  /* What such a line holds, put in the two lists: the tag of that name if the tree has one, else a new one; none twice. */
+  function put({ input, under }, slugs, names) {
+    const name = P.newTagName(input.value), known = name && find(name);
+    if (known) { if (!slugs.includes(known)) slugs.push(known); return { known }; }
+    if (!name || names.some(a => a.name.toLowerCase() === name.toLowerCase())) return {};
+    const a = { name, under };
+    names.push(a);
+    return { a };
+  }
+  /* The tags chosen and the new ones; a name still being typed counts. */
+  function held() {
+    const slugs = [...chosen], names = [...added];
+    for (const line of naming) put(line, slugs, names);
+    return { slugs, names };
+  }
   const label = (name, isOpen) => `${isOpen ? 'Fold' : 'Unfold'} ${name}`;
   const underKey = under => (under === null ? '' : under);
   const focusAddLine = under => { const b = root.querySelector(`.tt-add[data-under="${underKey(under)}"] .tt-add-btn`); if (b) b.focus(); };
@@ -65,26 +82,41 @@ function choiceTree(root, { nodes, kids, find, path, word, onChange }) {
     return li;
   }
   const branch = under => el('ul', {}, ...kids(under).map(item), ...added.filter(a => a.under === under).map(newItem), addLine(under));
-  function render() { root.replaceChildren(...nodes.map(item), ...added.filter(a => a.under === null).map(newItem), addLine(null)); }
-  /* "New topic here": the line becomes a field for the name (Escape, or leaving it empty, gives the line back) */
+  function render() {
+    for (const line of naming) put(line, chosen, added);
+    naming.clear();
+    root.replaceChildren(...nodes.map(item), ...added.filter(a => a.under === null).map(newItem), addLine(null));
+  }
+  /* "New topic here": the line becomes a field for the name, kept by Add, by Enter and when the field is left; Escape,
+     or no name, gives the line back. */
   function askName(li, under) {
-    const row = li.querySelector('.tt-row'), was = [...row.childNodes];
     const input = el('input', { type: 'text', class: 'form-control form-control-sm tt-add-input', maxlength: String(P.MAX_NEW_TAG), autocomplete: 'off', 'aria-label': `The new ${word}'s name` });
-    const ok = el('button', { type: 'button', class: 'btn btn-sm' }, 'Add');
-    row.replaceChildren(was[0], input, ok);
-    const back = (focus = true) => { row.replaceChildren(...was); if (focus) was[1].focus(); };
-    const take = () => {
-      const name = P.newTagName(input.value), key = name.toLowerCase();
-      if (!name) { back(); return; }
-      const known = find(name);
-      if (known) { if (!chosen.includes(known)) chosen.push(known); for (const k of path(known)) open.add(k); }
-      else if (!added.some(a => a.name.toLowerCase() === key)) added.push({ name, under });
-      render(); onChange(); focusAddLine(under);
-    };
+    const ok = el('button', { type: 'button', class: 'btn btn-sm' }, 'Add'), line = { li, input, under };
+    li.querySelector('.tt-row').replaceChildren(li.querySelector('.tt-dot'), input, ok);
+    naming.add(line);
+    const take = () => { settle(line); focusAddLine(under); };
     ok.addEventListener('click', take);
-    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); take(); } else if (e.key === 'Escape') { e.preventDefault(); back(); } });
-    input.addEventListener('blur', () => setTimeout(() => { if (input.isConnected && !input.value.trim() && document.activeElement !== ok) back(false); }, 0));
+    input.addEventListener('input', onTyping);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); take(); }
+      else if (e.key === 'Escape') { e.preventDefault(); const typed = input.value; input.value = ''; take(); if (typed) onTyping(); }
+    });
+    // left, unless the focus is still there (on Add, or in a window that is no longer the front one); saved as it was typed
+    li.addEventListener('focusout', () => afterClick(() => { if (!li.contains(document.activeElement)) settle(line, { save: false }); }));
     input.focus();
+  }
+  /* A name typed: the new one in the place of its field, or the tag of that name chosen and in sight. */
+  function settle(line, how) {
+    if (!naming.delete(line)) return;                     // done already
+    const { a, known } = put(line, chosen, added);
+    line.li.replaceWith(...(a ? [newItem(a)] : []), addLine(line.under));
+    if (known) {
+      const folded = path(known).filter(k => !open.has(k));
+      for (const k of folded.slice(1)) open.add(k);
+      if (folded.length) fold(folded[0], root.querySelector(`.tt-tg[data-for="${folded[0]}"]`).closest('li'));
+      root.querySelector(`.tt-name[data-slug="${known}"]`).setAttribute('aria-pressed', 'true');
+    }
+    if (a || known) onChange(how);
   }
   /* + and −, or a group's name; a fold closes every branch inside it */
   function fold(key, li) {
@@ -113,13 +145,14 @@ function choiceTree(root, { nodes, kids, find, path, word, onChange }) {
   });
   render();
   return {
-    get: () => [...chosen],
+    get: () => held().slugs,
     set(slugs) {
+      naming.clear();
       chosen.splice(0, chosen.length, ...(Array.isArray(slugs) ? slugs : []).filter(s => find(s, true)));
       for (const s of chosen) for (const k of path(s)) open.add(k);         // a chosen one is in sight
       render();
     },
-    getNew: () => added.map(a => ({ ...a })),
+    getNew: () => held().names.map(a => ({ ...a })),
     setNew(list) {
       added.splice(0, added.length, ...(Array.isArray(list) ? list : []).map(a => ({ name: P.newTagName(a.name), under: a.under || null })).filter(a => a.name));
       for (const a of added) if (a.under) { open.add(a.under); for (const k of path(a.under)) open.add(k); }
@@ -127,6 +160,12 @@ function choiceTree(root, { nodes, kids, find, path, word, onChange }) {
     },
   };
 }
+
+/* Runs fn when the click under way, if there is one, has done its work: what fn moves is then not under the pointer
+   between press and release. */
+let pressed = false;
+for (const [type, down] of [['mousedown', true], ['mouseup', false]]) document.addEventListener(type, () => { pressed = down; }, true);
+const afterClick = fn => { if (pressed) document.addEventListener('mouseup', () => setTimeout(fn, 0), { capture: true, once: true }); else setTimeout(fn, 0); };
 
 /* A tree's find: bySlug, a slug -> its name; otherwise a name -> its slug. */
 const finder = tags => (name, bySlug) => {
@@ -142,7 +181,7 @@ function topicsTree() {
     kids: key => (key && area.has(key) ? (area.get(key).children || []).map(s => area.get(s)).filter(Boolean).map(asNode) : []),
     find: finder(area),
     path: slug => (area.has(slug) ? cat.ancestors.get(slug) || [] : []),
-    word: 'topic', onChange: () => onDraftChange(),
+    word: 'topic', onChange: onDraftChange, onTyping: () => saveSoon(readDraft()),
   });
 }
 function methodsTree() {
@@ -152,7 +191,7 @@ function methodsTree() {
     kids: key => (key && key.startsWith('g:') ? [...methods.values()].filter(t => t.group === key.slice(2)).map(t => ({ key: t.slug, name: t.name, slug: t.slug })) : []),
     find: finder(methods),
     path: slug => (methods.has(slug) ? [`g:${methods.get(slug).group}`] : []),
-    word: 'method', onChange: () => onDraftChange(),
+    word: 'method', onChange: onDraftChange, onTyping: () => saveSoon(readDraft()),
   });
 }
 
@@ -408,8 +447,14 @@ function onDraftChange({ save = true } = {}) {
 }
 
 /* The draft kept on this device: one slot (localStorage), written 400 ms after the last edit and at once when the tab
-   is hidden or closed.  When another tab writes it, this tab says so. */
-let saveTimer = null, pendingDraft = null, savedJson = null;
+   is hidden or closed.  When another tab writes it, this tab says so.  Where it cannot be written, the browser asks
+   before the page is left with something that was not sent. */
+let saveTimer = null, pendingDraft = null, savedJson = null, sentDraft = null;
+function askBeforeLeaving(e) {
+  if (!hasContent(readDraft()) || (sentDraft && unchanged(sentDraft))) return;
+  e.preventDefault();
+  e.returnValue = true;                                 // (older browsers)
+}
 function setSaved(text, kind = '') {
   const s = $('pp-saved');
   say(s, text);                                         // role=status: the same words are not read out again
@@ -424,8 +469,10 @@ function saveNow() {
   try {
     localStorage.setItem(DRAFT_KEY, json); savedJson = json; $('pp-other-tab').hidden = true;
     setSaved('Saved on this device', 'saved');
+    window.removeEventListener('beforeunload', askBeforeLeaving);
   } catch (e) {     // private mode, or the storage is full
     setSaved('Not saved: this browser keeps nothing here. Your text is lost when you leave the page.', 'unsaved');
+    window.addEventListener('beforeunload', askBeforeLeaving);
   }
 }
 function saveSoon(d) {
@@ -548,11 +595,14 @@ function clearPreview() {
   showPreviewStatus('', 'muted', '');
 }
 
-/* A LaTeX error, shown under the box it is in.  Returns that box in words. */
+/* A LaTeX error, shown under the box it is in.  Returns that box in words.  In the title or in "Where is it from?" the
+   field is marked already, with the message of the checks (showErrors). */
+const BOX_WORDS = { title: 'the title', statement: 'the statement', solution: 'the solution', from: 'the line “Where is it from?”', bibtex: 'the bibliography (More details)' };
 function showLatexError(log, doc) {
   const x = P.explainLog(log, doc.lines, doc.d);
   const box = x && x.box ? x.box : 'statement';
   clearFieldErrors(box);
+  if (box === 'title' || box === 'from') return BOX_WORDS[box];
   const where = !x ? '' : box === 'bibtex' ? 'In the reference list made from it: ' : x.line ? `Line ${x.line}: ` : '';
   let what = !x ? 'it does not typeset.' : x.unclosed ? 'something opened here is never closed (a $, \\[, { or \\begin{…}).' : x.message;
   if (!where) what = what.charAt(0).toUpperCase() + what.slice(1);
@@ -560,19 +610,42 @@ function showLatexError(log, doc) {
   const target = $(`pp-${box}-error`), key = `${box}|${where}${what}|${code || ''}`;
   if (target.dataset.key !== key || target.hidden) {                 // the same error again: not rebuilt, not read out again
     clearFieldErrors();
-    target.replaceChildren(el('strong', { text: 'LaTeX error. ' }), `${where}${what}`, code ? el('code', { class: 'd-block mt-1', text: code }) : null);
+    target.replaceChildren(el('strong', { text: 'LaTeX error. ' }), `${where}${what}`, ...(code ? [el('code', { class: 'd-block mt-1', text: code })] : []));
     target.dataset.key = key;
     target.hidden = false;
   }
   if (box === 'solution') openPart('solution');
   if (box === 'bibtex') $('pp-details').open = true;
-  return box === 'statement' ? 'the statement' : box === 'solution' ? 'the solution' : 'the bibliography (More details)';
+  return BOX_WORDS[box];
+}
+
+/* What the engine has to typeset for this page, the oldest first: it works on that one, the others wait.  now(): the
+   same document for the text as it is by then; since: when pdfTeX started on it. */
+const runs = [], STOP_AFTER = 2000;
+async function typeset(tex, now) {
+  const run = { tex, now, since: 0, stop: new AbortController() };
+  runs.push(run);
+  try { return await C.compileTex(tex, { timeoutMs: 30000, signal: run.stop.signal }); } finally { runs.splice(runs.indexOf(run), 1); }
+}
+C.onStatus(m => { if (m.stage === 'compile' && runs.length) runs[0].since = performance.now(); });
+/* A run whose text has changed is of no use, and one that never ends would hold the newer text until its timeout: it is
+   stopped, but not before STOP_AFTER ms (an ordinary one is over by then, and a stop costs an engine start).  Returns
+   the time left until then, or 0. */
+function stopOutdated() {
+  const first = runs[0], outdated = r => r.now() !== r.tex;
+  if (!first || !outdated(first)) return 0;
+  const left = first.since ? first.since + STOP_AFTER - performance.now() : STOP_AFTER;
+  if (left > 0) return left;
+  for (const r of runs.filter(outdated).reverse()) r.stop.abort();     // the newest first, or the engine would start on it
+  return 0;
 }
 
 async function runPreview() {
   const pv = state.preview;
   clearTimeout(pv.timer);
   if (!C.engineSupported()) { setPreviewStatus('This browser cannot typeset LaTeX. You can still send your problem: we typeset it.', 'plain'); return; }
+  const left = stopOutdated();
+  if (left) pv.timer = setTimeout(runPreview, left);
   if (pv.running) { pv.again = true; return; }          // typeset when the running one ends
   const cur = currentPreview();
   if (!cur) { clearPreview(); return; }
@@ -582,13 +655,15 @@ async function runPreview() {
   const busy = setTimeout(() => { if (pv.running) setPreviewStatus('Typesetting…', 'muted', 'running'); }, 600);   // a quick one says nothing
   loadPdfjs().catch(() => {});                          // on its way while pdfTeX works, not after
   let r = null, error = null;
-  try { r = await C.compileTex(cur.tex, { timeoutMs: pv.timeoutMs || 30000 }); } catch (e) { error = e; }
+  try { r = await typeset(cur.tex, () => (currentPreview() || {}).tex); } catch (e) { error = e; }
   pv.running = false;
   clearTimeout(busy);
   const now = currentPreview();
   if (!now) { clearPreview(); return; }
-  if (now.tex !== cur.tex) { runPreview(); return; }  // written meanwhile: the newer text instead
+  if (now.tex !== cur.tex || (error && error.name === 'AbortError')) { runPreview(); return; }  // written meanwhile: the newer text instead
   pv.shownTex = cur.tex;
+  pv.noEngine = !!error && error.name !== 'TimeoutError';
+  if (!error) state.withoutPdf = null;                  // the engine works (again)
   const errBox = $('pp-preview-error');
   if (error) {
     pv.shownOk = null;
@@ -618,8 +693,9 @@ async function runPreview() {
 /* ---- drawing it: PDF.js, like the statements on the Problems page (bank-ui.js) */
 const loadPdfjs = () => D.loadPdfjs(data.pdfjs);
 
-/* The pages of the PDF, each cut to its text (no margins, no page number), as wide as the sheet allows and never wider
-   than the page's text size; sharp at the zoom shown.  A newer drawing ends an older one: resolves null then. */
+/* The pages of the PDF, each cut to its text (no margins, no page number), at the page's text size; smaller to fit a
+   formula wider than the sheet, down to 70%: past that they scroll sideways (site.css .pp-pages).  Sharp at the zoom
+   shown.  A newer drawing ends an older one: resolves null then. */
 let drawing = 0;
 async function drawPages(pdf, measure) {
   const mine = ++drawing;
@@ -645,7 +721,7 @@ async function drawPages(pdf, measure) {
       if (drawing !== mine) return null;
     }
     const box = $('pp-pages'), left = LEFT_PT - EDGE_PT, w = right + EDGE_PT - left;
-    const s = Math.min(pxPerPt(), sheetRoom() / w), mag = magnified(box);
+    const s = Math.max(.7 * pxPerPt(), Math.min(pxPerPt(), sheetRoom() / w)), mag = magnified(box);
     let k = s * (window.devicePixelRatio || 1) * Math.max(COARSE ? 1.5 : 1, mag);
     k = Math.min(k, Math.sqrt(PIXELS / Math.max(1, pages.reduce((a, p) => a + w * (p.bottom - p.top), 0))));
     const canvases = [];
@@ -706,7 +782,7 @@ async function makeA4() {
   const doc = a4Document(), pv = state.preview;
   if (pv.a4 && pv.a4.tex === doc.tex) return pv.a4;
   if (a4Pending && a4Pending.tex === doc.tex) return a4Pending.promise;
-  const promise = C.compileTex(doc.tex, { timeoutMs: 30000 }).then(r => {
+  const promise = typeset(doc.tex, () => a4Document().tex).then(r => {
     const ok = r.exit === 0 && !!r.pdf, a4 = { tex: doc.tex, pdf: ok ? r.pdf : null, ok, log: r.log, lines: doc.lines };
     if (a4Document().tex === doc.tex) pv.a4 = a4;
     return a4;
@@ -741,6 +817,7 @@ const unchanged = d => JSON.stringify(readDraft()) === JSON.stringify(d);
 /* After a send the saved draft is marked, so that a reload does not present it as unsent work.  Not when the form says
    something else by now: that has not been sent, and stays saved as it is. */
 function markSent(d) {
+  sentDraft = d;
   if (!unchanged(d)) return;
   pendingDraft = { ...d, sent: true };
   saveNow();
@@ -790,6 +867,12 @@ function prepareA4Now() {
   if (previewHeld || !C.engineSupported() || !$('pp-statement').value.trim()) return;
   makeA4().catch(() => {});
 }
+const NO_PDF = 'The PDF could not be made: we typeset your problem ourselves.';
+/* The wait for the PDF has spent the click: neither the share menu nor the mail app would open.  Another one is asked for. */
+function pressAgain(pdf, tex) {
+  if (!pdf) state.withoutPdf = tex;
+  setSubmitStatus(`${pdf ? 'The PDF is ready.' : NO_PDF} Press Send to the club again.`, pdf ? 'success' : 'muted', 'again');
+}
 let sending = null;                                     // the send under way, {at: when it began, or asked for the menu}; Start again drops it
 async function sendToClub() {
   // one at a time: nothing while the PDF is prepared, nor at a second tap as the share menu opens (two seconds, no more:
@@ -807,21 +890,22 @@ async function send(d, mine) {
   let pdf = null, prepared = false;
   if (!latexError && C.engineSupported()) {
     let a4 = state.preview.a4 && state.preview.a4.tex === a4Document().tex ? state.preview.a4 : null;
-    if (!a4) {                                          // not typeset at the bank's measure yet: the PDF first
+    if (!a4 && state.withoutPdf !== tex) {              // not typeset at the bank's measure yet: the PDF first
       btn.setAttribute('aria-disabled', 'true');         // (not disabled: the focus would leave it)
       setSubmitStatus('Preparing the PDF…');
       $('pp-typeset-line').hidden = true;
       let toldAt = 0;
       const off = C.onStatus(m => { const at = performance.now(); if (sending === mine && at - toldAt > 1500) { toldAt = at; setSubmitStatus(m.text.replace(/^Compiling/, 'Preparing the PDF'), 'muted'); } });
-      try { a4 = await makeA4(); } catch (e) { a4 = null; }
+      let stopped = false;
+      try { a4 = await makeA4(); } catch (e) { a4 = null; stopped = !!e && e.name === 'AbortError'; }
       off();
       if (a4 && autoTypeset === false) startTypesetting();       // the engine is here now: the sheet follows the text
       if (sending !== mine) return;                     // Start again meanwhile
       btn.removeAttribute('aria-disabled');
       prepared = true;
-      if (!unchanged(d)) { setSubmitStatus('Not sent yet: the text has changed. Press Send to the club again.', 'muted', 'again'); return; }
-      // a long wait (the engine downloaded on a phone) spends the click: neither the menu nor the mail app would open
-      if (a4 && a4.ok && navigator.userActivation && !navigator.userActivation.isActive) { setSubmitStatus('The PDF is ready. Press Send to the club again.', 'success', 'again'); return; }
+      if (stopped || !unchanged(d)) { setSubmitStatus('Not sent yet: the text has changed. Press Send to the club again.', 'muted', 'again'); return; }
+      // (a long wait: the engine downloaded on a phone)
+      if ((!a4 || a4.ok) && navigator.userActivation && !navigator.userActivation.isActive) { pressAgain(a4, tex); return; }
     }
     if (a4 && !a4.ok) { showLatexError(a4.log, { lines: a4.lines, d }); latexError = true; }
     else pdf = a4 && a4.pdf;
@@ -834,32 +918,32 @@ async function send(d, mine) {
   const note = String(d.note || '').trim();
   const files = [pdf && new File([pdf], P.pdfName(fd), { type: 'application/pdf' }), new File([tex], P.fileName(fd), { type: 'text/plain' }),
     note && new File([note + '\n'], P.noteName(fd), { type: 'text/plain' })].filter(Boolean);
-  const msg = P.emailMessage(fd), shared = shareable(files);
+  const msg = P.emailMessage(fd), shared = shareable(files), noPdf = pdf || latexError ? '' : ` ${NO_PDF}`;
   if (shared) {
-    const copied = await copyText(ADDRESS);
-    setSubmitStatus(copied ? 'Choose Mail: the files are attached. The club\'s address is copied: paste it in To.' : `Choose Mail: the files are attached. Send it to ${ADDRESS}.`, 'muted', 'share');
+    const copied = await copyText(ADDRESS), attached = files.length > 1 ? 'the files are attached' : 'the file is attached';
+    setSubmitStatus((copied ? `Choose Mail: ${attached}. The club's address is copied: paste it in To.` : `Choose Mail: ${attached}. Send it to ${ADDRESS}.`) + noPdf, 'muted', 'share');
     mine.at = performance.now();
     try {
       await navigator.share({ files: shared, title: msg.subject, text: msg.body });
       markSent(d);
-      setSubmitStatus('Thank you. We read every proposal and answer you by email.', 'success', 'sent');
+      setSubmitStatus(`Thank you. We read every proposal and answer you by email.${noPdf}`, 'success', 'sent');
       return;
     } catch (e) {
       if (sending !== mine) return;
       if (e && e.name === 'AbortError') { setSubmitStatus('Not sent. Press Send to the club when you are ready.', 'muted', 'cancelled'); return; }
-      if (e && e.name === 'NotAllowedError' && prepared) { setSubmitStatus('The PDF is ready. Press Send to the club again.', 'success', 'again'); return; }
+      if (e && e.name === 'NotAllowedError' && prepared) { pressAgain(pdf, tex); return; }
       // the menu refused (a file it will not take): the mail app instead, below
     }
   }
   // no share menu (Firefox): the files saved, the mail app opened with the line written
+  markSent(d);                                          // first: some browsers take the mail app's link for a leave
   for (const f of files) download(f, f.name);
   const a = el('a', { href: mailto(msg), hidden: true });
   document.body.append(a);                              // (Firefox follows no click on a link outside the page)
   a.click();
   a.remove();
-  markSent(d);
   const names = files.map(f => f.name), these = names.length === 1 ? 'the file' : `the ${['', '', 'two', 'three'][names.length]} files`;
-  setSubmitStatus(`Your mail app opens. Drag ${these} just saved (${listed(names)}) into it, then press Send.`, 'success', 'mail');
+  setSubmitStatus(`Your mail app opens. Drag ${these} just saved (${listed(names)}) into it, then press Send.${noPdf}`, 'success', 'mail');
   $('pp-mail-help').hidden = false;
 }
 
@@ -911,6 +995,7 @@ function wire() {
   window.addEventListener('storage', e => {             // another tab saved (or cleared) the draft
     if (e.storageArea === localStorage && (e.key === DRAFT_KEY || e.key === null) && e.newValue !== savedJson) $('pp-other-tab').hidden = false;
   });
+  window.addEventListener('online', () => { if (state.preview.noEngine) { state.preview.shownTex = null; runPreview(); } });    // the engine can be fetched again
   $('pp-show-latex').addEventListener('click', showLatex);
   for (const dlg of [$('pp-latex'), $('pp-confirm')]) {     // the page's boxes: closed by their × or Cancel, Escape, or a click beside them
     const outside = (e) => { const r = dlg.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };

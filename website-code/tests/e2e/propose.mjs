@@ -163,6 +163,17 @@ try {
   check(JSON.stringify(await page.evaluate(() => window.propose.readDraft().newArea)) === '["Zig-zag sums"]', 'a name the tree has is not added as new');
   await page.click('#pp-tree .tt-new .tt-new-x');
   check(JSON.stringify(await page.evaluate(() => window.propose.readDraft().newArea)) === '[]', 'its × takes it away again');
+  await page.click(addHere('number-theory'));
+  await page.keyboard.type('Given up');
+  await page.keyboard.press('Escape');
+  await page.click(addHere('number-theory'));
+  await page.keyboard.type('Zig-zag sums');
+  await page.click('#pp-title');
+  await page.waitForSelector('#pp-tree .tt-new', { timeout: 5000 }).catch(() => {});
+  check(JSON.stringify(await page.evaluate(() => { const d = window.propose.readDraft(); return [d.newArea, d.newAreaUnder, document.activeElement.id]; })) === '[["Zig-zag sums"],{"Zig-zag sums":"number-theory"},"pp-title"]'
+    && await page.locator('#pp-tree .tt-new', { hasText: 'Zig-zag sums' }).count() === 1 && await page.locator('#pp-tree .tt-add-input').count() === 0,
+    'a name typed and left without Add is kept, one given up with Escape is not');
+  await page.locator('#pp-tree .tt-new .tt-new-x').click({ timeout: 2000 }).catch(() => {});
   await page.click(tg('number-theory'));
   await page.click('#pp-add-from');
   await page.fill('#pp-from', 'im');
@@ -202,6 +213,15 @@ try {
   check(groups > 3 && await page.locator('#pp-methods button.tt-name[data-slug]').count() === 0, `the methods come in their ${groups} groups, folded`);
   await page.click('#pp-methods .tt-group >> nth=0');
   check(await page.locator('#pp-methods button.tt-name[data-slug]').count() > 0, 'a group\'s name unfolds it too');
+  const contrast = await page.evaluate(() => {
+    const light = v => { const [r, g, b] = v.match(/[\d.]+/g).map(x => (x / 255 <= .04045 ? x / 255 / 12.92 : ((x / 255 + .055) / 1.055) ** 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+    const root = document.documentElement, was = root.dataset.theme;
+    const least = theme => { root.dataset.theme = theme; return Math.min(...[...document.querySelectorAll('#pp-methods .tt-tg')].map(b => { const s = getComputedStyle(b), [x, y] = [light(s.color), light(s.backgroundColor)].sort((p, q) => q - p); return (x + .05) / (y + .05); })); };
+    const both = [least('light'), least('dark')].map(x => Math.round(10 * x) / 10);
+    if (was) root.dataset.theme = was; else delete root.dataset.theme;
+    return both;
+  });
+  check(contrast.every(x => x >= 4.5), `their + and − stand out, at 4.5:1 or more (light ${contrast[0]}, dark ${contrast[1]})`);
   await page.click(mnm('induction'));
   check(JSON.stringify(await page.evaluate(() => window.propose.readDraft().methods)) === '["induction"]', 'a method chosen with a click');
   await page.click('#pp-methods .tt-add[data-under="g:Proof strategies"] .tt-add-btn');
@@ -255,7 +275,8 @@ try {
   check((await waitSheet('fixed')) === 'ok' && await page.locator('#pp-solution-error').isHidden() && await page.locator('#pp-pages.is-stale').count() === 0, 'fixing it clears the error');
   const mistakes = [['$', 'statement', 'x $a', /Something opened here is never closed.*Missing \$ inserted/],
     ['{', 'solution', 'By \\textbf{induction.', /Something opened here is never closed.*File ended while scanning use of \\textbf/],
-    ['\\begin{itemize}', 'statement', 'A list\n\\begin{itemize}\n\\item one', /Line 2: something opened here is never closed.*\\begin\{itemize\} ended by \\end\{problem\}/]];
+    ['\\begin{itemize}', 'statement', 'A list\n\\begin{itemize}\n\\item one', /Line 2: something opened here is never closed.*\\begin\{itemize\} ended by \\end\{problem\}/],
+    ['drawing', 'statement', 'See\n\\begin{tikzpicture}\n\\draw (0,0) -- (1,1);', /Line 2: something opened here is never closed.*\\begin\{tikzpicture\} with no \\end\{tikzpicture\}$/]];
   for (const [what, box, bad, want] of mistakes) {
     const before = await page.inputValue(`#pp-${box}`);
     await page.fill(`#pp-${box}`, bad);
@@ -265,6 +286,14 @@ try {
       `an unclosed ${what} is shown under its box, not at the page's own \\end{…} (${t.slice(0, 110)})`);
     await page.fill(`#pp-${box}`, before);
   }
+  const good = await page.inputValue('#pp-statement');
+  await page.fill('#pp-statement', 'So\n\\[ a\n\nb \\]');
+  await waitSheet('a blank line in a display');
+  check((await page.textContent('#pp-statement-error')) === 'LaTeX error. Line 3: Missing $ inserted.', `an error with no source line says no more than its words (${await page.textContent('#pp-statement-error')})`);
+  await page.fill('#pp-statement', 'Cats 😀 count');
+  await waitSheet('an emoji');
+  check((await page.textContent('#pp-statement-error')) === 'LaTeX error. Line 1: LaTeX has no character 😀 (U+1F600).Cats 😀', `an emoji is shown as it is, not as TeX's codes (${await page.textContent('#pp-statement-error')})`);
+  await page.fill('#pp-statement', good);
   await waitSheet('mistakes fixed');
 
   console.log('6. a compile that never ends is stopped and the engine restarts');
@@ -278,23 +307,49 @@ try {
   });
   check(/too long/.test(stuck.message) && stuck.ok, `endless loop stopped after the timeout, next compile works (${Math.round(stuck.ms)} ms)`);
 
-  console.log('6b. a looping text that is then fixed recovers; display-math diagrams, Greek, DOIs with _');
+  console.log('6b. a text that never ends, corrected while it runs, holds up neither the sheet nor Send; display-math diagrams, Greek, DOIs with _');
   const saved = await page.evaluate(() => window.propose.readDraft());
-  await page.evaluate(() => { window.propose.state.preview.timeoutMs = 4000; });
-  await page.fill('#pp-statement', 'Loop \\def\\x{\\x}\\x');
+  await page.fill('#pp-statement', 'Loop \\loop\\iftrue\\repeat');
   await page.waitForFunction(() => document.getElementById('pp-preview-status').dataset.state === 'running', null, { timeout: 10000 });
-  await page.fill('#pp-statement', 'Fixed. Consider\n\\[\n\\begin{tikzcd}\nA \\arrow[r] & B\n\\end{tikzcd}\n\\]\nwith φ and \\cite{sp}.');
+  await page.click('#pp-submit');
+  const corrected = Date.now();
+  await page.fill('#pp-statement', 'Fixed. Consider\n\\[\n\\begin{tikzcd}\nA \\arrow[r] & B\n\\end{tikzcd}\n\\]\nwith φ and \\cite{sp}, so $f(x)=0 \\text{ for all $x$}$.');
   await page.fill('#pp-bibtex', '@incollection{sp, author = {A. Author}, title = {Chapter}, year = {2010}, doi = {10.1007/978-3-642-15546-8_7}}');
-  const after = await waitSheet('after a loop');
-  check(after === 'ok' && await page.locator('#pp-statement-error').isHidden(), `after a stuck compile the fixed text is typeset, not reported as a loop (${after}: ${await status()})`);
+  await page.waitForFunction(() => !document.getElementById('pp-submit').hasAttribute('aria-disabled'), null, { timeout: 120000 });
+  const told = await page.textContent('#pp-submit-status');
+  const after = await waitSheet('after a loop'), ms = Date.now() - corrected;
+  check(after === 'ok' && await page.locator('#pp-statement-error').isHidden() && ms < 15000, `the corrected text is typeset without waiting for the endless one to time out (${after}: ${ms} ms)`);
+  check(/Not sent yet: the text has changed/.test(told) && (await page.evaluate(() => window.__mailto.length)) === 1, `and a Send under way is free again as soon, nothing sent (${told})`);
   check(/Chapter/.test(pdfText(await sheetBytes())), 'a diagram in \\[ … \\], a Greek letter and a DOI with _ compile on the sheet');
-  await page.evaluate(() => { window.propose.state.preview.timeoutMs = 0; });
+  check(/for\s*all\s*x/.test(pdfText(await sheetBytes())) && await page.locator('#pp-errors').isHidden(), 'dollars inside the \\text{…} of a formula in dollars: typeset, and nothing to do before sending');
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.fill('#pp-statement', `Prove that\n\\[ ${Array.from({ length: 15 }, (_, i) => `a_{${i + 1}}`).join(' + ')} \\]`);
+  await waitSheet('a wide formula on a phone');
+  const narrow = await page.evaluate(async () => {
+    const box = document.getElementById('pp-pages'), pv = window.propose.state.preview, v = JSON.parse(document.getElementById('propose-data').textContent).pdfjs;
+    const lib = await import(new URL(`static/pdfjs/pdf.min.mjs?v=${v}`, location.href).href), first = await (await lib.getDocument({ data: pv.pdf.slice() }).promise).getPage(1);
+    const right = Math.max(...(await first.getTextContent()).items.filter(it => it.str.trim()).map(it => it.transform[4] + it.width));      // in pt; the text starts at 85.04, 4 pt are kept round it
+    const pt = box.querySelector('canvas').getBoundingClientRect().width / (right + 8 - 85.04), full = parseFloat(getComputedStyle(document.body).fontSize) / 10.95;
+    box.scrollLeft = 1000;
+    return { size: Math.round(100 * pt / full), scrolled: box.scrollLeft, page: document.documentElement.scrollWidth - innerWidth };
+  });
+  check(narrow.size === 70 && narrow.scrolled > 20 && narrow.page <= 0,
+    `on a phone, a formula wider than the sheet makes its text smaller, down to ${narrow.size} % of its size, then scrolls sideways in the sheet (${narrow.scrolled} px), the page never`);
+  await page.setViewportSize({ width: 1280, height: 900 });
   const typed = 'Erdős & Rényi: 100% of α, β = (x_1) #2 $';             // refused before sending, typeset meanwhile
   await page.fill('#pp-title', typed);
   check((await waitSheet('a title with TeX characters')) === 'ok' && pdfNamed(await sheetBytes()) === named(typed) && /Problem\s*1\.\s*Erd/.test(pdfText(await sheetBytes())),
     `a title with accents, Greek letters and TeX characters is typeset, and the PDF carries it as typed (${await status()} ${pdfNamed(await sheetBytes())})`);
   await page.fill('#pp-title', '√2 is irrational');
   check(/cannot contain √/.test(await page.textContent('#pp-errors')), 'a title with √ is refused before sending (CI could not print it)');
+  // the field at fault is marked, its message in the list, and nothing is said under the statement
+  const blamed = async (field) => [await waitSheet(field), await status(), await page.locator('.pp-field-error:visible').count(), await page.evaluate(() => [...document.querySelectorAll('.is-invalid')].map(e => e.id).join())].join(' | ');
+  const title = await blamed('a title with √');
+  await page.fill('#pp-title', saved.title);
+  await page.fill('#pp-from', 'Putnam 1989, {3');
+  const from = await blamed('an origin with {');
+  check(title === 'error | Not up to date: a LaTeX error in the title. | 0 | pp-title' && from === 'error | Not up to date: a LaTeX error in the line “Where is it from?”. | 0 | pp-from',
+    `and a LaTeX error of the title, or of "Where is it from?", is shown at that field, not under the statement (${title}; ${from})`);
   await page.evaluate(d => window.propose.setDraft(d), saved);
   await page.fill('#pp-title', saved.title);                        // typed: the autosave keeps this draft
   await waitSheet('restored');
@@ -363,9 +418,12 @@ try {
   check(JSON.stringify(await page.evaluate(() => { const d = window.propose.readDraft(); return [d.methods, d.newMethods, d.newMethodsUnder, d.difficulty]; })) === '[["induction"],["Zig-zag pairing"],{"Zig-zag pairing":"Proof strategies"},"medium"]',
     'methods, a new one in its group, and the difficulty come back too');
   await page.fill('#pp-title', 'Changed just before reload');
+  await page.click(addHere(''));
+  await page.keyboard.type('Zig-zag sums');
   await page.reload();
   await page.waitForFunction(() => document.documentElement.hasAttribute('data-ready'));
-  check((await page.inputValue('#pp-title')) === 'Changed just before reload', 'an edit made just before a reload is kept (saved when the page is left)');
+  check((await page.inputValue('#pp-title')) === 'Changed just before reload' && (await page.evaluate(() => window.propose.readDraft().newArea.join())) === 'Zig-zag sums',
+    'an edit made just before a reload is kept (saved when the page is left), a new topic still being typed too');
   check(/draft is back/.test(await page.textContent('#pp-saved')), 'edited after sending: a draft again');
   await page.fill('#pp-title', 'Changed again');
   await page.waitForFunction(() => /Saved on this device/.test(document.getElementById('pp-saved').textContent), null, { timeout: 5000 });
@@ -444,11 +502,26 @@ try {
   await page.dblclick('#pp-submit');
   await page.waitForTimeout(600);
   check((await mails()) === 1 && downloads.length === 2, `a double click sends once (${await mails()} message, ${downloads.length} files)`);
+  await page.click(addHere(''));
+  await page.keyboard.type('Zig-zag sums');
+  downloads.length = 0;
+  const place = () => page.evaluate(() => { const r = document.getElementById('pp-submit').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+  await page.locator('#pp-submit').scrollIntoViewIfNeeded();
+  const [x, y] = await place();
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.waitForTimeout(100);
+  const [, underPointer] = await place();
+  await page.mouse.up();
+  await page.waitForFunction(() => window.__mailto.length === 2, null, { timeout: 10000 }).catch(() => {});
+  await page.waitForTimeout(300);
+  check((await mails()) === 2 && y === underPointer && downloads.length === 2 && /area "Zig-zag sums"/.test(readFileSync(await downloads[1].path(), 'utf8')),
+    `Send pressed with a new topic typed but not added: sent with it at the first click, nothing moving under the pointer (${await mails()} messages, ${underPointer - y} px)`);
   await page.fill('#pp-statement', 'A \\notacommand{} statement.');
   await waitSheet('error');
   await page.dblclick('#pp-submit');
   await page.waitForTimeout(300);
-  check((await mails()) === 1 && /again to send it as it is/.test(await page.textContent('#pp-submit-status')), 'and does not confirm a LaTeX error unread');
+  check((await mails()) === 2 && /again to send it as it is/.test(await page.textContent('#pp-submit-status')), 'and does not confirm a LaTeX error unread');
   await page.fill('#pp-statement', 'Another statement.');
   await waitSheet('fixed');
   await page.evaluate(() => {
@@ -464,7 +537,7 @@ try {
   await page.waitForTimeout(2000);
   await page.click('#pp-submit');
   await page.waitForTimeout(200);
-  check(second === 1 && (await page.evaluate(() => window.__menus)) === 2 && (await mails()) === 1,
+  check(second === 1 && (await page.evaluate(() => window.__menus)) === 2 && (await mails()) === 2,
     'a second press while the share menu opens does nothing; a menu that closed without a word does not block Send for good');
   await noShareSheet();
   await page.waitForTimeout(2000);
@@ -472,7 +545,7 @@ try {
   await page.fill('#pp-title', 'After the correction');
   await page.waitForFunction(() => !document.getElementById('pp-submit').hasAttribute('aria-disabled'), null, { timeout: 60000 });
   await page.waitForTimeout(300);
-  check((await mails()) === 1 && /Not sent yet: the text has changed/.test(await page.textContent('#pp-submit-status')), `a text corrected while the PDF is prepared does not go out as it was (${await page.textContent('#pp-submit-status')})`);
+  check((await mails()) === 2 && /Not sent yet: the text has changed/.test(await page.textContent('#pp-submit-status')), `a text corrected while the PDF is prepared does not go out as it was (${await page.textContent('#pp-submit-status')})`);
   await reload();
   check((await page.inputValue('#pp-title')) === 'After the correction' && /Your draft is back/.test(await page.textContent('#pp-saved')), 'and the correction is there after a reload, as a draft not sent yet');
   const { freed } = await sendWhileBusy('To be erased');
@@ -484,6 +557,71 @@ try {
   await page.waitForTimeout(300);
   check(free && (await mails()) === 0 && !(await page.evaluate(() => localStorage.getItem('bank-propose-draft-v1'))) && !(await page.textContent('#pp-submit-status')),
     '"Start again" while the PDF is prepared stops the sending: nothing goes out, and the draft stays erased');
+
+  console.log('11. offline, the engine not loaded: Send goes without a PDF and says so; the line back, the sheet is made');
+  const quiet = consoleErrors.length;
+  await reload();
+  await context.setOffline(true);
+  await page.evaluate(() => window.propose.setDraft({ ...window.propose.P.emptyDraft(), title: 'Offline', area: ['primes'] }));
+  await page.fill('#pp-statement', 'Written offline.');
+  const lost = await waitSheet('offline');
+  // as after a long wait for the engine: the click is spent (navigator.userActivation), another one is asked for
+  await page.evaluate(() => Object.defineProperty(navigator, 'userActivation', { configurable: true, value: { isActive: false } }));
+  downloads.length = 0;
+  const press = async () => { await page.click('#pp-submit'); await page.waitForFunction(() => !!document.getElementById('pp-submit-status').dataset.kind, null, { timeout: 10000 }); return page.textContent('#pp-submit-status'); };
+  const first = await press(), held = await mails(), sent = await press();
+  await page.waitForTimeout(300);
+  check(lost === 'failed' && held === 0 && first === 'The PDF could not be made: we typeset your problem ourselves. Press Send to the club again.', `the engine could not be loaded: when the wait has spent the click, Send says so (${first})`);
+  check((await mails()) === 1 && downloads.map(x => x.suggestedFilename()).join() === 'new-offline.tex' && /then press Send\. The PDF could not be made: we typeset your problem ourselves\.$/.test(sent),
+    `pressed again, the LaTeX file goes alone, and the page says so (${sent})`);
+  await page.evaluate(() => { delete navigator.userActivation; });
+  await shareSheet();
+  await page.click('#pp-submit');
+  await page.waitForFunction(() => window.__shared.length === 1, null, { timeout: 10000 });
+  await page.waitForFunction(() => document.getElementById('pp-submit-status').dataset.kind === 'sent', null, { timeout: 10000 });
+  const alone = await page.evaluate(() => window.__shared[0].files.map(f => f.name).join());
+  check(alone === 'new-offline.tex.txt' && /^Thank you\..*The PDF could not be made: we typeset your problem ourselves\.$/.test(await page.textContent('#pp-submit-status')), `with a share menu too (${alone}: ${await page.textContent('#pp-submit-status')})`);
+  await noShareSheet();
+  await context.setOffline(false);
+  await page.waitForFunction(() => document.getElementById('pp-preview-status').dataset.state === 'ok', null, { timeout: 20000 }).catch(() => {});
+  check((await waitSheet('online again')) === 'ok' && await page.locator('#pp-preview-error').isHidden(), `online again, the sheet is made without an edit (${await page.textContent('#pp-preview-error')})`);
+  consoleErrors.length = quiet;                         // (offline, the browser reports each request that fails)
+
+  console.log('12. where the browser keeps nothing, it asks before a text that was not sent is lost');
+  const questions = [];
+  page.on('dialog', x => { questions.push(x.type()); x.accept().catch(() => {}); });
+  const leave = async () => { questions.length = 0; await reload(); return questions.join(); };
+  const write = async (text, word) => {
+    await page.click('#pp-statement');
+    await page.keyboard.type(text);
+    await page.waitForFunction(w => document.getElementById('pp-saved').textContent.startsWith(w), word, { timeout: 5000 });
+  };
+  const refuseStorage = () => page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('refused', 'QuotaExceededError'); }; });
+  await write(' Kept.', 'Saved on this device');
+  const kept = await leave();
+  await refuseStorage();
+  await write(' Kept nowhere.', 'Not saved');
+  const unkept = await leave();
+  check(kept === '' && unkept === 'beforeunload', `a draft saved on this device is left without a question, one that could not be saved with the browser's own (${unkept || 'none'})`);
+  await refuseStorage();
+  await write(' Sent, though kept nowhere.', 'Not saved');
+  // what the browser would do now; asked when the mail app's link is followed too, which some take for a leave
+  await page.evaluate(() => {
+    window.__asks = () => { const e = new Event('beforeunload', { cancelable: true }); window.dispatchEvent(e); return e.defaultPrevented; };
+    const click = HTMLAnchorElement.prototype.click;
+    HTMLAnchorElement.prototype.click = function () { if (/^mailto:/.test(this.href)) window.__askedAtMail = window.__asks(); return click.call(this); };
+  });
+  const asks = () => page.evaluate(() => window.__asks());
+  const beforeSend = await asks();
+  await page.click('#pp-submit');
+  await page.waitForFunction(() => window.__mailto.length === 1, null, { timeout: 60000 });
+  const atMail = await page.evaluate(() => window.__askedAtMail), afterSend = await asks();
+  await page.click('#pp-statement');
+  await page.keyboard.type(' A word more.');
+  const edited = await asks();
+  await page.click('#pp-clear');
+  await page.click('#pp-confirm-yes');
+  check(beforeSend && !atMail && !afterSend && edited && !(await asks()), `no question once it is sent (nor as the mail app opens), nor for an empty form; one again for a word added since (${[beforeSend, atMail, afterSend, edited].join()})`);
 
   check(consoleErrors.length === 0, 'no console errors' + (consoleErrors.length ? ': ' + consoleErrors.slice(0, 3).join(' | ') : ''));
   check(cspViolations.length === 0, 'no Content-Security-Policy violation in any of the above' + (cspViolations.length ? ': ' + cspViolations.slice(0, 3).join(' | ') : ''));

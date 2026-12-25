@@ -15,6 +15,8 @@ sys.path.insert(0, ROOT)
 from bank import competitions as C  # noqa: E402
 from bank import paths  # noqa: E402
 from bank import problems as P  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "tests", "python"))
+from check_public_build import competition_errors  # noqa: E402
 
 # a small paper.tex: the bank's preamble goes in front of the documents, as in the website's engine
 WRAPPER = r"""\documentclass[11pt]{article}
@@ -197,6 +199,38 @@ class Documents(unittest.TestCase):
             c = load(folder)[0]
             solutions = C.documents(c, data, C.shown_solutions(c, preview=True))["solutions"]
             self.assertIn("How much is four squared?\n\\end{problem}\n\\banknosolution", solutions)
+
+
+class PublicCheck(unittest.TestCase):
+    """check_public_build.py::competition_errors: what must not be published of a paper."""
+
+    def test_a_solution_or_a_note_that_leaks_is_seen(self):
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as site, tempfile.TemporaryDirectory() as data:
+            folder = competition(root, own=OWN.replace("    One number", "    % a note\n    One number"), problems=False)
+            d = os.path.join(folder, "2027-03-10-algebra-cup")
+            given = "Let \\( a \\) and \\( b \\) be positive integers whose sum is \\( 4 \\) and whose product is odd."
+            # a solution that is not shown may begin like its statement, or like a solution that is shown
+            problem(d, 1, "Two and two", given + " How much is \\( a b \\)?", "% a note\n    " + given + " Both are odd, so \\( a b = 3 \\).")
+            problem(d, 2, "Three times three", "How much is three times three?", given + " It is nine.", review="human")
+            c = load(folder)[0]
+            os.makedirs(os.path.join(site, "static", "competitions"))
+            address = "static/competitions/2027-03-10-algebra-cup.json"
+            with open(os.path.join(site, "events.html"), "w", encoding="utf-8") as f:
+                f.write(f'<article data-paper="{address}"><button data-variant="solutions">Solutions</button></article>')
+
+            def errors(documents):
+                with open(os.path.join(site, address), "w", encoding="utf-8") as f:
+                    json.dump(documents, f)
+                return competition_errors(site, [c])
+            right = C.documents(c, data, C.shown_solutions(c))
+            self.assertEqual(errors(right), [])
+            self.assertEqual(errors(C.documents(c, data, c["problems"])), [f"{address} holds the solution of 0001-two-and-two.tex, which is not reviewed"])
+            self.assertEqual(errors(dict(right, paper=right["solutions"])), [f"{address}: the paper holds more than the statement of {name}"
+                                                                             for name in ("0001-two-and-two.tex", "0002-three-times-three.tex")])
+            self.assertEqual(errors(dict(right, solutions=right["solutions"].replace("\\begin{problem}", "\\begin{lemma}", 1))),
+                             [f"{address}: 1 statement(s) in the solutions, 2 problem(s) in the competition"])
+            self.assertEqual(errors(dict(right, paper=right["paper"].replace("\\begin{problem}\n", "\\begin{problem}\n% a note\n", 1))),
+                             [f"{address}: comment lines (working notes) must not be published"])
 
 
 class TheClubs(unittest.TestCase):

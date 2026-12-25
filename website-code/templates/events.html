@@ -11,6 +11,7 @@
     <h1 class="node lit">Events</h1>
     {%- if competitions %}
     <div class="events"{% if engine %} data-engine="{{ engine }}"{% endif %}>
+        <div class="alert alert-danger small" role="alert" data-load-error hidden>The papers could not load. Reload the page.</div>
         {%- for c in competitions %}
         <article class="item event" data-paper="{{ url_for('static', filename='competitions/' ~ c.data) }}">
             <h2>{{ c.title|e }}</h2>
@@ -45,7 +46,8 @@
      The logos (static/images/logos/) come from the competitions' own documents, taken on 5 December 2026: the IMC's
      from its 2026 poster, rebuilt as lines; the ICMC's from its paper of round one 2026 and the SMMC's from its 2025
      paper, pictures at three times their size, their white taken away, with a copy in white letters for the dark
-     theme (site.css shows the one of the theme). Their dates: the competitions' sites. -->
+     theme (site.css shows the one of the theme, and on paper the first, which is never lazy: Safari prints only the
+     pictures it already has). Their dates: the competitions' sites. -->
 <section class="sec ruled" aria-labelledby="competitions">
     <h2 class="sec-title" id="competitions">Competitions</h2>
     <div class="carousel" aria-roledescription="carousel" aria-labelledby="competitions">
@@ -55,11 +57,11 @@
                 <figcaption><a class="slide-name" href="https://www.imc-math.org.uk/" target="_blank" rel="noopener noreferrer">IMC</a><span class="slide-line">International Mathematics Competition for University Students: we go to Bulgaria for two days of five problems, with students from all over the world.</span><span class="slide-when">2–9 August 2027</span></figcaption>
             </figure>
             <figure class="slide" aria-roledescription="slide" aria-label="2 of 3">
-                <div class="slide-art"><img class="slide-logo logo-icmc theme-light" src="{{ url_for('static', filename='images/logos/icmc-light.webp') }}" width="1100" height="381" loading="lazy" alt="The logo of the ICMC"><img class="slide-logo logo-icmc theme-dark" src="{{ url_for('static', filename='images/logos/icmc-dark.webp') }}" width="1100" height="381" loading="lazy" alt="The logo of the ICMC"></div>
+                <div class="slide-art"><img class="slide-logo logo-icmc theme-light" src="{{ url_for('static', filename='images/logos/icmc-light.webp') }}" width="1100" height="381" alt="The logo of the ICMC"><img class="slide-logo logo-icmc theme-dark" src="{{ url_for('static', filename='images/logos/icmc-dark.webp') }}" width="1100" height="381" loading="lazy" alt="The logo of the ICMC"></div>
                 <figcaption><a class="slide-name" href="https://icmathscomp.org/" target="_blank" rel="noopener noreferrer">ICMC</a><span class="slide-line">Imperial–Cambridge Mathematics Competition: a first round in November, here at ETHZ, then a second round and a team competition.</span><span class="slide-when">Round 2: 28 February 2027</span></figcaption>
             </figure>
             <figure class="slide" aria-roledescription="slide" aria-label="3 of 3">
-                <div class="slide-art"><img class="slide-logo logo-smmc theme-light" src="{{ url_for('static', filename='images/logos/smmc-light.webp') }}" width="1280" height="260" loading="lazy" alt="The logo of the SMMC"><img class="slide-logo logo-smmc theme-dark" src="{{ url_for('static', filename='images/logos/smmc-dark.webp') }}" width="1280" height="260" loading="lazy" alt="The logo of the SMMC"></div>
+                <div class="slide-art"><img class="slide-logo logo-smmc theme-light" src="{{ url_for('static', filename='images/logos/smmc-light.webp') }}" width="1280" height="260" alt="The logo of the SMMC"><img class="slide-logo logo-smmc theme-dark" src="{{ url_for('static', filename='images/logos/smmc-dark.webp') }}" width="1280" height="260" loading="lazy" alt="The logo of the SMMC"></div>
                 <figcaption><a class="slide-name" href="https://www.simonmarais.org/" target="_blank" rel="noopener noreferrer">SMMC</a><span class="slide-line">Simon Marais Mathematics Competition: two papers of three hours, here at ETHZ, alone or in pairs.</span><span class="slide-when">Every October</span></figcaption>
             </figure>
         </div>

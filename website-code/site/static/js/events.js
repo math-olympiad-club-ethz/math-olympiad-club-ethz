@@ -34,12 +34,12 @@ const card = (event, variant) => event.querySelector(`.event-out > .card[data-va
 const maker = (event, variant) => event.querySelector(`.event-make[data-variant="${variant}"]`);
 
 /* The line under the buttons is seen, not read out at each step (the engine's bytes move every 100 ms): a screen reader
-   is told each new stage, or an error, once and with the numbers left out. */
+   is told each new stage, or an error, once and without the counter ("… 5.2 MB / 16.3 MB", "… 3 / 5"). */
 function setStatus(event, text, kind = 'muted') {
   const s = event.querySelector('.event-status');
   s.textContent = text;
   s.className = 'event-status small ' + (kind === 'muted' ? 'text-muted' : `text-${kind}-emphasis`);
-  const stage = text.replace(/[\d.,]+\s*(\/\s*[\d.,]+)?\s*(MB|kB|B|%)?/g, '').replace(/\s+/g, ' ').trim();
+  const stage = text.replace(/… \d.*$/, '…');
   if (announce && stage && stage !== said) announce.textContent = stage;
   said = stage;
 }
@@ -51,13 +51,14 @@ function setBusy(now) {
   for (const b of list.querySelectorAll('.event-cancel')) b.hidden = !(now && now.job && b.closest('.event') === now.event);
 }
 
-/* What the build wrote for this competition, read once (again after a failure). */
-function documents(event) {
+/* What the build wrote for this competition, read once (again after a failure, or a cancel: `signal`).  noReset: a
+   failure here is not the engine's (bank-page.js::resetButton). */
+function documents(event, signal) {
   if (!event._documents) {
-    event._documents = fetch(event.dataset.paper, { cache: 'no-cache' })
+    event._documents = fetch(event.dataset.paper, { cache: 'no-cache', signal })
       .then(r => { if (!r.ok) throw new Error(`Could not download the paper's text (HTTP ${r.status}).`); return r.json(); },
-        () => { throw new Error("Could not download the paper's text (network error)."); })
-      .catch(err => { event._documents = null; throw err.name === 'SyntaxError' ? new Error("Could not read the paper's text.") : err; });
+        err => { throw err.name === 'AbortError' ? err : new Error("Could not download the paper's text (network error)."); })
+      .catch(err => { event._documents = null; throw Object.assign(err.name === 'SyntaxError' ? new Error("Could not read the paper's text.") : err, { noReset: true }); });
   }
   return event._documents;
 }
@@ -74,8 +75,7 @@ async function build(event, variant) {
   c.scrollIntoView({ behavior: smooth(), block: 'nearest' });
   setStatus(event, `Compiling ${NAMES[variant]}…`);
   try {
-    const data = await documents(event);
-    if (job.signal.aborted) throw Object.assign(new Error('Cancelled.'), { name: 'AbortError' });
+    const data = await documents(event, job.signal);
     if (!data || typeof data[variant] !== 'string') throw C.staleError();     // the page says more than the data: another deploy
     const res = await C.compileDocument(data[variant], data.files || {}, { label: data.title || '', signal: job.signal });
     show(event, variant, res);
@@ -156,3 +156,7 @@ async function reset(event) {
     setBusy(null);
   }
 }
+
+document.documentElement.setAttribute('data-ready', '');          // read by site.js, which has kept a press made before now
+const early = document.querySelector('[data-pressed]');
+if (early) early.click();

@@ -4,13 +4,16 @@
 // Needs a built site (python3 build.py --preview) and the engine bundle in site/static/busytex/.
 //   node tests/e2e/phone-and-chrome.mjs
 import { chromium, devices } from 'playwright';
-import { existsSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { startServer } from '../lib/static-server.mjs';
 import { pageData } from '../lib/page-data.mjs';
 
 const ROOT = resolve(new URL('../../', import.meta.url).pathname);
 const SITE = join(ROOT, 'site');
+const CHECK_PDF = join(ROOT, 'tests', 'e2e', 'check_pdf.py');
 if (!existsSync(join(SITE, 'static', 'busytex', 'manifest.json')) || !existsSync(join(SITE, 'problems.html'))) {
   console.log('The site or its engine bundle is missing. Build it once with:  python3 build.py --preview');
   process.exit(2);
@@ -36,6 +39,7 @@ const ROWS = '#bank-results > li:not([hidden])';
 const showAll = async (p) => { await p.waitForSelector('html[data-ready]'); if (!(await p.locator(ROWS).count())) await p.locator('#bank-tree-topics .tt-name[data-slug=""]').click(); await p.waitForSelector(ROWS); };
 const longTag = 'arithmetic-functions';
 const innerHeightOf = p => p.viewportSize().height;
+const lose = r => r.abort();                                  // a route: the file does not come
 // the page has stopped moving: 40 frames at the same place
 const atRest = p => p.evaluate(() => new Promise(done => {
   let y = scrollY, still = 0;
@@ -260,25 +264,45 @@ try {
     await p.goto(`${base}/propose.html`);
     const sizes = await p.evaluate(() => [...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea')].filter(e => e.offsetParent && parseFloat(getComputedStyle(e).fontSize) < 16).map(e => e.id));
     check(sizes.length === 0, `no field under 16 px, which would make an iPhone zoom${sizes.length ? ': ' + sizes.join(', ') : ''}`);
+    // a finger's 44 px around the middle of a target, drawn or not, are that target's and no other's
+    const small = [];
+    let fingers = 0;
+    for (const [path, there, targets] of [['index.html', '#riddle[data-riddle]', '.fold > summary'], ['riddles.html#june', '#june [data-loaded="yes"]', '.riddle-months a, .fold > summary'],
+      ['events.html', 'html[data-ready]', '.event-make, .carousel-btn']]) {
+      await p.goto(`${base}/${path}`);
+      await p.waitForSelector(there);
+      const seen = await p.evaluate(targets => [...document.querySelectorAll(targets)].filter(t => t.checkVisibility()).map(t => {
+        t.scrollIntoView({ block: 'center', behavior: 'instant' });
+        const r = t.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        return { name: t.innerText.trim() || t.ariaLabel, mine: [[0, -21], [0, 21], [-21, 0], [21, 0]].every(([a, b]) => t.contains(document.elementFromPoint(x + a, y + b))) };
+      }), targets);
+      fingers += seen.length;
+      small.push(...new Set(seen.filter(t => !t.mine).map(t => t.name)));
+    }
+    check(fingers > 20 && !small.length, `a finger gets 44 px of its own for each month, fold and arrow, for Paper and for Solutions (${fingers} targets${small.length ? '; not for ' + small.join(', ') : ''})`);
     await c.close();
 
-    for (const width of [345, 374, 375, 390]) {
+    for (const width of [320, 345, 374, 375, 390]) {
       const n = await browser.newContext({ ...devices['iPhone 14'], viewport: { width, height: 700 } });
       const q = watch(await n.newPage());
       await q.goto(`${base}/index.html`);
       const m = await q.evaluate(() => {
         const s = document.querySelector('.brand').getBoundingClientRect(), u = document.querySelector('.site-nav ul').getBoundingClientRect();
-        return { overlap: !(s.right <= u.left || s.bottom <= u.top), wide: document.documentElement.scrollWidth - document.documentElement.clientWidth, head: getComputedStyle(document.querySelector('.site-head')).position };
+        const w = document.querySelector('.seal-word'), scale = w.getScreenCTM().a;
+        return { overlap: !(s.right <= u.left || s.bottom <= u.top), wide: document.documentElement.scrollWidth - document.documentElement.clientWidth, head: getComputedStyle(document.querySelector('.site-head')).position,
+          word: +(parseFloat(getComputedStyle(w).fontSize) * scale).toFixed(1) };
       });
-      check(!m.overlap && m.wide <= 0 && m.head === 'fixed', `at ${width} px the header's words do not cover the seal, and it stays on screen`);
+      check(!m.overlap && m.wide <= 0 && m.head === 'fixed', `at ${width} px the header's words do not cover the seal, it stays on screen, and the page is no wider than the phone`);
+      check(m.word >= 12, `at ${width} px "Exclusive sponsor" can be read in the seal (${m.word} px)`);
       await n.close();
     }
   }
 
   console.log('4b. nothing jumps on arrival');
-  for (const [path, most] of [['problems.html', 0.02], ['problems.html?a=analysis', 0.05], ['index.html', 0.02], ['events.html', 0.02], ['riddles.html', 0.02], ['propose.html', 0.02]]) {
+  for (const [path, most] of [['problems.html', 0.02], ['problems.html?a=analysis', 0.05], ['index.html', 0.02], ['events.html', 0.02], ['riddles.html', 0.02], ['riddles.html#june', 0.05], ['propose.html', 0.02]]) {
     const c = await phone();
     const p = watch(await c.newPage());
+    await p.route(/\/riddles\/months\//, async r => { await p.waitForFunction(() => performance.getEntriesByType('paint').length); await r.continue(); });     // seen without the month first
     // each shift with what moved (its id, class or tag, and from where to where), so that a failure names the element
     await p.addInitScript(() => {
       window.__cls = 0; window.__moved = [];
@@ -295,6 +319,26 @@ try {
     await p.waitForTimeout(1200);
     const { cls, moved } = await p.evaluate(() => ({ cls: window.__cls, moved: window.__moved }));
     check(cls < most, `${path} on a phone: layout shift ${cls.toFixed(4)} (under ${most})` + (cls < most ? '' : ` [${moved.join(' | ')}]`));
+    await c.close();
+  }
+
+  {
+    // the web fonts arrive late: the goals keep the lines they had in the fallback font, at the widths where the longest
+    // just fits
+    const c = await phone();
+    const p = watch(await c.newPage());
+    let go;
+    const gate = new Promise(done => { go = done; });
+    await p.route(/\.woff2/, async r => { await gate; await r.continue(); });
+    await p.goto(`${base}/index.html`, { waitUntil: 'domcontentloaded' });
+    const goals = async () => { const high = []; for (const width of [390, 393]) { await p.setViewportSize({ width, height: 700 }); high.push(await p.evaluate(() => document.querySelector('.goals').offsetHeight)); } return high.join(); };
+    const local = await p.evaluate(() => Promise.all(['MOC Georgia', 'MOC Times', 'MOC Noto'].map(f => document.fonts.load(`18px "${f}"`).then(l => l.length > 0, () => false))));
+    const before = await goals();
+    go();
+    await p.waitForFunction(() => [...document.fonts].some(f => /MOC Serif/.test(f.family) && f.status === 'loaded'));
+    const after = await goals();
+    if (local.some(Boolean)) check(before === after, `the goals of the home page take the same room before and after the web fonts, 390 and 393 px wide (${before} px high, then ${after})`);
+    else check(true, 'no fallback font of the site is on this machine: the arrival of the web fonts is not tested');
     await c.close();
   }
 
@@ -444,6 +488,14 @@ try {
     await still.p.waitForTimeout(300);
     const s = await seal(still.p);
     check(s.undrawn === 0 && s.turned.every(t => t === 'none'), 'for a visitor who asked for less motion the seal is whole at once, and still');
+    await still.p.emulateMedia({ media: 'print' });
+    const paper = await seal(still.p), printed = await reach(still.p, paper.strip), bare = printed.gap / SHARP / paper.unit;
+    const ring = await still.p.evaluate(() => {      // inside the innermost ring of the logo's round sign, where a side of the triangle would show
+      const r = document.querySelector('.sponsor-logo').getBoundingClientRect(), k = r.width / 1238;
+      return { mask: getComputedStyle(document.querySelector('.seal-lines')).maskImage, middle: { x: r.left + 121 * k, y: r.top + 121 * k, width: 80 * k, height: 80 * k } };
+    });
+    check(ring.mask === 'none' && printed.line >= 0 && bare >= 1 && bare <= 6 && (await reach(still.p, ring.middle)).line < 0,
+      `on paper, where browsers do not print a mask, the lines stop at the logo as on screen (${bare.toFixed(1)} units of bare paper), and none goes through its round sign`);
     await still.c.close();
 
     // The way home: on leaving by a link, the home page's seal folds into the header's, which unfolds it again.
@@ -490,6 +542,21 @@ try {
     const quiet = await moved(calm.p);
     check(quiet === 'none', `for a visitor who asked for less motion, pages change at once (${quiet})`);
     await calm.c.close();
+    // a skipped transition breaks its promise `ready`: Safari logs an error of the page unless somebody listens to it
+    const plain = await browser.newPage();
+    await plain.goto(`${base}/events.html`);
+    const uncaught = await plain.evaluate(async () => {
+      const heard = [];
+      addEventListener('unhandledrejection', e => heard.push(e.reason.message));
+      for (const type of ['pageswap', 'pagereveal']) {
+        const viewTransition = { ready: Promise.reject(new DOMException(type, 'AbortError')), finished: Promise.resolve(), skipTransition() {} };
+        dispatchEvent(Object.assign(new Event(type), { viewTransition }));
+      }
+      await new Promise(r => setTimeout(r, 50));
+      return heard;
+    });
+    check(!uncaught.length, `a page left or reached without the seal's journey logs no error${uncaught.length ? `: ${uncaught.join(', ')} left one uncaught` : ''}`);
+    await plain.close();
   }
 
   console.log('9. Miscellaneous: the riddle of the day, and all of them');
@@ -548,7 +615,31 @@ try {
     await here.p.waitForTimeout(200);
     const none = await shown();
     check(one.length === 1 && one[0] === 'april' && still.y === 0 && still.hash === '#april' && none.length === 0, `a month's name opens that month alone under the row, the page staying where it is, and closes it again (${one.join(', ')}; at ${still.y} px)`);
+    const logged = errors.length;
+    await here.p.goto(`${base}/riddles.html#%`);           // the address of the page changes, then a visit starts there
+    await here.p.reload();
+    await here.p.click('.riddle-months a[href="#may"]');
+    await here.p.waitForSelector('#may .riddles > li', { timeout: 3000 }).catch(() => {});
+    const odd = await shown();
+    check(errors.length === logged && odd.join() === 'may', `an address that cannot be read (riddles.html#%) is no error, and the months open as ever (${[...errors.slice(logged), ...odd].join(', ')})`);
     for (const v of [here, far, west]) await v.c.close();
+
+    // a riddle, or a month, that does not come: a sentence in its place
+    const bad = await browser.newPage(), SAID = '[data-load-error]:not([hidden])';
+    const sentence = place => bad.locator(`${place} ${SAID}`).textContent({ timeout: 3000 }).catch(() => 'nothing');
+    await bad.route(/\/static\/riddles\//, lose);
+    await bad.goto(`${base}/index.html`);
+    const noRiddle = await sentence('#riddle .riddle-text');
+    await bad.goto(`${base}/riddles.html`);
+    await bad.click('.riddle-months a[href="#march"]');
+    const noMonth = await sentence('#march');
+    await bad.unroute(/\/static\/riddles\//, lose);
+    await bad.click('.riddle-months a[href="#march"]');
+    await bad.waitForSelector('#march .riddles > li', { timeout: 3000 }).catch(() => {});
+    const march = await bad.evaluate(said => ({ riddles: [...document.querySelectorAll('#march .riddles > li')].filter(r => r.checkVisibility()).length, said: document.querySelectorAll(said).length }), SAID);
+    check(noRiddle === 'The riddle could not load. Reload the page.' && noMonth === 'The riddles could not load. Reload the page.', `a riddle whose file does not come is not a blank: "${noRiddle}" on the home page, "${noMonth}" under a month`);
+    check(march.riddles > 0 && !march.said, `the month pressed again tries again, and stays open (${march.riddles} riddles)`);
+    await bad.close();
   }
 
   console.log('10. the Events page: our own competitions, their paper made at a click, then the competitions we prepare for, one at a time');
@@ -574,6 +665,7 @@ try {
     // the PDF is shown in a card as on the Problems page: its title, its ×, the problems and pages, the paper on top
     const CARD = v => `.event .event-out > .card[data-variant="${v}"]`;
     const shown = () => p.evaluate(() => [...document.querySelectorAll('.event .event-out > .card')].filter(c => !c.hidden).map(c => c.dataset.variant).join('+'));
+    await p.evaluate(() => { const said = document.getElementById('event-announce'); window.__heard = []; new MutationObserver(() => window.__heard.push(said.textContent)).observe(said, { childList: true }); });
     await p.click('.event .event-make[data-variant="paper"]');                  // a fresh visit: the engine is downloaded, there is time to cancel
     await p.waitForSelector('.event .event-cancel:not([hidden])');
     const making = await p.evaluate(() => ({ body: document.querySelector('.event .event-out > .card[data-variant="paper"] .bank-out-body').textContent,
@@ -589,26 +681,109 @@ try {
       return p.evaluate(async sel => {
         const card = document.querySelector(sel), a = card.querySelector('a[download]');
         const bytes = new Uint8Array(await (await fetch(a.href)).arrayBuffer());
-        return { name: a.download, head: String.fromCharCode(...bytes.slice(0, 5)), bytes: bytes.length, open: card.querySelector('a[target="_blank"]').textContent,
+        return { name: a.download, head: String.fromCharCode(...bytes.slice(0, 5)), bytes: bytes.length, pdf: Array.from(bytes), open: card.querySelector('a[target="_blank"]').textContent,
           title: card.querySelector('.card-header').firstChild.textContent, x: !card.querySelector('.bank-out-x').hidden, count: card.querySelector('.bank-out-body > .small').textContent,
           status: document.querySelector('.event-status').textContent, wide: document.documentElement.scrollWidth - document.documentElement.clientWidth };
       }, CARD(variant));
+    };
+    const named = ({ name, pdf }) => {      // its problems 1 to 5 too
+      const f = join(mkdtempSync(join(tmpdir(), 'paper-e2e-')), name);
+      writeFileSync(f, Buffer.from(pdf));
+      const py = spawnSync('python3', [CHECK_PDF, '--title=Combinatorics Cup', f, '5'], { encoding: 'utf8' });
+      check(py.status === 0, `${name} says its title, "Combinatorics Cup", and the club as its author in its properties${py.status ? ': ' + (py.stdout || py.stderr || String(py.error)).trim() : ''}`);
     };
     const paper = await make('paper');
     check(paper.head === '%PDF-' && paper.bytes > 20000 && paper.name === '2026-12-09-combinatorics-cup.pdf' && paper.open === 'Open PDF' && paper.status === '' && paper.wide <= 0
       && paper.title === 'Paper' && paper.x && /^5 problems(, \d+ pages?)?$/.test(paper.count),
       `a click on "Paper" makes the paper in the browser and shows it in its card, with its ×, Open PDF and Download PDF (${paper.name}, ${paper.bytes} bytes, ${paper.count})`);
+    named(paper);
     if (own.buttons[own.names.indexOf('Combinatorics Cup')] === 'Paper+Solutions') {
       const solutions = await make('solutions');
       const above = await p.evaluate(([a, b]) => document.querySelector(a).getBoundingClientRect().bottom <= document.querySelector(b).getBoundingClientRect().top, [CARD('paper'), CARD('solutions')]);
       check(solutions.head === '%PDF-' && solutions.bytes > paper.bytes && solutions.name === '2026-12-09-combinatorics-cup-solutions.pdf' && solutions.title === 'Paper with solutions'
         && await shown() === 'paper+solutions' && above,
         `and a click on "Solutions" the paper with its solutions, in a second card under the paper (${solutions.name}, ${solutions.bytes} bytes)`);
+      named(solutions);
       await p.click(`${CARD('paper')} .bank-out-x`);
       const focus = await p.evaluate(() => document.activeElement && document.activeElement.dataset.variant);
       check(await shown() === 'solutions' && focus === 'paper', `the paper's × takes its card away and leaves the other, the focus back on "Paper" (${await shown()}, focus ${focus})`);
     }
+    const heard = [...new Set(await p.evaluate(() => window.__heard))];
+    check(heard.includes('Loading the LaTeX engine…') && heard.includes('Cancelled.') && heard.includes('The paper is ready.') && heard.every(t => /[….]$/.test(t)), `a screen reader is told each step in whole words, without the counter seen on screen (${heard.map(t => `"${t}"`).join(', ')})`);
+
+    // a slow or broken line, in the same browser: the engine and the PDFs are stored by now.  Not watched: events.js
+    // logs what fails
+    const q = await c.newPage(), PAPER = '.event .event-make[data-variant="paper"]';
+    await q.addInitScript(() => { window.__pdfs = 0; const url = URL.createObjectURL; URL.createObjectURL = b => { if (b.type === 'application/pdf') window.__pdfs++; return url.call(URL, b); }; });
+    const hold = async what => {              // what is asked for waits until it is let go
+      let go;
+      const gate = new Promise(done => { go = done; }), wait = async r => { await gate; await r.continue().catch(() => {}); };
+      await q.route(what, wait);
+      return () => { go(); return q.unroute(what, wait); };
+    };
+    const letGo = await hold(/\/js\/(events|bank-compile|bank-page)\.js/);
+    await q.goto(`${base}/events.html`, { waitUntil: 'commit' });
+    await q.tap(PAPER);
+    await q.tap(PAPER);
+    await letGo();
+    await q.waitForSelector(`${CARD('paper')} a[download]`, { timeout: 5000 }).catch(() => {});
+    const early = await q.evaluate(() => ({ pdfs: window.__pdfs, busy: document.querySelector('.event-make').disabled }));
+    check(early.pdfs === 1 && !early.busy, `"Paper" pressed twice before the page's modules are there: they make it once they are, and once (${early.pdfs} PDFs)`);
+    const TEXT = /\/competitions\/[^/]*combinatorics-cup\.json/;
+    await q.route(TEXT, lose);
+    await q.goto(`${base}/events.html`);
+    await q.tap(PAPER);
+    const said = await q.locator(`${CARD('paper')} .alert`).textContent({ timeout: 5000 });
+    await q.unroute(TEXT, lose);
+    check(/Could not download the paper's text/.test(said) && !/Reset/.test(said), `the paper's text does not come: the page says so and does not offer to reset the engine, which is sound ("${said}")`);
+    const textGo = await hold(TEXT);
+    await q.goto(`${base}/events.html`);
+    await q.tap(PAPER);
+    await q.tap('.event .event-cancel');
+    const stopped = await q.waitForFunction(() => document.querySelector('.event-status').textContent === 'Cancelled.', null, { timeout: 1000 }).then(() => true, () => false);
+    await textGo();
+    await q.tap(PAPER);
+    const later = await q.waitForSelector(`${CARD('paper')} a[download]`, { timeout: 5000 }).then(() => true, () => false);
+    check(stopped && later, `Cancel answers at once while the paper's text is on its way (${stopped}), and "Paper" pressed again makes it (${later})`);
+    const without = async file => {
+      const t = await c.newPage();
+      await t.route(`**/js/${file}*`, lose);
+      await t.goto(`${base}/events.html`);
+      await t.waitForSelector('html[data-ready], [data-load-error]:not([hidden])', { timeout: 3000 }).catch(() => {});
+      const word = await t.evaluate(() => [...document.querySelectorAll('[data-load-error]:not([hidden])')].map(b => b.textContent).join());
+      await t.close();
+      return word;
+    };
+    const words = [await without('events.js'), await without('bank-compile.js'), await without('carousel.js')];
+    check(words[0] === 'The papers could not load. Reload the page.' && words[1] === words[0] && words[2] === '', `a script of the papers that does not load: a message, as on the other pages; none for the carousel's, whose row slides without it (${words.map(w => `"${w}"`).join(', ')})`);
     await c.close();
+
+    // with motion, two quick presses of an arrow or of a key: counted from where the row is going, not from where it is
+    const dark = await browser.newContext({ colorScheme: 'dark' }), d = watch(await dark.newPage());
+    await d.goto(`${base}/events.html`);
+    const twice = async (press, from = 0) => {
+      await d.evaluate(k => { const t = document.querySelector('.carousel-track'); t.scrollTo({ left: k * t.clientWidth, behavior: 'instant' }); }, from);
+      await d.waitForTimeout(200);
+      await press();
+      await press();
+      return d.evaluate(() => new Promise(done => {
+        const t = document.querySelector('.carousel-track');
+        let x = -1, still = 0;
+        (function look() { if (t.scrollLeft === x) still++; else { x = t.scrollLeft; still = 0; } if (still > 20) done(+(x / t.clientWidth).toFixed(2)); else requestAnimationFrame(look); })();
+      }));
+    };
+    const pressed = [await twice(() => d.click('.carousel-next')), await twice(() => d.click('.carousel-prev')),
+      await twice(() => d.press('.carousel-track', 'ArrowRight')), await twice(() => d.press('.carousel-track', 'ArrowLeft'), 2), await twice(() => d.press('.carousel-track', 'ArrowRight'), 1)];
+    check(pressed.join() === '2,1,2,0,2', `two quick presses move two places: the arrows on and back round, the keys on, back, and no further than the last (places ${pressed.join(', ')})`);
+
+    // printed from the dark theme: the logos' copies for white paper, there before the page is printed
+    const there = await d.evaluate(() => [...document.querySelectorAll('.slide-logo.theme-light')].every(i => i.complete && i.naturalWidth > 0));
+    const logos = () => d.evaluate(() => [...document.querySelectorAll('.slide-logo')].filter(i => i.checkVisibility()).map(i => i.getAttribute('src').split('/').pop()).join());
+    const onScreen = await logos();
+    await d.emulateMedia({ media: 'print' });
+    const onPaper = await logos();
+    check(there && onScreen === 'imc.svg,icmc-dark.webp,smmc-dark.webp' && onPaper === 'imc.svg,icmc-light.webp,smmc-light.webp', `dark theme: the competitions' logos are printed in dark ink, not in the white letters of the screen (${onPaper}${there ? '' : ', not there yet'})`);
+    await dark.close();
   }
 
   const real = errors.filter(e => !/Failed to load resource|net::ERR/.test(e));

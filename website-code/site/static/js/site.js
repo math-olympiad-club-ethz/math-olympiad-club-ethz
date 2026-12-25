@@ -1,6 +1,7 @@
 /* site.js: loaded by every page in <head>, before anything is painted (templates/base.html).  The theme, the web
-   fonts, the seal's way home, the pinch that keeps the header on screen, the footer year, and the message of a page
-   whose script failed to load.  A file, not an inline script: the pages' Content-Security-Policy allows none. */
+   fonts, the seal's way home, the pinch that keeps the header on screen, the footer year, a press on Events that comes
+   before the page's script, and the message of a page whose script failed to load.  A file, not an inline script: the
+   pages' Content-Security-Policy allows none. */
 (function () {
   var root = document.documentElement;
   // 'color-mode' holds a clicked choice only, so that "follow the system" stays the default
@@ -110,10 +111,12 @@
     return w > 0 && h > 0 && w * h >= r.width * r.height / 3;
   }
   function settle() { root.classList.remove('vt-seal', 'vt-hero', 'vt-brand'); }
+  function skipped() { /* by a line below or by the browser: the page still changes (uncaught, Safari logs an error) */ }
   window.addEventListener('pageswap', function (e) {      // the page left, before its picture is taken
     var t = e.viewTransition, act = e.activation;
     settle();
     if (!t) return;
+    t.ready.catch(skipped);
     var to = act && act.entry ? act.entry.url : (Date.now() - followedAt < 10000 ? followed : null);
     var home = root.getAttribute('data-page') === 'home';
     if ((act && act.navigationType !== 'push') || !to || home === isHome(to) || (home && !onScreen(document.querySelector('.seal-lines')))) { t.skipTransition(); return; }
@@ -123,6 +126,7 @@
     var t = e.viewTransition, act = window.navigation && window.navigation.activation;
     settle();
     if (!t) return;
+    t.ready.catch(skipped);
     var from = act ? act.from && act.from.url : document.referrer;
     var home = root.getAttribute('data-page') === 'home';
     if ((act && act.navigationType !== 'push') || !from || home === isHome(from)) { t.skipTransition(); return; }
@@ -342,12 +346,19 @@
     followPinch();
   });
 
-  // A page whose script fails to load shows its [data-load-error] message instead of staying empty.  The page's module
-  // sets <html data-ready> once it has started: errors after that are not a failed load.
+  // A page's module sets <html data-ready> once it has started.  Until then (a second after the first paint on a slow
+  // line) the first press on Paper or Solutions is kept on its button: events.js makes it again.
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.event-make');
+    if (b && !root.hasAttribute('data-ready') && !document.querySelector('[data-pressed]')) b.setAttribute('data-pressed', '');
+  });
+  // A page whose script fails to load shows its [data-load-error] message instead of staying empty.  After data-ready
+  // an error is not a failed load.
   window.addEventListener('error', function (e) {
     var t = e.target;
     var src = t && t.tagName === 'SCRIPT' ? t.src : e.filename;
     if (!src || src.indexOf(location.origin + '/') !== 0 || root.hasAttribute('data-ready')) return;   // another site's script, or later errors
+    if (src.indexOf('/js/carousel.js') > 0) return;       // its row slides without it
     var show = function () {
       var boxes = document.querySelectorAll('[data-load-error]');
       for (var i = 0; i < boxes.length; i++) boxes[i].hidden = false;

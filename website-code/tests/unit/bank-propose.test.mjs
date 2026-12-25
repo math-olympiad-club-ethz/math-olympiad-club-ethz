@@ -139,6 +139,20 @@ test('a TeX error in the log is located in the form', () => {
   assert.equal(P.explainLog('! Emergency stop.\nl.2 \\bankproblem', lines).box, null);
 });
 
+test('a TeX error of the heading is the title\'s, or that of "Where is it from?", whichever has a character LaTeX cannot print', () => {
+  const at = (o, log) => {
+    const d = draft({ origin: 'putnam', originDate: '1989', ...o }), { tex, lines } = P.previewMain(d, cat, {}, [], { width: 300 });
+    assert.match(tex.split('\n')[lines.heading - 1], /^\\bankproblem/);
+    return P.explainLog(log.replace('l.N', `l.${lines.heading}`), lines, d).box;
+  };
+  const lacks = '! LaTeX Error: Unicode character ^^f0^^9f^^98^^80 (U+1F600)\n               not set up for use with LaTeX.\n\nl.N \\bankproblem{1}{';
+  assert.equal(at({ title: 'Cats 😀' }, lacks), 'title');
+  assert.equal(at({ originNumber: 'Problem 😀' }, lacks), 'from');
+  assert.equal(at({ title: 'A & B', originNumber: 'A^2' }, '! Missing $ inserted.\nl.N ...{A \\& B}{Putnam 1989, A^2}{new}'), 'from', 'an & is escaped: not the title\'s fault');
+  assert.equal(at({ originNumber: 'Problem {3' }, '! File ended while scanning use of \\bankproblem.\n<*> main.tex\n'), 'from', 'an unclosed { has no line');
+  assert.equal(at({}, '! Undefined control sequence.\nl.N \\bankproblem'), null, 'neither: no guess');
+});
+
 test('an unclosed $, { or environment points at its box, not at the page\'s own \\end{problem}', () => {
   const d = draft({ statement: 'First line\nx $a', solution: 'Sol \\textbf{b' });
   const { tex, lines } = P.previewMain(d, cat);
@@ -155,6 +169,29 @@ test('an unclosed $, { or environment points at its box, not at the page\'s own 
   assert.equal(P.explainLog('! File ended while scanning use of \\textbf .\n<*> main.tex\n', lines, draft({ statement: '\\{ 50\\% {a} % {' })).box, null,
     'balanced braces: no guess');
   assert.equal(P.explainLog('! Font lmbsy10 at 657 not found.\n', lines, d).box, null, 'other errors without a line: no guess');
+});
+
+test('the line named inside a TeX error is one of the visitor\'s own, or is left out', () => {
+  const lines = { statement: [5, 9], solution: [12, 14] };
+  const ended = (from, by, at) => P.explainLog(`! LaTeX Error: \\begin{${from[0]}} on input line ${from[1]} ended by \\end{${by}}.\n\nl.${at} \\end{${by}}`, lines);
+  assert.deepEqual(ended(['itemize', 6], 'enumerate', 8), { message: 'LaTeX Error: \\begin{itemize} on line 2 ended by \\end{enumerate}.', box: 'statement', line: 4, source: '\\end{enumerate}', unclosed: false });
+  assert.equal(ended(['align*', 12], 'equation*', 14).message, 'LaTeX Error: \\begin{align*} on line 1 ended by \\end{equation*}.');
+  assert.equal(ended(['problem', 4], 'itemize', 7).message, 'LaTeX Error: \\begin{problem} ended by \\end{itemize}.', 'the page\'s own \\begin{problem} has no line for the visitor');
+});
+
+test('a drawing with no \\end is said to be unclosed, not to be unknown to LaTeX', () => {
+  const d = draft({ statement: 'See\n\\begin{tikzpicture}\n\\draw (0,0) -- (1,1);' }), { tex, lines } = P.previewMain(d, cat);
+  const at = tex.split('\n').findIndex(l => l === '\\begin{tikzpicture}') + 1;         // (a closed one is a box by now)
+  assert.deepEqual(P.explainLog(`! LaTeX Error: Environment tikzpicture undefined.\n\nl.${at} \\begin{tikzpicture}\n`, lines, d),
+    { message: '\\begin{tikzpicture} with no \\end{tikzpicture}', box: 'statement', line: 2, source: '', unclosed: true });
+});
+
+test('a character LaTeX does not have is shown as it is, and so is the line it is in', () => {
+  const lines = { statement: [5, 9] };
+  assert.deepEqual(P.explainLog('! LaTeX Error: Unicode character ^^f0^^9f^^98^^80 (U+1F600)\n               not set up for use with LaTeX.\n\nl.5 Un caf^^c3^^a9 ^^f0^^9f^^98^^80', lines),
+    { message: 'LaTeX has no character 😀 (U+1F600).', box: 'statement', line: 1, source: 'Un café 😀', unclosed: false });
+  assert.equal(P.explainLog('! Undefined control sequence.\nl.6 ...^^a9t^^c3^^a9 \\foo', lines).source, '...té \\foo', 'a character that TeX cut in two is left out');
+  assert.equal(P.explainLog('! Undefined control sequence.\nl.6 x^^2 \\foo', lines).source, 'x^^2 \\foo');
 });
 
 test('"Where is it from?" in one line: a competition, its year, its number; one\'s own, folklore; anything else as written', () => {
@@ -203,6 +240,27 @@ test('$ … $ and $$ … $$ are sent the bank\'s way; a dollar sign, comments, v
   assert.equal(P.bankDelimiters('a\n$b\nc$\nd').split('\n').length, 4, 'lines stay where they were');
   const fixed = P.bankDelimiters('Let $n$ be odd.');
   assert.deepEqual(P.validateDraft(draft({ statement: fixed }), cat).map(e => e.field), [], 'and the check is then happy');
+});
+
+test('a formula inside the \\text{…} of another one: its dollars open and close on their own', () => {
+  const same = (typed, filed) => assert.equal(P.bankDelimiters(typed), filed);
+  same('We have $f(x)=0 \\text{ for all $x$}$.', 'We have \\(f(x)=0 \\text{ for all \\(x\\)}\\).');
+  same('$$ f(x)=0 \\quad\\text{for all $x$} $$', '\\[ f(x)=0 \\quad\\text{for all \\(x\\)} \\]');
+  same('$a \\text{ if $b$, \\textbf{and $c \\mbox{ or $d$}$}}$ or $e$', '\\(a \\text{ if \\(b\\), \\textbf{and \\(c \\mbox{ or \\(d\\)}\\)}}\\) or \\(e\\)');
+  same('\\textit{Let $x$} be, $y$', '\\textit{Let \\(x\\)} be, \\(y\\)');
+  same('$S=\\{x \\text{ odd}$, \\$2 $\\}$', '\\(S=\\{x \\text{ odd}\\), \\$2 \\(\\}\\)');       // \{ and \} are no braces
+  same('$a$ % {\n\\verb|{| $b$', '\\(a\\) % {\n\\verb|{| \\(b\\)');                                  // nor those of a comment or of verbatim text
+  same('$a \\text{ for $$b$$} c$', '\\(a \\text{ for \\[b\\]} c\\)');
+  same('$\\frac{a}{b$ and $c$', '\\(\\frac{a}{b\\) and \\(c\\)');                                        // a brace left open: paired as they come
+  same('$a \\text{ for $b}$', '$a \\text{ for $b}$');
+  assert.deepEqual(P.validateDraft(draft({ statement: P.bankDelimiters('$a \\text{ for $b$}$') }), cat), [], 'and it may be sent');
+});
+
+test('a dollar sign on its own is refused, with the way to write one', () => {
+  const [e, ...more] = P.validateDraft(draft({ statement: P.bankDelimiters('It costs $5.') }), cat);
+  assert.deepEqual([e.field, more.length], ['statement', 0]);
+  assert.match(e.message, /^Statement, line 1: write mathematics as .*; a dollar sign is written \\\$\.$/);
+  assert.deepEqual(P.validateDraft(draft({ statement: 'It costs \\$5.' }), cat), []);
 });
 
 test('new tags keep where they were put: under a topic, in a group of methods', () => {

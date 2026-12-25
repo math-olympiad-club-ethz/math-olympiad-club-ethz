@@ -582,6 +582,20 @@ try {
   await page.keyboard.press('Escape');
   await page.click('#bank-empty-clear');
   check((await page.inputValue('#bank-search')) === '' && (await view()).n === 0 && await page.locator('#bank-empty').isHidden(), '"Clear the filters" empties the bar: back to the calm page');
+  const bare = await page.evaluate(() => {             // a topic without any problem
+    const { cat, problems } = window.bank, held = new Set(problems.flatMap(p => p.area.flatMap(a => [a, ...(cat.ancestors.get(a) || [])])));
+    return [...cat.byType.area.keys()].find(a => !held.has(a)) || null;
+  });
+  if (bare) {
+    await page.goto(`${base}/problems.html?a=${bare}&q=zzqqxx`);
+    await page.waitForSelector('#bank-empty-clear');
+    await page.focus('#bank-empty-clear'); await page.keyboard.press('Enter');
+    check((await page.inputValue('#bank-search')) === '' && same((await view()).lit, [bare]) && await page.locator('#bank-empty').isVisible() && await page.locator('#bank-empty-clear').isHidden(),
+      'a topic that holds no problem stays chosen; with nothing left to clear, the line "No problem matches." offers no button');
+    check(await page.evaluate(() => !!document.activeElement.closest('#bank-filters')), 'the keyboard goes on from the filters');
+    await page.goto(`${base}/problems.html`);
+    await page.waitForSelector('html[data-ready]');
+  } else check(true, 'every topic holds a problem (an empty one not tested)');
 
   console.log('3. the list under the bar: alias search, the numbers of the tags, keyboard and ARIA');
   await page.fill('#bank-search', 'abstract algebra');
@@ -1034,6 +1048,10 @@ try {
     check(same(texIds(r.tex), autoIds), `${v} PDF lists the problems in the automatic order`);
   }
   check((await page.locator('#bank-out a', { hasText: 'Download .tex' }).count()) === 1, 'Download .tex offered');
+  const texFile = await page.evaluate(async () => (await fetch(document.querySelector('#bank-out a[download$=".tex"]').href)).text());
+  const named = [...texFile.matchAll(/^\\bankproblem\{(\d+)\}.*\{(\d+)\}$/gm)].map(m => `${m[1]} ${m[2]}`);
+  check(same(named, autoIds.map((id, k) => `${k + 1} ${k + 1}`)) && !/[{[,]p\d{4}:|\{fig\d{4}-/.test(texFile),
+    `its problems go by their numbers in the PDF, not by the bank's (${named.slice(0, 3).join(', ')}, …)`);
   // methods shown on screen are not printed: "Also in the PDFs" decides
   const nWithMethods = await page.evaluate(ids => ids.filter(i => window.bank.byId.get(i).methods.length).length, autoIds);
   const createAgain = async () => {
@@ -1355,18 +1373,29 @@ try {
   await page.locator(`${ROWS} .bank-check`).first().click();          // untick one: the panel follows
   check((await rowIds()).length === n20 - 1, 'unticking a problem removes it from the order panel');
 
-  console.log('7b. after Create, changing the ticks withdraws the solutions offer');
+  console.log('7b. after Create, the solutions are offered while the ticks are those of the PDF on screen');
   await page.goto(`${base}/problems.html?sel=${range(0, 2)}`);
   await page.waitForSelector('#bank-results-head:not([hidden])');
   await page.click('#bank-create');
   await waitPdf('problems');
   check(await page.locator('#bank-solutions-line').isVisible(), 'the solutions are offered for the PDF on screen');
   await listAll();
-  await page.locator(`${ROWS} .bank-check`).nth(5).click();
+  const sixth = page.locator(`${ROWS} .bank-check`).nth(5);
+  await sixth.click();
   check(await page.locator('#bank-solutions-line').isHidden(),
     'one more tick: the switch is gone (Create PDF again makes a matching pair)');
+  await sixth.click();
+  check(await page.locator('#bank-solutions-line').isVisible(), 'that tick taken back: the switch is back');
+  await sixth.click();
+  await page.evaluate(() => { document.getElementById('bank-create').click(); document.getElementById('bank-cancel').click(); });
+  await page.waitForFunction(() => !window.bank.state.busy);
+  check(await page.locator('#bank-out a[download="moc-problems-3p.pdf"]').isVisible() && await page.locator('#bank-solutions-line').isHidden() && (await page.textContent('#bank-status')) === 'Cancelled.',
+    'Create with other ticks, then Cancel: the PDF of before is back, without the switch');
+  await sixth.click();
+  await askSolutions();
+  check(await page.locator('#bank-out a[download="moc-solutions-3p.pdf"]').isVisible(), 'its own ticks again: the switch gives its solutions');
 
-  console.log('7c. Cancel a PDF that never ends; after a failed compile, reset the engine; plain error messages');
+  console.log('7c. Cancel a PDF that never ends; the engine without the network; after a failed compile, reset it; plain error messages');
   {
     const ctx = await browser.newContext();
     await ctx.route(/\/static\/bank\/bodies\.json/, async r => {
@@ -1378,10 +1407,18 @@ try {
     const p7 = await ctx.newPage();
     await p7.goto(`${base}/problems.html?sel=${IDS[0]}`);
     await p7.waitForSelector('#bank-results-head:not([hidden])');
+    await p7.evaluate(() => {                    // what a screen reader is told
+      window.__said = [];
+      const s = document.getElementById('bank-announce');
+      new MutationObserver(() => { if (s.textContent) window.__said.push(s.textContent); }).observe(s, { childList: true });
+    });
     await p7.click('#bank-create');
     check(await p7.locator('#bank-cancel').isVisible() && await p7.locator('#bank-order-btn').isHidden(), 'while the PDF is made, a Cancel button shows (in the place of "PDF order")');
     await p7.waitForFunction(() => window.bank.C._state.running, null, { timeout: 120000 });
     await p7.waitForTimeout(1000);
+    const said = await p7.evaluate(() => window.__said);
+    check(said.includes('Loading the LaTeX engine…') && said.every(t => /^[A-Z][A-Za-z ]+…$/.test(t)),
+      `while it works, a screen reader is told the stages without their counters (${[...new Set(said)].join(' ')})`);
     const t0 = Date.now();
     await p7.click('#bank-cancel');
     await p7.waitForFunction(() => document.getElementById('bank-status').textContent === 'Cancelled.', null, { timeout: 10000 }).catch(() => {});
@@ -1390,12 +1427,40 @@ try {
       focus: document.activeElement && document.activeElement.id }));
     check(after.status === 'Cancelled.' && Date.now() - t0 < 5000 && after.cancel && after.output && after.create && after.focus === 'bank-create',
       `Cancel stops a compile that never ends at once: "${after.status}", no PDF card, Create ready and focused (${Date.now() - t0} ms)`);
+    // the engine stored, then stopped by a Cancel; its files cannot be downloaded any more
+    const tick7 = id => p7.evaluate(id => document.getElementById(`bank-p-${id}`).click(), id);       // by script: the page is still scrolling after a Create
+    const busytex = /\/static\/busytex\//, refused = [];
+    await p7.goto(`${base}/problems.html?a=*&sel=${IDS[2]}`);
+    await p7.waitForSelector(ROWS);
+    await p7.click('#bank-create');
+    await p7.waitForSelector('#bank-out a[download$=".pdf"]', { timeout: 120000 });
+    await p7.waitForFunction(() => window.bank.C.engineStored());
+    await tick7(IDS[0]);
+    await p7.click('#bank-create');
+    await p7.waitForFunction(() => window.bank.C._state.running);
+    await p7.click('#bank-cancel');
+    await p7.waitForFunction(() => !window.bank.state.busy && !window.bank.C._state.worker);
+    await ctx.route(busytex, r => { refused.push(r.request().url().split('/').pop()); return r.abort(); });
+    await tick7(IDS[0]); await tick7(IDS[3]);
+    await p7.click('#bank-create');
+    await p7.waitForSelector('#bank-out a[download="moc-problems-2p.pdf"], #bank-out .alert-danger', { timeout: 120000 });
+    const restarted = (await p7.locator('#bank-out .bank-out-body').innerText()).split('\n').pop();
+    check(/^2 problems, /.test(restarted) && same(refused, ['manifest.json']),
+      `without the network, the engine starts again from what this browser stored: "${restarted}" (asked in vain: ${refused.join(', ')})`);
+    await ctx.unroute(busytex);
     await p7.goto(`${base}/problems.html?sel=${IDS[1]}`);
     await p7.waitForSelector('#bank-results-head:not([hidden])');
     await p7.click('#bank-create');
     await p7.waitForSelector('#bank-out .alert-danger', { timeout: 120000 });
     check(await p7.locator('#bank-out .bank-reset-engine').isVisible() && /could not be built: The LaTeX compile failed\./.test(await p7.textContent('#bank-status')),
       'a failed compile says so and offers "Reset the LaTeX engine"');
+    await ctx.route(busytex, r => r.abort());
+    await p7.click('#bank-out .bank-reset-engine');
+    await p7.waitForFunction(() => / reset/.test(document.getElementById('bank-status').textContent) && !window.bank.state.busy, null, { timeout: 120000 }).catch(() => {});
+    const [told, kept] = await p7.evaluate(async () => [document.getElementById('bank-status').textContent, await window.bank.C.engineStored()]);
+    check(told === 'The LaTeX engine could not be reset: Could not download the LaTeX engine (network error). Reload the page to try again.' && kept,
+      `without the network, nothing is deleted and the page says so: "${told}" (the engine ${kept ? 'still' : 'no longer'} stored)`);
+    await ctx.unroute(busytex);
     await p7.click('#bank-out .bank-reset-engine');
     await p7.waitForFunction(() => /reset|could not be reset/.test(document.getElementById('bank-status').textContent) && !window.bank.state.busy, null, { timeout: 120000 }).catch(() => {});
     check((await p7.textContent('#bank-status')) === 'The LaTeX engine was reset. Try again.', `the engine is downloaded again: "${await p7.textContent('#bank-status')}"`);
@@ -1410,10 +1475,26 @@ try {
     const msg = (await p8.textContent('#bank-status')).trim();
     check(/^Could not download the problem texts/.test(msg) && (await p8.locator('.bank-reset-engine').count()) === 0,
       `problem texts that do not load: the message says it once ("${msg}"), no engine reset offered`);
+    await ctx2.route(/\/static\/bank\//, r => r.abort());
+    await p8.goto(`${base}/problems.html`);
+    await listAll(p8);
+    await p8.locator(ROWS).first().locator('.bank-row-title').click();
+    await p8.waitForSelector('.bank-preview-panel .alert-danger', { timeout: 30000 });
+    const unread = await p8.textContent('.bank-preview-panel');
+    check(unread === 'Could not show this problem: Could not download the problem texts (network error).', `nor for a statement without the network ("${unread}")`);
+    await ctx2.unrouteAll();
+    await ctx2.route(/compile-worker\.js/, r => r.abort());
+    await p8.goto(`${base}/problems.html?sel=${IDS[0]}`);
+    await p8.waitForSelector('#bank-results-head:not([hidden])');
+    await p8.click('#bank-create');
+    await p8.waitForSelector('#bank-out .alert-danger', { timeout: 30000 });
+    const noWorker = await p8.textContent('#bank-out .alert-danger');
+    check(noWorker === 'Could not build this PDF. Could not download the LaTeX engine (network error). Reload the page to try again.',
+      `nor when the engine's own script does not arrive ("${noWorker}")`);
     await ctx2.close();
   }
 
-  console.log('8. robustness: a Greek tag name, a crafted link, dragging past the edge of the list');
+  console.log('8. robustness: a Greek tag name, a crafted link, a very long search, dragging past the edge of the list');
   await page.goto(`${base}/problems.html?a=arithmetic-functions`);
   await page.waitForSelector(ROWS);
   await page.click('#bank-select-all');
@@ -1431,6 +1512,14 @@ try {
   await page.waitForSelector('html[data-ready]');
   v = await view();
   check(v.n === 0 && !v.head && !v.lit.length && await page.locator('#bank-tree-topics').isVisible(), 'a link whose search is symbols only (q=∑) opens the calm page');
+  await page.fill('#bank-search', '');
+  await page.keyboard.insertText('unit circle '.repeat(750));             // as a paste
+  const search = () => page.evaluate(() => [document.getElementById('bank-search').value.trim(), window.bank.state.filters.text, document.getElementById('bank-count').textContent]);
+  await page.waitForFunction(() => (new URLSearchParams(location.search).get('q') || '').startsWith('unit'));
+  const pasted = await search(), link = page.url();
+  await page.reload();
+  await page.waitForSelector('html[data-ready]');
+  check(pasted[0].startsWith('unit circle unit') && link.length < 400 && same(await search(), pasted), 'a very long text pasted into the search: a short address, and a reload searches the same words');
   const huge = Array.from({ length: 200 }, (_, i) => `${i * 100000}-${i * 100000 + 99999}`).join(',');
   await page.goto(`${base}/problems.html?sel=${huge}&ord=manual`);
   await page.waitForSelector('#bank-results-head:not([hidden])', { timeout: 15000 });
@@ -1495,6 +1584,18 @@ try {
     if (scheme === 'light') {
       const ph = await phone();
       check(ph.line && ph.slides && !ph.bar && ph.tree && ph.line1 === null, 'a phone: the filters on one line that slides sideways, the tree on show, no bar at the bottom while nothing is ticked');
+      const hint = await p3.evaluate(async () => {
+        const i = document.getElementById('bank-search'), text = i.placeholder, room = i.clientWidth, cs = getComputedStyle(i), sizes = ['font-size', 'letter-spacing'];
+        await document.fonts.load('16px "MOC Typewriter"', text);
+        // measured as a value (an input does not say how wide its hint is), 100 times larger: headless Linux gives each letter a whole number of pixels
+        for (const q of sizes) i.style.setProperty(q, `${100 * parseFloat(cs.getPropertyValue(q))}px`);
+        i.value = text;
+        const width = i.scrollWidth / 100;
+        i.value = '';
+        for (const q of sizes) i.style.removeProperty(q);
+        return { text, width, room, name: i.getAttribute('aria-label') };
+      });
+      check(hint.text && hint.width <= hint.room && hint.name === 'Search titles, topics and origins', `the whole hint of the search shows ("${hint.text}": ${hint.width.toFixed(1)} px of ${hint.room})`);
     }
     await p3.locator(NAME('')).tap();
     await p3.waitForSelector(ROWS);
@@ -1549,6 +1650,25 @@ try {
     });
     check(nav.n === 3 && nav.onScreen && nav.current === 'propose.html' && await p3.locator('#site-nav a[href="problems.html"]').isVisible(),
       'at 360 px the three page links are on screen, the current one marked, with no menu to open');
+    await ctx.close();
+  }
+  for (const [width, height] of [[360, 640], [640, 400]]) {             // a small phone; a phone held sideways, or a window zoomed to 200 %
+    const ctx = await browser.newContext({ viewport: { width, height } });
+    const p5 = await ctx.newPage();
+    watch(p5);
+    await p5.goto(`${base}/problems.html?sel=${IDS[0]}`);
+    await p5.waitForSelector('html[data-ready]');
+    await p5.click('#bank-search');
+    await p5.keyboard.type('al');
+    await p5.waitForSelector('#bank-listbox [role=option]');
+    const low = await p5.evaluate(() => {
+      const l = document.getElementById('bank-listbox'), at = e => e.getBoundingClientRect();
+      l.scrollTop = l.scrollHeight;
+      return { long: l.scrollHeight > l.clientHeight, height: at(l).height, end: at(l).bottom, last: at(l.lastElementChild).bottom, bar: at(document.getElementById('bank-actions')).top,
+        search: at(document.getElementById('bank-searchbox')).top, head: at(document.querySelector('.site-head')).bottom };
+    });
+    check(low.long && low.end <= low.bar && low.last <= low.bar && low.height >= 120 && low.search >= low.head,
+      `${width} x ${height}, a problem ticked: the suggestions end above the Create PDF bar, the last one too (${Math.round(low.end)} of ${Math.round(low.bar)} px), with the search in sight`);
     await ctx.close();
   }
   {

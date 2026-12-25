@@ -6,7 +6,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { appendixOrder, makeMain, makePreview, originLine, pdfInfo, pickPreview, texUrl } from '../../site/static/js/bank-compile.js';
+import { appendixOrder, makeMain, makePreview, originLine, pdfInfo, pickPreview, standaloneTex, texUrl } from '../../site/static/js/bank-compile.js';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 const BODIES = ROOT + 'site/static/bank/bodies.json';
@@ -115,6 +115,36 @@ test('JS pdfInfo == Python pdf_info (whatever a title holds); a problem set is n
     assert.equal(lines[1], `\\hypersetup{pdftitle={${name}}${AUTHOR}`, 'before the first page, and without the problems\' numbers');
     assert.ok(lines.includes(`{\\LARGE ${name}}\\\\[4ex]`), 'the title is the cover\'s line');
   }
+});
+
+// "Download .tex": the document that is compiled, after its preamble; only the problems' names in it are others.
+test('standaloneTex: headings, labels and drawings give a problem its number in the PDF, never its ID', () => {
+  const body = (id, statement, solution, cites = []) => ({ id, title: `T${Number(id)}`, origin: 'Rome 0070', status: '', methods: [], statement, solution, cites, figures: {} });
+  const bodies = { '0070': body('0070', '0070 \\label{p0070:a} \\cref{p0070:a,p0070:b} \\hyperref[p0070:a]{p}', '\\crefrange{p0070:a}{p0070:b} \\appendixref{r}', ['r']),
+    '0049': body('0049', '\\includegraphics{fig0049-1.pdf} \\url{https://x.org/p0049:1/fig0049-1.pdf}', '\\ref{p0049:0070} \\includegraphics{fig0049-2.pdf} p0070:a') };
+  const appendix = { r: { title: 'R', text: '\\label{a-r:x} \\includegraphics{figa-r-1.pdf} \\ref{a-r:x}', cites: [], figures: {} } };
+  const main = makeMain(bodies, [70, 49], 'solutions', { appendix }), tex = standaloneTex(main, '% p0070:a');
+  const head = '\\documentclass[11pt]{article}\n\\def\\BankStitched{}\n% ---- preamble.tex (inlined) ----\n% p0070:a\n% ---- end of preamble ----\n';
+  assert.ok(tex.startsWith(head));
+  const before = main.split('\n'), after = tex.slice(head.length).split('\n');
+  assert.equal(after.length, before.length);
+  assert.deepEqual(after.filter((line, i) => line !== before[i]), [
+    '\\bankproblem{1}{T70}{Rome 0070}{1}',
+    '0070 \\label{p1:a} \\cref{p1:a,p1:b} \\hyperref[p1:a]{p}',
+    '\\crefrange{p1:a}{p1:b} \\appendixref{r}',
+    '\\bankproblem{2}{T49}{Rome 0070}{2}',
+    '\\includegraphics{fig2-1.pdf} \\url{https://x.org/p0049:1/fig0049-1.pdf}',
+    '\\ref{p2:0070} \\includegraphics{fig2-2.pdf} p0070:a']);
+  assert.equal(standaloneTex(main, '% p0070:a'), tex, 'the same set, the same file');
+});
+
+test('standaloneTex on the built bodies: no ID left, and as many labels as before', (t) => {
+  if (!existsSync(BODIES)) { t.skip('site/static/bank/bodies.json not built'); return; }
+  const { problems, appendix } = JSON.parse(readFileSync(BODIES, 'utf8'));
+  const main = makeMain(problems, Object.keys(problems).map(Number).reverse(), 'solutions', { appendix }), tex = standaloneTex(main);
+  const names = s => new Set(s.match(/\\label\{[^}]*\}|\\includegraphics\{[^}]*\}/g)).size;
+  assert.doesNotMatch(tex, /p\d{4}:|fig\d{4}-|^\\bankproblem.*\{\d{4}\}$/m);
+  assert.equal(names(tex), names(main));
 });
 
 // The Problems page's previews: the build typesets every statement in advance (make_previews) from the head and the

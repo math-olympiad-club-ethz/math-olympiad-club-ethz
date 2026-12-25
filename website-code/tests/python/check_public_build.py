@@ -9,7 +9,8 @@ Exit 1, with one line per fault, unless the site holds exactly what bank/data.py
   - a problem without review: human is marked proposed (index, PDF origin line) and has no solution (mask_solutions);
   - both pages carry the tag catalogue, and the engine bundle is complete;
   - the Events page offers the paper of each of the club's competitions (bank/competitions.py), and its solutions only
-    once a problem of the paper is reviewed: the text of a solution that is not shown is nowhere in the site's data.
+    once a problem of the paper is reviewed: the text of a solution that is not shown is nowhere in the site's data;
+  - no text of the bank is published with its comment lines (bank/stitch.py::drop_comment_lines).
 """
 import argparse
 import json
@@ -25,7 +26,7 @@ from bank import paths  # noqa: E402
 from bank import problems as P  # noqa: E402
 from bank.data import MASKED_SOLUTION, PROPOSED_NOTE, is_proposed, visible_problems  # noqa: E402
 from bank.validate import problem_cites  # noqa: E402
-from bank.stitch import split_body  # noqa: E402
+from bank.stitch import drop_comment_lines  # noqa: E402
 
 
 def page_data(path, script_id):
@@ -38,6 +39,11 @@ def page_data(path, script_id):
     if not m:
         raise ValueError(f'no <script type="application/json" id="{script_id}">')
     return json.loads(m.group(1))
+
+
+def has_comment_line(*texts):
+    """Whether one of `texts` (None: no text) holds a line that is only a % comment."""
+    return any(t and drop_comment_lines(t) != t for t in texts)
 
 
 def check(site_dir, problems, items=()):
@@ -115,6 +121,10 @@ def check(site_dir, problems, items=()):
         leaked = sorted(k for k, b in bodies.items() if int(k) in proposed_ids and b.get("solution") not in (None, MASKED_SOLUTION))
         if leaked:
             errors.append(f"static/bank/bodies.json: the solutions of proposed problems must not be published: {leaked}")
+        noted = sorted(k for k, b in [*bodies.items(), *appendix.items()]
+                       if has_comment_line(b.get("statement"), b.get("solution"), b.get("text")))
+        if noted:
+            errors.append(f"static/bank/bodies.json: comment lines (working notes) must not be published: {noted}")
         published = [p for p in visible_problems(problems, preview=False) if not is_proposed(p)]   # masked solutions cite nothing
         cites_of = {it["name"]: it["cites"] for it in items if it["name"]}
         want_results = sorted(A.closure([n for p in published for n in problem_cites(p)], cites_of))
@@ -162,6 +172,18 @@ def check(site_dir, problems, items=()):
     return errors
 
 
+# All that may follow, in the document with the solutions, the statement of a problem whose solution is not shown
+# (bank/competitions.py::document).  Compared by structure: a search for the solution's words would also find them in
+# a statement or a solution that begins alike.
+NO_SOLUTION = {"\\begin{solution}", MASKED_SOLUTION, "\\end{solution}", "\\banknosolution"}
+
+
+def after_statements(text):
+    """What a paper's document holds after each statement, up to the next problem or the shared results."""
+    body = text.partition("\n\\bankappendix\n")[0].partition("\n\\end{document}")[0]
+    return [chunk.partition("\n\\end{problem}")[2] for chunk in body.split("\n\\begin{problem}\n")[1:]]
+
+
 def competition_errors(site_dir, competitions):
     """[message] for each competition whose paper, files (static/competitions/<folder>.json and what it names) or
     solutions on the site are not what the last rule of the module docstring asks."""
@@ -181,8 +203,7 @@ def competition_errors(site_dir, competitions):
             errors.append(f"events.html {'does not offer' if shown else 'offers'} the solutions of {c['slug']}, of which {len(shown)} are shown")
         try:
             with open(os.path.join(site_dir, "static", "competitions", name), encoding="utf-8") as f:
-                text = f.read()
-            data = json.loads(text)
+                data = json.load(f)
         except (OSError, ValueError) as err:
             errors.append(f"static/competitions/{name}: {err}")
             continue
@@ -191,11 +212,19 @@ def competition_errors(site_dir, competitions):
         for n, info in (data.get("files") or {}).items():
             if not os.path.isfile(os.path.join(site_dir, info.get("url", ""))):
                 errors.append(f"static/competitions/{name} names {n}, which is not on the site")
-        for p in c["problems"]:
-            _, solution = split_body(p["body"])
-            piece = " ".join((solution or "").split())[:60]
-            if p not in shown and len(piece) >= 30 and piece in " ".join(json.dumps(data, ensure_ascii=False).replace("\\", "\\").split()):
-                errors.append(f"static/competitions/{name} holds the solution of {p['file']}, which is not reviewed")
+        documents = {k: (data.get(k) or "").partition("\\begin{document}")[2] for k in ("paper", "solutions")}   # before it: the page
+        if has_comment_line(*documents.values()):
+            errors.append(f"static/competitions/{name}: comment lines (working notes) must not be published")
+        for kind, text in documents.items():
+            after = after_statements(text)
+            if text and len(after) != len(c["problems"]):
+                errors.append(f"static/competitions/{name}: {len(after)} statement(s) in the {kind}, {len(c['problems'])} problem(s) in the competition")
+                continue
+            for p, rest in zip(c["problems"], after):
+                if kind == "paper" and rest.strip():
+                    errors.append(f"static/competitions/{name}: the paper holds more than the statement of {p['file']}")
+                elif kind == "solutions" and p not in shown and not set(rest.split()) <= NO_SOLUTION:
+                    errors.append(f"static/competitions/{name} holds the solution of {p['file']}, which is not reviewed")
     return errors
 
 

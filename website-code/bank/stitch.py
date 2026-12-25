@@ -11,7 +11,8 @@ build_bodies and build_appendix (CI side) turn the problems and the shared resul
     site/static/bank/figures/figNNNN-k.pdf externalised TikZ / tikz-cd / pgfplots pictures (figa-<name>-k.pdf: results)
 
 Per body: labels namespaced as pNNNN:key (problems share label names), TikZ pictures compiled on their own by the
-local pdflatex, citations resolved from references.bib and the problem's own bibentries block (bank/bib.py).
+local pdflatex, citations resolved from references.bib and the problem's own bibentries block (bank/bib.py), comment
+lines left out.
 
 make_main writes the stitched main.tex that the browser compiles against club.fmt; build_previews typesets every
 statement in advance.  make_main, make_preview, origin_line, pdf_info and tex_escape must write the same bytes as
@@ -316,6 +317,33 @@ def resolve_citations(statement, solution, bib):
     return statement, solution, len(numbers)
 
 
+# ---- comments -----------------------------------------------------------------------------------
+# TeX from left to right, as far as comments go: text in which % is an ordinary character (group 1: a listing, \verb,
+# the address of a link), any other command (\% is one), a comment.  A listing ends at its exact \end{...}, as in TeX.
+_PERCENT_RE = re.compile(r"(\\begin\s*\{(verbatim\*?|Verbatim|lstlisting|minted|comment)\}.*?\\end\{\2\}"
+                         r"|\\(?:verb\*?|lstinline)([^A-Za-z\s*\[{])[^\n]*?\3"
+                         r"|\\(?:href|url|nolinkurl)\s*\{[^{}]*\})"
+                         r"|\\(?:[A-Za-z]+|.)|%[^\n]*", re.S)
+
+
+def drop_comment_lines(tex):
+    """`tex` without the lines that hold only a % comment: a working note on a line of its own stays in the bank's
+    file, off the website.  TeX reads nothing in such a line, so no PDF changes.  Kept: a comment after other text on
+    its line, and every line of a listing or of a link's address, where % is an ordinary character.  In doubt a line
+    stays: a note published is the lesser fault, a line of a listing lost the greater."""
+    if "%" not in tex:
+        return tex
+    literal = [m.span() for m in _PERCENT_RE.finditer(tex) if m.group(1)]
+    out, pos = [], 0
+    for line in tex.split("\n"):
+        text = line.lstrip(" \t")
+        at = pos + len(line) - len(text)
+        if not text.startswith("%") or any(a < at < b for a, b in literal):
+            out.append(line)
+        pos += len(line) + 1
+    return "\n".join(out)
+
+
 # ---- problem sources ----------------------------------------------------------------------------
 def bank_sources(problems, tags):
     """Parsed problems (bank.problems) -> the dicts build_bodies needs.  Those without an ID (new-*.tex) are skipped."""
@@ -357,8 +385,8 @@ def build_bodies(source, out_dir):
     bodies, stats = {}, {"figures": 0, "citations": 0}
     for p in source:
         pid, prefix = p["id"], "p" + p["id"]
-        statement = namespace_labels(p["statement"], prefix)
-        solution = namespace_labels(p["solution"], prefix) if p["solution"] is not None else None
+        statement = namespace_labels(drop_comment_lines(p["statement"]), prefix)       # first: nothing is made of a note
+        solution = namespace_labels(drop_comment_lines(p["solution"]), prefix) if p["solution"] is not None else None
         (statement, solution), figs = _externalise([statement, solution], pid, out_dir, p.get("source", pid))
         own = parse_bib_text(p.get("bibtex") or "")        # the problem's own bibentries block wins for this problem
         statement, solution, ncite = resolve_citations(statement, solution, {**bib, **own} if own else bib)
@@ -379,7 +407,7 @@ def build_appendix(items, names, out_dir):
     out, stats = {}, {"results": 0, "figures": 0, "citations": 0}
     for name in sorted(names):
         it = by_name[name]
-        text = namespace_labels(it["text"], A.LOCAL_PREFIX + name)
+        text = namespace_labels(drop_comment_lines(it["text"]), A.LOCAL_PREFIX + name)
         (text,), figs = _externalise([text], "a-" + name, out_dir, it["file"])
         own = parse_bib_text(it.get("bibtex") or "")
         text, _, ncite = resolve_citations(text, None, {**bib, **own} if own else bib)

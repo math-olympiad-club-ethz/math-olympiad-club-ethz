@@ -18,9 +18,9 @@ async function show(box) {
   let riddle;
   try {
     const got = await fetch(`${box.dataset.from}${placeOf(dayOf(new Date()), count)}.json`);
-    if (!got.ok) return;
+    if (!got.ok) throw new Error(got.status);
     riddle = await got.json();
-  } catch (e) { return; }                      // no network: the block keeps its link to all the riddles
+  } catch (e) { box.querySelector('[data-load-error]').hidden = false; return; }
   // innerHTML of what the build wrote: text with <sup> and <sub> alone, a figure of plain shapes (bank/riddles.py checks both)
   const text = box.querySelector('.riddle-text'), figure = box.querySelector('.riddle-fig'), answer = box.querySelector('.riddle-answer');
   text.innerHTML = riddle.text;
@@ -37,19 +37,22 @@ async function show(box) {
 
 // riddles.html: the months folded, one open at a time.  The address keeps the open month (#october) through
 // replaceState: no new step in the history, no jump down to it.  A month's riddles are fetched the first time it opens
-// (static/riddles/months/MM.html, written by the build).  A link to one riddle (#r2019-03-d1) opens its month.
+// (static/riddles/months/MM.html, written by the build); when they do not come, the month says so, and a press on its
+// name tries again.  A link to one riddle (#r2019-03-d1) opens its month.
 function months(nav) {
   const all = [...document.querySelectorAll('.riddle-month')], links = [...nav.querySelectorAll('a[href^="#"]')];
   const load = async month => {
     const list = month && month.querySelector('.riddles');
     if (!list || !list.dataset.src || list.dataset.loaded) return;
+    const word = month.querySelector('[data-load-error]');
+    word.hidden = true;
     list.dataset.loaded = 'loading';
     try {
       const got = await fetch(list.dataset.src);
       if (!got.ok) throw new Error(got.status);
       list.innerHTML = await got.text();             // written by the build from the bank's files (bank/riddles.py checks them)
       list.dataset.loaded = 'yes';
-    } catch (e) { delete list.dataset.loaded; }      // no network: the next opening tries again
+    } catch (e) { delete list.dataset.loaded; word.hidden = false; }
   };
   const open = (month, address) => {
     for (const m of all) m.classList.toggle('is-open', m === month);
@@ -58,7 +61,8 @@ function months(nav) {
     return load(month);
   };
   const fromAddress = async () => {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* "#%": it names no month, and no riddle */ }
     const riddle = /^r\d{4}-(\d\d)-/.exec(id);
     const month = riddle ? all.find(m => +m.dataset.month === +riddle[1]) : all.find(m => m.id === id);
     await open(month || null, false);
@@ -72,11 +76,12 @@ function months(nav) {
     if (!a) return;
     e.preventDefault();
     const month = document.getElementById(a.hash.slice(1));
-    open(month && month.classList.contains('is-open') ? null : month, true);
+    open(month && month.matches('.is-open') && !month.querySelector('[data-load-error]:not([hidden])') ? null : month, true);
   });
 }
 
 if (typeof document !== 'undefined') {
+  document.documentElement.setAttribute('data-ready', '');          // site.js: from now on an error is not a failed page load
   const box = document.getElementById('riddle');
   if (box) show(box);
   const nav = document.querySelector('.riddle-months');

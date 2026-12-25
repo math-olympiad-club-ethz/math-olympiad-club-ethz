@@ -276,6 +276,10 @@ export function autoOrder(ids, byId, cat) {
 
 /* ------------------------------------------------------------------ URL state (shareable) */
 
+/* The most characters of a search: the field takes no more (its maxlength, templates/problems.html), so a link gives
+   back the search it was made from, and stays short enough for any server. */
+const TEXT_MAX = 120;
+
 function intOrNull(s) { return /^\d+$/.test(s || '') && Number.isSafeInteger(Number(s)) ? Number(s) : null; }
 
 /* filters + selection (+ a hand-made PDF order) → query string (no leading '?'), defaults left out.  With an order,
@@ -288,7 +292,7 @@ export function encodeState(filters, selection = [], order = null, all = false) 
   if (f.methods.length) p.set('m', f.methods.join(','));
   if (f.difficulty.length) p.set('d', f.difficulty.join(','));
   if (f.origin.length) p.set('o', f.origin.join(','));
-  if (normalize(f.text)) p.set('q', f.text);          // symbols only search nothing: not worth a URL
+  if (normalize(f.text)) p.set('q', f.text.slice(0, TEXT_MAX));       // symbols only search nothing: not worth a URL
   if (f.showMethods) p.set('sm', '1');
   if (f.showMethods && f.methodsInPdf) p.set('mp', '1');
   if (f.yearFrom != null || f.yearTo != null) p.set('y', `${f.yearFrom ?? ''}-${f.yearTo ?? ''}`);
@@ -311,7 +315,7 @@ export function decodeState(qs, cat = null) {
   f.methods = list('m', 'methods');
   f.difficulty = list('d', 'difficulty');
   f.origin = list('o', 'origin');
-  f.text = String(p.get('q') || '').slice(0, 120);        // a crafted link cannot carry an endless query
+  f.text = String(p.get('q') || '').slice(0, TEXT_MAX);   // a crafted link cannot carry an endless query
   f.showMethods = p.get('sm') === '1' || f.methods.length > 0;   // methods filter only while shown: an older link with m= still gives its problems
   f.methodsInPdf = f.showMethods && p.get('mp') === '1';
   const range = (key) => {

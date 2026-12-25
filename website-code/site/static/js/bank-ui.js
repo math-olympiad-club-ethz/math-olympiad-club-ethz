@@ -177,18 +177,23 @@ function moveActive(delta) {
 }
 
 function openList() { state.list.open = true; state.list.active = -1; renderList(); fitList(true); }
-/* Over a phone's keyboard the list would open out of sight: on opening, the search box goes up to the header; the
-   list keeps to the room left below it. */
+/* Where the room on the screen ends for a list or a menu: at a phone's keyboard, or at its Create PDF bar. */
+function roomEnd() {
+  const vv = window.visualViewport, bar = $('bank-actions'), end = vv ? vv.height + vv.offsetTop : innerHeight;
+  return bar.classList.contains('has-ticks') && getComputedStyle(bar).position === 'fixed' ? Math.min(end, bar.getBoundingClientRect().top) : end;
+}
+/* Over a phone's keyboard the list would open out of sight: on opening, or with hardly any room left, the search box
+   goes up to the header; the list keeps to the room below it. */
 function fitList(scroll = false) {
   const box = $('bank-listbox');
   if (box.hidden) return;
-  const vv = window.visualViewport, bottom = vv ? vv.height + vv.offsetTop : innerHeight;
+  const bottom = roomEnd(), least = 120;
   let top = box.getBoundingClientRect().top;
-  if (scroll && top + box.offsetHeight > bottom) {
+  if (top + box.offsetHeight > bottom && (scroll || bottom - top - 8 < least)) {
     const up = $('bank-searchbox').getBoundingClientRect().top - headHeight() - 8;
-    if (up > 0) { window.scrollBy(0, up); top -= up; }
+    if (up > 0) { window.scrollBy(0, up); top = box.getBoundingClientRect().top; }     // a short page does not go all the way
   }
-  box.style.setProperty('max-height', `${Math.max(120, Math.min(innerHeight * .6, bottom - top - 8))}px`);
+  box.style.setProperty('max-height', `${Math.max(least, Math.min(innerHeight * .6, bottom - top - 8))}px`);
 }
 function closeList() { state.list.open = false; state.list.active = -1; renderList(); }
 
@@ -336,6 +341,7 @@ function renderFilters() {
   const f = state.filters, box = $('bank-filters'), had = document.activeElement && box.contains(document.activeElement) ? document.activeElement : null;
   const again = had && had.dataset.filter ? [had.dataset.filter, had.classList.contains('bank-filter-x')] : null;
   const any = FILTERS.some(F => F.on(f)) || !!S.normalize(f.text);
+  $('bank-empty-clear').hidden = !any;          // the topic itself lists nothing: no filter to clear
   box.replaceChildren(...FILTERS.map(F => {
     const on = F.on(f), open = state.menu === F.key, says = on ? F.says(f) : F.label;
     return el('span', { class: 'bank-filter' + (on ? ' is-on' : '') },
@@ -361,10 +367,8 @@ function renderMenu(enter = false) {
   const word = document.querySelector(`.bank-filter-word[data-filter="${F.key}"]`).parentElement;
   menu.style.setProperty('--at', `${Math.max(0, Math.min(word.offsetLeft - $('bank-filters').scrollLeft, $('bank-tools').clientWidth - menu.offsetWidth))}px`);
   // as tall as the room under the row (above a phone's Create PDF bar); a row low on the screen goes up first, as far as the header
-  const vv = window.visualViewport, bar = $('bank-actions'), cap = Math.min(.6 * innerHeight, 416), most = Math.min(cap, menu.scrollHeight + 4);
-  let bottom = vv ? vv.height + vv.offsetTop : innerHeight;
-  if (bar.classList.contains('has-ticks') && getComputedStyle(bar).position === 'fixed') bottom = Math.min(bottom, bar.getBoundingClientRect().top);
-  let room = bottom - menu.getBoundingClientRect().top - 8;
+  const cap = Math.min(.6 * innerHeight, 416), most = Math.min(cap, menu.scrollHeight + 4);
+  let room = roomEnd() - menu.getBoundingClientRect().top - 8;
   if (room < Math.min(most, 160)) {
     const up = Math.min(most - room, $('bank-tools').getBoundingClientRect().top - headHeight(), document.documentElement.scrollHeight - innerHeight - scrollY);
     if (up > 0) { scrollBy({ top: up, behavior: smooth() }); room += up; }
@@ -760,11 +764,8 @@ function renderSelectionState() {
   $('bank-actions').classList.toggle('has-ticks', n > 0 || !!job);
   if (n < 2 && !$('bank-order').hidden) toggleOrderPanel(false);
   else if (!$('bank-order').hidden && orderKey(pdfOrder()) !== orderShown) renderOrder();     // only when the ticks or their order changed
-  // the solutions are offered for exactly the problems of the PDF on screen: the ticks or their order change, the switch goes
-  if (lastCreate && !state.busy && !output.solutions && pdfOrder().join(',') !== lastCreate.ids.join(',')) {
-    lastCreate = null;
-    $('bank-solutions-line').hidden = true;
-  }
+  // the solutions are offered for exactly the problems of the PDF on screen: no switch while the ticks or their order differ
+  if (lastCreate && !state.busy && !output.solutions) $('bank-solutions-line').hidden = pdfOrder().join(',') !== lastCreate.ids.join(',');
 }
 
 /* Everything that follows the filters, drawn again.  menu false: the open menu stays (a handle of it is being dragged). */
@@ -1045,12 +1046,12 @@ let lastCreate = null;          // what the problems PDF on screen was built fro
 let busyLabel = '';              // what the status line says while pdfTeX works on the current Create
 let job = null;                  // AbortController of the PDF being made (the Cancel button)
 /* The status line is seen, not read out at each step (aria-live off: the engine's bytes and "k / n" move every 100 ms):
-   a screen reader is told each new stage once, through #bank-announce (the numbers left out), and an error. */
+   a screen reader is told each new stage once, through #bank-announce (its counter left out), and an error. */
 let saidStage = '';
 function setStatus(text, kind = 'muted') {
   const s = $('bank-status');
   s.textContent = text;
-  const stage = text.replace(/[\d.,]+\s*(\/\s*[\d.,]+)?\s*(MB|KB|%)?/g, '').replace(/\s+/g, ' ').trim();
+  const stage = text.replace(/… \d.*$/, '…');
   if (stage && stage !== saidStage) $('bank-announce').textContent = stage;
   saidStage = stage;
   const was = s.className;
@@ -1160,7 +1161,7 @@ async function compileInto(variant, ids, showMethods, doneMessage, signal) {
     await preambleOrTimeout();
     let mainTex = e && e.mainTex;
     if (!mainTex && name !== 'StaleError') { try { mainTex = C.makeMain(await C.loadBodies(), ids, variant, { showMethods, appendix: C.loadedAppendix() }); } catch (e2) { /* no bodies */ } }
-    renderOutput(variant, null, { name, message, mainTex }, ids);
+    renderOutput(variant, null, { name, message, mainTex, noReset: e && e.noReset }, ids);
     setStatus(`The ${variant === 'problems' ? 'problems' : 'solutions'} PDF could not be built: ${message.split('\n')[0]}` + (mainTex ? ' You can still download the .tex file.' : ''), 'danger');
     return 'failed';
   }
@@ -1329,7 +1330,7 @@ function wire() {
   $('bank-searchbox').addEventListener('click', e => { if (e.target === e.currentTarget) input.focus(); });
   $('bank-listbox').addEventListener('mousedown', e => e.preventDefault());      // a click in the list keeps focus in the input
 
-  $('bank-empty-clear').addEventListener('click', () => { clearFilters(); if (lost()) focusFilter(FILTERS[0].key); });
+  $('bank-empty-clear').addEventListener('click', () => { clearFilters(); focusFilter(FILTERS[0].key); });      // it hides itself
   $('bank-topicline').addEventListener('click', () => {         // the tree back: the topic chosen in it has the focus, in sight
     tree.phoneOpen = true; renderTopics();
     const box = $('bank-tree-topics'), lit = box.querySelector('.tt-name[aria-current]') || box.querySelector('.tt-name');

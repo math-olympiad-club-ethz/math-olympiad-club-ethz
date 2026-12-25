@@ -22,6 +22,8 @@ const fmtBytes = n => n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : n >= 1e3 ? (n / 
 const UNSUPPORTED = 'This browser cannot run the LaTeX engine.';
 function abortError() { const e = new Error('Cancelled.'); e.name = 'AbortError'; return e; }
 export function staleError() { const e = new Error('The site was updated. Reload the page.'); e.name = 'StaleError'; return e; }
+function downloadError(message) { const e = new Error(message); e.noReset = true; return e; }      // resetting the engine would not help (bank-page.js resetButton)
+const noEngine = why => downloadError(`Could not download the LaTeX engine (${why}). Reload the page to try again.`);      // as compile-worker.js says it
 
 /* What the worker needs.  Not SubtleCrypto: without it (plain http) there is only no PDF cache. */
 export function engineSupported() {
@@ -69,13 +71,15 @@ function ensureWorker() {
     } else if (data.type === 'result') {
       if (job) finish(job, null, data);
     } else if (data.type === 'error') {
-      if (job) { stopWorker({ keepInit: true }); finish(job, new Error(data.message)); }     // the engine may be broken: next job, fresh worker
-      else if (data.id == null) state._rejectReady && state._rejectReady(new Error(data.message));
+      const err = data.network ? downloadError(data.message) : new Error(data.message);
+      if (job) { stopWorker({ keepInit: true }); finish(job, err); }     // the engine may be broken: next job, fresh worker
+      else if (data.id == null) state._rejectReady && state._rejectReady(err);
     }
   };
   w.onerror = e => {
     console.error('LaTeX engine worker:', e && e.message);
-    const err = new Error('The LaTeX engine stopped unexpectedly. Try again.');
+    // an event without a message: the worker's own script did not arrive
+    const err = e && e.message ? new Error('The LaTeX engine stopped unexpectedly. Try again.') : noEngine('network error');
     const job = state.running;
     stopWorker({ reason: err });
     if (job) finish(job, err);
@@ -236,8 +240,8 @@ export async function loadBodies() {
   if (state.bodies) return state.bodies;
   if (!state.bodiesPromise) {
     state.bodiesPromise = fetch(PATHS.bodies, { cache: 'no-cache' })
-      .then(r => { if (!r.ok) throw new Error(`Could not download the problem texts (HTTP ${r.status}).`); return r.json(); },
-        () => { throw new Error('Could not download the problem texts (network error).'); })
+      .then(r => { if (!r.ok) throw downloadError(`Could not download the problem texts (HTTP ${r.status}).`); return r.json(); },
+        () => { throw downloadError('Could not download the problem texts (network error).'); })
       .then(j => {
         if (!j || typeof j.problems !== 'object') throw new Error('Could not read the problem texts.');
         if (state.expect.build && j.build && j.build !== state.expect.build) throw staleError();
@@ -326,7 +330,8 @@ export function makeMain(bodies, ids, variant, { showMethods = false, appendix =
 }
 
 /* The downloadable .tex, a standalone document: the shared preamble inlined when it could be fetched (build.py
-   publishes it next to the data), else \input.  Figures are referenced by name, not embedded. */
+   publishes it next to the data), else \input.  Figures are referenced by name, not embedded.  The site never shows a
+   problem's ID: headings, labels (pNNNN:key) and figures (figNNNN-k.pdf) have its number in the PDF instead. */
 let preamblePromise = null;
 export function loadPreamble() {
   if (!preamblePromise) {
@@ -337,7 +342,10 @@ export function loadPreamble() {
 }
 export function standaloneTex(mainTex, preambleText = null) {
   const pre = preambleText ? '% ---- preamble.tex (inlined) ----\n' + preambleText + '\n% ---- end of preamble ----\n' : '\\input{preamble}\n';
-  return '\\documentclass[11pt]{article}\n\\def\\BankStitched{}\n' + pre + mainTex;
+  const place = {};
+  const tex = mainTex.replace(/^(\\bankproblem\{(\d+)\}.*)\{(\d{4})\}$/gm, (m, heading, k, id) => { place[id] = k; return `${heading}{${k}}`; })
+    .replace(/([{[,]p|\{fig)(\d{4})(?=:|-\d+\.pdf\})/g, (m, before, id) => (place[id] ? before + place[id] : m));
+  return '\\documentclass[11pt]{article}\n\\def\\BankStitched{}\n' + pre + tex;
 }
 
 /* The drawings (externalised TikZ: figNNNN-k.pdf, figa-<name>-k.pdf) of these entries of bodies.json.  Fetched by
@@ -359,8 +367,8 @@ async function fetchFigure(info, base) {
   const url = base + info.url + (info.sha256 ? '?v=' + info.sha256.slice(0, 16) : '');
   const get = async mode => {
     let r;
-    try { r = await fetch(url, mode ? { cache: mode } : {}); } catch (e) { throw new Error('A drawing could not be downloaded (network error).'); }
-    if (!r.ok) throw new Error(`A drawing could not be downloaded (HTTP ${r.status}).`);
+    try { r = await fetch(url, mode ? { cache: mode } : {}); } catch (e) { throw downloadError('A drawing could not be downloaded (network error).'); }
+    if (!r.ok) throw downloadError(`A drawing could not be downloaded (HTTP ${r.status}).`);
     return new Uint8Array(await r.arrayBuffer());
   };
   const matches = async bytes => hex(await crypto.subtle.digest('SHA-256', bytes)) === info.sha256;
@@ -531,16 +539,19 @@ async function preview(id, signal, width) {
 }
 
 /* Compile any document against the club format (the propose page's live preview).  No PDF cache.
-   Resolves the worker's result {exit, pdf|null, log, errors, pages}; rejects only if the engine fails. */
-export async function compileTex(mainTex, { timeoutMs = 60000 } = {}) {
+   Resolves the worker's result {exit, pdf|null, log, errors, pages}; rejects only if the engine fails, or on signal. */
+export async function compileTex(mainTex, { timeoutMs = 60000, signal = null } = {}) {
   if (!engineSupported()) throw new Error(UNSUPPORTED);
   await initEngine();
-  return compileRaw(mainTex, {}, { timeoutMs, kind: 'tex' });
+  return compileRaw(mainTex, {}, { timeoutMs, signal, kind: 'tex' });
 }
 
 /* "Reset the LaTeX engine": stop it (jobs end with an AbortError), forget every stored engine file, drawing and PDF
-   (the 'bank-' caches), then download and start it again.  Resolves like initEngine(). */
+   (the 'bank-' caches), then download and start it again.  Only once the site has answered: without the network, what
+   is stored could not be had again.  Resolves like initEngine(). */
 export async function resetEngine() {
+  const r = await fetch(PATHS.engine + 'manifest.json', { cache: 'no-cache' }).catch(() => { throw noEngine('network error'); });
+  if (!r.ok) throw noEngine(`HTTP ${r.status} for manifest.json`);
   const jobs = [state.running, ...state.queue].filter(Boolean);
   state.queue = [];
   stopWorker({ reason: abortError() });

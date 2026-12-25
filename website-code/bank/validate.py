@@ -49,7 +49,7 @@ def proof_sources(p, tags, with_solution=True):
     if not with_solution:
         statement, _ = split_body(body)
         first = body.find(statement) if statement else 0
-        body = "\n" * body[:max(first, 0)].count("\n") + "\\begin{problem}" + statement + "\\end{problem}\n"
+        body = "\n" * body[:max(first, 0)].count("\n") + "\\begin{problem}" + statement + "\n\\end{problem}\n"   # own line: the last may end in a comment
     body = "\n" * (p["body_line"] - 1) + body
     src = sources.source(p, tags)                # the origin line of the site's PDFs: its name, linked
     main = WRAPPER % {"title": tex_escape(p["title"]), "origin": origin_line({"origin": src["label"], "link": src["url"]}),
