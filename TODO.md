@@ -2,6 +2,8 @@
 
 Open work across the repository. Tick items off (`- [x]`) or delete them when done.
 
+"The reports" are those of the agents of 2026-12-25, in `problem-bank/work-in-progress/agent-reports-2026-12-25/` (git-ignored: on Antoine's computer only). They changed no file of the bank.
+
 ## Problem bank — publish
 
 - [ ] Review the problems without `review: human`, and set `review: human` on each one you accept. Until then a problem shows on the site only as "proposed", behind its switch. To be done by Antoine, not by an AI: say exactly which solutions are partial, which are written by AI and which are missing, and be sure that each fully solved problem, statement and solution, really is good; then provide or finish the partial and the missing solutions.
@@ -15,7 +17,7 @@ Open work across the repository. Tick items off (`- [x]`) or delete them when do
       - 2026-11-30: 0010, its Solution 2 now cites the parts of the shared result it uses (the last claim of item 1 of Corollary 2, and (3) of Theorem 1), and an interval of Solution 1 is written with ";" (it had a ","). Review it again.
       - 2026-11-11: British spelling, always (`writing-style.md`, section 8, "Spelling"): only American spellings changed, word for word ("factorization" to "factorisation", "center" to "centre", "color" to "colour"). Back from `human`: 0005, 0009, 0014, 0020, 0022, 0024, 0051, 0066, 0074, 0089; already `none`: 0023, 0025, 0033, 0039, 0046, 0049, 0050, 0070, 0101. Review them again.
       - 2026-12-12: British spelling again, only the words changed: "nonnegative", "nonzero" and "nonempty" take their hyphen ("non-negative", "non-zero", "non-empty"), "colorings" becomes "colourings". Back from `human`: 0002, 0065, 0079 (its title too: the file is now `0079-cyclic-equation-for-2024-non-zero-reals.tex`); already `none`: 0010, 0030, 0048, 0074, 0103. Review them again.
-- [ ] **History check**: check the problems with `history: ai` and set `history: human` (42 on 2026-10-19: 0013, 0030–0031, 0052, 0056, 0062, 0081–0116; and 0117–0121, added 2026-11-30).
+- [ ] **History check**: check the problems with `history: ai` and set `history: human` (42 on 2026-10-19: 0013, 0030–0031, 0052, 0056, 0062, 0081–0116; and 0117–0121, added 2026-11-30). The reports `history-sheets-part1.md` and `history-sheets-part2.md` give, problem by problem, what each source prints; they found seven headers with a mistake (0085, 0087, 0093, 0104, 0120, 0121 and the Cup's Problem 4), each with the line to write instead.
 - [ ] **History check of the Combinatorics Cup** (`problem-bank/competitions/2026-12-09-combinatorics-cup/`): its five problems say `history: ai` since the search of 2026-12-11 (`origin: original`, composed with Astra; each `references` line lists the earlier sources an AI search found similar: 1 is AMC 12B 2012, Problem 18, with the same numbers). Open each source, check what the line says of it, then set `history: human`.
 - [ ] 0081–0087 (VJIMC 2002–2014, added 2026-09-29/30): statement **and** solution written by AI at Antoine's request (see the `% AI-WRITTEN` comment in each file); review them like the others before `review: human`. Review `problem-bank/appendix/cauchy-group-theorem.tex` (also AI-written) with 0085 and 0087: it is published with the first of them to get `review: human`.
 
@@ -31,13 +33,13 @@ Details, sources and the full change table: [`problem-bank/history-review.md`](p
 - [ ] **0031** (collection): origin = first part (AMC 12B 2007 P23) or oldest part (AIME 1998 P14)?
 - [ ] **0010**: RMT year 1989 may be a misprint for 1987 (it comes from a printed attribution, and the same book dates RMT problem 6191 to 1987) — check a copy of Revista Matematică Timișoara.
 - [ ] **0020**: origin = Cover 1987 ("Pick the largest number": the randomised-switching version, which is the club's question) or the older envelope paradox (Kraitchik 1953)?
-- [ ] **Older-source searches**: re-run a search-only pass for the 63 problems listed in history-review.md (the web-search quota ran out during the checks).
+- [ ] **Older sources** (searched on 2026-12-25 for the 63 problems listed in history-review.md): 31 of them have an older candidate, each with its quotation, its address and the header lines to add. Choose the ones to take; most depend on the origin rule above. The reports: `older-sources-part1.md` and `older-sources-part2.md`.
 - [ ] **0025**: split into two problems (IMO 1988 P6 and IMO 2007 P5)?
 
 ## Problem bank — LaTeX fixes (humans only)
 
 - [ ] **First, three published problems with a wrong step** (found by the review of 2026-11-30; they show as reviewed on the site): 0043 (two displayed equalities of steps 3 and 4 are false, the answer 3 is right), 0047 (the proof needs "unbounded above" where it only has "unbounded"), 0034's bonus (the swapped pairs, such as \((4,2)\), are missing from the final set). Each fix is two or three lines, written in `known-errors.md`; the full report is the git-ignored `problem-bank/work-in-progress/math-review-2026-11-30.md`.
-- [ ] The errors that need a mathematical fix, each with an AI **Proposal**, in [`problem-bank/known-errors.md`](problem-bank/known-errors.md) (its heading says how many are left). Plan (decided 2026-09-23, for later; its three numbers were counted that day, on 87 proposals: count again when the plan is taken up):
+- [ ] The errors that need a mathematical fix, each with an AI **Proposal**, in [`problem-bank/known-errors.md`](problem-bank/known-errors.md) (its heading says how many are left). Counted again on 2026-12-25, on 129 entries: 28 to delete, 6 that need real missing maths, 95 to apply, ready as 50 patches (the reports `known-errors-part1.md`, `known-errors-part2.md` and `patches/`). Plan (decided 2026-09-23, for later; its three numbers are of that day, on 87 proposals):
       - 13 are only cosmetic (unusual notation, compiles fine): delete those entries.
       - 6 need real missing maths (0014, 0033, 0034, 0038, 0039, 0056): mark the problems `status: partial`, drop the entries; 0069's entry too (already partial).
       - 68 concrete corrections in 34 problems: apply them all and read the diff, or go through them one by one.
@@ -86,8 +88,6 @@ How to read this list: one idea per step, in order. Each step has a nickname, wh
 - [ ] Every sheet is rewritten; what is left is Antoine's review. Mean value theorem: finished on 2026-10-19 (bank problems 0107-0116). Differential inequalities: Problems 3, 4 and 5 entered the bank on 2026-11-30 (0117, 0118, 0119, with the shared results `convex-tangent-inequality` and `convex-functions-bounded-above`); Problems 1 and 2 followed the same day (0120, 0121); 6 to 11 wait for his review. The twelve other sheets (integral inequalities, matrix algebra, determinant and trace, eigenvalues, rank, polynomials, permutations, mock competition, Series 7, 14 and 19, the group theory bonus) were rewritten by agent runs, the last ones on 2026-11-05 and 2026-11-06. Each `<sheet>_bis/REPORT.md` (13 of them) waits for his review; the state of the runs is in `problem-bank/seminar_antoine_problems_solutions/.workflows/STATUS.md`.
 - [ ] **Determinant and trace 1** (IMC 2014, Day 1, Problem 1): reviewed by Antoine on 2026-11-07 ("tout bon pour moi", his one-line correction is in the file). Left: its `difficulty` (AI estimate: easy) and `review: human`, then the move to the seminar's `problems/`.
 - [ ] **The indeterminate, X or x**: the scans write X, the rewrites x (Polynomials). Choose one for all the sheets and the bank, then apply it everywhere at once.
-- [ ] **Old IMC addresses in 49 seminar files** (such as `imc2020/imc2020-day2-questions.pdf`): the IMC renamed its files, and the bank's 37 headers were corrected on 2026-11-24. Fix the seminar headers now in one pass, or each one when it enters the bank?
-- [ ] **Later: a mechanical check for the `:=` rule** (checklist item 10): a warning in `rewrite_check.py` (and the bank checker) when "take", "with", "let", "plug in" and the like are followed by `=`; it has false positives, so a warning only, run once over all files (Antoine, 2026-10-26: later).
 - [ ] **Bank duplicates in the notebook**: merge each into its bank problem when its sheet is rewritten (as Telescoping 3 went into 0007): Determinant and trace 6 = 0029, 7 = 0012; Eigenvalues 4 = 0011; Integral inequalities 7 = 0064; Matrix algebra 10 and 11 near 0004 (details: `seminar_antoine_problems_solutions/HEADERS-REVIEW.md`, "Open").
 - [ ] **Seminar repository import** (`problem-bank/topics-in-competition-seminar/`, local; see its `context.md`):
       - Students' solutions with another idea than Antoine's, appended to notebook files on 2026-10-22: differential inequalities 2, determinant and trace 4 and 5, matrix algebra 6 (Solutions 2 and 3) and 7, polynomials 3, 6 and 10, rank 2, 3 and 5, mock competition 6: review them with their sheets (bank ones: under "Back to `review: none`" above). Only partly new, so cut the part that repeats Antoine's argument: determinant and trace 5, matrix algebra 6 Solution 3, and in the bank 0004 and 0101.
@@ -97,13 +97,14 @@ How to read this list: one idea per step, in order. Each step has a nickname, wh
 
 ## Problem bank — tags (minor, ideas 2026-10-06)
 
-- [ ] **Areas vs methods**: there are too many areas (themes), and some area tags are really methods. Go through the `area` tree of `problem-bank/tags.yml`, move those tags to `methods` and update the problems that use them.
+- [ ] **Areas vs methods**: there are too many areas (themes), and some area tags are really methods. Go through the `area` tree of `problem-bank/tags.yml`, move those tags to `methods` and update the problems that use them. The report `tags-proposal.md` has the list, to tick box by box (123 areas to 83, 87 methods to 96).
 - [ ] **Aliases that should be tags of their own**: e.g. the Euclidean algorithm (gcd) and Bézout's lemma must stay separate. The methods `gcd` and `bezout` already exist, but the area "Divisibility & gcd" also lists `gcd`, `euclidean algorithm` and `bezout` among its aliases. Check whether other aliases hide a separate tag (hopefully an isolated case).
 
 ## Problem bank — later
 
 - [ ] Magic problems (hat problems, picture hanging) in `problem-bank/work-in-progress/magic/`: separate category, not migrated yet.
-- [ ] Later (Antoine, 2026-10-07): stress-test the website with several agents (bugs, speed, …). The numbering Action `number-new-problems.yml` has never run yet: the first real proposal merged into `main` is its first test.
+- [ ] **Small faults of the site**: the stress test of 2026-12-25 found 35, and the six main ones are corrected. The 29 others wait for a decision: 10 on Propose, 8 on Problems, 11 on Home and Events. The reports: `stress-propose.md`, `stress-problems.md` and `stress-home.md`.
+- [ ] The numbering Action `number-new-problems.yml` has never run yet: the first real proposal merged into `main` is its first test.
 - [ ] Idea (Antoine, 2026-09-22), not now: review problems **from the website** — an administrator mode behind a password where a board member sets `review: human`, edits tags or fixes a statement without going through GitHub. Needs thought: a static GitHub Pages site has no server and no safe place for a password. With it comes back the **Edit** link next to each problem (removed from the Problems page on 2026-09-23 until then).
 - [ ] Later: CI posts the compiled PDF of a proposed problem on its pull request.
 - [ ] **Two source links to judge** (2026-11-24). The link of 0039 is the full text of the IMO Compendium on archive.org, and the link of 0084 a copy of Atiyah and Macdonald's book on a university page: both books are in copyright. To stop linking a host, add it to `NOT_LINKED` in `sources.py` (the next address of the line is then taken); or put another address first in the header.
@@ -139,13 +140,7 @@ What we lack of the calendars: `missing.txt`.
 
 - [ ] Idea (Antoine, 2026-09-22), not now: a **track record** page listing what club members achieved in competitions (IMC, ICMC, …). The 2025 lines about IMC and ICMC were removed from the home page for that reason.
 
-- [ ] look at the picture image.png stored in the repo (only on Antoine local machine), it contains some task tod o given by Georg.
-
-- [ ] **PDF title and author** (Antoine, 2026-11-23: later). The PDFs made on the site have an empty Title and Author, so one opened in a new tab shows a meaningless id: set them (`\hypersetup{pdftitle=…, pdfauthor=Math Olympiad Club at ETHZ}`) in `bank-compile.js::makeMain`, its twin `bank/stitch.py::make_main` (the parity test compares them) and `bank-propose.js::previewMain`.
-
-- [ ] **Three tag descriptions written for authors** (2026-11-24). In `problem-bank/tags.yml`, the descriptions of the origins `book`, `historical` and `paper` speak of "the references field" ("Named in the references field."). A visitor reads them in the suggestions under the search bar (in a row, the bubble of such a tag now names the source itself). Reword them for a reader; what an author needs is in problem-bank/README.md ("What the website shows of them").
-
-- [ ] **Three symbols the web fonts lack** (2026-11-23). The descriptions of four methods in `problem-bank/tags.yml` use ≡ (fermat-little-theorem, euler-theorem), ↦ (integration-tricks) and ≠ (gelfond-schneider); shown in their bubbles and in the search's suggestions, they come in another font than the rest of the site. Write them in words, or leave them (the build says so on every run: `build.py::check_fonts`).
+- [ ] **Photographs of the club on the site** (Antoine, 2026-12-25: later, once the pictures are there). Pictures of the club, of its groups, of the trip to the IMC, and so on. Perhaps what a line of 2026-09-23 was about ("look at the picture image.png ..., it contains some tasks given by Georg"): that picture is gone and nobody wrote down its tasks, so ask Georg if in doubt. To decide: where they go (the home page, the Events page, the track record page above), and which ones, since the repository is public and keeps every file in its history: only pictures that everyone on them agrees to.
 
 - [ ] **A faster first PDF on a slow connection** (2026-11-23, information). The first Create on a device downloads the LaTeX engine (16.3 MB; stored afterwards). Measured from Antoine's Mac that day: GitHub Pages 14 to 63 KB/s, Cloudflare 91 KB/s, jsDelivr 113 KB/s (a slow line that day; a normal one takes 1 to 3 s). Options: host the site on Cloudflare Pages (free; about twice as fast as GitHub Pages on that line), or a server that compiles the PDF (the browser then gets some 100 KB instead of the engine; costs money and upkeep).
 

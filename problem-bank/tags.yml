@@ -623,11 +623,11 @@ methods:
         aliases: [chinese remainder theorem, crt, simultaneous congruences]
       - slug: fermat-little-theorem
         name: Fermat's little theorem
-        description: a^(p-1) ≡ 1 (mod p) for a prime p not dividing a, and its consequences.
+        description: a^(p-1) is congruent to 1 modulo p for a prime p not dividing a, and its consequences.
         aliases: [fermat little theorem, flt, fermat's little theorem, little fermat]
       - slug: euler-theorem
         name: Euler's theorem
-        description: a^φ(n) ≡ 1 (mod n) for gcd(a, n) = 1.
+        description: a^φ(n) is congruent to 1 modulo n for gcd(a, n) = 1.
         aliases: [euler theorem, euler's theorem, euler totient theorem, euler fermat]
       - slug: reduction-mod-p
         name: Reduction modulo p
@@ -797,7 +797,7 @@ methods:
         aliases: [integration by parts, partial integration, by parts]
       - slug: integration-tricks
         name: Integration tricks
-        description: Substitutions, symmetry (x ↦ a − x), Feynman's trick, differentiation under the integral sign.
+        description: Substitutions, symmetry (x to a − x), Feynman's trick, differentiation under the integral sign.
         aliases: [integration trick, feynman trick, differentiation under the integral sign, symmetry of the integral, king property, substitution in integrals]
       - slug: squeeze
         name: Squeeze theorem
@@ -833,7 +833,7 @@ methods:
         aliases: [maximum modulus principle, maximum principle, max modulus, schwarz lemma]
       - slug: gelfond-schneider
         name: Gelfond–Schneider theorem
-        description: a^b is transcendental for algebraic a ≠ 0, 1 and irrational algebraic b.
+        description: a^b is transcendental for algebraic a other than 0 and 1 and irrational algebraic b.
         aliases: [gelfond schneider, gelfond-schneider theorem, transcendence of a^b, hilbert seventh problem]
       - slug: lhopital-rule
         name: L'Hôpital's rule
@@ -1046,7 +1046,7 @@ origin:
   - slug: book
     name: Book
     kind: book
-    description: Taken from a book (named in the references field).
+    description: Taken from a book.
     aliases: [textbook, problem book, from a book, putnam and beyond, selected problems]
   - slug: journal
     name: Journal
@@ -1102,10 +1102,10 @@ origin:
   - slug: historical
     name: Historical source
     kind: book
-    description: Classical result or challenge first found in a historical text (ancient treatise, published letter or manuscript of a named mathematician). The work and the edition consulted go in the references field.
+    description: Classical result or challenge first found in a historical text (ancient treatise, published letter or manuscript of a named mathematician).
     aliases: [history of mathematics, treatise, letter, correspondence, manuscript, ancient source, collected works, oeuvres]
   - slug: paper
     name: Research paper
     kind: journal
-    description: Research article in which the result first appeared (for problem sections of journals use journal). Named in the references field.
+    description: Research article in which the result first appeared.
     aliases: [research paper, research article, article]
