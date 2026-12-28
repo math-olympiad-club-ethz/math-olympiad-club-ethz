@@ -1,0 +1,19 @@
+% Shared result, cited from solutions with \appendixref{cauchy-mean-value-theorem}.
+\begin{appendixitem}{Cauchy's Mean Value Theorem}
+    \begin{theorem}[Cauchy]
+        \label{appendix:cauchy-mean-value-theorem:theorem}
+        Let \( a, b \in \mathbb{R} \) with \( a < b \), and let \( u, v \colon \left[a;b\right] \longrightarrow \mathbb{R} \) be continuous on \( \left[a;b\right] \) and differentiable on \( \left]a;b\right[ \). Then there exists \( c \in \left]a;b\right[ \) with
+            \[
+                \left(u\left(b\right)-u\left(a\right)\right)v'\left(c\right) = \left(v\left(b\right)-v\left(a\right)\right)u'\left(c\right).
+            \]
+            If, moreover, \( v' \) does not vanish on \( \left]a;b\right[ \), then \( v\left(b\right) \neq v\left(a\right) \) and, for any such \( c \),
+        \[
+            \frac{u\left(b\right)-u\left(a\right)}{v\left(b\right)-v\left(a\right)} = \frac{u'\left(c\right)}{v'\left(c\right)}.
+        \]
+    \end{theorem}
+    \begin{proof}
+        The function \( h := \left(u\left(b\right)-u\left(a\right)\right)v-\left(v\left(b\right)-v\left(a\right)\right)u \) is continuous on \( \left[a;b\right] \), differentiable on \( \left]a;b\right[ \), and \( h\left(a\right) = u\left(b\right)v\left(a\right)-v\left(b\right)u\left(a\right) = h\left(b\right) \), so that the mean value theorem gives \( c \in \left]a;b\right[ \) with \( h'\left(c\right) = \frac{h\left(b\right)-h\left(a\right)}{b-a} = 0 \), which is the first claim.
+            \\\\
+            If, moreover, \( v' \) does not vanish on \( \left]a;b\right[ \), then the mean value theorem gives \( d \in \left]a;b\right[ \) with \( v\left(b\right)-v\left(a\right) = \left(b-a\right)v'\left(d\right) \neq 0 \). Dividing the first claim by \( \left(v\left(b\right)-v\left(a\right)\right)v'\left(c\right) \neq 0 \) then gives the second one.
+    \end{proof}
+\end{appendixitem}

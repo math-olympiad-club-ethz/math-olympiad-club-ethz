@@ -19,11 +19,23 @@
     \]
 \end{problem}
 \begin{solution}
-    By Cauchy's mean value theorem\footnote{Cauchy's mean value theorem is the following statement: if \( a, b \in \mathbb{R} \) with \( a < b \) and \( u, v \colon \left[a;b\right] \longrightarrow \mathbb{R} \) are continuous on \( \left[a;b\right] \) and differentiable on \( \left]a;b\right[ \), then there exists \( c \in \left]a;b\right[ \) with \( \left(u\left(b\right)-u\left(a\right)\right)v'\left(c\right) = \left(v\left(b\right)-v\left(a\right)\right)u'\left(c\right) \). Indeed, the function \( h := \left(u\left(b\right)-u\left(a\right)\right)v-\left(v\left(b\right)-v\left(a\right)\right)u \) is continuous on \( \left[a;b\right] \), differentiable on \( \left]a;b\right[ \), and \( h\left(a\right) = u\left(b\right)v\left(a\right)-v\left(b\right)u\left(a\right) = h\left(b\right) \), so that the mean value theorem gives \( c \in \left]a;b\right[ \) with \( h'\left(c\right) = \frac{h\left(b\right)-h\left(a\right)}{b-a} = 0 \), which is the claim.} applied to \( \arctan \in D^1\left(\mathbb{R},\mathbb{R}\right) \) and \( f \) on \( \left[0;1\right] \), we get that there exists \( c \in \left]0;1\right[ \) with
-    \[
-        \arctan'\left(c\right)\left(f\left(1\right)-f\left(0\right)\right) = f'\left(c\right)\left(\arctan\left(1\right)-\arctan\left(0\right)\right),
-    \]
-    i.e., \( \frac{\pi}{4} f'\left(c\right) = \frac{1}{1+c^2}\left(f\left(1\right)-f\left(0\right)\right) \), since \( \arctan'\left(c\right) = \frac{1}{1+c^2} \), \( \arctan\left(1\right) = \frac{\pi}{4} \) and \( \arctan\left(0\right) = 0 \). Multiplying by \( \frac{4}{\pi}\left(1+c^2\right) \), we get:
+    \textit{Solution 1 (using Cauchy's mean value theorem).}
+    \\\\
+    By Cauchy's mean value theorem [\appendixref{cauchy-mean-value-theorem}] applied to \( \arctan \in D^1\left(\mathbb{R},\mathbb{R}\right) \) and \( f \) on \( \left[0;1\right] \), we get that there exists \( c \in \left]0;1\right[ \) with
+        \[
+            \arctan'\left(c\right)\left(f\left(1\right)-f\left(0\right)\right) = f'\left(c\right)\left(\arctan\left(1\right)-\arctan\left(0\right)\right),
+        \]
+        i.e., \( \frac{\pi}{4} f'\left(c\right) = \frac{1}{1+c^2}\left(f\left(1\right)-f\left(0\right)\right) \), since \( \arctan'\left(c\right) = \frac{1}{1+c^2} \), \( \arctan\left(1\right) = \frac{\pi}{4} \) and \( \arctan\left(0\right) = 0 \). Multiplying by \( \frac{4}{\pi}\left(1+c^2\right) \), we get:
+        \[
+            \left(1+c^2\right)f'\left(c\right) = \frac{4}{\pi}\left(f\left(1\right)-f\left(0\right)\right).
+        \]
+        \textit{Solution 2 (using the mean value theorem).}
+        \\\\
+        The map \( g := f \circ \tan \) is well defined and differentiable on \( \left]-\frac{\pi}{2};\frac{\pi}{2}\right[ \), as a composition of differentiable functions. By the mean value theorem applied to \( g \) on \( \left[0;\frac{\pi}{4}\right] \), we get that there exists \( d \in \left]0;\frac{\pi}{4}\right[ \) with
+        \[
+            \frac{g\left(\frac{\pi}{4}\right)-g\left(0\right)}{\frac{\pi}{4}-0} = g'\left(d\right) = \tan'\left(d\right)f'\left(\tan\left(d\right)\right),
+        \]
+        i.e., \( \frac{4}{\pi}\left(f\left(1\right)-f\left(0\right)\right) = \left(1+\tan^2\left(d\right)\right)f'\left(\tan\left(d\right)\right) \), since \( \tan\left(\frac{\pi}{4}\right) = 1 \), \( \tan\left(0\right) = 0 \) and \( \tan'\left(d\right) = 1+\tan^2\left(d\right) \). Now, take \( c := \tan\left(d\right) \), which lies in \( \left]\tan\left(0\right);\tan\left(\frac{\pi}{4}\right)\right[ = \left]0;1\right[ \), as \( \tan \) is strictly increasing on \( \left[0;\frac{\pi}{4}\right] \). We get:
     \[
         \left(1+c^2\right)f'\left(c\right) = \frac{4}{\pi}\left(f\left(1\right)-f\left(0\right)\right).
     \]
