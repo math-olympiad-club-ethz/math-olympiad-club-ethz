@@ -1,0 +1,65 @@
+% title:          The shared budget
+% area:           inequalities
+% methods:
+% difficulty:
+% difficulty-ai:  medium
+% status:
+% review:         ai
+% origin:
+% origin-date:    2026-12-27
+% origin-number:  3
+% also-in:
+% references:     Earliest known appearance (to the best of our knowledge): Albert Tan Sin Hon, Five Spheres: The 9, 10, 9 Challenge, practice round 1.0, Problem 3, 27 December 2026, https://doi.org/10.5281/zenodo.25688153 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Adapted statement and alternative solution. OpenAI Codex assisted with development, writing and checking.
+% history:        none
+
+\begin{problem}
+Consider two non-increasing rows of real numbers $v_1,\ldots,v_{10}$
+and $w_1,\ldots,w_{10}$. In each row the first five terms have mean
+$1$ and the last five have mean $-1$. Suppose that
+\[
+    v_5=v_6=x,\qquad w_5=w_6=y
+\]
+and that at every step the two drops together satisfy
+\[
+    (v_i-v_{i+1})+(w_i-w_{i+1})\leq \frac54
+    \qquad (1\leq i\leq 9).
+\]
+Determine all possible ordered pairs $(x,y)$. Then determine all
+possible values of $1+xy$.
+\end{problem}
+
+\begin{solution}
+Add the rows before estimating either one. Write $s_i=v_i+w_i$ and
+$s=x+y$. Since $s_5=s_6=s$ and each drop is at most $5/4$, we have
+\[
+    s_{5-k}\leq s+\frac54 k,\qquad
+    s_{6+k}\geq s-\frac54 k
+    \qquad (k=0,1,2,3,4).
+\]
+Average each inequality over the five values of $k$. Their mean is $2$,
+so the prescribed means of the two halves give
+\[
+    2\leq s+\frac52,\qquad -2\geq s-\frac52.
+\]
+Also, each middle value lies between the two means of its own row.
+Thus the necessary conditions are
+\[
+    -1\leq x,y\leq 1,\qquad |x+y|\leq \frac12.
+\]
+
+Conversely, take any such pair. For $k=0,1,2,3,4$ put
+\[
+    v_{5-k}=x+\frac{1-x}{2}k,\qquad
+    v_{6+k}=x-\frac{1+x}{2}k
+\]
+and define $w$ by replacing $x$ with $y$. Each row is non-increasing.
+Since the mean of $k$ is $2$, the two halves have the required means.
+The combined drops on the left, at the middle and on the right are
+$1-s/2$, $0$ and $1+s/2$, respectively. None exceeds $5/4$.
+
+Finally $xy\geq -1$ and $4xy=(x+y)^2-(x-y)^2\leq 1/4$.
+The admissible pairs $(t,-t)$ for $0\leq t\leq 1$ give every value of
+$1+xy$ from $0$ to $1$. The pairs $(t,t)$ for $0\leq t\leq 1/4$
+give every value from $1$ to $17/16$. The full interval is therefore
+$[0,17/16]$.
+\end{solution}
